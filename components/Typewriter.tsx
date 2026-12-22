@@ -67,7 +67,9 @@ export function Typewriter({ text }: { text: string }) {
   }, [text]);
 
   return (
-    <span ref={ref} aria-label={text}>
+    <span ref={ref}>
+      {/* Texto oculto y no `aria-label`: ARIA lo prohíbe en un <span> sin rol. */}
+      <span className="sr-only">{text}</span>
       <span aria-hidden className="whitespace-pre">
         {display}
         {!done && <span className="typewriter-caret" aria-hidden />}

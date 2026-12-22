@@ -89,6 +89,8 @@ export default async function ProyectosPage({ searchParams }: Props) {
           <Container rail>
             <Reveal>
               <SectionLabel>cat destacado.md</SectionLabel>
+              {/* Solo para lectores de pantalla: sin él se salta del h1 al h3. */}
+              <h2 className="sr-only">Proyecto destacado</h2>
             </Reveal>
             <Reveal>
               <FeaturedProject project={destacado} />
@@ -109,6 +111,7 @@ export default async function ProyectosPage({ searchParams }: Props) {
             >
               {`find proyectos/ --tag=${filtro}`}
             </SectionLabel>
+            <h2 className="sr-only">Lista de proyectos</h2>
           </Reveal>
 
           {/* Enlaces, no botones: el filtro vive en la URL, así que funciona
