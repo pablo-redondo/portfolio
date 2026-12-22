@@ -1644,6 +1644,10 @@ body:has(#stack:target) .hop-link[data-hop="contexto"] {
   position: relative;
   height: 2px;
   background: var(--border);
+  /* En el último hop la barra llega al 100 % y medio punto de luz (3px)
+     se sale de la ventana: sin esto, la página entera gana scroll
+     horizontal. `clip` y no `hidden`, que recortaría también en vertical. */
+  overflow-x: clip;
 }
 
 .hop-progress-fill {
