@@ -4,7 +4,7 @@ export const codequestRpg: Project = {
   slug: "codequest-rpg",
   title: "CodeQuest RPG",
   tagline:
-    "RPG en el navegador donde el combate es resolver código real: escribes JavaScript en un editor de verdad y tu solución se ejecuta en un Web Worker aislado.",
+    "RPG en el navegador donde se combate programando: escribes JavaScript en un editor y tu solución se ejecuta en un Web Worker aislado.",
   status: "live",
   featured: true,
   tags: ["Educación"],
@@ -55,7 +55,7 @@ export const codequestRpg: Project = {
   ],
   caseStudy: {
     problem:
-      "El proyecto empezó como una prueba de concepto abandonada a medias: una capa de trivia de opción múltiple con temática de RPG, sin persistencia, sin tipado y sin tests. Se retomó con una auditoría técnica honesta y se reconstruyó en fases incrementales, sin dejar el juego roto entre pasos.",
+      "El proyecto empezó como una prueba de concepto abandonada a medias: una capa de trivia de opción múltiple con temática de RPG, sin persistencia, sin tipado y sin tests. Lo retomé, revisé qué merecía la pena y lo reconstruí por fases, sin dejar el juego roto entre una y otra.",
     audit: {
       keep: ["La ambientación", "El mapa de zonas"],
       cut: [
@@ -94,13 +94,13 @@ export const codequestRpg: Project = {
       },
     ],
     challenge:
-      "eval() o new Function() en el hilo principal comparte el mismo scope de ejecución que el resto de la app: un bucle infinito bloquea la UI de forma irrecuperable. Un Web Worker es un hilo real y aislado, sin memoria compartida ni acceso al DOM — y, el motivo decisivo, si el jugador escribe un bucle infinito, el hilo principal puede matarlo desde fuera. El propio worker no puede resolver su timeout si está colgado en un bucle síncrono, así que el reloj y el worker.terminate() viven deliberadamente en lib/codeRunner.ts (hilo principal), no dentro del worker.",
+      "eval() o new Function() en el hilo principal comparte el mismo scope de ejecución que el resto de la app: un bucle infinito bloquea la UI de forma irrecuperable. Un Web Worker es otro hilo, sin memoria compartida ni acceso al DOM. Lo que me decidió es que, si el jugador escribe un bucle infinito, el hilo principal puede matarlo desde fuera. El propio worker no puede resolver su timeout si está colgado en un bucle síncrono, así que el reloj y el worker.terminate() viven deliberadamente en lib/codeRunner.ts (hilo principal), no dentro del worker.",
     challengeCode: {
       file: "src/lib/codeRunner.ts",
       code: "const worker = new Worker(url, { type: 'module' });\n\n// El reloj vive fuera del worker: si el código del jugador cuelga\n// el hilo síncrono, el worker no puede resolver su propio timeout.\nconst timer = setTimeout(() => {\n  worker.terminate();\n  reject(new Error('timeout'));\n}, LIMIT_MS);\n\nworker.onmessage = (e) => {\n  clearTimeout(timer);\n  resolve(e.data);\n};",
     },
     result:
-      "11 retos de código cubriendo las 6 zonas y los 6 conceptos definidos (variables, condicionales, bucles, arrays, funciones, recursión), con CI en verde (typecheck, lint, Vitest, e2e de Playwright) en cada push. Deliberadamente 100% client-side, sin backend ni cuentas: el progreso vive en localStorage del navegador, con las limitaciones que eso implica y que el propio README documenta sin disimularlas — por ejemplo, que los testCase.hidden no son seguridad real, solo un desincentivo pedagógico.",
+      "11 retos de código cubriendo las 6 zonas y los 6 conceptos definidos (variables, condicionales, bucles, arrays, funciones, recursión), con CI en verde (typecheck, lint, Vitest, e2e de Playwright) en cada push. Deliberadamente 100% client-side, sin backend ni cuentas: el progreso vive en localStorage del navegador, con las limitaciones que eso tiene y que el README explica. Los testCase.hidden, por ejemplo, no son seguridad: solo disuaden de hacer trampas.",
     stat: { label: "retos de código", value: "11" },
   },
   // Los dos números salen tal cual de decisions[2] ("Code-splitting de
@@ -115,7 +115,7 @@ export const codequestRpg: Project = {
     {
       order: 1,
       label: "Auditoría",
-      summary: "Diagnóstico honesto de una PoC de trivia abandonada.",
+      summary: "Revisión de una PoC de trivia abandonada.",
       detail:
         "El proyecto era una capa de trivia de opción múltiple con temática de RPG: sin persistencia, sin tipado, sin tests. La auditoría decidió qué salvar (la ambientación y el mapa de zonas) y qué tirar por completo (la mecánica de trivia).",
       commitRange: "e9b911f–9a103c6",
@@ -157,7 +157,7 @@ export const codequestRpg: Project = {
       label: "Rediseño",
       summary: "Identidad pixel-art retro en 5 pasos, sin romper el juego entre pasos.",
       detail:
-        "Paleta y tipografía retro, luego HP por segmentos, animaciones con steps(), sonido vía Web Audio API y, para cerrar, el overlay CRT. Cada paso se integró jugable de principio a fin.",
+        "Paleta y tipografía retro, luego HP por segmentos, animaciones con steps(), sonido vía Web Audio API y el overlay CRT. Cada paso se integró jugable de principio a fin.",
       commitRange: "7998db1–95fb652",
     },
   ],

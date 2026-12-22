@@ -4,7 +4,7 @@ export const miPlan: Project = {
   slug: "mi-plan",
   title: "Mi Plan",
   tagline:
-    "App personal de nutrición, gimnasio y diario de entrenos adaptada a turnos de trabajo rotativos — desplegada y en uso real.",
+    "App personal de nutrición, gimnasio y diario de entrenos pensada para turnos de trabajo rotativos. Está desplegada y en uso.",
   status: "live",
   featured: false,
   tags: ["Herramientas"],
@@ -30,7 +30,7 @@ export const miPlan: Project = {
     {
       name: "vite-plugin-pwa",
       category: "tooling",
-      why: "Instalable en el móvil y funciona offline — el caso de uso real es mirar el plan en el gimnasio o haciendo la compra, no siempre con buena cobertura.",
+      why: "Instalable en el móvil y funciona offline — se consulta en el gimnasio o haciendo la compra, y ahí no siempre hay cobertura.",
     },
     {
       name: "localStorage + export/import JSON",
@@ -55,7 +55,7 @@ export const miPlan: Project = {
   ],
   caseStudy: {
     problem:
-      "Los planes de nutrición y gimnasio genéricos asumen horarios fijos: desayuno, comida, cena y entreno a la misma hora todos los días. Eso no funciona con turnos de trabajo rotativos, donde el turno de la semana determina qué comidas aplican y a qué hora. Nació como un prototipo HTML de una sola página y se reescribió en React + TypeScript cuando el HTML se volvió difícil de mantener — es una app personal en uso real, no un ejercicio de portfolio construido desde cero.",
+      "Los planes de nutrición y gimnasio genéricos asumen horarios fijos: desayuno, comida, cena y entreno a la misma hora todos los días. Eso no funciona con turnos de trabajo rotativos, donde el turno de la semana determina qué comidas aplican y a qué hora. Nació como un prototipo HTML de una sola página y se reescribió en React + TypeScript cuando el HTML se volvió difícil de mantener — es una app que se usa, no un ejercicio hecho para el portfolio.",
     decisions: [
       {
         title: "Contenido editorial como JSON tipado, no JSX hardcodeado",
@@ -74,7 +74,7 @@ export const miPlan: Project = {
       },
     ],
     challenge:
-      "La primera versión de la lista de la compra sumaba ingredientes y mostraba el peso total en gramos — técnicamente correcto, inútil en la práctica (\"Queso cottage 2400g\" no dice cuántos botes comprar). src/lib/shoppingList.ts mapea cada ingrediente a su formato de venta real (tarrina de 250g, cartón de 1L, docena de huevos...) y redondea hacia arriba al envase más cercano, mostrando el peso exacto solo como referencia secundaria. Es el tipo de detalle que solo aparece usando la app de verdad para hacer la compra, no diseñándola en abstracto.",
+      "La primera versión de la lista de la compra sumaba ingredientes y mostraba el peso total en gramos — correcto y a la vez inútil (\"Queso cottage 2400g\" no dice cuántos botes comprar). src/lib/shoppingList.ts mapea cada ingrediente a su formato de venta real (tarrina de 250g, cartón de 1L, docena de huevos...) y redondea hacia arriba al envase más cercano, mostrando el peso exacto solo como referencia secundaria. Esto solo lo vi al usar la app para hacer la compra.",
     result:
       "En uso real desde su reescritura: desplegada en Cloudflare Workers, instalable como PWA en el móvil, con CI (lint, test, build) en cada push. El diario de entrenos acumula sesiones reales de progresión de cargas, con export/import como red de seguridad frente a la pérdida de datos de localStorage.",
   },

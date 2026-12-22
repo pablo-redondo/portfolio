@@ -11,7 +11,7 @@ import { SITE } from "@/content/site";
 import { projects } from "@/content/projects";
 
 const TITLE = "Contacto";
-const DESCRIPTION = "Contacta con Pablo Redondo — email, GitHub, LinkedIn y CV.";
+const DESCRIPTION = "Contacta con Pablo Redondo: email, GitHub, LinkedIn y CV.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -108,9 +108,8 @@ export default function ContactoPage() {
               </h1>
 
               <p data-enter="3" className="text-body mb-8 max-w-[58ch] text-ink-soft">
-                Busco mi primera posición como desarrollador full-stack. Sin
-                formulario ni backend de por medio: un email directo funciona
-                mejor.
+                Busco mi primera posición como desarrollador full-stack. No hay formulario:
+                escríbeme un email directamente.
               </p>
 
               <div data-enter="4" className="flex flex-wrap gap-3">
@@ -145,8 +144,7 @@ export default function ContactoPage() {
           </SectionLabel>
           <h2 className="text-h2 mb-2.5 text-ink">Canales a la escucha</h2>
           <p className="text-body mb-[26px] max-w-[60ch] text-ink-soft">
-            Cuatro sockets abiertos, cada uno con su tiempo de respuesta real.
-            El correo es el que atiendo antes.
+            Cuatro formas de dar conmigo. El correo es lo que antes miro.
           </p>
 
           <SocketsTable sockets={sockets} />

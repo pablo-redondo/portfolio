@@ -49,7 +49,7 @@ export const aboutStack: TechChoice[] = [
   {
     name: "Docker",
     category: "infra",
-    why: "Build multi-stage con runtime final solo con el compilado y las dependencias de producción — imagen más pequeña, sin el toolchain de compilación.",
+    why: "Build multi-stage: la imagen final lleva solo el compilado y las dependencias de producción, así que pesa menos y no arrastra las herramientas de compilación.",
     // No aparece en el stack declarado de ningún proyecto porque no es
     // parte de lo que se ejecuta: vive en el build.
     note: "solo en el build",
