@@ -16,6 +16,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
     title: project?.title ?? "Pablo Redondo",
     text: project?.tagline ?? "",
     background: "#17191a",
-    ink: project?.cable.color === "#6a3df5" ? "#ffffff" : (project?.cable.color ?? "#ffffff"),
+    // Los cables que piden tinta blanca son oscuros: sobre el chasis no se leen.
+    ink: project && project.cable.ink !== "#ffffff" ? project.cable.color : "#ffffff",
   });
 }

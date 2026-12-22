@@ -4,7 +4,7 @@ export const carreraVolei: Project = {
   slug: "carrera-volei",
   title: "Carrera de Voleibol",
   label: "Volei",
-  cable: { color: "#ff8a1f", ink: "#141617" },
+  cable: { color: "#1f5cff", ink: "#ffffff" },
   tagline:
     "Un juego en el que llevas la carrera de un jugador de voleibol: lo creas, lo entrenas, ficha por clubes de 12 países y decides cuándo se retira. HTML, CSS y JavaScript a secas.",
   status: "live",
