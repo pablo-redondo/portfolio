@@ -20,9 +20,8 @@ const MAX_STACK = 6;
 
 function stackLine(project: Project) {
   if (project.stack.length === 0) {
-    // Carrera Vóley no lleva stack: es HTML, CSS y JavaScript a pelo. El
-    // hueco vacío se lee como un olvido; decirlo lo convierte en lo que
-    // es, una característica del proyecto.
+    // Un proyecto sin stack declarado no debe dejar un hueco que se lea
+    // como un olvido: se dice explícitamente.
     return "sin dependencias";
   }
   const nombres = project.stack.slice(0, MAX_STACK).map((t) => t.name);
