@@ -46,7 +46,7 @@ export const pabloRedondoDev: Project = {
     {
       name: "GitHub Actions",
       category: "tooling",
-      why: "Lanza el script de capturas una vez por semana. El build y el despliegue los hace Cloudflare en cada push.",
+      why: "Pasa lint, tipos y build en cada push, y una vez por semana lanza el script de capturas. Del despliegue se encarga Cloudflare.",
     },
   ],
   caseStudy: {
