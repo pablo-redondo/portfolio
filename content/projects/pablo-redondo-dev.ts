@@ -39,14 +39,9 @@ export const pabloRedondoDev: Project = {
       why: "OpenNext adapta la salida de Next.js al runtime de Workers. Tengo aquí también otros proyectos, y así están todos en el mismo sitio.",
     },
     {
-      name: "Playwright",
-      category: "tooling",
-      why: "Un script en CI abre cada demo publicada, incluida esta web, y guarda una captura. No tengo que hacerlas a mano.",
-    },
-    {
       name: "GitHub Actions",
       category: "tooling",
-      why: "Pasa lint, tipos y build en cada push, y una vez por semana lanza el script de capturas. Del despliegue se encarga Cloudflare.",
+      why: "Pasa lint, tipos y build en cada push. Del despliegue se encarga Cloudflare.",
     },
   ],
   caseStudy: {
