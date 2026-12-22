@@ -219,7 +219,7 @@
   /* En 320 px se salían «Contacto» y el «aplicaciones» de /sobre-mi. */
   @media (max-width: 359px) {
     .d1 {
-      font-size: 2.35rem;
+      font-size: 2.15rem;
     }
     .top-in,
     .top nav {
@@ -605,8 +605,37 @@
   }
 
   .tile-art {
-    margin-top: auto;
+    flex: 1;
+    display: grid;
+    align-items: end;
     padding-top: 2rem;
+  }
+
+  /* La segunda captura asoma por detrás todo lo que deje el hueco: en las
+     fichas estrechas, que son altas, se ve casi entera. */
+  .pile {
+    position: relative;
+    display: grid;
+    align-items: end;
+    height: 100%;
+    padding-top: clamp(1.75rem, 3.4vw, 3.25rem);
+  }
+
+  .pile .shot {
+    transition: transform 0.55s var(--ease);
+  }
+
+  .pile .shot:not(:last-child) {
+    position: absolute;
+    top: 0;
+    right: -7%;
+    width: 86%;
+    border-radius: 8px;
+    transform-origin: 100% 0;
+  }
+
+  .pile .shot:last-child {
+    position: relative;
   }
 
   .tile-art .shot {
@@ -619,9 +648,19 @@
     transition: transform 0.5s var(--ease);
   }
 
-  .tile:hover .tile-art > *,
-  .tile:focus-visible .tile-art > * {
+  .tile:hover .phones,
+  .tile:focus-visible .phones {
     transform: translateY(-4%);
+  }
+
+  .tile:hover .pile .shot:last-child:not(:first-child),
+  .tile:focus-visible .pile .shot:last-child:not(:first-child) {
+    transform: translate(-3%, 30%) rotate(-2.5deg);
+  }
+
+  .tile:hover .pile .shot:not(:last-child),
+  .tile:focus-visible .pile .shot:not(:last-child) {
+    transform: translateX(-5%) rotate(1.5deg);
   }
 
   .tile:focus-visible {
@@ -651,6 +690,11 @@
 
     .tile[data-size="wide"] {
       grid-column: span 7;
+    }
+
+    /* Se salen por la derecha: a su ancho dejaban media ficha vacía. */
+    .tile[data-size="normal"] .phones {
+      width: 132%;
     }
 
     .tile[data-size="full"] {
@@ -714,16 +758,17 @@
 
   .live-row {
     display: grid;
-    grid-template-columns: 0.75rem minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    gap: 0.25rem 1rem;
-    padding-block: 0.95rem;
+    gap: 0.6rem 1.75rem;
+    padding-block: 1.1rem;
     border-top: 1px solid #34393a;
   }
 
-  .live-row .port-led {
-    width: 0.7rem;
-    height: 0.7rem;
+  .live-ms {
+    grid-area: 1 / 2;
+    text-align: right;
+    font-weight: 700;
   }
 
   .live-spark,
@@ -731,13 +776,511 @@
     display: none;
   }
 
-  @media (min-width: 760px) {
-    .live-row {
-      grid-template-columns: 0.75rem 11.5rem minmax(0, 1fr) 10rem 6.5rem;
+  .ping {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+  }
+
+  .ping-via {
+    container-type: inline-size;
+    position: relative;
+    flex: 1;
+    height: 1.1rem;
+  }
+
+  .ping-via::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 4px) 0 auto;
+    height: 8px;
+    border-radius: 4px 0 0 4px;
+    background: var(--c);
+  }
+
+  /* Sin respuesta, el cable está cortado y el paquete se queda en el corte. */
+  .ping[data-estado="down"] .ping-via::before {
+    mask: linear-gradient(90deg, #000 58%, transparent 0 64%, #000 0);
+  }
+
+  .ping .port-led {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0.4rem solid #050606;
+    border-radius: 4px;
+    outline: 2px solid #3a3e3f;
+    background-clip: padding-box;
+    box-shadow: none;
+  }
+
+  .ping-via i {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1.7rem;
+    height: 1.1rem;
+    border: 3px solid var(--chassis);
+    border-radius: 5px;
+    background: var(--paper);
+    animation: ping-va linear infinite;
+  }
+
+  .ping[data-estado="down"] i {
+    animation-name: ping-cae;
+  }
+
+  @keyframes ping-va {
+    50% {
+      transform: translateX(calc(100cqi - 1.7rem));
     }
-    .live-spark,
+  }
+
+  @keyframes ping-cae {
+    55% {
+      transform: translateX(calc(58cqi - 1.7rem));
+      opacity: 1;
+    }
+    75%,
+    100% {
+      transform: translate(58cqi, 1.6rem) rotate(50deg);
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .live-row {
+      grid-template-columns: 12rem minmax(0, 1fr) 9.5rem 6.5rem;
+      padding-block: 1.25rem;
+    }
+    .live-row > a {
+      font-size: 1.125rem;
+    }
+    .ping {
+      grid-column: auto;
+    }
+    .live-ms {
+      grid-area: auto;
+    }
     .live-up {
       display: block;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .live-row {
+      grid-template-columns: 12rem minmax(0, 1fr) 7rem 9.5rem 6.5rem;
+    }
+    .live-spark {
+      display: block;
+    }
+  }
+
+  /* --- Costumbres --------------------------------------------------- */
+  .habits {
+    display: grid;
+    gap: 3rem clamp(1.5rem, 2.8vw, 2.5rem);
+  }
+
+  @media (min-width: 900px) {
+    .habits {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .scene {
+    --dur: 7s;
+    position: relative;
+    height: 15rem;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    border-radius: 12px;
+    background: var(--chassis);
+    color: var(--on-chassis);
+    font-weight: 700;
+  }
+
+  .scene[data-scene="causa"] {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.6rem;
+    align-items: center;
+    padding: 0 1rem;
+  }
+
+  .causa-via {
+    container-type: inline-size;
+    position: absolute;
+    top: calc(50% - 5px);
+    left: 0;
+    right: calc(50% / 3);
+    height: 10px;
+    background: var(--c);
+  }
+
+  .causa-via i {
+    position: absolute;
+    top: -0.35rem;
+    left: 0;
+    width: 1.9rem;
+    height: 1.3rem;
+    border: 3px solid var(--chassis);
+    border-radius: 5px;
+    background: var(--paper);
+    transform: translateX(calc(75cqi - 1rem));
+    animation: causa-va var(--dur) linear infinite;
+  }
+
+  .causa-toma {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    gap: 0.6rem;
+    padding: 1.1rem 0.2rem 0.9rem;
+    border: 2px solid #3a3e3f;
+    border-radius: 8px;
+    background: var(--chassis-2);
+    font-size: 0.9375rem;
+    font-stretch: 84%;
+  }
+
+  .causa-toma .port-led {
+    width: 2.1rem;
+    height: 0.7rem;
+    background: var(--led-on);
+    animation: causa-uno var(--dur) linear infinite;
+  }
+
+  .causa-toma:nth-of-type(3) .port-led {
+    animation-name: causa-dos;
+  }
+
+  .causa-toma:nth-of-type(4) .port-led {
+    background: var(--led-off);
+    animation-name: causa-tres;
+  }
+
+  .scene[data-scene="causa"] b {
+    position: absolute;
+    top: calc(50% + 3.4rem);
+    right: 1rem;
+    width: calc((100% - 3.2rem) / 3);
+    text-align: center;
+    font-size: 0.9375rem;
+    font-stretch: 84%;
+    color: var(--led-off);
+    animation: causa-dice var(--dur) linear infinite;
+  }
+
+  @keyframes causa-va {
+    0% {
+      transform: translateX(-2rem);
+    }
+    58%,
+    94% {
+      transform: translateX(calc(75cqi - 1rem));
+      opacity: 1;
+    }
+    98%,
+    100% {
+      transform: translateX(calc(75cqi - 1rem));
+      opacity: 0;
+    }
+  }
+
+  @keyframes causa-uno {
+    0%,
+    20% {
+      background: #3a3e3f;
+    }
+    22%,
+    96% {
+      background: var(--led-on);
+    }
+    100% {
+      background: #3a3e3f;
+    }
+  }
+
+  @keyframes causa-dos {
+    0%,
+    42% {
+      background: #3a3e3f;
+    }
+    44%,
+    96% {
+      background: var(--led-on);
+    }
+    100% {
+      background: #3a3e3f;
+    }
+  }
+
+  @keyframes causa-tres {
+    0%,
+    58% {
+      background: #3a3e3f;
+    }
+    60%,
+    96% {
+      background: var(--led-off);
+    }
+    100% {
+      background: #3a3e3f;
+    }
+  }
+
+  @keyframes causa-dice {
+    0%,
+    60% {
+      opacity: 0;
+    }
+    63%,
+    96% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  .scene[data-scene="fases"] {
+    display: grid;
+    align-content: space-between;
+    padding: 1.25rem;
+  }
+
+  .fases-red {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+  }
+
+  .fases-red > span,
+  .fases-red i {
+    display: grid;
+    place-items: center;
+    border-radius: 5px;
+    font-style: normal;
+    font-stretch: 90%;
+  }
+
+  .fases-red > span {
+    position: relative;
+    height: 2.9rem;
+    background: var(--chassis-2);
+    color: var(--on-chassis-2);
+  }
+
+  .fases-red i {
+    position: absolute;
+    inset: 0;
+    background: var(--c);
+    color: var(--k);
+    animation: fases-pasa 9s calc(var(--n) * 0.42s) var(--ease) infinite backwards;
+  }
+
+  .scene[data-scene="fases"] b {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .scene[data-scene="fases"] b .port-led {
+    width: 0.75rem;
+    height: 0.75rem;
+  }
+
+  @keyframes fases-pasa {
+    0%,
+    4% {
+      transform: scale(0);
+    }
+    9%,
+    50% {
+      transform: none;
+    }
+    55%,
+    100% {
+      transform: scale(0);
+    }
+  }
+
+  .scene[data-scene="leer"] {
+    --linea: 1.45rem;
+    padding: 1.7rem 1.5rem;
+  }
+
+  .leer-linea {
+    position: relative;
+    display: block;
+    height: 0.6rem;
+    margin-bottom: calc(var(--linea) - 0.6rem);
+    border-radius: 3px;
+    background: #5a615f;
+  }
+
+  .leer-linea[data-cambia] {
+    background: var(--c);
+    animation: leer-cambia var(--dur) linear infinite;
+  }
+
+  .leer-foco {
+    position: absolute;
+    top: calc(1.7rem - 0.42rem + 4 * var(--linea));
+    left: 0.6rem;
+    right: 0.6rem;
+    height: var(--linea);
+    border-left: 5px solid var(--c);
+    border-radius: 3px;
+    background: rgb(255 255 255 / 0.1);
+    animation: leer-baja var(--dur) linear infinite;
+  }
+
+  /* Baja hasta el final, vuelve a la línea que toca y solo entonces cambia. */
+  @keyframes leer-baja {
+    0% {
+      transform: translateY(calc(-4 * var(--linea)));
+      animation-timing-function: steps(7);
+    }
+    56% {
+      transform: translateY(calc(3 * var(--linea)));
+      animation-timing-function: var(--ease);
+    }
+    66%,
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes leer-cambia {
+    0%,
+    70% {
+      width: 30%;
+      background: #5a615f;
+    }
+    76%,
+    97% {
+      background: var(--c);
+    }
+    100% {
+      width: 30%;
+      background: #5a615f;
+    }
+  }
+
+  /* --- Cierre: el último cable sí se enchufa ----------------------- */
+  .final {
+    --g: clamp(1rem, 1.9vw, 1.75rem);
+    --clavija: clamp(3.4rem, 6.4vw, 6rem);
+    position: relative;
+    height: calc(var(--clavija) * 1.9);
+    margin-top: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .final-toma {
+    position: absolute;
+    inset: 0 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: clamp(11.5rem, 34vw, 32rem);
+    padding-left: clamp(1.25rem, 3vw, 3rem);
+    border-radius: 14px 0 0 14px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: clamp(1.35rem, 3.1vw, 2.9rem);
+    line-height: 1;
+    font-weight: 800;
+    font-stretch: 120%;
+    letter-spacing: -0.03em;
+  }
+
+  .final-toma .port-led {
+    flex: none;
+    width: clamp(0.8rem, 1.5vw, 1.35rem);
+    height: clamp(0.8rem, 1.5vw, 1.35rem);
+    border-radius: 3px;
+  }
+
+  .final-cable {
+    position: absolute;
+    top: calc(50% - var(--g) / 2);
+    left: -30vw;
+    right: calc(clamp(11.5rem, 34vw, 32rem) + var(--clavija) * 0.72);
+    height: var(--g);
+    background: linear-gradient(
+      var(--ink) 22%,
+      color-mix(in oklab, var(--ink), white 34%) 22% 34%,
+      var(--ink) 34%
+    );
+  }
+
+  .final-cable .rj45 {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + var(--clavija) * 0.44);
+    width: var(--clavija);
+    translate: -50% -50%;
+    rotate: 90deg;
+  }
+
+  /* Todo lo que depende del scroll en la portada. El recorrido del cierre acaba
+     pronto a propósito: debajo solo queda el pie, y con más no llegaría. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .final {
+        view-timeline: --final block;
+      }
+      .final-cable {
+        animation: final-entra linear both;
+        animation-timeline: --final;
+        animation-range: entry 0% entry 145%;
+      }
+      .final-toma .port-led {
+        animation: final-luz linear both;
+        animation-timeline: --final;
+        animation-range: entry 0% entry 145%;
+      }
+      .tile-art > * {
+        animation: tile-sube linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0% entry 75%;
+      }
+      .bar i {
+        animation: bar-crece linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+      }
+    }
+  }
+
+  @keyframes final-entra {
+    from {
+      transform: translateX(-24vw);
+    }
+  }
+
+  @keyframes final-luz {
+    0%,
+    96% {
+      background: var(--led-wait);
+      box-shadow: none;
+    }
+  }
+
+  @keyframes tile-sube {
+    from {
+      translate: 0 28%;
+    }
+  }
+
+  @keyframes bar-crece {
+    from {
+      transform: scaleX(0);
+      transform-origin: 0;
+    }
+    to {
+      transform-origin: 0;
     }
   }
 
@@ -2060,8 +2603,16 @@
       stroke-dashoffset: 0;
       opacity: 1;
     }
-    .tile-art > * {
+    .tile-art > *,
+    .pile .shot {
       transition: none;
+    }
+    .ping-via i {
+      display: none;
+    }
+    /* !important: varias piezas eligen su animación con :nth-of-type y ganan. */
+    .scene * {
+      animation: none !important;
     }
     /* Parados, pero repartidos: los retardos negativos ya los colocan. */
     .tramo i {

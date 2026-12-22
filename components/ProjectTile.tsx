@@ -3,7 +3,7 @@ import type { Project } from "@/content/types";
 import { MetricBars } from "@/components/MetricBars";
 import { Shot, esMovil } from "@/components/Shot";
 
-/** Ficha grande de la portada: el color del cable y una captura de verdad. */
+/** Ficha grande de la portada: el color del cable y sus capturas, en montón. */
 export function ProjectTile({
   project,
   size,
@@ -44,7 +44,10 @@ export function ProjectTile({
             ))}
           </div>
         ) : (
-          <Shot image={project.images[0]} sizes={sizes} decorative />
+          <div className="pile">
+            {project.images[1] && <Shot image={project.images[1]} sizes={sizes} decorative />}
+            <Shot image={project.images[0]} sizes={sizes} decorative />
+          </div>
         )}
       </div>
     </Link>

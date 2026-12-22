@@ -26,6 +26,24 @@ function Traza({ history }: { history: ServiceStatus["history"] }) {
   );
 }
 
+/** A tamaño real, 45 ms no se ven. El texto de la sección dice esta misma cifra. */
+const CAMARA_LENTA = 20;
+
+/** El paquete va y vuelve en lo que tardó la respuesta. Si no la hubo, no llega. */
+function Cable({ estado, latencia }: { estado: string; latencia: number | null }) {
+  const viaja = estado === "down" || latencia !== null;
+  return (
+    <span className="ping" data-estado={estado} aria-hidden>
+      <span className="ping-via">
+        {viaja && (
+          <i style={{ animationDuration: `${(latencia ?? 150) * CAMARA_LENTA}ms` }} />
+        )}
+      </span>
+      <span className="port-led" data-led={estado} />
+    </span>
+  );
+}
+
 export function LiveStatus({
   items,
 }: {
@@ -40,7 +58,6 @@ export function LiveStatus({
         const led = state === "loading" ? "loading" : (s?.state ?? "off");
         return (
           <li key={item.slug} className="live-row" style={{ "--c": item.color } as React.CSSProperties}>
-            <span className="port-led" data-led={led} aria-hidden />
             <a
               href={item.url}
               target="_blank"
@@ -49,13 +66,14 @@ export function LiveStatus({
             >
               {item.title}
             </a>
+            <Cable estado={led} latencia={s?.latencyMs ?? null} />
             <span className="live-spark">{s && <Traza history={s.history} />}</span>
             <span className="live-up text-[var(--on-chassis-2)] tabular-nums">
               {s && s.uptimePct !== null
                 ? `${s.uptimePct.toLocaleString("es-ES", { maximumFractionDigits: 1 })} % en 30 días`
                 : ""}
             </span>
-            <span className="text-right tabular-nums">
+            <span className="live-ms tabular-nums">
               {state === "loading"
                 ? "Comprobando"
                 : s?.state === "up"
