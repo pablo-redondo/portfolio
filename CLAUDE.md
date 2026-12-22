@@ -75,8 +75,9 @@ Todo es estático salvo `app/api/status/route.ts`, que es `force-dynamic`. Ese e
   sigue funcionando sin histórico ni uptime en vez de romperse.
 
 `app/opengraph-image.tsx` y `app/proyectos/[slug]/opengraph-image.tsx` generan las OG con
-`ImageResponse` a través de `components/og.tsx`. Necesita un TTF estático, así que
-`assets/archivo-expanded-800.ttf` es el corte de los titulares (se lee solo en el build).
+`ImageResponse` a través de `components/og.tsx`. Necesita un TTF estático, y va
+en base64 en `assets/archivo-og.ts` porque las OG se pintan en el Worker, que no tiene disco:
+leerlo con `fs` funciona en local y da un 500 en Cloudflare.
 
 ### Diseño
 

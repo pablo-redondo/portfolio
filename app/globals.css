@@ -310,7 +310,7 @@
     pointer-events: none;
   }
 
-  .cable-draw path {
+  .cable-draw path[data-c] {
     stroke-dasharray: 1;
     stroke-dashoffset: 1;
     animation: cable-in 1s var(--ease) forwards;
@@ -1034,7 +1034,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .cable-draw path,
+    .cable-draw path[data-c],
     .cable-draw .plug,
     .port-led[data-led="loading"] {
       animation: none;

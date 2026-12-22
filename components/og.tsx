@@ -1,19 +1,19 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
+import { ARCHIVO_OG } from "@/assets/archivo-og";
 import { projects } from "@/content/projects";
 
 export const OG_SIZE = { width: 1200, height: 630 };
+
+const FUENTE = Uint8Array.from(atob(ARCHIVO_OG), (c) => c.charCodeAt(0)).buffer;
 
 /**
  * Lienzo común de las imágenes para compartir: fondo plano, titular
  * ensanchado y los siete cables al pie.
  *
- * La fuente se lee del repositorio y no de `next/font`: `ImageResponse`
- * necesita el TTF en crudo y no entiende fuentes variables, así que
- * `assets/` guarda el corte exacto de los titulares.
+ * La fuente no puede salir de `next/font`: `ImageResponse` necesita el TTF
+ * en crudo y no entiende fuentes variables (ver assets/archivo-og.ts).
  */
-export async function ogImage({
+export function ogImage({
   title,
   text,
   background,
@@ -24,7 +24,6 @@ export async function ogImage({
   background: string;
   ink: string;
 }) {
-  const font = await readFile(join(process.cwd(), "assets/archivo-expanded-800.ttf"));
   return new ImageResponse(
     (
       <div
@@ -67,7 +66,7 @@ export async function ogImage({
     ),
     {
       ...OG_SIZE,
-      fonts: [{ name: "Archivo", data: font, weight: 800, style: "normal" }],
+      fonts: [{ name: "Archivo", data: FUENTE, weight: 800, style: "normal" }],
     },
   );
 }
