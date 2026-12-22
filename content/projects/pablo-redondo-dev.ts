@@ -72,6 +72,6 @@ export const pabloRedondoDev: Project = {
     challenge:
       "El estado de cada despliegue (DeploymentStatusPanel) hace una comprobación HTTP real desde el servidor contra las demos de los demás proyectos — así que si algo se cae, se ve. Un badge estático seguiría diciendo que funciona. Vive cacheada 5 minutos en memoria del proceso para no lanzar una ronda de peticiones contra servicios ajenos cada vez que alguien abre la página, el mismo criterio de discreción que aplica NetPulse con sus propios checks.",
     result:
-      "Desplegado en Cloudflare Workers bajo dominio propio, con puntuaciones de Lighthouse en producción habitualmente entre 97 y 100. Sigue siendo un proyecto vivo: este mismo rediseño visual se está haciendo por fases (tokens, componentes, páginas, movimiento) para poder revisar cada una antes de pasar a la siguiente.",
+      "Desplegado en Cloudflare Workers bajo dominio propio. En Lighthouse, el rendimiento queda entre 94 y 100. Sigue siendo un proyecto vivo: este mismo rediseño visual se está haciendo por fases (tokens, componentes, páginas, movimiento) para poder revisar cada una antes de pasar a la siguiente.",
   },
 };
