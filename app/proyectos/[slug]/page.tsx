@@ -10,12 +10,10 @@ import { CodeDiff } from "@/components/CodeDiff";
 import { CodeBlock } from "@/components/CodeBlock";
 import { EvalVsWorkerDemo } from "@/components/EvalVsWorkerDemo";
 import { Reveal } from "@/components/Reveal";
-import { LiveDemo } from "@/components/LiveDemo";
 import { DeploymentBadge } from "@/components/DeploymentStatus";
 import { HeroRoutes } from "@/components/HeroRoutes";
 import { HopScrollSpy } from "@/components/HopScrollSpy";
 import { projects } from "@/content/projects";
-import { hasScreenshot } from "@/lib/screenshots";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -137,12 +135,23 @@ export default async function ProjectPage({ params }: Props) {
 
           <div data-enter="4" className="mt-8 flex flex-wrap gap-3">
             {project.demoUrl && (
-              <a href={project.demoUrl} className="btn btn-primary">
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+              >
                 Abrir demo
               </a>
             )}
             {project.repos.map((repo) => (
-              <a key={repo.url} href={repo.url} className="btn btn-secondary">
+              <a
+                key={repo.url}
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-secondary"
+              >
                 {repo.label}
               </a>
             ))}
@@ -306,35 +315,6 @@ export default async function ProjectPage({ params }: Props) {
         <HopSection id="stack" n={(hopN += 1)} eyebrow="con qué está construido" title="Stack">
           <StackTable stack={project.stack} />
         </HopSection>
-      )}
-
-      {/* --- Demo en vivo ---
-           Fuera de la navegación por hops a propósito: es el premio, no
-           un paso más del caso de estudio. Quien solo quiera probarlo
-           tiene el botón "Abrir demo" en la cabecera. --- */}
-      {project.demoUrl && (
-        <section className="border-b border-line py-16">
-          <Container>
-            <Reveal>
-              <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <p className="mb-2 font-mono text-[11px] tracking-wide text-accent uppercase">
-                    pruébalo tú
-                  </p>
-                  <h2 className="font-mono text-2xl font-bold tracking-tight">Demo en vivo</h2>
-                  <span className="heading-rule mt-3.5" aria-hidden />
-                </div>
-              </div>
-              <LiveDemo
-                slug={project.slug}
-                url={project.demoUrl}
-                title={project.title}
-                note={project.demoNote}
-                hasPoster={hasScreenshot(project.slug)}
-              />
-            </Reveal>
-          </Container>
-        </section>
       )}
 
       <section className="py-16">
