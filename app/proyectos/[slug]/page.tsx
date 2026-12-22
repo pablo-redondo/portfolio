@@ -1,27 +1,13 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container } from "@/components/Container";
-import { StatusBadge } from "@/components/StatusBadge";
-import { StackTable } from "@/components/StackTable";
-import { PhaseTabs } from "@/components/PhaseTabs";
-import { AuditBox } from "@/components/AuditBox";
-import { CodeDiff } from "@/components/CodeDiff";
-import { CodeBlock } from "@/components/CodeBlock";
+import { CodeBlock, CodeDiff } from "@/components/Code";
 import { EvalVsWorkerDemo } from "@/components/EvalVsWorkerDemo";
-import { Reveal } from "@/components/Reveal";
-import { DeploymentBadge } from "@/components/DeploymentStatus";
-import { HeroRoutes } from "@/components/HeroRoutes";
-import { HopScrollSpy } from "@/components/HopScrollSpy";
+import { MetricBars } from "@/components/MetricBars";
+import { Shot, esMovil } from "@/components/Shot";
 import { projects } from "@/content/projects";
 
-type Props = {
-  params: Promise<{ slug: string }>;
-};
-
-function findProject(slug: string) {
-  return projects.find((project) => project.slug === slug);
-}
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -29,7 +15,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = findProject(slug);
+  const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
   return {
     title: project.title,
@@ -41,298 +27,232 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-function HopSection({
+function Seccion({
   id,
-  n,
-  eyebrow,
   title,
   children,
 }: {
   id: string;
-  n: number;
-  eyebrow: string;
   title: string;
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="hop-section border-b border-line py-16">
-      <Container>
-        <Reveal className="relative">
-          <span className="trait-index" aria-hidden>
-            {String(n).padStart(2, "0")}
-          </span>
-          <p className="text-mono-meta mb-2 text-ink-meta uppercase">
-            hop {String(n).padStart(2, "0")} · {eyebrow}
-          </p>
-          <h2 className="font-mono text-2xl font-bold tracking-tight">{title}</h2>
-          <span className="heading-rule mt-3.5 mb-8" aria-hidden />
-          {children}
-        </Reveal>
-      </Container>
+    <section id={id} className="case-section">
+      <h2 className="d2">{title}</h2>
+      {children}
     </section>
   );
 }
 
-export default async function ProjectPage({ params }: Props) {
+export default async function ProyectoPage({ params }: Props) {
   const { slug } = await params;
-  const project = findProject(slug);
+  const indice = projects.findIndex((p) => p.slug === slug);
+  const project = projects[indice];
   if (!project) notFound();
 
-  const { caseStudy } = project;
-  const hayTimeline = Boolean(project.timeline && project.timeline.length > 0);
-  const hayDecisiones = caseStudy.decisions.length > 0;
-  const hayStack = project.stack.length > 0;
+  const siguiente = projects[(indice + 1) % projects.length];
+  const { caseStudy, timeline, metric } = project;
+  const moviles = project.images.filter(esMovil);
+  const [principal, ...resto] = project.images;
 
-  // Los hops disponibles varían por proyecto: no todos tienen fases
-  // documentadas o decisiones con código de por medio, así que la
-  // navegación se calcula, no se da por hecha fija en seis pasos.
-  const hops: { id: string; label: string }[] = [
-    { id: "contexto", label: "contexto" },
-    ...(hayDecisiones ? [{ id: "decisiones", label: "decisiones" }] : []),
-    { id: "reto", label: "reto técnico" },
-    ...(hayTimeline ? [{ id: "fases", label: "fases" }] : []),
-    { id: "resultado", label: "resultado" },
-    ...(hayStack ? [{ id: "stack", label: "stack" }] : []),
+  const secciones = [
+    { id: "contexto", label: "De dónde sale" },
+    { id: "decisiones", label: "Decisiones" },
+    { id: "reto", label: "Lo difícil" },
+    ...(timeline ? [{ id: "fases", label: "Por fases" }] : []),
+    { id: "resultado", label: "Cómo quedó" },
+    { id: "stack", label: "Con qué está hecho" },
   ];
 
-  let hopN = 0;
-
   return (
-    <>
-      {/* --- Cabecera ---
-          Mismo lenguaje que el resto del sitio (Fase 3/4): HeroRoutes de
-          fondo y la escala tipográfica del sistema de diseño, no la
-          cabecera de antes de esa migración. Sin <Container rail> — esta
-          página no monta <SectionSpine />, así que el hueco de 46px no
-          tendría línea que llenar, y las secciones "hop" de más abajo
-          siguen alineadas con <Container> a secas. */}
-      <section className="relative border-b border-line pt-[74px] pb-16">
-        <HeroRoutes />
-        <Container>
-          <p data-enter="1" className="text-mono-cmd text-ink-meta">
-            <Link href="/proyectos" className="hover:text-accent">
-              cd ../proyectos
-            </Link>{" "}
-            <span className="text-ink">{project.slug}</span>
-          </p>
-
-          <div data-enter="lcp" className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3">
-            <h1 className="text-h1 text-ink">{project.title}</h1>
-            <StatusBadge status={project.status} />
-          </div>
-
-          <p data-enter="3" className="text-body mt-5 max-w-[65ch] text-ink-soft">
-            {project.tagline}
-          </p>
-
-          <div data-enter="4" className="mt-6 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <span key={tag} className="chip">
-                {tag}
-              </span>
-            ))}
-          </div>
-
-          <div data-enter="4" className="mt-8 flex flex-wrap gap-3">
-            {project.demoUrl && (
-              <a
-                href={project.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-primary"
-              >
-                Abrir demo
-              </a>
-            )}
-            {project.repos.map((repo) => (
-              <a
-                key={repo.url}
-                href={repo.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-secondary"
-              >
-                {repo.label}
-              </a>
-            ))}
-          </div>
-
-          {/* Cifras reales del propio caso de estudio: fases y el dato
-              suelto que ya cuenta el resultado, si los hay. El badge de
-              despliegue no depende de que existan: se muestra siempre
-              que haya demo que comprobar. La nota de la IA cierra la fila
-              siempre — es la única que no depende de qué tenga este
-              proyecto en concreto. */}
-          <div
-            data-enter="4"
-            className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-line pt-5"
-          >
-            {hayTimeline && (
-              <MetaStat label="fases" value={String(project.timeline!.length)} />
-            )}
-            {caseStudy.stat && (
-              <MetaStat label={caseStudy.stat.label} value={caseStudy.stat.value} />
-            )}
-            {project.metric && (
-              <MetaStat label={project.metric.label} value={project.metric.note} />
-            )}
-            {project.demoUrl && <DeploymentBadge slug={project.slug} />}
-            <Link
-              href="/sobre-mi#workflow-ia"
-              className="text-mono-meta text-ink-meta ml-auto normal-case transition-colors hover:text-accent"
-            >
-              dirigido con IA (Claude) · cómo trabajo
-            </Link>
-          </div>
-        </Container>
-      </section>
-
-      {/* --- Navegación por hops ---
-          Anclas normales: saltan sin JavaScript, y el hop activo se marca
-          con :target en CSS, no con estado de React. */}
-      <nav
-        aria-label="Secciones del caso de estudio"
-        className="sticky top-16 z-30 border-b border-line bg-bg/90 backdrop-blur-md"
+    <article
+      style={{ "--c": project.cable.color, "--k": project.cable.ink } as React.CSSProperties}
+    >
+      <header
+        className="field case-hero"
+        data-hero-ink={project.cable.ink === "#ffffff" ? "light" : undefined}
       >
-        <Container>
-          <div className="flex gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            {hops.map((hop, i) => (
-              <a key={hop.id} href={`#${hop.id}`} data-hop={hop.id} className="hop-link">
-                <span className="hop-node" aria-hidden>
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                {hop.label}
+        <div className="wrap">
+          <h1 className="d1">{project.title}</h1>
+          <div className="cols mt-8 mb-12 items-end md:mb-16">
+            <div className="order-2 mt-5 flex flex-wrap gap-3 md:order-1 md:mt-0">
+              {project.demoUrl && (
+                <a
+                  href={project.demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn"
+                >
+                  Abrir la demo
+                </a>
+              )}
+              {project.repos.map((repo) => (
+                <a
+                  key={repo.url}
+                  href={repo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-line"
+                >
+                  {project.repos.length === 1 ? "Ver el código" : `Código: ${repo.label}`}
+                </a>
+              ))}
+            </div>
+            <div className="order-1 md:order-2">
+              <p className="lead max-w-3xl">{project.tagline}</p>
+              {project.demoNote && <p className="mt-4 max-w-2xl">{project.demoNote}</p>}
+            </div>
+          </div>
+          <div className="case-art">
+            {moviles.length > 0 ? (
+              <div className="phones mx-auto max-w-4xl pb-[6%]">
+                {moviles.map((img) => (
+                  <Shot key={img.base} image={img} sizes="(min-width: 900px) 18rem, 30vw" priority />
+                ))}
+              </div>
+            ) : (
+              <Shot image={principal} sizes="(min-width: 88rem) 80rem, 92vw" priority />
+            )}
+          </div>
+        </div>
+      </header>
+
+      <div className="case-body">
+        <div className="case-cable" aria-hidden />
+        <div className="wrap case-grid">
+          <nav className="case-nav" aria-label="Secciones">
+            {secciones.map((s) => (
+              <a key={s.id} href={`#${s.id}`}>
+                {s.label}
               </a>
             ))}
-          </div>
-        </Container>
-        <HopScrollSpy hopIds={hops.map((hop) => hop.id)} />
-      </nav>
+          </nav>
 
-      {/* --- Contexto --- */}
-      <HopSection id="contexto" n={(hopN += 1)} eyebrow="por qué existe" title="Contexto">
-        <p className="max-w-[70ch] leading-relaxed text-ink-soft">{caseStudy.problem}</p>
-        {caseStudy.audit && (
-          <div className="mt-7">
-            <AuditBox audit={caseStudy.audit} />
-          </div>
-        )}
-      </HopSection>
-
-      {/* --- Decisiones --- */}
-      {hayDecisiones && (
-        <HopSection
-          id="decisiones"
-          n={(hopN += 1)}
-          eyebrow="qué elegí y por qué"
-          title="Decisiones técnicas"
-        >
-          <div className="flex flex-col gap-3">
-            {caseStudy.decisions.map((decision, i) => (
-              <details key={decision.title} className="rail-node group" open={i === 0}>
-                <summary className="phase-summary">
-                  <span className="rail-dot">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="min-w-0 flex-1 self-center font-mono text-sm font-semibold text-ink">
-                    {decision.title}
-                  </span>
-                  <span className="phase-toggle" aria-hidden />
-                </summary>
-                <div className="detail-in phase-detail">
-                  <p className="max-w-[70ch] text-sm leading-relaxed text-ink-soft">
-                    {decision.detail}
-                  </p>
-                  {decision.code && (
-                    <div className="mt-4">
-                      <CodeDiff change={decision.code} />
-                    </div>
-                  )}
+          <div className="min-w-0">
+            <Seccion id="contexto" title="De dónde sale">
+              <p className="lead prose">{caseStudy.problem}</p>
+              {caseStudy.audit && (
+                <div className="mt-10 grid gap-8 sm:grid-cols-2">
+                  <div>
+                    <h3 className="d3 mb-3">Me quedé con</h3>
+                    <ul className="rows rows-soft">
+                      {caseStudy.audit.keep.map((t) => (
+                        <li key={t} className="!py-2.5">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 className="d3 mb-3">Tiré</h3>
+                    <ul className="rows rows-soft">
+                      {caseStudy.audit.cut.map((t) => (
+                        <li key={t} className="soft !py-2.5 line-through">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-              </details>
-            ))}
+              )}
+            </Seccion>
+
+            {moviles.length === 0 && resto.length > 0 && (
+              <div className="case-section">
+                {resto.map((img) => (
+                  <Shot key={img.base} image={img} sizes="(min-width: 1000px) 60rem, 92vw" />
+                ))}
+              </div>
+            )}
+
+            <Seccion id="decisiones" title="Decisiones">
+              <div className="rows">
+                {caseStudy.decisions.map((d) => (
+                  <div key={d.title}>
+                    <h3 className="d3">{d.title}</h3>
+                    <p className="prose mt-3">{d.detail}</p>
+                    {d.code && (
+                      <div className="mt-6">
+                        <CodeDiff change={d.code} />
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </Seccion>
+
+            <Seccion id="reto" title="Lo difícil">
+              <p className="lead prose mb-8">{caseStudy.challenge}</p>
+              {project.slug === "codequest-rpg" && <EvalVsWorkerDemo />}
+              {caseStudy.challengeCode && <CodeBlock {...caseStudy.challengeCode} />}
+            </Seccion>
+
+            {timeline && (
+              <Seccion id="fases" title="Por fases">
+                <ol className="rows rows-soft">
+                  {timeline.map((f) => (
+                    <li key={f.order} className="cols">
+                      <h3 className="d3">{f.label}</h3>
+                      <div>
+                        <p className="font-semibold">{f.summary}</p>
+                        <p className="soft mt-2">{f.detail}</p>
+                        {f.commitRange && (
+                          <p className="mt-2 font-mono text-[0.8125rem]">{f.commitRange}</p>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </Seccion>
+            )}
+
+            <Seccion id="resultado" title="Cómo quedó">
+              {metric && (
+                <div className="mb-8 max-w-2xl">
+                  <MetricBars metric={metric} />
+                </div>
+              )}
+              <p className="lead prose">{caseStudy.result}</p>
+            </Seccion>
+
+            <Seccion id="stack" title="Con qué está hecho">
+              <dl className="rows rows-soft">
+                {project.stack.map((t) => (
+                  <div key={t.name} className="cols !py-4">
+                    <dt className="font-bold">{t.name}</dt>
+                    <dd className="soft">{t.why}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Seccion>
           </div>
-        </HopSection>
-      )}
-
-      {/* --- Reto técnico --- */}
-      <HopSection id="reto" n={(hopN += 1)} eyebrow="lo más difícil" title="Reto técnico">
-        {/* La demo interactiva es específica de este reto (eval() vs Worker):
-            no tendría sentido para el challengeCode de otro proyecto. */}
-        {project.slug === "codequest-rpg" && <EvalVsWorkerDemo />}
-        <p className="max-w-[70ch] leading-relaxed text-ink-soft">{caseStudy.challenge}</p>
-        {caseStudy.challengeCode && (
-          <div className="mt-6">
-            <CodeBlock file={caseStudy.challengeCode.file} code={caseStudy.challengeCode.code} />
-          </div>
-        )}
-      </HopSection>
-
-      {/* --- Fases --- */}
-      {hayTimeline && (
-        <HopSection
-          id="fases"
-          n={(hopN += 1)}
-          eyebrow="cómo llegó hasta aquí"
-          title="Fases de desarrollo"
-        >
-          <PhaseTabs phases={project.timeline!} />
-        </HopSection>
-      )}
-
-      {/* --- Resultado --- */}
-      <HopSection id="resultado" n={(hopN += 1)} eyebrow="dónde está hoy" title="Resultado">
-        {project.metric && (
-          <div className="mb-8 flex flex-wrap items-center gap-6">
-            <div>
-              <p className="font-mono text-2xl font-medium text-crit">
-                {project.metric.before.value}
-              </p>
-              <p className="text-mono-meta mt-1 text-ink-meta uppercase">
-                {project.metric.before.note}
-              </p>
-            </div>
-
-            <span aria-hidden className="font-mono text-2xl text-ink-faint">
-              →
-            </span>
-
-            <div>
-              <p className="font-mono text-4xl font-semibold text-ok">
-                {project.metric.after.value}
-              </p>
-              <p className="text-mono-meta mt-1 text-ink-meta uppercase">
-                {project.metric.after.note}
-              </p>
-            </div>
-          </div>
-        )}
-        <div className="card-scan surface-featured group p-7 sm:p-9">
-          <p className="max-w-[70ch] leading-relaxed text-ink-soft">{caseStudy.result}</p>
         </div>
-      </HopSection>
+      </div>
 
-      {/* --- Stack --- */}
-      {hayStack && (
-        <HopSection id="stack" n={(hopN += 1)} eyebrow="con qué está construido" title="Stack">
-          <StackTable stack={project.stack} />
-        </HopSection>
-      )}
-
-      <section className="py-16">
-        <Container>
-          <Link href="/proyectos" className="btn btn-secondary">
-            Ver el resto de proyectos
-          </Link>
-        </Container>
-      </section>
-    </>
-  );
-}
-
-function MetaStat({ label, value }: { label: string; value: string }) {
-  return (
-    <span className="flex items-baseline gap-2.5">
-      <span className="text-mono-meta text-ink-meta uppercase">{label}</span>
-      <span className="text-mono-data text-ink">{value}</span>
-    </span>
+      <Link
+        href={`/proyectos/${siguiente.slug}`}
+        className="field next"
+        style={
+          { "--c": siguiente.cable.color, "--k": siguiente.cable.ink } as React.CSSProperties
+        }
+      >
+        <svg className="case-plug" aria-hidden width="60" height="56" viewBox="0 0 60 56">
+          <rect x="1" y="12" width="58" height="43" rx="3" fill="#050606" />
+          <g transform="translate(29.5 14)">
+            <rect x="-14" y="6" width="28" height="28" rx="2" fill="#e9ece8" />
+            <path
+              d="M-9 20V33M-5.4 20V33M-1.8 20V33M1.8 20V33M5.4 20V33M9 20V33"
+              stroke="#c79a2a"
+              strokeWidth="1.8"
+            />
+            <path d="M-8-14h16l6 16v6h-28v-6z" fill={project.cable.color} />
+          </g>
+        </svg>
+        <span className="wrap block">
+          <span className="lead">Siguiente proyecto</span>
+          <span className="d1 mt-2 block">{siguiente.title}</span>
+        </span>
+      </Link>
+    </article>
   );
 }

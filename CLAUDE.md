@@ -13,11 +13,13 @@ npm run build:cloudflare  # build de OpenNext para Cloudflare (por dentro invoca
 npm run preview           # build:cloudflare + Worker servido en local con wrangler
 npm run deploy            # build:cloudflare + deploy a Cloudflare Workers
 npm run lint               # eslint (flat config)
+npm run contraste          # contraste WCAG de los cables y los grises; falla por debajo de 4,5
 npx tsc --noEmit           # chequeo de tipos
 npm run cf-typegen         # regenera cloudflare-env.d.ts desde wrangler.jsonc (gitignored, regenerar tras tocar bindings)
 ```
 
-No hay tests. La verificación es `npm run lint` + `npx tsc --noEmit` + `npm run build`.
+No hay tests. La verificación es `npm run lint` + `npm run contraste` + `npx next typegen` +
+`npx tsc --noEmit` + `npm run build:cloudflare` (lo mismo que pasa el CI).
 
 ## Idioma
 
@@ -37,24 +39,24 @@ el deploy real a Cloudflare pasa siempre por `build:cloudflare`, que envuelve es
 ### El contenido es la fuente de verdad
 
 `content/` no es una carpeta de datos sueltos: es el modelo del que dependen las páginas,
-el OG image, el sitemap, el endpoint de estado y el grafo de topología.
+el panel de parcheo, las OG, el sitemap y el endpoint de estado.
 
-- `content/types.ts` — el tipo `Project` (stack con el *porqué* de cada tecnología,
+- `content/types.ts` — el tipo `Project` (`label` corto para su puerto, `cable` con color y
+  tinta, `images` con las capturas, stack con el *porqué* de cada tecnología,
   `caseStudy` con `audit`/`decisions`/`challengeCode` opcionales, `timeline`, `metric`
   antes/después). Cambiarlo repercute en todo.
 - `content/projects/*.ts` + `index.ts` — un archivo por proyecto; el orden del array de
   `index.ts` es el orden de la rejilla. `featured: true` solo en `codequest-rpg`. Incluye
   `pablo-redondo-dev.ts`: el propio portfolio listado como un proyecto más (con su
   `demoUrl` apuntando a producción, así que también entra en `/api/status`).
-- `content/site.ts`, `home.ts`, `stack.ts` — datos del sitio, hero y stack de `/sobre-mi`.
-- `content/topology.ts` / `stack-usage.ts` — derivan de `content/projects` en build/render
-  (grafo de solapamiento de stack, conteo de uso por tecnología); no son contenido propio,
-  no los edites a mano, edita los proyectos de los que salen.
-- `content/tech-icons.ts` — **generado**, no editar a mano. Al añadir una tecnología nueva:
-  `npm i --no-save simple-icons && node scripts/gen-tech-icons.mjs` (las reglas de
-  resolución nombre→icono viven en ese script, y el orden de los patrones importa).
+- `content/site.ts`, `home.ts`, `about.ts`, `experience.ts`, `stack.ts` — datos del sitio,
+  hero, costumbres/carencias/reglas de IA, experiencia y stack de `/sobre-mi`.
+- `content/stack-usage.ts` — deriva de `content/projects` en cuántos proyectos se usa cada
+  tecnología; no se edita a mano.
+- `public/proyectos/<slug>-<n>-<ancho>.webp` — capturas reales de cada demo en dos anchos
+  (800/1600 las de escritorio, 390/780 las de móvil). Las pinta `<Shot>` con `srcset`.
 
-Añadir un proyecto = crear `content/projects/<slug>.ts` e importarlo en `index.ts`. La ruta
+Añadir un proyecto = crear `content/projects/<slug>.ts` (con su `cable` y sus capturas) e importarlo en `index.ts`. La ruta
 `/proyectos/[slug]`, el sitemap, el OG por proyecto y la comprobación de estado salen solos.
 
 ### Rutas y renderizado
@@ -73,47 +75,40 @@ Todo es estático salvo `app/api/status/route.ts`, que es `force-dynamic`. Ese e
   sigue funcionando sin histórico ni uptime en vez de romperse.
 
 `app/opengraph-image.tsx` y `app/proyectos/[slug]/opengraph-image.tsx` generan las OG con
-`ImageResponse`.
+`ImageResponse` a través de `components/og.tsx`. Necesita un TTF estático, así que
+`assets/archivo-expanded-800.ttf` es el corte de los titulares (se lee solo en el build).
 
-### Estilos
+### Diseño
 
-Tailwind v4 sin `tailwind.config`: todo vive en `app/globals.css`. **Tema único oscuro** —
-no hay variante clara ni `prefers-color-scheme`, ese soporte se quitó a propósito.
+La idea es un armario de red: gris de rack, chasis casi negro y un cable de color por
+proyecto. Reglas:
 
-El archivo está en migración por fases (comentario "Fase 1 del rediseño" al inicio del
-bloque de tokens): los tokens nuevos del sistema de diseño (`--bg-base`, `--bg-panel`,
-`--ink-body`, `--ok`/`--warn`/`--crit`/`--meta`...) son la fuente de verdad, y los nombres
-antiguos que ya consumen los componentes (`--surface`, `--ink-soft`, `--line`...) son alias
-sobre ellos. Ambos juegos están expuestos como utilidades Tailwind vía `@theme inline`
-(`bg-surface` y `bg-bg-panel` pintan lo mismo hoy). Al tocar un componente, usa las
-utilidades nuevas del sistema de diseño si vas a tocar esa clase de todos modos; no hace
-falta migrar en masa.
-
-Las piezas visuales recurrentes son clases CSS propias en `globals.css` (~220 selectores),
-no componentes: `.surface-card`/`.surface-panel`, `.btn-primary`/`.btn-secondary`, `.chip`,
-`.terminal*`, `.project-index*`, `.stage-*` (tabs con `<input type="radio">`, sin JS),
-`.text-display`/`.text-h1`/`.text-mono-*` (escala tipográfica). Antes de inventar una, busca
-si ya existe ahí.
-
-La entrada del hero usa `[data-enter="1"|"2"|"3"|"4"|"lcp"]` (CSS puro, arranca con el
-primer pintado) en vez de `<Reveal>`: el hero no depende de hidratación ni de que el
-IntersectionObserver dispare, y el elemento LCP (`data-enter="lcp"`) anima solo `transform`,
-nunca `opacity` — Chrome no contabiliza como LCP lo que está invisible.
+- **El color significa proyecto.** Sale de `cable` en `content/projects` y se pasa por las
+  variables `--c` (color) y `--k` (tinta) en `style`. Fuera de eso, gris y negro; el amarillo
+  de esta web se usa además en el cierre de la portada y en `#workflow-ia`. Nada de colores
+  sueltos en los componentes.
+- **Una sola familia, Archivo variable**, y el contraste sale de su eje de anchura: `.d1`,
+  `.d2` y `.d3` ensanchadas, `.tape` estrecha. JetBrains Mono solo en bloques de código.
+- **Tema único claro**, sin `prefers-color-scheme`.
+- Tailwind v4 sin `tailwind.config`: los tokens y las piezas recurrentes (`.btn`, `.tile`,
+  `.field`, `.live`, `.rows`, `.split`, `.code`...) viven en `app/globals.css`; las utilidades
+  se usan para colocar. Busca ahí antes de inventar una clase.
+- Nada arranca en `opacity: 0` por encima del pliegue salvo las clavijas del panel: Chrome no
+  contabiliza como LCP lo que está invisible.
+- La cabecera es absoluta y vive en el layout. Sobre un campo de tinta blanca se vuelve
+  blanca por `:has([data-hero-ink="light"])`.
 
 ### Client components
 
-Casi todo es server component. Cliente: `Header`, `Reveal`, `CopyEmail`,
-`LocalTime`, `DeploymentStatus`, y el resto de piezas interactivas/animadas del home y de
-`/sobre-mi` — `SectionSpine`, `TopologyGraph`, `RequestTrace`, `HeroRoutes`, `HeroStats`,
-`HopScrollSpy`, `Typewriter`, `RttBadge`, `Sparkline`, `PhaseTabs`, `EvalVsWorkerDemo`. Dos
-reglas que ya se pagaron caras:
+Casi todo es server component. Cliente: `Header`, `PatchPanel`, `LiveStatus`, `CopyEmail` y
+`EvalVsWorkerDemo`. `useDeploymentStatus` comparte la petición a `/api/status` entre los LEDs
+y la tabla.
 
-- `<Reveal>` envuelve contenido renderizado en servidor sin convertirlo en cliente, pero
-  **no envuelvas el primer bloque above-the-fold**: arranca en `opacity: 0` y Chrome no
-  contabiliza como LCP lo que está invisible (de ahí el mecanismo `data-enter` aparte para
-  el hero — ver arriba).
-- Con `stagger`, el `<Reveal>` *es* el contenedor de la lista: pásale las clases del grid por
-  `className` y ajusta `as` (`ol`/`ul`/`dl`) para no romper el marcado.
+`PatchPanel` es el panel de la portada. Los puertos son enlaces normales (teclado, móvil, sin
+JS) y los cables un SVG encima con `pointer-events: none`. La física escribe en los atributos
+del SVG sin pasar por React y el `requestAnimationFrame` se para en reposo; con
+`prefers-reduced-motion` los cables se dibujan quietos. A un componente de cliente pásale solo
+los campos que use, no el `Project` entero: mandaría todos los casos de estudio al navegador.
 
 ### Despliegue en Cloudflare
 

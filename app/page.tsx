@@ -1,188 +1,130 @@
-import type { Metadata } from "next";
 import Link from "next/link";
-import { Container } from "@/components/Container";
-import { SectionLabel } from "@/components/SectionLabel";
-import { ProjectIndex } from "@/components/ProjectIndex";
-import { FeaturedProject } from "@/components/FeaturedProject";
-import { TopologyGraph } from "@/components/TopologyGraph";
-import { RequestTrace } from "@/components/RequestTrace";
-import { HeroStats } from "@/components/HeroStats";
-import { Reveal } from "@/components/Reveal";
-import { DeploymentStatusPanel } from "@/components/DeploymentStatus";
-import { HeroRoutes } from "@/components/HeroRoutes";
-import { SectionSpine } from "@/components/SectionSpine";
+import { LiveStatus } from "@/components/LiveStatus";
+import { PatchPanel, type PatchPort } from "@/components/PatchPanel";
+import { ProjectTile } from "@/components/ProjectTile";
+import { HABITS } from "@/content/about";
+import { HOME_HERO } from "@/content/home";
 import { projects } from "@/content/projects";
 import { SITE } from "@/content/site";
-import { HOME_HERO } from "@/content/home";
-import { buildTopology } from "@/content/topology";
 
-const TITLE = "Pablo Redondo — Desarrollador full-stack";
-const DESCRIPTION =
-  "Desarrollador full-stack con años de infraestructura 24×7 detrás: React, Next.js, Node.js y TypeScript, con pruebas automatizadas, CI y despliegue real. Proyectos, stack y casos de estudio.";
+// Solo lo que el panel necesita: es un componente de cliente, y pasarle los
+// proyectos enteros mandaría todos los casos de estudio al navegador.
+const PORTS: PatchPort[] = projects.map((p) => ({
+  slug: p.slug,
+  label: p.label,
+  title: p.title,
+  tagline: p.tagline,
+  color: p.cable.color,
+  ink: p.cable.ink,
+}));
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  openGraph: { title: TITLE, description: DESCRIPTION },
-};
+const DESPLIEGUES = projects.flatMap((p) =>
+  p.demoUrl ? [{ slug: p.slug, title: p.title, url: p.demoUrl, color: p.cable.color }] : [],
+);
 
-const featured = projects.find((project) => project.featured) ?? projects[0];
-const rest = projects.filter((project) => project.slug !== featured.slug);
-const topology = buildTopology(projects);
+// Una fila entera para el insignia y luego parejas 7/5 que se alternan.
+const TAMANOS = ["full", "wide", "normal", "normal", "wide", "wide", "normal"] as const;
 
 export default function HomePage() {
   return (
-    <div className="relative">
-      <SectionSpine />
-      {/* El hero no lleva reveal (depende de hidratación y de que el
-          observer dispare). Entra con `data-enter`: una secuencia CSS
-          escalonada que arranca con el primer pintado. El h1 es el
-          elemento LCP, así que el suyo mueve solo el transform y nunca la
-          opacidad: Chrome no contabiliza un elemento en opacity 0. */}
-      <section className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-center pt-[72px] pb-[60px]">
-        <Container rail className="w-full">
-          <HeroRoutes />
-
-          <div data-enter="1">
-            <SectionLabel>whoami --stack</SectionLabel>
-          </div>
-
-          {/* El titular ocupa el ancho completo por encima de las dos
-              columnas, como pide el sistema de diseño: a 70px no cabe en
-              media rejilla sin partirse en cinco líneas. El segundo tramo
-              va en acento. */}
-          <h1
-            data-enter="lcp"
-            className="text-display relative mb-10 max-w-[21ch] text-balance text-ink"
-          >
-            {HOME_HERO.headline}
-            <span className="text-accent">{HOME_HERO.headlineAccent}</span>
-          </h1>
-
-          <div className="relative grid items-start gap-14 lg:grid-cols-[minmax(0,1fr)_372px]">
-            <div className="min-w-0">
-              <p data-enter="3" className="text-body mb-8 max-w-[56ch] text-ink-soft">
-                {HOME_HERO.intro}
-              </p>
-
-              <div data-enter="4" className="flex flex-wrap items-center gap-3">
-                <Link href="/proyectos" className="btn btn-primary">
-                  Ver proyectos
-                </Link>
-                {SITE.cvUrl ? (
-                  <a href={SITE.cvUrl} className="btn btn-secondary">
-                    Descargar CV
-                  </a>
-                ) : (
-                  <span className="btn btn-secondary opacity-60">
-                    Descargar CV (próximamente)
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {/* La traza real de la petición que acaba de traer esta
-                página — Navigation Timing del navegador, no una cifra de
-                muestra. Da peso al lado derecho sin repetir el monitor de
-                estado, que tiene su propia sección a ancho completo
-                debajo. */}
-            <div data-enter="4" className="min-w-0">
-              <RequestTrace />
+    <>
+      <section className="hero">
+        <div className="wrap">
+          <h1 className="d1">{HOME_HERO.headline}</h1>
+          <div className="hero-intro">
+            <p className="lead">{HOME_HERO.intro}</p>
+            <div className="hero-actions">
+              <a href={`mailto:${SITE.email}`} className="btn">
+                Escríbeme
+              </a>
+              {SITE.cvUrl && (
+                <a href={SITE.cvUrl} download className="btn btn-line">
+                  Descargar CV
+                </a>
+              )}
             </div>
           </div>
-
-          <div data-enter="4">
-            <HeroStats />
-          </div>
-        </Container>
+          <PatchPanel ports={PORTS} />
+        </div>
       </section>
 
-      {/* El monitor va directo tras su comando: en el sistema de diseño
-          esta sección no lleva titular ni entradilla — la tabla ya dice
-          qué es, y el `--watch` del comando explica la cadencia. */}
-      <section className="pt-24">
-        <Container rail>
-          <Reveal>
-            <SectionLabel
-              action={
-                <span className="font-mono text-[11px] text-ink-meta">
-                  check cada 5 min
-                </span>
-              }
-            >
-              status --all --watch
-            </SectionLabel>
-          </Reveal>
-
-          <Reveal>
-            <DeploymentStatusPanel />
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* Topología: los mismos siete proyectos, pero como red — qué
-          tecnología comparte cada uno con los demás, calculado de verdad
-          desde content/projects/*.ts, no dibujado a mano. */}
-      <section className="pt-24">
-        <Container rail>
-          <Reveal>
-            <SectionLabel>netstat --graph proyectos</SectionLabel>
-            <h2 className="text-h2 mb-2.5 text-ink">Qué comparten mis proyectos</h2>
-            <p className="text-body mb-[30px] max-w-[62ch] text-ink-soft">
-              Cada nodo es un proyecto; cada arista, las tecnologías que comparten.
-              Cuanto más gruesa, más comparten. Pasa el ratón por un nodo para ver solo
-              sus vecinos.
+      <section className="pt-24 pb-24 md:pt-36 md:pb-36">
+        <div className="wrap">
+          <div className="mb-10 grid items-end gap-6 md:mb-14 lg:grid-cols-[7fr_5fr] lg:gap-16">
+            <h2 className="d2">Siete proyectos, todos en marcha</h2>
+            <p className="lead soft max-w-2xl">
+              Cada uno cuenta qué decidí, qué se me complicó y cómo quedó. El código lo escribo
+              dirigiendo a una IA (Claude); la arquitectura y las decisiones son mías.
             </p>
-          </Reveal>
-
-          <Reveal>
-            <TopologyGraph
-              nodes={topology.nodes}
-              edges={topology.edges}
-              defaultSlug={featured.slug}
-            />
-          </Reveal>
-        </Container>
+          </div>
+          <div className="tiles">
+            {projects.map((p, i) => (
+              <ProjectTile key={p.slug} project={p} size={TAMANOS[i] ?? "normal"} />
+            ))}
+          </div>
+        </div>
       </section>
 
-      <section className="pt-24">
-        <Container rail>
-          <Reveal>
-            <SectionLabel>cat destacado.md</SectionLabel>
-          </Reveal>
-
-          <Reveal>
-            <FeaturedProject project={featured} />
-          </Reveal>
-        </Container>
+      <section className="live py-20 md:py-28">
+        <div className="wrap split">
+          <div className="mb-10">
+            <h2 className="d2">Si algo se cae, se ve aquí</h2>
+            <p className="lead mt-5 max-w-md text-[var(--on-chassis-2)]">
+              El servidor de esta web pide cada proyecto y enseña lo que contesta, también
+              cuando falla. Es la misma lectura que enciende los LEDs de arriba.
+            </p>
+          </div>
+          <LiveStatus items={DESPLIEGUES} />
+        </div>
       </section>
 
-      <section className="pt-24 pb-[130px]">
-        <Container rail>
-          <Reveal>
-            <SectionLabel
-              action={
-                <Link
-                  href="/proyectos"
-                  className="font-mono text-xs text-accent transition-opacity hover:opacity-80"
-                >
-                  ver los siete
+      <section className="py-24 md:py-36">
+        <div className="wrap split">
+          <div className="split-sticky mb-12">
+            <h2 className="d2">Lo que me traigo de la red</h2>
+            <p className="lead soft mt-5 max-w-md">
+              Trabajo dando soporte a una red corporativa. Eso se nota en cómo programo.
+            </p>
+            <Link href="/sobre-mi" className="btn btn-line mt-7">
+              Más sobre mí
+            </Link>
+          </div>
+          <div className="rows">
+            {HABITS.map((h) => (
+              <article key={h.title}>
+                <h3 className="d3">{h.title}</h3>
+                <p className="prose soft mt-3">{h.body}</p>
+                <Link href={h.href} className="link mt-4 inline-block">
+                  {h.link}
                 </Link>
-              }
-            >
-              ls proyectos/
-            </SectionLabel>
-          </Reveal>
-
-          {/* `stagger`: la lista entera comparte un observador y el CSS
-              reparte el retardo por fila, en vez de montar un observador
-              por proyecto. `as="ol"` porque el propio Reveal pasa a ser el
-              `<ol>` de verdad — sus hijos son los `<li>` de ProjectIndex. */}
-          <Reveal as="ol" stagger className="project-index">
-            <ProjectIndex projects={rest} />
-          </Reveal>
-        </Container>
+              </article>
+            ))}
+          </div>
+        </div>
       </section>
-    </div>
+
+      <Cierre />
+    </>
+  );
+}
+
+function Cierre() {
+  return (
+    <section
+      className="field py-20 md:py-32"
+      style={{ "--c": "#ffc917", "--k": "#141617" } as React.CSSProperties}
+    >
+      <div className="wrap">
+        <h2 className="d1">Busco mi primer puesto como desarrollador.</h2>
+        <div className="mt-10 flex flex-wrap items-center gap-3">
+          <a href={`mailto:${SITE.email}`} className="btn">
+            Escríbeme
+          </a>
+          <Link href="/contacto" className="btn btn-line">
+            Otras formas de contacto
+          </Link>
+        </div>
+      </div>
+    </section>
   );
 }

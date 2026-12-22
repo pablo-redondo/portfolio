@@ -2,8 +2,9 @@ import type { Project } from "@/content/types";
 
 export const restaurant: Project = {
   slug: "restaurant",
-  title: "Marqués — Sistema de Reservas",
-  cardTitle: "Sistema de Reservas",
+  title: "Marqués",
+  label: "Marqués",
+  cable: { color: "#19b36b", ink: "#141617" },
   tagline:
     "Reservas para un restaurante, con una API REST en Node, Express y PostgreSQL y una web en Next.js que se despliega por separado.",
   status: "live",
@@ -16,7 +17,22 @@ export const restaurant: Project = {
   demoUrl: "https://marques.pablo-redondo.dev",
   demoNote:
     "La API está en Fly.io y se duerme cuando nadie la usa. La primera petición puede tardar unos segundos mientras arranca la máquina.",
-  images: [],
+  images: [
+    {
+      base: "/proyectos/restaurant-1",
+      alt: "Portada de la web del restaurante Marqués",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+    {
+      base: "/proyectos/restaurant-2",
+      alt: "Reserva de mesa con calendario, horas y comensales",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+  ],
   stack: [
     {
       name: "Next.js 14 (App Router) + React 18",

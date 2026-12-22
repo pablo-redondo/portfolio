@@ -3,6 +3,8 @@ import type { Project } from "@/content/types";
 export const codequestRpg: Project = {
   slug: "codequest-rpg",
   title: "CodeQuest RPG",
+  label: "CodeQuest",
+  cable: { color: "#6a3df5", ink: "#ffffff" },
   tagline:
     "Un RPG de navegador en el que se combate programando. Escribes JavaScript en un editor y tu solución se ejecuta en un Web Worker aislado.",
   status: "live",
@@ -10,7 +12,22 @@ export const codequestRpg: Project = {
   tags: ["Educación"],
   repos: [{ label: "Repositorio", url: "https://github.com/pablo-redondo/codequest-rpg" }],
   demoUrl: "https://codequest.pablo-redondo.dev",
-  images: [],
+  images: [
+    {
+      base: "/proyectos/codequest-rpg-1",
+      alt: "Mapa del mundo de CodeQuest RPG con sus seis zonas",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+    {
+      base: "/proyectos/codequest-rpg-2",
+      alt: "Reto de CodeQuest RPG: un enemigo, la misión y el editor de código",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+  ],
   stack: [
     {
       name: "React 19",

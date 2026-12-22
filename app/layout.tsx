@@ -1,23 +1,24 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Manrope } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { SITE } from "@/content/site";
 import "./globals.css";
 
+// Variable y con el eje de anchura: es lo que deja que titulares
+// ensanchados y etiquetas estrechas salgan del mismo archivo.
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin"],
+  axes: ["wdth"],
+});
+
+// Solo para bloques de código, que nunca están en la primera pantalla.
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
-});
-
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-  // Los cuatro pesos que pide el sistema de diseño — ninguno más. Con
-  // `font-synthesis-weight: none` en <body>, pedir un peso que no está en
-  // esta lista no se sintetiza: cae al más cercano que sí está cargado.
-  weight: ["400", "500", "600", "800"],
+  weight: ["400"],
+  preload: false,
 });
 
 const DEFAULT_TITLE = "Pablo Redondo — Desarrollador full-stack";
@@ -44,15 +45,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${jetbrainsMono.variable} ${manrope.variable} h-full antialiased`}
+      className={`${archivo.variable} ${jetbrainsMono.variable} antialiased`}
+      data-scroll-behavior="smooth"
     >
-      <body className="flex min-h-full flex-col">
-        {/* Progreso de lectura. Es puro CSS guiado por scroll: donde el
-            navegador no lo soporta, la regla entera no aplica y no se
-            pinta una barra muerta a cero. */}
-        <div className="scroll-progress" aria-hidden />
+      <body className="relative flex min-h-svh flex-col">
+        <a href="#contenido" className="skip">
+          Saltar al contenido
+        </a>
         <Header />
-        <main className="flex-1">{children}</main>
+        <main id="contenido" className="flex-1">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

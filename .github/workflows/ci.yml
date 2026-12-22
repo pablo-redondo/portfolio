@@ -24,6 +24,7 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
+      - run: npm run contraste
       # `LayoutProps` y compañía los genera Next: sin este paso, tsc falla
       # en un checkout limpio porque .next/types todavía no existe.
       - run: npx next typegen

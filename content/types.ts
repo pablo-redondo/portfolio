@@ -61,9 +61,25 @@ export interface CaseStudy {
   stat?: { label: string; value: string };
 }
 
+/**
+ * Captura real del proyecto. Cada una existe en dos anchos
+ * (`<base>-<ancho>.webp`) y se sirve con `srcset` a mano: así no pasa por
+ * el optimizador de imágenes en cada visita.
+ */
 export interface ProjectImage {
-  src: string;
+  base: string;
   alt: string;
+  widths: [number, number];
+  /** Tamaño de la versión grande, para reservar el hueco. */
+  width: number;
+  height: number;
+}
+
+/** El cable del proyecto: tiñe su puerto, su ficha y su página. */
+export interface ProjectCable {
+  color: string;
+  /** Tinta que se lee encima de `color` (contraste AA comprobado). */
+  ink: string;
 }
 
 /**
@@ -87,11 +103,9 @@ export interface ProjectRepo {
 export interface Project {
   slug: string;
   title: string;
-  /**
-   * Título para la card de la rejilla, cuando el completo es demasiado
-   * largo ahí. La página del proyecto sigue usando `title`.
-   */
-  cardTitle?: string;
+  /** Nombre corto: el que cabe en la etiqueta de un puerto. */
+  label: string;
+  cable: ProjectCable;
   tagline: string;
   status: ProjectStatus;
   /** Solo true para el proyecto insignia (codequest-rpg). */

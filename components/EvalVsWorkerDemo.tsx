@@ -1,56 +1,69 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
- * Simulación del reto técnico, no una ejecución real: pintar un
- * `eval("while(true){}")` de verdad en el hilo principal congelaría esta
- * misma página. El botón demuestra el CONCEPTO (uno se bloquea, el otro se
- * recupera) con dos temporizadores inertes, y lo dice explícitamente.
+ * Simulación, y lo dice: un `while (true)` de verdad en el hilo principal
+ * congelaría esta misma página. Los dos lados son temporizadores inertes
+ * que enseñan la diferencia, uno se queda colgado y el otro se corta.
  */
 export function EvalVsWorkerDemo() {
   const [estado, setEstado] = useState<"idle" | "corriendo" | "terminado">("idle");
+  const temporizador = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  useEffect(() => () => clearTimeout(temporizador.current), []);
 
   const ejecutar = () => {
+    clearTimeout(temporizador.current);
     setEstado("corriendo");
-    window.setTimeout(() => setEstado("terminado"), 1600);
+    temporizador.current = setTimeout(() => setEstado("terminado"), 1600);
   };
 
-  return (
-    <div className="mb-7">
-      <div className="grid gap-3 sm:grid-cols-2">
-        <div className="rounded-lg border border-crit/30 bg-crit/5 p-4">
-          <p className="text-mono-meta text-crit uppercase">eval() en el hilo principal</p>
-          <p className="text-body-sm mt-2 text-ink-soft">
-            Mismo scope que el resto de la app: un bucle infinito bloquea la UI sin
-            retorno.
-          </p>
-          <p className="text-mono-data mt-3 text-crit">
-            {estado === "idle" && "en espera"}
-            {estado === "corriendo" && "◼ hilo bloqueado…"}
-            {estado === "terminado" && "◼ seguiría bloqueado (no hay quien lo pare)"}
-          </p>
-        </div>
-        <div className="rounded-lg border border-ok/30 bg-ok/5 p-4">
-          <p className="text-mono-meta text-ok uppercase">worker aislado + terminate()</p>
-          <p className="text-body-sm mt-2 text-ink-soft">
-            Hilo real y aislado; el principal puede matarlo desde fuera si se
-            cuelga.
-          </p>
-          <p className="text-mono-data mt-3 text-ok">
-            {estado === "idle" && "en espera"}
-            {estado === "corriendo" && "◼ ejecutando, con timeout armado…"}
-            {estado === "terminado" && "✓ worker.terminate() tras 1.6 s"}
-          </p>
-        </div>
-      </div>
+  const lados = [
+    {
+      title: "eval() en el hilo principal",
+      body: "El bucle comparte hilo con la página. Nadie puede pararlo.",
+      led: { idle: "off", corriendo: "loading", terminado: "down" }[estado],
+      texto: {
+        idle: "En espera",
+        corriendo: "Hilo bloqueado…",
+        terminado: "Sigue bloqueado",
+      }[estado],
+    },
+    {
+      title: "Worker aparte y terminate()",
+      body: "El bucle corre en otro hilo. El principal lleva el reloj y lo corta.",
+      led: { idle: "off", corriendo: "loading", terminado: "up" }[estado],
+      texto: {
+        idle: "En espera",
+        corriendo: "Ejecutando, con el reloj en marcha…",
+        terminado: "Cortado a los 1,6 s",
+      }[estado],
+    },
+  ];
 
-      <button type="button" onClick={ejecutar} className="btn btn-secondary mt-4">
-        {estado === "idle" ? "Ejecutar while (true) {}" : "Ejecutar de nuevo"}
-      </button>
-      <p className="text-mono-meta mt-2 text-ink-faint">
-        simulado — no se ejecuta código arbitrario en esta página
-      </p>
+  return (
+    <div className="live mb-6 rounded-lg p-6 md:p-8">
+      <div className="grid gap-8 sm:grid-cols-2">
+        {lados.map((l) => (
+          <div key={l.title}>
+            <h3 className="d3">{l.title}</h3>
+            <p className="mt-2 text-[var(--on-chassis-2)]">{l.body}</p>
+            <p className="mt-4 flex items-center gap-3 font-semibold" aria-live="polite">
+              <span className="port-led" data-led={l.led} aria-hidden />
+              {l.texto}
+            </p>
+          </div>
+        ))}
+      </div>
+      <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <button type="button" onClick={ejecutar} className="btn !border-[var(--paper)] !bg-[var(--paper)] !text-[var(--ink)]">
+          {estado === "idle" ? "Lanzar un while (true)" : "Lanzarlo otra vez"}
+        </button>
+        <p className="text-[0.9375rem] text-[var(--on-chassis-2)]">
+          Es una simulación: uno de verdad colgaría esta página.
+        </p>
+      </div>
     </div>
   );
 }

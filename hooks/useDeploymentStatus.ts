@@ -5,28 +5,42 @@ import type { ServiceStatus } from "@/app/api/status/route";
 
 export type DeploymentStatusState = "loading" | "ready" | "error";
 
+type Payload = { services: ServiceStatus[]; checkedAt: string };
+
 /** Igual que la caché del servidor: repetir antes no traería nada nuevo. */
 const POLL_MS = 5 * 60 * 1000;
+
+// En la home lo usan a la vez los LEDs del panel y la banda de estado. Sin
+// compartir la petición, cada carga lanzaría dos rondas idénticas.
+let enVuelo: Promise<Payload> | null = null;
+
+function pedirEstado(): Promise<Payload> {
+  enVuelo ??= fetch("/api/status")
+    .then((res) => {
+      if (!res.ok) throw new Error(String(res.status));
+      return res.json() as Promise<Payload>;
+    })
+    .finally(() => {
+      window.setTimeout(() => {
+        enVuelo = null;
+      }, 1000);
+    });
+  return enVuelo;
+}
 
 export function useDeploymentStatus() {
   const [state, setState] = useState<DeploymentStatusState>("loading");
   const [services, setServices] = useState<ServiceStatus[]>([]);
-  const [checkedAt, setCheckedAt] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
     let timer = 0;
 
     const load = () => {
-      fetch("/api/status")
-        .then((res) => {
-          if (!res.ok) throw new Error(String(res.status));
-          return res.json() as Promise<{ services: ServiceStatus[]; checkedAt: string }>;
-        })
+      pedirEstado()
         .then((data) => {
           if (cancelled) return;
           setServices(data.services);
-          setCheckedAt(data.checkedAt);
           setState("ready");
         })
         .catch(() => {
@@ -46,5 +60,5 @@ export function useDeploymentStatus() {
     };
   }, []);
 
-  return { state, services, checkedAt };
+  return { state, services };
 }
