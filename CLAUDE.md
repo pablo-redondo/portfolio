@@ -81,9 +81,8 @@ Todo es estático salvo `app/api/status/route.ts`, que es `force-dynamic`. Ese e
 `scripts/capture-screenshots.ts` (tsx + Playwright) lee las `demoUrl` de `content/projects` y
 escribe `public/screenshots/<slug>.png`. Corre **solo en CI** (`.github/workflows/screenshots.yml`,
 semanal + manual, commitea los cambios) — nunca en el build, que no puede depender de que los
-sitios ajenos estén levantados. `lib/screenshots.ts` comprueba en el servidor si el PNG existe
-antes de que `LiveDemo` lo pida, para no dejar un 404 en consola. Ausencia de captura es un
-estado válido.
+sitios ajenos estén levantados. Ninguna página las muestra desde que se quitó la
+sección «Demo en vivo» de los casos de estudio.
 
 ### Estilos
 
@@ -112,7 +111,7 @@ nunca `opacity` — Chrome no contabiliza como LCP lo que está invisible.
 
 ### Client components
 
-Casi todo es server component. Cliente: `Header`, `Reveal`, `LiveDemo`, `CopyEmail`,
+Casi todo es server component. Cliente: `Header`, `Reveal`, `CopyEmail`,
 `LocalTime`, `DeploymentStatus`, y el resto de piezas interactivas/animadas del home y de
 `/sobre-mi` — `SectionSpine`, `TopologyGraph`, `RequestTrace`, `HeroRoutes`, `HeroStats`,
 `HopScrollSpy`, `Typewriter`, `RttBadge`, `Sparkline`, `PhaseTabs`, `EvalVsWorkerDemo`. Dos
