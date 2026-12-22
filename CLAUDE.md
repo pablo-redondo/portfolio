@@ -99,6 +99,11 @@ proyecto. Reglas:
 - La cabecera es absoluta y vive en el layout. Sobre un campo de tinta blanca se vuelve
   blanca por `:has([data-hero-ink="light"])`.
 
+`/sobre-mi` es una sola instalación contada por tramos: `<Uplink>` (del equipo a las siete
+aplicaciones), `<JobRack>` (trabajos como equipos), `<AiGate>` (los controles antes de `main`),
+`<StackBay>` y `<FreePorts>`. Los cables que no son de un proyecto van en gris, por la primera
+regla. Todo es CSS y componentes de servidor; lo decorativo lleva `aria-hidden`.
+
 ### Client components
 
 Casi todo es server component. Cliente: `Header`, `PatchPanel`, `LiveStatus`, `CopyEmail` y
