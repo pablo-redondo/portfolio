@@ -22,13 +22,32 @@ export const HABITS = [
 
 /** Carencias de verdad frente a lo que pide un primer puesto, no virtudes disfrazadas. */
 export const GAPS = [
-  "Todavía no he trabajado en un equipo de producto grande, con prioridades que marcan otros. Es lo que busco ahora.",
-  "Uso Docker y varios PaaS para desplegar lo mío, pero no he operado contenedores a escala ni he montado métricas, trazas y alertas en serio.",
-  "Con datos, lo mío es lo relacional. Sobre NoSQL, colas y procesamiento asíncrono he leído, pero no he puesto nada en producción.",
+  {
+    title: "Equipo de producto",
+    body: "Todavía no he trabajado en un equipo de producto grande, con prioridades que marcan otros. Es lo que busco ahora.",
+  },
+  {
+    title: "Contenedores a escala",
+    body: "Uso Docker y varios PaaS para desplegar lo mío, pero no he operado contenedores a escala ni he montado métricas, trazas y alertas en serio.",
+  },
+  {
+    title: "NoSQL y colas",
+    body: "Con datos, lo mío es lo relacional. Sobre NoSQL, colas y procesamiento asíncrono he leído, pero no he puesto nada en producción.",
+  },
 ];
 
+/** En orden: cada una es un control que el código pasa antes de llegar a main. */
 export const AI_RULES = [
-  "Antes de pedirle nada decido la arquitectura, el modelo de datos y qué se queda fuera.",
-  "Reviso cada diff como si fuera de un compañero. Si no entiendo por qué está ahí una línea, no se sube.",
-  "Que compile no basta: tengo que poder explicarlo en una entrevista.",
+  {
+    title: "Decidir",
+    body: "Antes de pedirle nada decido la arquitectura, el modelo de datos y qué se queda fuera.",
+  },
+  {
+    title: "Revisar",
+    body: "Reviso cada diff como si fuera de un compañero. Si no entiendo por qué está ahí una línea, no se sube.",
+  },
+  {
+    title: "Explicar",
+    body: "Que compile no basta: tengo que poder explicarlo en una entrevista.",
+  },
 ];
