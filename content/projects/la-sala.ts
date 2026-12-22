@@ -3,6 +3,8 @@ import type { Project } from "@/content/types";
 export const laSala: Project = {
   slug: "la-sala",
   title: "La Sala",
+  label: "La Sala",
+  cable: { color: "#ff5341", ink: "#141617" },
   tagline:
     "Un buscador de películas y series que te dice en qué plataforma puedes verlas en España. Usa la API de TMDB.",
   status: "live",
@@ -10,7 +12,22 @@ export const laSala: Project = {
   tags: ["Herramientas"],
   repos: [{ label: "Repositorio", url: "https://github.com/pablo-redondo/la-sala" }],
   demoUrl: "https://la-sala.pablo-redondo.dev",
-  images: [],
+  images: [
+    {
+      base: "/proyectos/la-sala-1",
+      alt: "Portada de La Sala con los estrenos destacados",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+    {
+      base: "/proyectos/la-sala-2",
+      alt: "Buscador de La Sala con filtros por género",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+  ],
   stack: [
     {
       name: "Next.js (App Router) + React 19",

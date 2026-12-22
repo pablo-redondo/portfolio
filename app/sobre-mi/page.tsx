@@ -1,17 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Container } from "@/components/Container";
-import { SectionLabel } from "@/components/SectionLabel";
-import { StackExplorer } from "@/components/StackExplorer";
-import { CareerTraceroute, type TraceHop } from "@/components/CareerTraceroute";
-import { Reveal } from "@/components/Reveal";
-import { HeroRoutes } from "@/components/HeroRoutes";
-import { MethodTabs, type Stage } from "@/components/MethodTabs";
-import { SectionSpine } from "@/components/SectionSpine";
-import { TerminalWindow } from "@/components/TerminalWindow";
-import { aboutStack } from "@/content/stack";
-import { SITE } from "@/content/site";
+import { AI_RULES, GAPS } from "@/content/about";
+import { EXPERIENCE } from "@/content/experience";
 import { projects } from "@/content/projects";
+import { SITE } from "@/content/site";
+import { aboutStack } from "@/content/stack";
 import { buildStackUsage } from "@/content/stack-usage";
 
 const stackUsage = buildStackUsage(
@@ -29,369 +21,114 @@ export const metadata: Metadata = {
   openGraph: { title: `${TITLE} · Pablo Redondo`, description: DESCRIPTION },
 };
 
-/**
- * Ficha del hero. Da peso al lado derecho, igual que el panel de estado en
- * la home, y resuelve de un vistazo lo que un reclutador busca primero.
- */
-const FICHA: { label: string; value: string }[] = [
-  { label: "Formación", value: "DAW (2024) · ASIR (2018)" },
+const FICHA = [
+  { label: "Formación", value: "DAW (2024) y ASIR (2018)" },
   { label: "Ubicación", value: "Galicia, España" },
-  { label: "Idiomas", value: "Español · Gallego · Inglés" },
-  { label: "Buscando", value: "Primera posición como desarrollador" },
+  { label: "Idiomas", value: "Español, gallego e inglés" },
+  { label: "Busco", value: "Mi primer puesto como desarrollador" },
 ];
-
-// Cada panel es un rasgo con una prueba real detrás, no una virtud
-// declarada. La prueba es el dato que hace que la frase no sea intercambiable
-// con la de cualquier otro portfolio.
-//
-// Van en el orden en que ocurren durante una incidencia — leer, diagnosticar,
-// cambiar — pero cada uno deja un rastro de terminal distinto (un commit, un
-// check de red, un diff), no la misma tarjeta repetida tres veces. `hash` es
-// decorativo, el mismo recurso que un ID de traza: no es un commit real que
-// se pueda consultar. `cue` es la línea de stat al pie de cada uno.
-const STAGES: [Stage, Stage, Stage] = [
-  {
-    hash: "e6a19c2",
-    command: "git log -1 --stat",
-    title: "Cómodo en código que no es mío",
-    body: "En las prácticas en Indra trabajé en endpoints REST sobre microservicios que ya estaban en producción, con el flujo de revisión del equipo. Con código ajeno, primero intento entender por qué está hecho así y después lo toco.",
-    cue: "entrada: código que no es mío",
-  },
-  {
-    hash: "4f2b8d1",
-    command: "checks --tcp --dns --tls",
-    title: "Diagnóstico antes que reinicio",
-    body: "En soporte 24×7, 'no responde' es donde empieza el trabajo: puede ser el DNS, la conexión o un certificado caducado. NetPulse sale de ahí, y por eso comprueba cada cosa por separado.",
-    cue: "salida: causa identificada",
-  },
-  {
-    hash: "91c7a05",
-    command: "git diff --stat HEAD~3",
-    title: "Por fases, sin dejarlo roto entre pasos",
-    body: "CodeQuest RPG era una prueba de concepto a medias. Lo reconstruí por fases y pasé a TypeScript archivo por archivo, comprobando cada vez que compilaba y que se podía jugar. Tardas más, pero siempre sabes qué cambio rompió algo.",
-    cue: "salida: nada roto entre pasos",
-  },
-];
-
-// Autocrítica honesta, no una virtud disfrazada de defecto ("trabajo
-// demasiado", etc). Son las tres carencias reales frente a lo que pide un
-// primer puesto de desarrollador.
-const KNOWN_ISSUES = [
-  "Todos los proyectos de esta web los he decidido yo. Todavía no he trabajado en un equipo de producto grande, con prioridades que marcan otros. Es lo que busco ahora.",
-  "Uso Docker y varios PaaS para desplegar lo mío, pero no he operado contenedores a escala ni he montado métricas, trazas y alertas en serio.",
-  "Con datos, lo mío es lo relacional. Sobre NoSQL, colas y procesamiento asíncrono he leído, pero no he puesto nada en producción.",
-];
-
-// Tres reglas reales, no una declaración de intenciones. Cada una tiene que
-// poder comprobarse en el propio repo: las decisiones documentadas en cada
-// caso de estudio, los commits, la propia arquitectura.
-const IA_RULES = [
-  "Antes de pedirle nada decido la arquitectura, el modelo de datos y qué se queda fuera.",
-  "Reviso cada diff como si fuera de un compañero. Si no entiendo por qué está ahí una línea, no se sube.",
-  "Que compile no basta: tengo que poder explicarlo en una entrevista.",
-];
-
-// Los cuatro puestos anteriores al desarrollo, tal como constan en el CV.
-// Nada de resumen genérico: fecha, empresa y lo único que de verdad importa
-// de cada uno. start/end en YYYY-MM: es lo que deja calcular la duración de
-// verdad en vez de escribirla a mano y que se desactualice.
-const EXPERIENCIA: TraceHop[] = [
-  {
-    role: "Técnico de redes y soporte",
-    company: "EDNON",
-    dates: "mar. 2024 → actualidad",
-    start: "2024-03",
-    end: null,
-    detail:
-      "Compaginado con la búsqueda de mi primera posición como desarrollador. Gestión, soporte y monitorización de una red corporativa 24×7 (datos, voz, WiFi y seguridad), con resolución de incidencias de primer nivel, tickets, informes periódicos y copias de seguridad.",
-  },
-  {
-    role: "Desarrollador de aplicaciones web",
-    company: "Indra · prácticas",
-    dates: "oct. → dic. 2023",
-    start: "2023-10",
-    end: "2023-12",
-    detail:
-      "Backend sobre arquitectura de microservicios: endpoints REST, mantenimiento de la interfaz en React y refactorización de servicios existentes dentro del flujo de revisión del equipo.",
-  },
-  {
-    role: "Técnico de redes y soporte",
-    company: "EDNON",
-    dates: "ago. 2022 → sept. 2023",
-    start: "2022-08",
-    end: "2023-09",
-    detail: "Mismas funciones que el puesto actual.",
-  },
-  {
-    role: "Técnico y administrador de sistemas",
-    company: "Doezos Consultoría IT",
-    dates: "2019 → 2020",
-    // Solo se conoce el año, no el mes: mejor sin tiempo calculado que uno
-    // de precisión inventada.
-    start: null,
-    end: null,
-    detail:
-      "Desarrollo y mantenimiento de webs de clientes en PrestaShop y WordPress, con el hosting, el dominio y el servidor detrás gestionados también por mí.",
-  },
-];
-
-/**
- * Cabecera de sección del sistema de diseño: comando con su cifra a la
- * derecha, titular y entradilla. Sin regla bajo el h2 — en el mockup la
- * separación la hace el margen, no un trazo.
- */
-function SectionHead({
-  label,
-  count,
-  title,
-  children,
-}: {
-  label: string;
-  count: string;
-  title: string;
-  children?: React.ReactNode;
-}) {
-  return (
-    <Reveal>
-      <SectionLabel
-        action={<span className="font-mono text-[11px] text-ink-meta">{count}</span>}
-      >
-        {label}
-      </SectionLabel>
-      <h2 className="text-h2 mb-2.5 text-ink">{title}</h2>
-      {children}
-    </Reveal>
-  );
-}
 
 export default function SobreMiPage() {
   return (
-    <div className="relative">
-      <SectionSpine />
-      <section className="relative pt-[74px] pb-16">
-        <Container rail>
-          <HeroRoutes />
-
-          <div data-enter="1">
-            <SectionLabel>cat sobre-mi.md</SectionLabel>
-          </div>
-
-          <div className="relative grid items-start gap-12 lg:grid-cols-[minmax(0,1fr)_356px]">
-            <div className="min-w-0">
-              <h1
-                data-enter="lcp"
-                className="text-h1 mb-5 max-w-[22ch] text-balance text-ink"
-              >
-                Antes de escribir la solución, quiero entender qué se rompe de verdad
-              </h1>
-
-              <p
-                data-enter="3"
-                className="text-body mb-8 max-w-[58ch] text-ink-soft"
-              >
-                Soy desarrollador full-stack, titulado en Desarrollo de
-                Aplicaciones Web. También llevo años dando soporte a una red corporativa en 24×7, y de ahí me viene la manía de buscar la causa antes de poner un parche.
-              </p>
-
-              <div data-enter="4" className="flex flex-wrap gap-3">
-                {SITE.cvUrl && (
-                  <a href={SITE.cvUrl} className="btn btn-primary">
-                    Descargar CV
-                  </a>
-                )}
-                <Link href="/contacto" className="btn btn-secondary">
-                  Hablemos
-                </Link>
+    <>
+      <section className="wrap pt-32 pb-24 md:pt-44 md:pb-32">
+        <h1 className="d1">De mantener redes a construir aplicaciones</h1>
+        <div className="split mt-10 md:mt-16">
+          <dl className="rows rows-soft mb-10">
+            {FICHA.map((f) => (
+              <div key={f.label} className="!py-3">
+                <dt className="soft">{f.label}</dt>
+                <dd className="font-semibold">{f.value}</dd>
               </div>
-            </div>
-
-            <div data-enter="4" className="min-w-0">
-              <div className="win">
-                <div className="win-bar">
-                  <div className="win-dots" aria-hidden>
-                    <span className="win-dot" />
-                    <span className="win-dot" />
-                    <span className="win-dot" />
-                  </div>
-                  <span className="win-title">pablo@dev — zsh</span>
-                  <span />
-                </div>
-                <div className="px-5 pt-4 pb-2">
-                  <p className="font-mono text-xs text-ink-meta">
-                    <span className="text-accent">$</span> uname -a
-                  </p>
-                </div>
-                {/* Cada dato en su propia fila con separador, como una
-                    salida tabulada de terminal y no una lista suelta. */}
-                <dl className="pb-1.5">
-                  {FICHA.map((fact, i) => (
-                    <div
-                      key={fact.label}
-                      data-boot={i + 1}
-                      className="flex items-baseline justify-between gap-4 border-t border-[var(--bg-raised)] px-5 py-3"
-                    >
-                      <dt className="font-mono text-xs text-ink-meta">{fact.label}</dt>
-                      <dd className="text-mono-data text-right text-ink">
-                        {fact.value}
-                        {i === FICHA.length - 1 && (
-                          <span aria-hidden className="typing-caret" />
-                        )}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-            </div>
+            ))}
+          </dl>
+          <div>
+            <p className="lead max-w-2xl">
+              Trabajo en soporte de redes y me formé como desarrollador web. Hago proyectos
+              completos, de la base de datos al despliegue, y me quedo con ellos después para
+              arreglar lo que se rompe.
+            </p>
+            {SITE.cvUrl && (
+              <a href={SITE.cvUrl} download className="btn mt-8">
+                Descargar CV
+              </a>
+            )}
           </div>
-        </Container>
+        </div>
       </section>
 
-      {/* El recorrido va antes que el método: primero por dónde se pasó,
-          luego qué se aprendió ahí. Es el orden del sistema de diseño. */}
-      <section className="pt-[92px]">
-        <Container rail>
-          <SectionHead
-            label="traceroute carrera"
-            count={`${EXPERIENCIA.length} saltos`}
-            title="Por dónde he pasado"
-          >
-            <p className="text-body mb-[30px] max-w-[62ch] text-ink-soft">
-              Redes, sistemas y unas prácticas de desarrollo en Indra. Abre cada puesto
-              para ver qué hacía.
-            </p>
-          </SectionHead>
-
-          <CareerTraceroute hops={EXPERIENCIA} />
-        </Container>
-      </section>
-
-      <section className="pt-[92px]">
-        <Container rail>
-          <SectionHead
-            label="./cómo-trabajo.sh --run"
-            count={`${STAGES.length} comprobaciones`}
-            title="Cómo trabajo"
-          >
-            <p className="text-body mb-[30px] max-w-[62ch] text-ink-soft">
-              Tres costumbres y de dónde sale cada una.
-            </p>
-          </SectionHead>
-
-          <Reveal>
-            <MethodTabs stages={STAGES} />
-          </Reveal>
-
-          {/* Prueba del primer panel: no es solo la anécdota de Indra, es
-              algo que se puede ir a comprobar en un proyecto propio. */}
-          <Reveal className="surface-panel incident-panel mt-4 overflow-hidden !p-0">
-            <div className="flex flex-wrap items-center gap-2.5 border-b border-line px-6 py-3.5">
-              <span aria-hidden className="live-dot h-1.5 w-1.5 rounded-full bg-accent" />
-              <span className="typing-caret font-mono text-xs text-ink">
-                git show {STAGES[0].hash} --stat
-              </span>
-              <span className="ml-auto font-mono text-[11px] text-ink-meta">
-                partiendo de un repo existente
-              </span>
-            </div>
-
-            <div className="grid gap-9 px-6 py-[26px] lg:grid-cols-[minmax(0,1fr)_306px]">
-              <p className="max-w-[70ch] text-[17px] leading-relaxed text-ink-soft">
-                En Sistema de Reservas, la API y la web están en repositorios distintos y
-                se despliegan por separado, una en Fly.io y la otra en Cloudflare Workers.
-                La web solo sabe la dirección de la API y qué responde, como si fuera de
-                otro equipo.
-              </p>
-
-              <div className="lg:border-l lg:border-line lg:pl-6">
-                <p className="text-mono-meta mb-3 text-ink-meta uppercase">evidencia</p>
-                <p className="mb-4 text-sm leading-relaxed text-ink">
-                  Dos repositorios y dos despliegues.
+      <section className="live py-20 md:py-28">
+        <div className="wrap split">
+          <h2 className="d2 split-sticky mb-10">Dónde he trabajado</h2>
+          <ol>
+            {EXPERIENCE.map((j) => (
+              <li key={j.company + j.dates} className="border-t border-[#34393a] py-6">
+                <h3 className="d3">{j.role}</h3>
+                <p className="mt-1.5 text-[var(--on-chassis-2)]">
+                  {j.company}. {j.dates}
                 </p>
-                <Link href="/proyectos/restaurant" className="btn btn-sm btn-primary">
-                  Ver Sistema de Reservas
-                </Link>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Autocrítica como un `git status` honesto: lo que aún no está
-              "trackeado" en la experiencia real, no una rejilla de cards
-              más — y sin numerar #1/#2/#3 lo que no es una secuencia. */}
-          <Reveal className="surface-panel incident-panel mt-6 overflow-hidden !p-0">
-            <div className="flex flex-wrap items-center gap-2.5 border-b border-line px-6 py-3.5">
-              <span className="font-mono text-xs text-ink">git status --short</span>
-              <span className="ml-auto font-mono text-[11px] text-ink-meta">
-                lo que todavía no sé hacer
-              </span>
-            </div>
-
-            <Reveal stagger className="grid gap-6 p-6 lg:grid-cols-3">
-              {KNOWN_ISSUES.map((text, i) => (
-                <div key={i} className="issue-card flex flex-col gap-2.5">
-                  <span className="issue-num text-warn font-mono text-[11px] font-medium">
-                    ??
-                  </span>
-                  <p className="text-sm leading-relaxed text-ink-soft">{text}</p>
-                </div>
-              ))}
-            </Reveal>
-          </Reveal>
-        </Container>
+                <p className="prose mt-3">{j.detail}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
-      <section id="workflow-ia" className="pt-[92px]">
-        <Container rail>
-          <SectionHead
-            label="cat workflow-ia.md"
-            count={`${IA_RULES.length} reglas`}
-            title="Cómo uso la IA"
-          >
-            <p className="text-body mb-[30px] max-w-[62ch] text-ink-soft">
-              Estos proyectos los he escrito dirigiendo a Claude. Voy bastante más
-              rápido, y a cambio tengo que revisar mucho. Estas son las reglas que sigo.
+      <section
+        id="workflow-ia"
+        className="field py-20 md:py-28"
+        style={{ "--c": "#ffc917", "--k": "#141617" } as React.CSSProperties}
+      >
+        <div className="wrap split">
+          <div className="mb-10">
+            <h2 className="d2">Cómo uso la IA</h2>
+            <p className="lead mt-5 max-w-md">
+              Estos proyectos los he escrito dirigiendo a Claude. Voy bastante más rápido, y a
+              cambio tengo que revisar mucho. Estas son las reglas que sigo.
             </p>
-          </SectionHead>
+          </div>
+          <ul className="rows">
+            {AI_RULES.map((r) => (
+              <li key={r} className="d3">
+                {r}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-          {/* El label de la sección dice "cat workflow-ia.md" — el contenido
-              se pinta como esa salida de verdad (numerada, línea a línea),
-              no como otra rejilla de cards con las mismas tres columnas que
-              known issues. */}
-          <Reveal>
-            <TerminalWindow title="workflow-ia.md">
-              <div>
-                {IA_RULES.map((text, i) => (
-                  <div key={i} className="file-line flex gap-4 px-5 py-4">
-                    <span className="text-mono-data w-4 shrink-0 text-right text-ink-meta/60">
-                      {i + 1}
-                    </span>
-                    <p className="font-mono text-[13px] leading-relaxed text-ink-soft">
-                      <span className="text-accent">## </span>
-                      {text}
-                    </p>
-                  </div>
-                ))}
+      <section className="wrap split py-24 md:py-32">
+        <h2 className="d2 mb-10">Lo que todavía no sé hacer</h2>
+        <ul className="rows">
+          {GAPS.map((g) => (
+            <li key={g} className="lead">
+              {g}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section className="wrap pb-28 md:pb-40">
+        <h2 className="d2 mb-10">Con qué trabajo y por qué</h2>
+        <dl className="stack-grid">
+          {aboutStack.map((t) => {
+            const n = stackUsage.get(t.name) ?? 0;
+            return (
+              <div key={t.name}>
+                <dt className="d3">{t.name}</dt>
+                <dd>
+                  <p className="soft mt-2">{t.why}</p>
+                  <p className="mt-2 font-semibold">
+                    {t.note
+                      ? t.note.charAt(0).toUpperCase() + t.note.slice(1)
+                      : `En ${n} ${n === 1 ? "proyecto" : "proyectos"}`}
+                  </p>
+                </dd>
               </div>
-            </TerminalWindow>
-          </Reveal>
-        </Container>
+            );
+          })}
+        </dl>
       </section>
-
-      <section className="pt-[92px] pb-[130px]">
-        <Container rail>
-          <SectionHead
-            label="lsof -i stack"
-            count={`${aboutStack.length} elecciones`}
-            title="Con qué trabajo y por qué"
-          >
-            <p className="text-body mb-[30px] max-w-[62ch] text-ink-soft">
-              Al lado de cada tecnología pone en cuántos proyectos la uso. Ábrela para
-              ver por qué la elegí.
-            </p>
-          </SectionHead>
-
-          <StackExplorer stack={aboutStack} usage={stackUsage} totalProyectos={projects.length} />
-        </Container>
-      </section>
-    </div>
+    </>
   );
 }

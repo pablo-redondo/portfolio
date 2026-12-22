@@ -3,6 +3,8 @@ import type { Project } from "@/content/types";
 export const carreraVolei: Project = {
   slug: "carrera-volei",
   title: "Carrera Vóley",
+  label: "Vóley",
+  cable: { color: "#ff8a1f", ink: "#141617" },
   tagline:
     "Un juego en el que llevas la carrera de un jugador de voleibol: lo creas, lo entrenas, ficha por clubes de 12 países y decides cuándo se retira. HTML, CSS y JavaScript a secas.",
   status: "live",
@@ -10,7 +12,22 @@ export const carreraVolei: Project = {
   tags: ["Herramientas"],
   repos: [{ label: "Repositorio", url: "https://github.com/pablo-redondo/carrera-volei" }],
   demoUrl: "https://voley.pablo-redondo.dev",
-  images: [],
+  images: [
+    {
+      base: "/proyectos/carrera-volei-1",
+      alt: "Creación del jugador en Carrera Vóley, con su camiseta y su selección",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+    {
+      base: "/proyectos/carrera-volei-2",
+      alt: "Elección de posición sobre la pista",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+  ],
   stack: [
     {
       name: "JavaScript (módulos ES nativos)",

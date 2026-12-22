@@ -3,6 +3,8 @@ import type { Project } from "@/content/types";
 export const miPlan: Project = {
   slug: "mi-plan",
   title: "Mi Plan",
+  label: "Mi Plan",
+  cable: { color: "#c9ec2c", ink: "#141617" },
   tagline:
     "Mi app de comidas, gimnasio y diario de entrenos, pensada para trabajar a turnos.",
   status: "live",
@@ -10,7 +12,29 @@ export const miPlan: Project = {
   tags: ["Herramientas"],
   repos: [{ label: "Repositorio", url: "https://github.com/pablo-redondo/mi-plan" }],
   demoUrl: "https://mi-plan.pablo-redondo.dev",
-  images: [],
+  images: [
+    {
+      base: "/proyectos/mi-plan-1",
+      alt: "Mi Plan en el móvil: macros y turno de la semana",
+      widths: [390, 780],
+      width: 780,
+      height: 1492,
+    },
+    {
+      base: "/proyectos/mi-plan-2",
+      alt: "Lista de la compra según el turno",
+      widths: [390, 780],
+      width: 780,
+      height: 1492,
+    },
+    {
+      base: "/proyectos/mi-plan-3",
+      alt: "Rutina de gimnasio según el turno",
+      widths: [390, 780],
+      width: 780,
+      height: 1492,
+    },
+  ],
   stack: [
     {
       name: "Vite + React 19",
