@@ -108,8 +108,8 @@ export default function ContactoPage() {
               </h1>
 
               <p data-enter="3" className="text-body mb-8 max-w-[58ch] text-ink-soft">
-                Busco mi primera posición como desarrollador full-stack. No hay formulario:
-                escríbeme un email directamente.
+                Busco mi primer puesto como desarrollador full-stack. Si crees que encajo,
+                o quieres preguntarme algo de un proyecto, escríbeme.
               </p>
 
               <div data-enter="4" className="flex flex-wrap gap-3">
@@ -144,7 +144,7 @@ export default function ContactoPage() {
           </SectionLabel>
           <h2 className="text-h2 mb-2.5 text-ink">Canales a la escucha</h2>
           <p className="text-body mb-[26px] max-w-[60ch] text-ink-soft">
-            Cuatro formas de dar conmigo. El correo es lo que antes miro.
+            El correo es lo que antes miro.
           </p>
 
           <SocketsTable sockets={sockets} />

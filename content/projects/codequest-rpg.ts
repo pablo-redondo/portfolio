@@ -4,7 +4,7 @@ export const codequestRpg: Project = {
   slug: "codequest-rpg",
   title: "CodeQuest RPG",
   tagline:
-    "RPG en el navegador donde se combate programando: escribes JavaScript en un editor y tu solución se ejecuta en un Web Worker aislado.",
+    "Un RPG de navegador en el que se combate programando. Escribes JavaScript en un editor y tu solución se ejecuta en un Web Worker aislado.",
   status: "live",
   featured: true,
   tags: ["Educación"],
@@ -15,47 +15,47 @@ export const codequestRpg: Project = {
     {
       name: "React 19",
       category: "frontend",
-      why: "Rendimiento y estabilidad para una SPA con pantallas que se montan y desmontan mucho (mapa ↔ reto).",
+      why: "El juego monta y desmonta pantallas todo el rato (del mapa al reto y vuelta), y React lo lleva bien.",
     },
     {
       name: "TypeScript (strict)",
       category: "tooling",
-      why: "Migración progresiva desde JS sin tipos, archivo por archivo; strict detecta los mismos bugs de estado que antes solo aparecían jugando.",
+      why: "Vine de JavaScript sin tipos y migré archivo por archivo. El modo strict detecta bugs de estado que antes solo aparecían jugando.",
     },
     {
       name: "Vite",
       category: "tooling",
-      why: "Arranque y HMR instantáneos, clave para iterar rápido en un proyecto que se reconstruyó por fases incrementales.",
+      why: "Arranca y recarga al instante. Se agradece cuando reconstruyes un proyecto paso a paso.",
     },
     {
       name: "Zustand + persist",
       category: "frontend",
-      why: "Un único store organizado por dominios (player, challenge, session, skills) sin la ceremonia de Redux; persist(partialize) guarda solo player/skills, no la sesión de un reto en curso.",
+      why: "Un único store dividido por dominios (player, challenge, session, skills), con menos código que Redux. persist(partialize) guarda player y skills, pero no el reto que tengas a medias.",
     },
     {
       name: "CodeMirror 6",
       category: "frontend",
-      why: "Editor con resaltado de sintaxis real, no un <textarea> — necesario para que \"el combate es código real\" se sienta de verdad.",
+      why: "Un editor con resaltado de sintaxis. Si el combate es escribir código, un <textarea> se quedaba corto.",
     },
     {
       name: "Vitest",
       category: "tooling",
-      why: "Testea la lógica de negocio (store, sandbox, codeRunner) sin levantar un Worker real ni mockear timers.",
+      why: "Prueba la lógica (store, sandbox, codeRunner) sin levantar un Worker ni simular timers.",
     },
     {
       name: "Playwright",
       category: "tooling",
-      why: "Un único e2e del flujo completo (título, mapa, reto real y resultados), deliberadamente el único test que toca el navegador.",
+      why: "Un solo e2e que recorre el juego entero: título, mapa, reto y resultados. Es el único test que abre un navegador, y es a propósito.",
     },
     {
       name: "GitHub Actions",
       category: "tooling",
-      why: "CI gratuito para un proyecto personal: typecheck, lint, Vitest y Playwright antes de cada merge.",
+      why: "Pasa typecheck, lint, Vitest y Playwright antes de cada merge. Para un proyecto personal es gratis.",
     },
   ],
   caseStudy: {
     problem:
-      "El proyecto empezó como una prueba de concepto abandonada a medias: una capa de trivia de opción múltiple con temática de RPG, sin persistencia, sin tipado y sin tests. Lo retomé, revisé qué merecía la pena y lo reconstruí por fases, sin dejar el juego roto entre una y otra.",
+      "Era una prueba de concepto que había quedado a medias: un trivial de opción múltiple con temática de RPG, sin guardado, sin tipos y sin tests. Lo retomé, miré qué merecía la pena y lo reconstruí por fases, con el juego funcionando al final de cada una.",
     audit: {
       keep: ["La ambientación", "El mapa de zonas"],
       cut: [
@@ -68,7 +68,7 @@ export const codequestRpg: Project = {
       {
         title: "key={challenge.id} en vez de useEffect para resetear el editor",
         detail:
-          "La primera versión usaba un useEffect que llamaba a setCode/setStatus al detectar un challenge.id distinto; eslint-plugin-react-hooks lo marcó como antipatrón (un setState síncrono dentro de un efecto provoca renders en cascada). Remontar el subárbol con <ChallengeRunner key={challenge.id} /> hace que React destruya y recree la instancia en cada reto, con estado limpio sin sincronización manual.",
+          "La primera versión usaba un useEffect que llamaba a setCode y setStatus cuando cambiaba challenge.id. eslint-plugin-react-hooks lo marcó, con razón: un setState síncrono dentro de un efecto provoca renders en cascada. Con <ChallengeRunner key={challenge.id} />, React crea una instancia nueva en cada reto y el estado empieza limpio sin que yo sincronice nada.",
         code: {
           file: "src/screens/ChallengeScreen.tsx",
           before:
@@ -77,14 +77,14 @@ export const codequestRpg: Project = {
         },
       },
       {
-        title: "TypeScript progresivo, no una reescritura completa",
+        title: "Migrar a TypeScript poco a poco",
         detail:
-          "La migración de .js/.jsx a .ts/.tsx se hizo archivo por archivo, verificando build y juego jugable en cada paso, en vez de una reescritura de una sola vez que arriesgaría romper algo a mitad de camino sin darse cuenta.",
+          "Pasé los .js y .jsx a .ts y .tsx archivo por archivo, comprobando cada vez que compilaba y que se podía jugar. Con una reescritura de golpe, si algo se rompe a mitad no sabes dónde.",
       },
       {
-        title: "Code-splitting de CodeMirror",
+        title: "Cargar CodeMirror solo cuando hace falta",
         detail:
-          "CodeMirror es, con diferencia, la dependencia más pesada del proyecto. Cargar ChallengeScreen con React.lazy() + Suspense evita que TitleScreen y WorldMap paguen ese coste: el bundle inicial pasó de 734 kB a 216 kB (241,96 kB a 68,77 kB gzip), casi un 70% menos de JS en la carga inicial.",
+          "CodeMirror es, con diferencia, la dependencia más pesada del proyecto, y ni el título ni el mapa la usan. Al cargar ChallengeScreen con React.lazy() y Suspense, el bundle inicial bajó de 734 kB a 216 kB (de 241,96 kB a 68,77 kB con gzip): un 70 % menos de JavaScript al entrar.",
         code: {
           file: "src/App.tsx",
           before: "import ChallengeScreen from './screens/ChallengeScreen';",
@@ -94,13 +94,13 @@ export const codequestRpg: Project = {
       },
     ],
     challenge:
-      "eval() o new Function() en el hilo principal comparte el mismo scope de ejecución que el resto de la app: un bucle infinito bloquea la UI de forma irrecuperable. Un Web Worker es otro hilo, sin memoria compartida ni acceso al DOM. Lo que me decidió es que, si el jugador escribe un bucle infinito, el hilo principal puede matarlo desde fuera. El propio worker no puede resolver su timeout si está colgado en un bucle síncrono, así que el reloj y el worker.terminate() viven deliberadamente en lib/codeRunner.ts (hilo principal), no dentro del worker.",
+      "El jugador puede escribir lo que quiera, incluido un bucle infinito. Con eval() o new Function() ese bucle corre en el hilo principal y congela la página sin remedio. Un Web Worker es otro hilo, sin acceso al DOM ni memoria compartida, y se puede matar desde fuera. El detalle importante es quién lleva el reloj: un worker atascado en un bucle no puede cancelarse a sí mismo, así que el timeout y el worker.terminate() están en lib/codeRunner.ts, en el hilo principal.",
     challengeCode: {
       file: "src/lib/codeRunner.ts",
       code: "const worker = new Worker(url, { type: 'module' });\n\n// El reloj vive fuera del worker: si el código del jugador cuelga\n// el hilo síncrono, el worker no puede resolver su propio timeout.\nconst timer = setTimeout(() => {\n  worker.terminate();\n  reject(new Error('timeout'));\n}, LIMIT_MS);\n\nworker.onmessage = (e) => {\n  clearTimeout(timer);\n  resolve(e.data);\n};",
     },
     result:
-      "11 retos de código cubriendo las 6 zonas y los 6 conceptos definidos (variables, condicionales, bucles, arrays, funciones, recursión), con CI en verde (typecheck, lint, Vitest, e2e de Playwright) en cada push. Deliberadamente 100% client-side, sin backend ni cuentas: el progreso vive en localStorage del navegador, con las limitaciones que eso tiene y que el README explica. Los testCase.hidden, por ejemplo, no son seguridad: solo disuaden de hacer trampas.",
+      "El juego tiene 11 retos que cubren 6 zonas y 6 conceptos: variables, condicionales, bucles, arrays, funciones y recursión. Cada push pasa typecheck, lint, Vitest y el e2e de Playwright. Todo ocurre en el navegador, sin backend ni cuentas, y el progreso se guarda en localStorage. Eso tiene límites, y el README los cuenta: los testCase.hidden, por ejemplo, no son seguridad, solo quitan las ganas de hacer trampas.",
     stat: { label: "retos de código", value: "11" },
   },
   // Los dos números salen tal cual de decisions[2] ("Code-splitting de
@@ -115,49 +115,49 @@ export const codequestRpg: Project = {
     {
       order: 1,
       label: "Auditoría",
-      summary: "Revisión de una PoC de trivia abandonada.",
+      summary: "Qué se salvaba de un trivial abandonado.",
       detail:
-        "El proyecto era una capa de trivia de opción múltiple con temática de RPG: sin persistencia, sin tipado, sin tests. La auditoría decidió qué salvar (la ambientación y el mapa de zonas) y qué tirar por completo (la mecánica de trivia).",
+        "El punto de partida era un trivial con temática de RPG, sin guardado, sin tipos y sin tests. Me quedé con la ambientación y el mapa de zonas. La mecánica de trivial la tiré entera.",
       commitRange: "e9b911f–9a103c6",
     },
     {
       order: 2,
       label: "Refactor",
-      summary: "Estado centralizado con Zustand, persistencia y TypeScript progresivo.",
+      summary: "Estado en Zustand, guardado de partida y paso a TypeScript.",
       detail:
-        "Se sustituyó el estado disperso por un único store organizado en dominios, con persist(partialize) y migración de JS a TS archivo por archivo, verificando el juego jugable en cada paso.",
+        "El estado estaba repartido entre componentes y lo junté en un único store por dominios, con persist(partialize). A la vez fui pasando JavaScript a TypeScript, archivo por archivo y con el juego funcionando en cada paso.",
       commitRange: "2d810d8",
     },
     {
       order: 3,
       label: "Core loop",
-      summary: "La trivia se reemplaza por retos de código reales en un Web Worker aislado.",
+      summary: "El trivial deja paso a retos de código que se ejecutan en un Web Worker.",
       detail:
-        "Editor CodeMirror real + ejecución en un Worker con timeout gestionado desde el hilo principal; encima, un sistema de maestría y hechizos con efectos mecánicos reales, no decorativos.",
+        "Entra CodeMirror como editor y el código se ejecuta en un Worker con el timeout controlado desde el hilo principal. Encima va un sistema de maestría y hechizos que cambia de verdad cómo se juega.",
       commitRange: "01b8f2d–76d6603",
     },
     {
       order: 4,
       label: "Contenido",
-      summary: "De 4 a 11 retos, cubriendo las 6 zonas y conceptos.",
+      summary: "De 4 a 11 retos, hasta cubrir las 6 zonas.",
       detail:
-        "Ampliación en dos tandas (7 retos/3 zonas, luego 4 retos más) para que los 6 conceptos tuvieran cobertura real y los hechizos fueran alcanzables sin repetir zona.",
+        "Lo amplié en dos tandas: primero 7 retos en 3 zonas y luego 4 más. Así los 6 conceptos tienen retos propios y se pueden conseguir los hechizos sin repetir zona.",
       commitRange: "17fb41b, 99c2ecb",
     },
     {
       order: 5,
       label: "CI/CD",
-      summary: "Pipeline de typecheck, lint, Vitest y Playwright, con despliegue documentado.",
+      summary: "Typecheck, lint, Vitest y Playwright en cada push, y despliegue documentado.",
       detail:
-        "GitHub Actions corre la suite completa en cada push; el deploy a Cloudflare Workers usa Wrangler por CLI para que el mismo pipeline decida qué se despliega, y se salta en silencio si faltan los secrets.",
+        "GitHub Actions pasa la suite completa en cada push. El despliegue a Cloudflare Workers se hace con Wrangler desde ese mismo pipeline, y si faltan los secrets se salta sin dar error.",
       commitRange: "9ef5487–f2d5c9e",
     },
     {
       order: 6,
       label: "Rediseño",
-      summary: "Identidad pixel-art retro en 5 pasos, sin romper el juego entre pasos.",
+      summary: "Estética pixel-art retro, en 5 pasos.",
       detail:
-        "Paleta y tipografía retro, luego HP por segmentos, animaciones con steps(), sonido vía Web Audio API y el overlay CRT. Cada paso se integró jugable de principio a fin.",
+        "Primero la paleta y la tipografía, después la vida por segmentos, las animaciones con steps(), el sonido con Web Audio API y el efecto CRT. Al final de cada paso el juego se podía jugar entero.",
       commitRange: "7998db1–95fb652",
     },
   ],

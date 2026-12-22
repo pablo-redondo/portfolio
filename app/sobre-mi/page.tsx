@@ -21,7 +21,7 @@ const stackUsage = buildStackUsage(
 
 const TITLE = "Sobre mí";
 const DESCRIPTION =
-  "Cómo trabajo: reconstruir por fases sin romper nada, diagnosticar antes que parchear, moverme cómodo en código que no escribí yo.";
+  "Desarrollador full-stack con experiencia en redes y soporte 24×7. De dónde vengo, cómo trabajo, cómo uso la IA y qué me falta por aprender.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -54,21 +54,21 @@ const STAGES: [Stage, Stage, Stage] = [
     hash: "e6a19c2",
     command: "git log -1 --stat",
     title: "Cómodo en código que no es mío",
-    body: "En las prácticas en Indra no partía de cero: eran endpoints REST sobre microservicios ya en producción, con su propio flujo de revisión. Desde entonces, antes de tocar código ajeno intento entender sus convenciones.",
+    body: "En las prácticas en Indra trabajé en endpoints REST sobre microservicios que ya estaban en producción, con el flujo de revisión del equipo. Con código ajeno, primero intento entender por qué está hecho así y después lo toco.",
     cue: "entrada: código que no es mío",
   },
   {
     hash: "4f2b8d1",
     command: "checks --tcp --dns --tls",
     title: "Diagnóstico antes que reinicio",
-    body: "Dando soporte a una red corporativa en 24×7 aprendes a no conformarte con 'no responde': hay que mirar dónde se rompe de verdad. Por eso NetPulse comprueba TCP, DNS y TLS por separado en vez de quedarse en un sí o un no.",
+    body: "En soporte 24×7, 'no responde' es donde empieza el trabajo: puede ser el DNS, la conexión o un certificado caducado. NetPulse sale de ahí, y por eso comprueba cada cosa por separado.",
     cue: "salida: causa identificada",
   },
   {
     hash: "91c7a05",
     command: "git diff --stat HEAD~3",
     title: "Por fases, sin dejarlo roto entre pasos",
-    body: "CodeQuest RPG era una prueba de concepto abandonada a medias. Lo reconstruí en fases: la migración a TypeScript fue archivo por archivo, comprobando build y juego jugable en cada paso, en vez de una reescritura de golpe que se rompe a mitad sin que te enteres.",
+    body: "CodeQuest RPG era una prueba de concepto a medias. Lo reconstruí por fases y pasé a TypeScript archivo por archivo, comprobando cada vez que compilaba y que se podía jugar. Tardas más, pero siempre sabes qué cambio rompió algo.",
     cue: "salida: nada roto entre pasos",
   },
 ];
@@ -77,18 +77,18 @@ const STAGES: [Stage, Stage, Stage] = [
 // demasiado", etc). Son las tres carencias reales frente a lo que pide un
 // primer puesto de desarrollador.
 const KNOWN_ISSUES = [
-  "Todos los proyectos de esta web los he decidido yo. No he trabajado todavía en un equipo de producto grande, con roadmap ajeno y prioridades que no controlo. Es justo lo que busco ahora.",
-  "Docker y los PaaS los uso para desplegar lo mío, pero no he operado contenedores a escala ni montado observabilidad de verdad (métricas, trazas, alertas). Sé lo que falta porque lo he visto funcionar desde el otro lado.",
-  "Mi experiencia con datos es relacional. NoSQL, colas y todo lo que va con procesamiento asíncrono lo he leído, no lo he puesto en producción.",
+  "Todos los proyectos de esta web los he decidido yo. Todavía no he trabajado en un equipo de producto grande, con prioridades que marcan otros. Es lo que busco ahora.",
+  "Uso Docker y varios PaaS para desplegar lo mío, pero no he operado contenedores a escala ni he montado métricas, trazas y alertas en serio.",
+  "Con datos, lo mío es lo relacional. Sobre NoSQL, colas y procesamiento asíncrono he leído, pero no he puesto nada en producción.",
 ];
 
 // Tres reglas reales, no una declaración de intenciones. Cada una tiene que
 // poder comprobarse en el propio repo: las decisiones documentadas en cada
 // caso de estudio, los commits, la propia arquitectura.
 const IA_RULES = [
-  "La arquitectura, el modelo de datos y qué se descarta los decido yo antes de pedirle nada a la IA. No le paso el problema entero esperando una app hecha.",
-  "Reviso cada diff como si fuera de un compañero de equipo: nada se sube sin que entienda por qué está ahí y qué pasaría si lo quitara.",
-  "Si no puedo defender una línea en una entrevista, no está terminada, aunque compile.",
+  "Antes de pedirle nada decido la arquitectura, el modelo de datos y qué se queda fuera.",
+  "Reviso cada diff como si fuera de un compañero. Si no entiendo por qué está ahí una línea, no se sube.",
+  "Que compile no basta: tengo que poder explicarlo en una entrevista.",
 ];
 
 // Los cuatro puestos anteriores al desarrollo, tal como constan en el CV.
@@ -190,10 +190,7 @@ export default function SobreMiPage() {
                 className="text-body mb-8 max-w-[58ch] text-ink-soft"
               >
                 Soy desarrollador full-stack, titulado en Desarrollo de
-                Aplicaciones Web. Pero antes de tocar el primer componente ya
-                llevaba años dando soporte a sistemas en producción 24×7, y eso
-                cambia cómo abordo un problema: busco la causa antes de parchear. Más abajo
-                hay tres ejemplos.
+                Aplicaciones Web. También llevo años dando soporte a una red corporativa en 24×7, y de ahí me viene la manía de buscar la causa antes de poner un parche.
               </p>
 
               <div data-enter="4" className="flex flex-wrap gap-3">
@@ -259,8 +256,8 @@ export default function SobreMiPage() {
             title="Por dónde he pasado"
           >
             <p className="text-body mb-[30px] max-w-[62ch] text-ink-soft">
-              Cuatro puestos antes de dedicarme al desarrollo. Abre cada uno para ver qué
-              hacía.
+              Redes, sistemas y unas prácticas de desarrollo en Indra. Abre cada puesto
+              para ver qué hacía.
             </p>
           </SectionHead>
 
@@ -276,7 +273,7 @@ export default function SobreMiPage() {
             title="Cómo trabajo"
           >
             <p className="text-body mb-[30px] max-w-[62ch] text-ink-soft">
-              Tres costumbres, cada una con un ejemplo detrás. Elige cuál mirar.
+              Tres costumbres y de dónde sale cada una.
             </p>
           </SectionHead>
 
@@ -299,17 +296,16 @@ export default function SobreMiPage() {
 
             <div className="grid gap-9 px-6 py-[26px] lg:grid-cols-[minmax(0,1fr)_306px]">
               <p className="max-w-[70ch] text-[17px] leading-relaxed text-ink-soft">
-                En Sistema de Reservas, la API y el frontend son dos repositorios
-                separados que se despliegan por separado (Fly.io / Cloudflare Workers) y la
-                web solo conoce la API por una variable de entorno. La trato como trataría
-                un servicio ajeno: una caja negra con un contrato.
+                En Sistema de Reservas, la API y la web están en repositorios distintos y
+                se despliegan por separado, una en Fly.io y la otra en Cloudflare Workers.
+                La web solo sabe la dirección de la API y qué responde, como si fuera de
+                otro equipo.
               </p>
 
               <div className="lg:border-l lg:border-line lg:pl-6">
                 <p className="text-mono-meta mb-3 text-ink-meta uppercase">evidencia</p>
                 <p className="mb-4 text-sm leading-relaxed text-ink">
-                  API y frontend separados, cada uno con su contrato y su
-                  despliegue.
+                  Dos repositorios y dos despliegues.
                 </p>
                 <Link href="/proyectos/restaurant" className="btn btn-sm btn-primary">
                   Ver Sistema de Reservas
@@ -348,12 +344,11 @@ export default function SobreMiPage() {
           <SectionHead
             label="cat workflow-ia.md"
             count={`${IA_RULES.length} reglas`}
-            title="El papel real de la IA en mi trabajo"
+            title="Cómo uso la IA"
           >
             <p className="text-body mb-[30px] max-w-[62ch] text-ink-soft">
-              Escribo estos proyectos dirigiendo a Claude en lugar de teclear cada línea. Me
-              hace ir más rápido, pero qué construir, por qué y cuándo está terminado lo
-              decido yo.
+              Estos proyectos los he escrito dirigiendo a Claude. Voy bastante más
+              rápido, y a cambio tengo que revisar mucho. Estas son las reglas que sigo.
             </p>
           </SectionHead>
 
@@ -386,11 +381,11 @@ export default function SobreMiPage() {
           <SectionHead
             label="lsof -i stack"
             count={`${aboutStack.length} elecciones`}
-            title="Stack, con el motivo de cada elección"
+            title="Con qué trabajo y por qué"
           >
             <p className="text-body mb-[30px] max-w-[62ch] text-ink-soft">
-              Cada tecnología está aquí por un motivo, el mismo que cuento en los casos de
-              estudio. Abre una ficha para leerlo y ver en cuántos proyectos la uso.
+              Al lado de cada tecnología pone en cuántos proyectos la uso. Ábrela para
+              ver por qué la elegí.
             </p>
           </SectionHead>
 

@@ -116,7 +116,7 @@ export function RequestTrace() {
         </div>
 
         <p className="text-mono-data mt-5 border-t border-[var(--bg-raised)] pt-4 leading-relaxed text-ink-meta">
-          el gráfico es la petición que acabas de hacer, no un adorno
+          es la petición que acabas de hacer al entrar
         </p>
       </div>
     </TerminalWindow>

@@ -4,7 +4,7 @@ export const carreraVolei: Project = {
   slug: "carrera-volei",
   title: "Carrera Vóley",
   tagline:
-    "Un juego de carrera deportiva: creas a un jugador de voleibol, lo entrenas, fichas por clubes de 12 países y decides cuándo retirarlo. Está hecho con HTML, CSS y JavaScript a secas.",
+    "Un juego en el que llevas la carrera de un jugador de voleibol: lo creas, lo entrenas, ficha por clubes de 12 países y decides cuándo se retira. HTML, CSS y JavaScript a secas.",
   status: "live",
   featured: false,
   tags: ["Herramientas"],
@@ -50,7 +50,7 @@ export const carreraVolei: Project = {
       {
         title: "Cuatro capas con dirección única",
         detail:
-          "data.js guarda los datos, engine.js hace los cálculos sin tocar el DOM, graficos.js devuelve SVG y ui.js pinta. ui.js no importa nada de main.js: llama a las funciones que este le pasa. Puedo cambiar una regla sin tocar la interfaz, y al revés.",
+          "data.js guarda los datos, engine.js hace los cálculos sin tocar el DOM, graficos.js devuelve SVG y ui.js pinta. ui.js no importa nada de main.js, solo llama a las funciones que recibe. Puedo cambiar una regla sin tocar la interfaz, y al revés.",
       },
       {
         title: "El orden de las pantallas está en main.js",
