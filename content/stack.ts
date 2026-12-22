@@ -54,7 +54,7 @@ export const aboutStack: TechChoice[] = [
   {
     name: "Fly.io / Render",
     category: "infra",
-    why: "Sirven para tener un backend en marcha por poco dinero. A cambio se duermen, y hay que contar con ello (keepalive, reintentos).",
+    why: "Sirven para tener un backend en marcha por poco dinero. A cambio se duermen, y hay que contar con ello.",
   },
   {
     name: "Cloudflare Workers",

@@ -124,7 +124,7 @@ export const restaurant: Project = {
     {
       name: "GitHub Actions",
       category: "tooling",
-      why: "Pasa lint, tipos y tests de la API y de la web en cada push. Desde el repo de la web, otro workflow llama a la API cada cinco minutos para que Fly.io no la duerma.",
+      why: "Pasa lint, tipos y tests de la API y de la web en cada push.",
     },
   ],
   caseStudy: {
@@ -151,7 +151,7 @@ export const restaurant: Project = {
       },
     ],
     challenge:
-      "Lo que más se nota desde fuera es que la API se duerme. Fly.io apaga la máquina cuando no hay tráfico y la primera petición después puede tardar varios segundos. Lo mitigo con keepalive.yml, un workflow de GitHub Actions que llama cada cinco minutos a /health, un endpoint que en principio era para las comprobaciones de un orquestador. Por dentro, los errores pasan por un único middleware (errorHandler) que convierte los de negocio (AppError) y los códigos de Postgres (23505 si hay duplicado, 23503 si falla una clave foránea) en respuestas HTTP coherentes. Así ningún controlador repite su try/catch.",
+      "Lo que más se nota desde fuera es que la API se duerme. Fly.io apaga la máquina cuando no hay tráfico y la primera petición después puede tardar varios segundos. Probé a mantenerla despierta con un workflow programado cada cinco minutos, pero GitHub lo ejecutaba unas cinco veces al día y acabó desactivándolo. De momento esa espera sigue ahí, y lo aviso junto a la demo. Por dentro, los errores pasan por un único middleware (errorHandler) que convierte los de negocio (AppError) y los códigos de Postgres (23505 si hay duplicado, 23503 si falla una clave foránea) en respuestas HTTP coherentes. Así ningún controlador repite su try/catch.",
     result:
       "Las dos partes están en producción: la web en Cloudflare Workers y la API en Fly.io. La API tiene tests con Jest y Supertest centrados en lo que puede salir mal: la disponibilidad, quién es dueño de cada reserva y quién puede dejar una reseña. Las reservas simultáneas se prueban contra un PostgreSQL de verdad. La web prueba el inicio de sesión, el flujo de reserva y el horario.",
   },

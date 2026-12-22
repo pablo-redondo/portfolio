@@ -31,7 +31,7 @@ export const netpulse: Project = {
     },
     {
       base: "/proyectos/netpulse-3",
-      alt: "Detalle de un servicio en NetPulse, con su latencia y lo que ve cada sonda",
+      alt: "Detalle de un servicio en NetPulse: su latencia de las últimas 24 horas frente a la normal",
       widths: [800, 1600],
       width: 1600,
       height: 1000,
