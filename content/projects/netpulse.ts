@@ -17,21 +17,21 @@ export const netpulse: Project = {
   images: [
     {
       base: "/proyectos/netpulse-1",
-      alt: "Panel de NetPulse: una línea por servicio con su latencia de los últimos siete días",
+      alt: "Panel de NetPulse: un switch con un puerto por cada servicio vigilado",
       widths: [800, 1600],
       width: 1600,
       height: 1000,
     },
     {
       base: "/proyectos/netpulse-2",
-      alt: "Topología de NetPulse dibujada como un plano de metro, con el estado de cada servicio",
+      alt: "Topología de NetPulse dibujada como un armario de red cableado",
       widths: [800, 1600],
       width: 1600,
       height: 1000,
     },
     {
       base: "/proyectos/netpulse-3",
-      alt: "Página de sondas de NetPulse: quién mide y cómo se decide que algo está caído",
+      alt: "Detalle de un servicio en NetPulse, con su latencia y lo que ve cada sonda",
       widths: [800, 1600],
       width: 1600,
       height: 1000,
@@ -58,7 +58,7 @@ export const netpulse: Project = {
       {
         name: "Panel",
         where: "Next.js, en Cloudflare Workers",
-        detail: "Lee la API desde el servidor y dibuja una línea por servicio.",
+        detail: "Lee la API desde el servidor y dibuja un switch con un puerto por servicio.",
       },
     ],
   },
@@ -130,6 +130,12 @@ export const netpulse: Project = {
           "Un ping ICMP necesita CAP_NET_RAW o llamar al binario del sistema, y en un contenedor de un PaaS no tienes garantizada ninguna de las dos cosas. Un check TCP con net.Socket me dice lo mismo (si llego y cuánto tardo) y además mide lo que cuesta abrir la conexión.",
       },
       {
+        title: "Lento se compara consigo mismo",
+        swap: { from: "Un límite fijo", to: "Su propio histórico" },
+        detail:
+          "200 ms es normal para una página y muchísimo para un servidor de hora. Por eso cada servicio se compara con sus dos últimas semanas, con la mediana en vez de la media para que un pico suelto no cambie lo que es normal. Un test simula 21 servicios durante 30 días y exige cero falsas alarmas.",
+      },
+      {
         title: "Los tipos, en un paquete compartido",
         swap: { from: "Tipos duplicados", to: "Un paquete compartido" },
         detail:
@@ -149,7 +155,7 @@ export const netpulse: Project = {
       },
     ],
     challenge:
-      "Los cinco tipos de check (HTTP, DNS, TCP, TLS y NTP) comparten una interfaz, CheckStrategy, así que añadir otro no obliga a tocar el scheduler. Este los lanza todos a la vez, y cada uno lleva su propio límite de tiempo para que un servicio colgado no retrase la ronda. El más laborioso fue el de NTP: monta a mano un paquete NTPv3 de 48 bytes sobre node:dgram y calcula el desfase del reloj con las cuatro marcas de tiempo del protocolo (T1 a T4).",
+      "Lo difícil de un monitor es que no acuse a quien funciona. El correo de Gmail salía caído siempre, y era Render, que bloquea ese puerto en el plan gratuito. La API de GitHub caía a ratos, y era su límite de peticiones. Ahora vigila otro puerto y distingue una caída de un «ve más despacio». Por debajo, los cinco tipos de check (HTTP, DNS, TCP, TLS y NTP) comparten una interfaz, CheckStrategy, así que añadir otro no obliga a tocar el scheduler. Este los lanza todos a la vez, y cada uno lleva su propio límite de tiempo para que un servicio colgado no retrase la ronda. El más laborioso fue el de NTP: monta a mano un paquete NTPv3 de 48 bytes sobre node:dgram y calcula el desfase del reloj con las cuatro marcas de tiempo del protocolo (T1 a T4).",
     result:
       "Está en marcha: la API en Render, comprobando los 21 servicios, y la web en Cloudflare Workers. Los tests cubren los checks, la votación entre sondas y el resumen por hora, incluido uno que reproduce un bug que tuve con la media. Quedan dos cosas pendientes. De momento solo mide una sonda, la de Oregón, así que el voto todavía es suyo. Y el plan gratuito de Render duerme la API y deja huecos en el histórico. Para que sea un monitor serio tiene que pasar a uno de pago.",
   },

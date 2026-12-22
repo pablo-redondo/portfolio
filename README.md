@@ -1,24 +1,48 @@
 # pablo-redondo.dev
 
-Portfolio personal de Pablo Redondo — Next.js (App Router) + TypeScript + Tailwind CSS.
+Mi portfolio. La idea es un armario de red: cada proyecto es un cable de un color, y los
+puertos de la portada llevan a cada uno.
 
-## Desarrollo
+**Web:** [pablo-redondo.dev](https://pablo-redondo.dev) ·
+**Versión en pruebas:** [pre.pablo-redondo.dev](https://pre.pablo-redondo.dev)
+
+## Lo que tiene por dentro
+
+- **Panel de estado real.** Comprueba si cada demo responde y cuánto tarda en DNS, TCP,
+  TLS y primera respuesta. La disponibilidad sale del histórico guardado en Cloudflare KV,
+  no de un número de muestra. Está en [`app/api/status`](./app/api/status/route.ts).
+- **Los cables se pueden mover.** Son un SVG con física propia que se para en reposo. Los
+  puertos son enlaces normales, así que funcionan con teclado y sin JavaScript.
+- **El contenido va aparte.** Cada proyecto es un archivo con tipos en
+  [`content/projects`](./content/projects). Su página, su imagen para compartir, el sitemap
+  y la comprobación de estado salen solos.
+- **Accesible.** Contraste comprobado en cada push, y sin animaciones si tienes activado
+  «reducir movimiento».
+
+## Con qué está hecho
+
+Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS v4, en Cloudflare Workers con
+OpenNext. GitHub Actions pasa lint, contraste, tipos y build.
+
+## En local
 
 ```bash
-npm run dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Abre [http://localhost:3000](http://localhost:3000).
+| Comando | Qué hace |
+|---|---|
+| `npm run lint` | ESLint |
+| `npm run contraste` | Contraste de los colores según WCAG |
+| `npm run build` | Build de Next.js |
+| `npm run preview` | El Worker de Cloudflare en local |
 
 ## Estructura
 
-- `app/` — páginas (Home, Proyectos, Sobre mí, Contacto) y layout raíz.
-- `content/` — modelo de contenido tipado (`types.ts`) y los proyectos (`content/projects/*.ts`).
-- `components/` — Header, Footer y piezas de UI compartidas.
-
-Las fuentes (JetBrains Mono, Source Serif 4) se autoalojan vía `next/font/google`.
-
-## Estado
-
-Scaffolding inicial: estructura de páginas y tokens visuales aplicados, sin contenido
-real de proyectos todavía. El contenido de los 6 proyectos se añade en el siguiente paso.
+```
+app/          páginas y API de estado
+components/   piezas de la interfaz
+content/      proyectos, experiencia y textos, con tipos
+assets/cv/    el CV, que se imprime a PDF desde HTML
+```

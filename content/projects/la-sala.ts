@@ -91,6 +91,11 @@ export const laSala: Project = {
       category: "tooling",
       why: "Las respuestas de TMDB tienen sus propios tipos (TmdbMovieResult, TmdbCollection, TmdbTVSeason...).",
     },
+    {
+      name: "node:test + GitHub Actions",
+      category: "tooling",
+      why: "Prueban en cada push cuánto se guarda cada página, el reparto de los títulos y que un identificador raro no cambie la dirección a la que se llama. Es el ejecutor que trae Node, sin instalar nada.",
+    },
   ],
   caseStudy: {
     problem:
