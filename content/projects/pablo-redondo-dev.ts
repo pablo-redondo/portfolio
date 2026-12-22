@@ -28,6 +28,31 @@ export const pabloRedondoDev: Project = {
       height: 1000,
     },
   ],
+  flow: {
+    title: "Qué pasa al abrir la portada",
+    steps: [
+      {
+        name: "Tu navegador",
+        where: "pablo-redondo.dev",
+        detail: "Recibe la página ya hecha y pide el estado de los proyectos.",
+      },
+      {
+        name: "Servidor",
+        where: "/api/status, en Cloudflare Workers",
+        detail: "Llama a cada proyecto y mide cuánto tarda.",
+      },
+      {
+        name: "Los proyectos",
+        where: "Siete despliegues",
+        detail: "Contestan, o no. Las dos cosas se enseñan.",
+      },
+      {
+        name: "Historial",
+        where: "Cloudflare KV",
+        detail: "Guarda las medidas de 30 días. De ahí sale el porcentaje.",
+      },
+    ],
+  },
   stack: [
     {
       name: "Next.js 16 (App Router)",
@@ -55,6 +80,11 @@ export const pabloRedondoDev: Project = {
       why: "OpenNext adapta la salida de Next.js al runtime de Workers. Tengo aquí también otros proyectos, y así están todos en el mismo sitio.",
     },
     {
+      name: "Cloudflare KV",
+      category: "infra",
+      why: "Guarda 30 días de comprobaciones. El porcentaje de disponibilidad de la portada se calcula con eso.",
+    },
+    {
       name: "GitHub Actions",
       category: "tooling",
       why: "Pasa lint, tipos, contraste y build en cada push. Del despliegue se encarga Cloudflare.",
@@ -66,23 +96,26 @@ export const pabloRedondoDev: Project = {
     decisions: [
       {
         title: "Un color por proyecto, y ninguno de adorno",
+        swap: { from: "Color de adorno", to: "Un color por proyecto" },
         detail:
           "Cada proyecto tiene su cable, y ese color tiñe su puerto, su ficha y su página. Vive en los datos del proyecto, así que al añadir uno nuevo la web entera ya sabe de qué color pintarlo. Lo demás es gris de armario y negro.",
       },
       {
         title: "La web funciona sin los cables",
+        swap: { from: "Botones con JavaScript", to: "Enlaces normales" },
         detail:
           "Los puertos son enlaces normales: funcionan con teclado, en móvil y sin JavaScript. Los cables se dibujan encima en un SVG que no captura clics. La física escribe directamente en el SVG, sin pasar por React en cada fotograma, y el bucle se para cuando los cables se quedan quietos.",
       },
       {
         title: "El contraste se calcula",
+        swap: { from: "A ojo", to: "Un script en el CI" },
         detail:
           "Un script aplica la fórmula de WCAG 2 a la tinta de cada cable y a los grises de la web. Si alguna pareja baja de 4,5, el CI falla. Así no dependo de si a mí me parece que se lee bien.",
       },
     ],
     challenge:
-      "Un LED verde no vale nada si nadie comprueba lo que hay detrás. El servidor de la web hace una petición HTTP desde el servidor a cada proyecto y enseña lo que responde, también cuando es un error. Guardo el resultado 5 minutos en memoria para no bombardear esos servicios cada vez que alguien abre la página.",
+      "Un LED verde no vale nada si nadie comprueba lo que hay detrás. El servidor de la web hace una petición HTTP a cada proyecto y enseña lo que responde, también cuando es un error. Guardo el resultado 5 minutos en memoria para no bombardear esos servicios cada vez que alguien abre la página, y el historial de 30 días en Cloudflare KV.",
     result:
-      "Está en Cloudflare Workers con dominio propio. En Lighthouse, el rendimiento queda entre 94 y 100. Lo sigo cambiando a menudo, por fases, para poder revisar cada una antes de empezar la siguiente.",
+      "Está en Cloudflare Workers con dominio propio. En Lighthouse, el rendimiento en móvil pasa de 90 y la accesibilidad es de 100. Lo sigo cambiando a menudo, por fases, para poder revisar cada una antes de empezar la siguiente.",
   },
 };

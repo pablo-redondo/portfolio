@@ -35,6 +35,26 @@ export const miPlan: Project = {
       height: 1492,
     },
   ],
+  flow: {
+    title: "Qué pasa al hacer la compra",
+    steps: [
+      {
+        name: "El plan",
+        where: "plan.json, con tipos",
+        detail: "Comidas, macros y rutina de cada turno. Aquí no hay código.",
+      },
+      {
+        name: "Tu turno",
+        where: "React",
+        detail: "Eliges el turno de la semana y se queda con las comidas que tocan.",
+      },
+      {
+        name: "La lista",
+        where: "shoppingList.ts",
+        detail: "Suma los ingredientes y los pasa a envases de los que hay en el súper.",
+      },
+    ],
+  },
   stack: [
     {
       name: "Vite + React 19",
@@ -74,7 +94,7 @@ export const miPlan: Project = {
     {
       name: "Cloudflare Workers",
       category: "infra",
-      why: "Se despliega solo con Wrangler. Para una app con un único usuario no quería un servidor que mantener.",
+      why: "Sirve la app como archivos estáticos. Para un único usuario no quería un servidor que mantener.",
     },
   ],
   caseStudy: {
@@ -83,16 +103,19 @@ export const miPlan: Project = {
     decisions: [
       {
         title: "El plan es un JSON tipado",
+        swap: { from: "Textos dentro del JSX", to: "Un JSON con tipos" },
         detail:
           "Las comidas, los macros, la rutina y las reglas están en src/data/plan.json, y los componentes solo los pintan. Cambiar lo que como esta semana es editar el JSON. El plan cambia bastante más a menudo que el código, así que me interesaba tenerlos separados.",
       },
       {
         title: "Sin backend, pero con copia de seguridad",
+        swap: { from: "Montar un backend", to: "localStorage y exportar" },
         detail:
           "El diario de entrenos vive en localStorage y es el único sitio donde están meses de progresión. Montar un backend solo para eso me parecía demasiado, así que se exporta y se importa en JSON. parseSessionsExport valida el archivo antes de tocar nada: si está mal, avisa y el historial se queda como estaba.",
       },
       {
         title: "Un solo color de acento",
+        swap: { from: "Un color por categoría", to: "Un solo acento" },
         detail:
           "La primera versión tenía un color de fondo por categoría (turnos, tipos de comida, PUSH/PULL/LEGS) y quedó recargadísima. Ahora las categorías se distinguen por la tipografía y los iconos, y el color marca solo lo que se puede tocar.",
       },

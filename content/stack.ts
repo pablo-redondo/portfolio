@@ -14,7 +14,7 @@ export const aboutStack: TechChoice[] = [
   {
     name: "Next.js (App Router)",
     category: "frontend",
-    why: "Con server components las claves de API se quedan en el servidor, y fetch con revalidate me evita montar una caché propia.",
+    why: "Con server components las claves de API se quedan en el servidor, y al navegador solo llega el JavaScript que hace falta.",
   },
   {
     name: "Tailwind CSS",
@@ -50,9 +50,6 @@ export const aboutStack: TechChoice[] = [
     name: "Docker",
     category: "infra",
     why: "Build en varias etapas: la imagen final lleva solo el compilado y las dependencias de producción, y pesa menos.",
-    // No aparece en el stack declarado de ningún proyecto porque no es
-    // parte de lo que se ejecuta: vive en el build.
-    note: "Solo en el build.",
   },
   {
     name: "Fly.io / Render",
@@ -62,7 +59,7 @@ export const aboutStack: TechChoice[] = [
   {
     name: "Cloudflare Workers",
     category: "infra",
-    why: "Despliego desde main con Wrangler, no hay arranque en frío que se note y no mantengo ningún servidor.",
+    why: "Publica cada push a main, no hay arranque en frío que se note y no mantengo ningún servidor.",
   },
   {
     name: "TypeScript",
@@ -70,14 +67,14 @@ export const aboutStack: TechChoice[] = [
     why: "En cliente y en servidor. Con strict desde el principio si el proyecto es nuevo, y poco a poco si vengo de JavaScript.",
   },
   {
-    name: "Vitest + Playwright",
+    name: "Vitest, Jest y Playwright",
     category: "tooling",
-    why: "Vitest para la lógica, sin abrir un navegador. Playwright cuando quiero probar el recorrido entero.",
+    why: "Vitest o Jest para la lógica, sin abrir un navegador. Playwright cuando quiero probar el recorrido entero.",
   },
   {
     name: "pnpm",
     category: "tooling",
-    why: "Con workspaces, la API y la web comparten tipos dentro del mismo repositorio.",
+    why: "Instala rápido y, con workspaces, la API y la web comparten tipos dentro del mismo repositorio.",
   },
   {
     name: "GitHub Actions",

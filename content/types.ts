@@ -1,6 +1,6 @@
 export type ProjectStatus = "live" | "in-progress" | "archived";
 
-export const PROJECT_TAGS = ["Full-stack", "Educación", "Redes/Infra", "Herramientas"] as const;
+export const PROJECT_TAGS = ["Full-stack", "Educación", "Redes/Infra", "Herramientas", "Juegos"] as const;
 
 export type TechCategory = "frontend" | "backend" | "infra" | "tooling";
 
@@ -9,12 +9,6 @@ export interface TechChoice {
   category: TechCategory;
   /** Por qué se eligió esta tecnología en este proyecto, no una descripción genérica. */
   why: string;
-  /**
-   * Sustituye al contador de proyectos cuando contarlos no dice la verdad:
-   * una herramienta que solo vive en el build no aparece en el stack de
-   * ningún proyecto, y un "0 / 7" se leería como que no se usa.
-   */
-  note?: string;
 }
 
 export interface TimelinePhase {
@@ -33,6 +27,8 @@ export interface CaseStudyCodeChange {
 
 export interface CaseStudyDecision {
   title: string;
+  /** La decisión en dos tomas: lo que había o tocaba hacer, y lo que se hizo. */
+  swap: { from: string; to: string };
   detail: string;
   /** Solo cuando la propia `detail` ya describe un cambio a nivel de código. */
   code?: CaseStudyCodeChange;
@@ -73,6 +69,13 @@ export interface ProjectImage {
   /** Tamaño de la versión grande, para reservar el hueco. */
   width: number;
   height: number;
+}
+
+/** Un equipo del recorrido: qué es, dónde corre y qué hace cuando le llega el turno. */
+export interface FlowStep {
+  name: string;
+  where: string;
+  detail: string;
 }
 
 /** El cable del proyecto: tiñe su puerto, su ficha y su página. */
@@ -120,6 +123,8 @@ export interface Project {
    */
   demoNote?: string;
   images: ProjectImage[];
+  /** Qué pasa por dentro, en orden: tres o cuatro pasos comprobables en el código. */
+  flow: { title: string; steps: FlowStep[] };
   caseStudy: CaseStudy;
   /** Solo presente en codequest-rpg. */
   timeline?: TimelinePhase[];

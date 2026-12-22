@@ -3,8 +3,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CodeBlock, CodeDiff } from "@/components/Code";
 import { EvalVsWorkerDemo } from "@/components/EvalVsWorkerDemo";
+import { FlowRail } from "@/components/FlowRail";
 import { MetricBars } from "@/components/MetricBars";
+import { Plug } from "@/components/Plug";
 import { Shot, esMovil } from "@/components/Shot";
+import { StackPorts } from "@/components/StackPorts";
+import { Swap } from "@/components/Swap";
 import { projects } from "@/content/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -37,7 +41,12 @@ function Seccion({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="case-section">
+    // Cada sección lleva su línea de tiempo: con ella el índice sabe por dónde vas.
+    <section
+      id={id}
+      className="case-section"
+      style={{ viewTimelineName: `--${id}` } as React.CSSProperties}
+    >
       <h2 className="d2">{title}</h2>
       {children}
     </section>
@@ -57,6 +66,7 @@ export default async function ProyectoPage({ params }: Props) {
 
   const secciones = [
     { id: "contexto", label: "De dónde sale" },
+    { id: "recorrido", label: "Por dentro" },
     { id: "decisiones", label: "Decisiones" },
     { id: "reto", label: "Lo difícil" },
     ...(timeline ? [{ id: "fases", label: "Por fases" }] : []),
@@ -118,11 +128,25 @@ export default async function ProyectoPage({ params }: Props) {
       </header>
 
       <div className="case-body">
-        <div className="case-cable" aria-hidden />
-        <div className="wrap case-grid">
+        <div className="case-cable" aria-hidden>
+          <span>
+            <Plug color="var(--c)" />
+          </span>
+        </div>
+        <div
+          className="wrap case-grid"
+          style={
+            { timelineScope: secciones.map((s) => `--${s.id}`).join(", ") } as React.CSSProperties
+          }
+        >
           <nav className="case-nav" aria-label="Secciones">
             {secciones.map((s) => (
               <a key={s.id} href={`#${s.id}`}>
+                <i
+                  className="port-led"
+                  style={{ animationTimeline: `--${s.id}` } as React.CSSProperties}
+                  aria-hidden
+                />
                 {s.label}
               </a>
             ))}
@@ -157,10 +181,14 @@ export default async function ProyectoPage({ params }: Props) {
               )}
             </Seccion>
 
+            <Seccion id="recorrido" title={project.flow.title}>
+              <FlowRail steps={project.flow.steps} />
+            </Seccion>
+
             {moviles.length === 0 && resto.length > 0 && (
-              <div className="case-section grid gap-6 md:gap-10">
+              <div className="case-section shots">
                 {resto.map((img) => (
-                  <Shot key={img.base} image={img} sizes="(min-width: 1000px) 60rem, 92vw" />
+                  <Shot key={img.base} image={img} sizes="(min-width: 1000px) 56rem, 92vw" />
                 ))}
               </div>
             )}
@@ -168,14 +196,11 @@ export default async function ProyectoPage({ params }: Props) {
             <Seccion id="decisiones" title="Decisiones">
               <div className="rows">
                 {caseStudy.decisions.map((d) => (
-                  <div key={d.title}>
+                  <div key={d.title} className="decision">
                     <h3 className="d3">{d.title}</h3>
-                    <p className="prose mt-3">{d.detail}</p>
-                    {d.code && (
-                      <div className="mt-6">
-                        <CodeDiff change={d.code} />
-                      </div>
-                    )}
+                    <Swap {...d.swap} />
+                    <p className="prose">{d.detail}</p>
+                    {d.code && <CodeDiff change={d.code} />}
                   </div>
                 ))}
               </div>
@@ -189,9 +214,10 @@ export default async function ProyectoPage({ params }: Props) {
 
             {timeline && (
               <Seccion id="fases" title="Por fases">
-                <ol className="rows rows-soft">
+                <ol className="phases">
                   {timeline.map((f) => (
-                    <li key={f.order} className="cols">
+                    <li key={f.order}>
+                      <span className="port-led" data-led="up" aria-hidden />
                       <h3 className="d3">{f.label}</h3>
                       <div>
                         <p className="font-semibold">{f.summary}</p>
@@ -216,14 +242,7 @@ export default async function ProyectoPage({ params }: Props) {
             </Seccion>
 
             <Seccion id="stack" title="Con qué está hecho">
-              <dl className="rows rows-soft">
-                {project.stack.map((t) => (
-                  <div key={t.name} className="cols !py-4">
-                    <dt className="font-bold">{t.name}</dt>
-                    <dd className="soft">{t.why}</dd>
-                  </div>
-                ))}
-              </dl>
+              <StackPorts stack={project.stack} />
             </Seccion>
           </div>
         </div>
@@ -236,21 +255,15 @@ export default async function ProyectoPage({ params }: Props) {
           { "--c": siguiente.cable.color, "--k": siguiente.cable.ink } as React.CSSProperties
         }
       >
-        <svg className="case-plug" aria-hidden width="60" height="56" viewBox="0 0 60 56">
-          <rect x="1" y="12" width="58" height="43" rx="3" fill="#050606" />
-          <g transform="translate(29.5 14)">
-            <rect x="-14" y="6" width="28" height="28" rx="2" fill="#e9ece8" />
-            <path
-              d="M-9 20V33M-5.4 20V33M-1.8 20V33M1.8 20V33M5.4 20V33M9 20V33"
-              stroke="#c79a2a"
-              strokeWidth="1.8"
-            />
-            <path d="M-8-14h16l6 16v6h-28v-6z" fill={project.cable.color} />
-          </g>
-        </svg>
+        <span className="case-toma" aria-hidden>
+          <span className="port-led" data-led="up" />
+        </span>
         <span className="wrap block">
           <span className="lead">Siguiente proyecto</span>
           <span className="d1 mt-2 block">{siguiente.title}</span>
+        </span>
+        <span className="next-art" data-movil={esMovil(siguiente.images[0]) || undefined}>
+          <Shot image={siguiente.images[0]} sizes="(min-width: 1000px) 34rem, 1px" decorative />
         </span>
       </Link>
     </article>

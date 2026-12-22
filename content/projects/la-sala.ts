@@ -27,22 +27,44 @@ export const laSala: Project = {
       width: 1600,
       height: 1000,
     },
+    {
+      base: "/proyectos/la-sala-3",
+      alt: "Ficha de una película en La Sala: título a toda pantalla, nota, duración y tráiler",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
   ],
+  flow: {
+    title: "Qué pasa al abrir una ficha",
+    steps: [
+      {
+        name: "Tu navegador",
+        where: "La Sala",
+        detail: "Pide la página de una película.",
+      },
+      {
+        name: "Caché",
+        where: "Workers Cache",
+        detail: "Si la ficha tiene menos de un día, sale de aquí y no hace falta seguir.",
+      },
+      {
+        name: "Servidor",
+        where: "Next.js, en Cloudflare Workers",
+        detail: "Si no está guardada, la pinta. La clave de la API no sale de aquí.",
+      },
+      {
+        name: "TMDB",
+        where: "API externa",
+        detail: "Da la ficha, el reparto y las plataformas de España.",
+      },
+    ],
+  },
   stack: [
     {
-      name: "Next.js (App Router) + React 19",
+      name: "Next.js 16 (App Router) + React 19",
       category: "frontend",
       why: "Los server components llaman a TMDB desde el servidor, y la clave de la API no sale de ahí.",
-    },
-    {
-      name: "TypeScript",
-      category: "tooling",
-      why: "Las respuestas de TMDB tienen sus propios tipos (TmdbMovieResult, TmdbCollection, TmdbTVSeason...).",
-    },
-    {
-      name: "TanStack Query",
-      category: "frontend",
-      why: "Para lo que sí pasa en el navegador, como la lista de pendientes y los filtros. Lo demás ya lo cachea Next en el servidor.",
     },
     {
       name: "Tailwind CSS v4",
@@ -50,14 +72,24 @@ export const laSala: Project = {
       why: "Casi toda la maquetación: catálogo, fichas y descubrimiento.",
     },
     {
-      name: "TMDB API",
-      category: "infra",
-      why: "Películas, series, personas, temporadas y plataformas (con datos de JustWatch) en un solo proveedor, y con textos en español de España.",
+      name: "localStorage + useSyncExternalStore",
+      category: "frontend",
+      why: "La lista de pendientes se guarda en el navegador y todos los botones se enteran a la vez. No hay cuentas ni backend, así que no hizo falta una librería de estado.",
     },
     {
-      name: "localStorage",
-      category: "frontend",
-      why: "La lista de pendientes se guarda en el navegador. No hay cuentas ni backend.",
+      name: "TMDB API",
+      category: "backend",
+      why: "Películas, series, personas, temporadas y plataformas (con datos de JustWatch) en un solo proveedor, y con textos en español de España. Algunas pantallas añaden datos de OMDb.",
+    },
+    {
+      name: "Cloudflare Workers + OpenNext",
+      category: "infra",
+      why: "OpenNext adapta la web al runtime de Workers. Por delante hay un Worker propio que decide qué páginas se guardan y cuánto tiempo.",
+    },
+    {
+      name: "TypeScript",
+      category: "tooling",
+      why: "Las respuestas de TMDB tienen sus propios tipos (TmdbMovieResult, TmdbCollection, TmdbTVSeason...).",
     },
   ],
   caseStudy: {
@@ -66,16 +98,19 @@ export const laSala: Project = {
     decisions: [
       {
         title: "La clave de TMDB no llega al navegador",
+        swap: { from: "Llamar desde el navegador", to: "Llamar desde el servidor" },
         detail:
           "Todas las peticiones salen de funciones de servidor (lib/tmdb.ts y services/tmdb.ts) que usan los server components. La clave está en una variable de entorno sin el prefijo NEXT_PUBLIC_, así que no acaba en el bundle.",
       },
       {
-        title: "Usar la caché de Next",
+        title: "Guardar la página entera, no cada petición",
+        swap: { from: "Caché por petición", to: "Caché de la página" },
         detail:
-          "Cada petición lleva next: { revalidate: 3600 }. La ficha de una película o la lista de géneros cambian muy poco, y una hora de caché me ahorra montar una capa propia.",
+          "Un Worker delante de Next.js guarda la página ya hecha: un día las fichas, que cambian poco, y una hora las listas. Mientras se renueva por detrás sigue sirviendo la copia. Si TMDB ha fallado y la página está a medias, no se guarda: una caída de un minuto no se queda un día en la caché.",
       },
       {
         title: "Los filtros van en la URL",
+        swap: { from: "Filtros en el estado", to: "Filtros en la URL" },
         detail:
           "Tipo, género, orden, nota mínima y año son parámetros de la URL. Puedes compartir una búsqueda con un enlace, y no tengo que sincronizar a mano el estado de React con la dirección.",
       },

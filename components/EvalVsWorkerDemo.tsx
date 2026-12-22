@@ -16,7 +16,7 @@ export function EvalVsWorkerDemo() {
   const ejecutar = () => {
     clearTimeout(temporizador.current);
     setEstado("corriendo");
-    temporizador.current = setTimeout(() => setEstado("terminado"), 1600);
+    temporizador.current = setTimeout(() => setEstado("terminado"), 2000);
   };
 
   const lados = [
@@ -37,7 +37,7 @@ export function EvalVsWorkerDemo() {
       texto: {
         idle: "En espera",
         corriendo: "Ejecutando, con el reloj en marcha…",
-        terminado: "Cortado a los 1,6 s",
+        terminado: "Cortado a los 2 s",
       }[estado],
     },
   ];

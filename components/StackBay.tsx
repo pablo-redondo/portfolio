@@ -44,10 +44,7 @@ export function StackBay() {
             <th scope="row">
               <div className="bay-tech">
                 <span className="d3">{t.name}</span>
-                <span className="bay-why">
-                  {t.why}
-                  {t.note && <b> {t.note}</b>}
-                </span>
+                <span className="bay-why">{t.why}</span>
               </div>
             </th>
             {projects.map((p, i) => {

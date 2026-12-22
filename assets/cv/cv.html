@@ -1,0 +1,201 @@
+<!doctype html>
+<!-- Fuente de public/cv-pablo-redondo.pdf. Para regenerarlo: abrir en Chrome desde un
+     servidor local e imprimir a PDF en A4, sin márgenes y con los gráficos de fondo.
+     Tiene que caber en una hoja. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CV de Pablo Redondo Costas, desarrollador full-stack</title>
+<meta name="author" content="Pablo Redondo Costas">
+<meta name="description" content="Desarrollador full-stack: React, Next.js, TypeScript, Node.js, NestJS y PostgreSQL">
+<meta name="keywords" content="desarrollador full-stack, React, Next.js, TypeScript, Node.js, Express, NestJS, PostgreSQL, Prisma, Docker, GitHub Actions, Cloudflare Workers">
+<style>
+@font-face{font-family:Texto;src:url(archivo-texto.woff2)}
+@font-face{font-family:Fuerte;src:url(archivo-fuerte.woff2)}
+@font-face{font-family:Titular;src:url(archivo-titular.woff2)}
+@font-face{font-family:Cinta;src:url(archivo-cinta.woff2)}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0;font-weight:400}
+html{height:297mm;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{position:relative;width:210mm;height:297mm;overflow:hidden;background:#fff;color:#141617;font:8.7pt/1.4 Texto,sans-serif}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+b{font-family:Fuerte}
+header{position:relative;height:44mm;padding:8mm 12mm 0;background:#17191a;color:#f5f6f3;display:grid;grid-template-columns:27mm 1fr;gap:7mm}
+header img{width:27mm;height:27mm;border-radius:2.4mm;object-fit:cover}
+h1{font:26pt/1 Titular;letter-spacing:-.035em}
+.rol{margin-top:1.6mm;font:12.5pt/1.15 Titular;letter-spacing:-.02em;color:#ffc917}
+.datos{margin-top:2.7mm;display:flex;flex-wrap:wrap;gap:.7mm 5mm;font-size:8.6pt;color:#d5dad7}
+.tomas{position:absolute;left:9.2mm;bottom:0;display:flex;gap:.55mm}
+.tomas i{width:2.35mm;height:3mm;border-radius:.4mm .4mm 0 0;background:#050606;border:.25mm solid #4b5152;border-bottom:0}
+svg.cables{position:absolute;inset:0;width:210mm;height:297mm;pointer-events:none}
+main{display:grid;grid-template-columns:1fr 55mm;gap:7.5mm;padding:5.5mm 12mm 0 33mm}
+h2{font:12.5pt/1.1 Titular;letter-spacing:-.025em;margin-bottom:2mm}
+section+section{margin-top:4.6mm}
+.perfil{font-size:9.3pt;line-height:1.42}
+.p{padding-top:2mm}
+.p+.p{margin-top:2mm;border-top:.25mm solid #c6ccc6}
+.p h3{display:flex;justify-content:space-between;align-items:baseline;font:10.6pt/1.15 Titular;letter-spacing:-.02em}
+.p h3 a,.cuando{font:8pt/1.2 Cinta;letter-spacing:0;color:#464c4a}
+.con{font:8.3pt/1.3 Cinta;color:#141617;margin:.5mm 0 .8mm}
+li{position:relative;padding-left:3mm;text-wrap:pretty}
+li::before{content:"";position:absolute;left:0;top:1.5mm;width:1.4mm;height:1.4mm;border-radius:.3mm;background:var(--c,#8b938e)}
+.corto h3{font-size:9.6pt}
+.t{padding-top:0}
+.t+.t{margin-top:2.3mm}
+.t h3{display:flex;justify-content:space-between;align-items:baseline;font:9.6pt/1.2 Titular;letter-spacing:-.02em}
+.donde{font:8.3pt/1.3 Cinta;color:#464c4a;margin-bottom:.4mm}
+aside h3{font:8.7pt/1.2 Fuerte;margin:1.7mm 0 .2mm}
+aside h2+h3,aside h2+div h3{margin-top:0}
+aside p{text-wrap:pretty}
+aside .t h3{font-size:9.2pt;letter-spacing:-.035em;white-space:nowrap}
+</style>
+</head>
+<body>
+<header>
+  <img src="foto.jpg" alt="">
+  <div>
+    <h1>Pablo Redondo Costas</h1>
+    <p class="rol">Desarrollador full-stack</p>
+    <p class="datos">
+      <a href="mailto:pablo.redondo.costas@gmail.com">pablo.redondo.costas@gmail.com</a>
+      <a href="tel:+34648123028">648 12 30 28</a>
+      <span>Galicia, con disponibilidad en toda la comunidad</span>
+      <a href="https://pablo-redondo.dev">pablo-redondo.dev</a>
+      <a href="https://github.com/pablo-redondo">github.com/pablo-redondo</a>
+      <a href="https://www.linkedin.com/in/pablo-redondo-costas/">linkedin.com/in/pablo-redondo-costas</a>
+    </p>
+  </div>
+  <div class="tomas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</header>
+<svg class="cables" viewBox="0 0 210 297" aria-hidden="true"></svg>
+<main>
+<div>
+  <section>
+    <h2>Perfil</h2>
+    <p class="perfil">Desarrollador full-stack con doble titulación: <b>desarrollo web (DAW)</b> y <b>sistemas y redes (ASIR)</b>. Hago aplicaciones completas con React, Next.js, TypeScript, Node.js y PostgreSQL, desde el modelo de datos hasta el despliegue, y tengo siete publicadas. Además llevo <b>cuatro años dando soporte a una red corporativa 24×7</b>: sé diagnosticar un fallo en producción y conozco lo que hay debajo del código, de la red al servidor. Busco mi primer puesto como desarrollador.</p>
+  </section>
+  <section>
+    <h2>Proyectos</h2>
+    <div class="p" style="--c:#6a3df5">
+      <h3>CodeQuest RPG <a href="https://codequest.pablo-redondo.dev">codequest.pablo-redondo.dev</a></h3>
+      <p class="con">React 19, TypeScript, Zustand, Vitest, Playwright</p>
+      <ul>
+        <li>Juego para aprender a programar, con 15 retos que se resuelven escribiendo código.</li>
+        <li>Ejecuta el código del jugador en un <b>Web Worker aislado</b>, con un límite de tiempo que corta los bucles infinitos.</li>
+        <li>Bajé un <b>70 % el JavaScript inicial</b>, de 734 a 216 kB, cargando el editor solo cuando hace falta.</li>
+      </ul>
+    </div>
+    <div class="p" style="--c:#1cc8d6">
+      <h3>NetPulse <a href="https://netpulse.pablo-redondo.dev">netpulse.pablo-redondo.dev</a></h3>
+      <p class="con">NestJS, Next.js 16, Prisma, PostgreSQL, Docker, monorepo con pnpm</p>
+      <ul>
+        <li>Vigila <b>21 servicios públicos</b> por HTTP, DNS, TCP, TLS y NTP, con un cliente NTP propio sobre UDP.</li>
+        <li>Preparado para medir desde varios sitios y decidir por mayoría si algo se ha caído.</li>
+        <li>CI con lint, tests y la API probada contra un PostgreSQL real.</li>
+      </ul>
+    </div>
+    <div class="p" style="--c:#19b36b">
+      <h3>Marqués <a href="https://marques.pablo-redondo.dev">marques.pablo-redondo.dev</a></h3>
+      <p class="con">Next.js 16, Express 5, TypeScript, PostgreSQL, Docker, Jest</p>
+      <ul>
+        <li>Reservas de un restaurante: <b>API REST</b> con JWT, roles, validación y documentación OpenAPI.</li>
+        <li>Una restricción en la base de datos impide las reservas dobles, aunque lleguen a la vez.</li>
+      </ul>
+    </div>
+    <div class="p corto" style="--c:#ff5341">
+      <h3>La Sala <a href="https://la-sala.pablo-redondo.dev">la-sala.pablo-redondo.dev</a></h3>
+      <p>Buscador de cine y series que dice dónde verlas en España. Next.js 16 y API de TMDB, con caché de páginas en Cloudflare Workers.</p>
+    </div>
+    <div class="p corto" style="--c:#c9ec2c">
+      <h3>Mi Plan <a href="https://mi-plan.pablo-redondo.dev">mi-plan.pablo-redondo.dev</a></h3>
+      <p>App instalable (PWA) de comidas y entrenos para quien trabaja a turnos. React 19, TypeScript y Vitest.</p>
+    </div>
+    <div class="p corto" style="--c:#1f5cff">
+      <h3>Carrera de Voleibol <a href="https://voley.pablo-redondo.dev">voley.pablo-redondo.dev</a></h3>
+      <p>Simulador deportivo con 143 clubes de 12 países, en JavaScript sin framework ni dependencias.</p>
+    </div>
+    <div class="p corto" style="--c:#ffc917">
+      <h3>Mi portfolio <a href="https://pablo-redondo.dev">pablo-redondo.dev</a></h3>
+      <p>Comprueba en directo si cada proyecto responde. Next.js 16, Tailwind CSS v4 y Cloudflare Workers.</p>
+    </div>
+  </section>
+</div>
+<aside>
+  <section>
+    <h2>Tecnologías</h2>
+    <h3>Frontend</h3>
+    <p>React, Next.js, TypeScript, JavaScript, Tailwind CSS, Zustand, HTML y CSS</p>
+    <h3>Backend y datos</h3>
+    <p>Node.js, Express, NestJS, API REST, PostgreSQL, SQL, Prisma, JWT</p>
+    <h3>Tests</h3>
+    <p>Vitest, Jest, Supertest, Testing Library, Playwright</p>
+    <h3>Despliegue</h3>
+    <p>Git, GitHub Actions, Docker, Cloudflare Workers, Fly.io, Render</p>
+    <h3>Redes y sistemas</h3>
+    <p>Linux, TCP/IP, DNS, WiFi, VoIP, Seguridad de red, Monitorización</p>
+  </section>
+  <section>
+    <h2>Experiencia</h2>
+    <div class="t">
+      <h3>Técnico de redes y soporte</h3>
+      <p class="donde">EDNON, Santiago de Compostela<br>Ago. 2022 a sept. 2023 y mar. 2024 a hoy</p>
+      <p>Soporte y monitorización 24×7 de una red corporativa: datos, voz, WiFi y seguridad. Incidencias de primer nivel, tickets, informes y copias de seguridad.</p>
+    </div>
+    <div class="t">
+      <h3>Desarrollador web, prácticas</h3>
+      <p class="donde">Indra, en remoto, oct. a dic. 2023</p>
+      <p>Endpoints REST en una arquitectura de microservicios, mantenimiento de la interfaz en React y refactorización, con Git y revisión de código.</p>
+    </div>
+    <div class="t">
+      <h3>Técnico de sistemas</h3>
+      <p class="donde">Doezos Consultoría IT, Boiro (jornada parcial)<br>Feb. 2019 a sept. 2020</p>
+      <p>Webs de clientes en PrestaShop y WordPress, hosting, dominios, servidores y redes.</p>
+    </div>
+  </section>
+  <section>
+    <h2>Formación</h2>
+    <div class="t">
+      <h3>Desarrollo web (DAW)</h3>
+      <p class="donde">Técnico Superior en Desarrollo de Aplicaciones Web<br>IES Ramón Aller Ulloa, 2022 a 2024</p>
+    </div>
+    <div class="t">
+      <h3>Sistemas y redes (ASIR)</h3>
+      <p class="donde">Técnico Superior en Administración de Sistemas Informáticos en Red<br>IES Leliadoura, 2016 a 2018</p>
+    </div>
+  </section>
+  <section>
+    <h2>Idiomas</h2>
+    <p><b>Español</b> y <b>gallego</b>, nativos</p>
+    <p><b>Inglés</b>, básico profesional</p>
+    <p><b>Portugués</b>, básico</p>
+  </section>
+</aside>
+</main>
+<script>
+// Un cable por proyecto: sale de su toma, baja por el margen y acaba en su título.
+document.fonts.ready.then(() => {
+  const svg = document.querySelector("svg.cables");
+  const mm = document.body.getBoundingClientRect().width / 210;
+  const p = [...document.querySelectorAll(".p")];
+  const tomas = [...document.querySelectorAll(".tomas i")];
+  svg.innerHTML = p.map((el, i) => {
+    // El de más a la derecha va al primero: así ninguno se cruza.
+    const t = tomas[p.length - 1 - i].getBoundingClientRect();
+    const x = (t.left + t.width / 2) / mm;
+    const h = el.querySelector("h3").getBoundingClientRect();
+    const y = h.top / mm + 2.1;
+    const c = el.style.getPropertyValue("--c");
+    const r = 1.5 + (31 - x) * 0.09;
+    const d = `M${x} 42.6V${y - r}Q${x} ${y} ${x + r} ${y}H28`;
+    const borde = `color-mix(in srgb, ${c}, black 24%)`;
+    return `<path d="${d}" fill="none" stroke="${borde}" stroke-width="1.5"/><path d="${d}" fill="none" stroke="${c}" stroke-width="1.15"/>
+      <path d="M26.4 ${y - 0.65}l1.7 -.75h1v2.8h-1l-1.7 -.75z" fill="${c}" stroke="${borde}" stroke-width=".15"/>
+      <rect x="29.1" y="${y - 1.25}" width="2.2" height="2.5" rx=".2" fill="#d3d8d3"/>
+      <path d="M31.2 ${y - 0.85}h-1M31.2 ${y - 0.42}h-1M31.2 ${y}h-1M31.2 ${y + 0.42}h-1M31.2 ${y + 0.85}h-1" stroke="#b0851d" stroke-width=".17"/>`;
+  }).join("");
+  document.body.dataset.listo = "";
+});
+</script>
+</body>
+</html>
