@@ -51,8 +51,8 @@ el panel de parcheo, las OG, el sitemap y el endpoint de estado.
   `demoUrl` apuntando a producción, así que también entra en `/api/status`).
 - `content/site.ts`, `home.ts`, `about.ts`, `experience.ts`, `stack.ts` — datos del sitio,
   hero, costumbres/carencias/reglas de IA, experiencia y stack de `/sobre-mi`.
-- `content/stack-usage.ts` — deriva de `content/projects` en cuántos proyectos se usa cada
-  tecnología; no se edita a mano.
+- `content/stack-usage.ts` — deriva de `content/projects` qué proyectos usan cada tecnología;
+  lo pinta `<StackBay>` en `/sobre-mi`, con un cable por proyecto. No se edita a mano.
 - `public/proyectos/<slug>-<n>-<ancho>.webp` — capturas reales de cada demo en dos anchos
   (800/1600 las de escritorio, 390/780 las de móvil). Las pinta `<Shot>` con `srcset`.
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CopyEmail } from "@/components/CopyEmail";
-import { Stripes } from "@/components/Stripes";
+import { LooseCables } from "@/components/LooseCables";
 import { SITE } from "@/content/site";
 
 const TITLE = "Contacto";
@@ -14,19 +14,21 @@ export const metadata: Metadata = {
 
 export default function ContactoPage() {
   return (
-    <div className="flex min-h-svh flex-col">
-      <div className="wrap flex-1 pt-32 pb-20 md:pt-44">
-        <h1 className="d1">Hablemos</h1>
-        <p className="lead mt-8 max-w-2xl">
-          Busco mi primer puesto como desarrollador full-stack. Si crees que encajo, o quieres
-          preguntarme algo de un proyecto, escríbeme. Contesto en menos de 24 horas.
-        </p>
-        <div className="mt-14 md:mt-20">
-          <a href={`mailto:${SITE.email}`} className="mail">
-            {SITE.email}
-          </a>
-          <div className="mt-8 flex flex-wrap gap-3">
+    <div className="hello">
+      <div className="wrap">
+        <div className="hello-text">
+          <h1 className="d1">Hablemos</h1>
+          <p className="lead mt-8 max-w-2xl">
+            Busco mi primer puesto como desarrollador full-stack. Si crees que encajo, o quieres
+            preguntarme algo de un proyecto, escríbeme. Contesto en menos de 24 horas.
+          </p>
+          <div className="mailbox mt-10 md:mt-12">
+            <a href={`mailto:${SITE.email}`} className="mail">
+              {SITE.email}
+            </a>
             <CopyEmail value={SITE.email} />
+          </div>
+          <div className="mt-4 flex flex-wrap gap-3">
             {SITE.linkedin && (
               <a
                 href={SITE.linkedin}
@@ -53,7 +55,7 @@ export default function ContactoPage() {
           </div>
         </div>
       </div>
-      <Stripes />
+      <LooseCables />
     </div>
   );
 }

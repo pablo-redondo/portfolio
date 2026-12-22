@@ -216,6 +216,19 @@
     }
   }
 
+  /* En 320 px «Contacto» se salía de la pantalla. */
+  @media (max-width: 359px) {
+    .top-in,
+    .top nav {
+      gap: 0.6rem;
+      font-size: 0.8125rem;
+      font-stretch: 90%;
+    }
+    .top-name {
+      font-stretch: 88%;
+    }
+  }
+
   /* El blanco solo hace falta en los campos oscuros (violeta y azul); en el
      resto manda la tinta. La cabecera vive en el layout, así que se entera por :has(). */
   :root:has([data-hero-ink="light"]) .top {
@@ -757,15 +770,178 @@
     }
   }
 
-  .stack-grid {
-    display: grid;
-    gap: 2.25rem 2.5rem;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  /* --- El stack, cableado -----------------------------------------
+     Una columna por proyecto. El cable es el ::before de cada celda y la
+     toma el ::after: sin SVG ni medidas, la fila puede crecer lo que pida
+     el texto y el cable la sigue. */
+  .bay {
+    --col: 1.05rem;
+    --hilo: 5px;
+    --toma: 0.95rem;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: left;
   }
 
-  .stack-grid > div {
-    border-top: 2px solid var(--ink);
-    padding-top: 1rem;
+  .bay th {
+    font-weight: inherit;
+    padding: 0;
+  }
+
+  .bay th:not(:first-child),
+  .bay td {
+    width: var(--col);
+  }
+
+  .bay-head {
+    vertical-align: bottom;
+  }
+
+  /* En el móvil la columna es más estrecha que cualquier nombre: van de pie. */
+  .bay-head span {
+    display: block;
+    width: max-content;
+    margin-inline: auto;
+    padding: 0.4rem 0;
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    border-radius: 3px;
+    background: var(--c);
+    color: var(--k);
+    font-size: 0.6875rem;
+    line-height: 0.95rem;
+    font-weight: 700;
+    font-stretch: 80%;
+    white-space: nowrap;
+  }
+
+  .bay tbody tr {
+    border-bottom: 1px solid #34393a;
+  }
+
+  .bay tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .bay-tech {
+    display: grid;
+    gap: 0.35rem 2rem;
+    padding: 1.15rem 1rem 1.15rem 0;
+  }
+
+  .bay-why {
+    font-size: 1rem;
+    line-height: 1.45;
+    color: var(--on-chassis-2);
+    text-wrap: pretty;
+  }
+
+  .bay-why b {
+    font-weight: 650;
+    color: var(--on-chassis);
+  }
+
+  .bay td {
+    position: relative;
+  }
+
+  .bay td[data-cable]::before {
+    content: "";
+    position: absolute;
+    inset: -1px auto 0 50%;
+    width: var(--hilo);
+    translate: -50%;
+    background: var(--c);
+    transform-origin: top;
+  }
+
+  .bay td[data-cable="acaba"]::before {
+    bottom: 50%;
+  }
+
+  .bay td[data-usa]::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--toma);
+    height: var(--toma);
+    translate: -50% -50%;
+    border: calc(var(--toma) * 0.27) solid var(--c);
+    border-radius: 4px;
+    background: var(--chassis);
+    transition: scale 0.25s var(--ease);
+  }
+
+  @media (min-width: 900px) {
+    .bay {
+      --col: clamp(3.4rem, 5.3vw, 4.9rem);
+      --hilo: 9px;
+      --toma: 1.9rem;
+    }
+    .bay-head span {
+      writing-mode: horizontal-tb;
+      rotate: none;
+      padding: 0.3rem 0.45rem;
+      font-size: 0.8125rem;
+      line-height: 1.2;
+    }
+    .bay-tech {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+      padding: 1.35rem 2rem 1.35rem 0;
+    }
+  }
+
+  @media (min-width: 900px) and (max-width: 1400px) {
+    .bay-head span {
+      padding-inline: 0.25rem;
+      font-size: 0.75rem;
+      font-stretch: 66%;
+    }
+  }
+
+  @media (hover: hover) {
+    .bay tbody tr:hover {
+      background: var(--chassis-2);
+    }
+    .bay tbody tr:hover td[data-usa]::after {
+      scale: 1.2;
+      background: var(--chassis-2);
+    }
+  }
+
+  /* Los cables bajan a medida que se baja. Cada tramo va con su fila, así que
+     el de arriba siempre acaba antes de que empiece el siguiente. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .bay tbody tr {
+        view-timeline: --fila block;
+      }
+      .bay td[data-cable]::before {
+        animation: bay-baja linear both;
+        animation-timeline: --fila;
+        animation-range: entry 0% entry 100%;
+      }
+      .bay td[data-usa]::after {
+        animation: bay-enchufa linear both;
+        animation-timeline: --fila;
+        animation-range: entry 50% entry 130%;
+      }
+    }
+  }
+
+  @keyframes bay-baja {
+    from {
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes bay-enchufa {
+    from {
+      transform: scale(0);
+    }
   }
 
   .index-row {
@@ -780,6 +956,13 @@
 
   .index-row .d2 {
     overflow-wrap: anywhere;
+  }
+
+  .index-tags {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    font-weight: 650;
+    font-stretch: 88%;
   }
 
   .index-thumb {
@@ -821,20 +1004,6 @@
     .index-row:hover .soft {
       color: inherit;
     }
-  }
-
-  .pill {
-    display: inline-block;
-    padding: 0.5rem 1rem;
-    border-radius: 6px;
-    border: 2px solid var(--ink);
-    font-weight: 650;
-  }
-
-  .pill[data-active="true"],
-  .pill:hover {
-    background: var(--ink);
-    color: var(--paper);
   }
 
   /* --- Página de proyecto ----------------------------------------- */
@@ -1005,21 +1174,128 @@
   }
 
   /* --- Contacto --------------------------------------------------- */
+  .hello {
+    --px: clamp(1.75rem, 8.6vw, 2.6rem);
+    --py: 1.15rem;
+    --alto: 21rem;
+    position: relative;
+    overflow: clip;
+    padding-block: 8rem calc(var(--alto) + 1rem);
+  }
+
+  .mailbox {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    max-width: 46rem;
+    padding: 1.1rem;
+    border-radius: 10px;
+    background: var(--chassis);
+    color: var(--on-chassis);
+  }
+
+  .mailbox .btn {
+    flex: 1 0 auto;
+    max-width: 100%;
+    background: var(--paper);
+    border-color: var(--paper);
+    color: var(--ink);
+  }
+
   .mail {
-    display: inline-block;
-    font-size: clamp(1.1rem, 4.6vw, 4.5rem);
-    line-height: 1.05;
-    font-weight: 800;
-    font-stretch: 112%;
-    letter-spacing: -0.045em;
-    text-decoration: underline;
-    text-decoration-thickness: 0.06em;
-    text-underline-offset: 0.14em;
+    /* En el móvil tiene que caber en una línea: se partía por la última letra. */
+    font-size: clamp(0.85rem, 4.35vw, 1.55rem);
+    line-height: 1.2;
+    font-weight: 700;
+    font-stretch: 108%;
+    letter-spacing: -0.02em;
     overflow-wrap: anywhere;
   }
 
   .mail:hover {
-    text-decoration-thickness: 0.12em;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.22em;
+  }
+
+  /* Cada cable es una caja con borde solo abajo y a la derecha. El radio crece
+     lo mismo que la separación, así que las curvas salen concéntricas. */
+  .loose {
+    position: absolute;
+    inset: auto 0 0;
+    height: var(--alto);
+    max-width: calc(50vw + var(--max) / 2);
+    pointer-events: none;
+    filter: drop-shadow(5px 7px 0 rgb(0 0 0 / 0.13));
+  }
+
+  .loose i {
+    --hueco: calc(6 - var(--i));
+    position: absolute;
+    left: -1rem;
+    right: calc(var(--gutter) + 0.5rem + var(--hueco) * var(--px));
+    bottom: calc(1.5rem + var(--hueco) * var(--py));
+    top: var(--t, 4rem);
+    border: 0 solid var(--c);
+    border-width: 0 0.8rem 0.8rem 0;
+    border-bottom-right-radius: calc(3rem + var(--i) * var(--px)) calc(2rem + var(--i) * var(--py));
+    animation: loose-sube 0.9s var(--ease) backwards;
+    animation-delay: calc(var(--i) * 60ms);
+  }
+
+  .loose i:nth-child(3n + 1) {
+    --t: 7.5rem;
+  }
+
+  .loose i:nth-child(3n + 2) {
+    --t: 5rem;
+  }
+
+  .loose i:nth-child(4n) {
+    --t: 9rem;
+  }
+
+  .loose svg {
+    position: absolute;
+    width: 1.9rem;
+    right: -1.35rem;
+    bottom: calc(100% - 0.6rem);
+  }
+
+  @keyframes loose-sube {
+    from {
+      transform: translateY(70%);
+    }
+  }
+
+  @media (min-width: 900px) {
+    .hello {
+      --px: clamp(2.5rem, 3.4vw, 3.25rem);
+      --alto: 100%;
+      min-height: 100svh;
+      padding-block: 11rem 13rem;
+    }
+    .hello-text {
+      max-width: calc(100% - 7 * var(--px) - 3rem);
+    }
+    .loose i {
+      top: calc(var(--t, 4rem) * 2.6 + 6svh);
+    }
+    .loose i {
+      border-width: 0 0.95rem 0.95rem 0;
+    }
+    .loose svg {
+      width: 2.2rem;
+      right: -1.6rem;
+    }
+    .mailbox {
+      padding: 1.25rem 1.25rem 1.25rem 1.6rem;
+    }
+    .mailbox .btn {
+      flex: none;
+    }
   }
 
   .stripes {
@@ -1034,6 +1310,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .loose i,
     .cable-draw path[data-c],
     .cable-draw .plug,
     .port-led[data-led="loading"] {

@@ -8,7 +8,9 @@ import type { Project } from "@/content/types";
  * "Vitest + Playwright" cuenta si el proyecto usa cualquiera de las dos).
  */
 const MATCHERS: Record<string, string[]> = {
-  React: ["react"],
+  // Next.js trae React y Nest se escribe en TypeScript: hay proyectos que
+  // solo nombran lo primero, y sin esto NetPulse salía sin ninguno de los dos.
+  React: ["react", "next.js"],
   "Next.js (App Router)": ["next.js"],
   "Tailwind CSS": ["tailwind"],
   Zustand: ["zustand"],
@@ -19,24 +21,24 @@ const MATCHERS: Record<string, string[]> = {
   Docker: ["docker"],
   "Fly.io / Render": ["fly.io", "render"],
   "Cloudflare Workers": ["cloudflare"],
-  TypeScript: ["typescript"],
+  TypeScript: ["typescript", "nestjs"],
   "Vitest + Playwright": ["vitest", "playwright"],
   pnpm: ["pnpm"],
   "GitHub Actions": ["github actions"],
 };
 
-/** En cuántos de los proyectos reales aparece esta tecnología del stack general. */
+/** Qué proyectos reales (por slug) usan cada tecnología del stack general. */
 export function buildStackUsage(
   stackNames: string[],
   projects: Project[],
-): Map<string, number> {
-  const usage = new Map<string, number>();
-  for (const name of stackNames) {
-    const keywords = MATCHERS[name] ?? [name.toLowerCase()];
-    const count = projects.filter((p) =>
-      p.stack.some((t) => keywords.some((kw) => t.name.toLowerCase().includes(kw))),
-    ).length;
-    usage.set(name, count);
-  }
-  return usage;
+): Map<string, string[]> {
+  return new Map(
+    stackNames.map((name) => {
+      const keywords = MATCHERS[name] ?? [name.toLowerCase()];
+      const slugs = projects
+        .filter((p) => p.stack.some((t) => keywords.some((kw) => t.name.toLowerCase().includes(kw))))
+        .map((p) => p.slug);
+      return [name, slugs];
+    }),
+  );
 }

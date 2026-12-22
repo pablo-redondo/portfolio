@@ -57,7 +57,7 @@ export interface CaseStudy {
   /** Fragmento real que ilustra la solución que describe `challenge`. */
   challengeCode?: { file: string; code: string };
   result: string;
-  /** Una cifra suelta que `result` ya menciona en prosa (p. ej. «11 retos»). */
+  /** Una cifra suelta que `result` ya menciona en prosa (p. ej. «15 retos»). */
   stat?: { label: string; value: string };
 }
 

@@ -52,7 +52,7 @@ export const aboutStack: TechChoice[] = [
     why: "Build en varias etapas: la imagen final lleva solo el compilado y las dependencias de producción, y pesa menos.",
     // No aparece en el stack declarado de ningún proyecto porque no es
     // parte de lo que se ejecuta: vive en el build.
-    note: "solo en el build",
+    note: "Solo en el build.",
   },
   {
     name: "Fly.io / Render",
