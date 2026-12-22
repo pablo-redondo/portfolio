@@ -9,7 +9,7 @@ export const carreraVolei: Project = {
     "Un juego en el que llevas la carrera de un jugador de voleibol: lo creas, lo entrenas, ficha por clubes de 12 países y decides cuándo se retira. HTML, CSS y JavaScript a secas.",
   status: "live",
   featured: false,
-  tags: ["Herramientas"],
+  tags: ["Juegos"],
   repos: [{ label: "Repositorio", url: "https://github.com/pablo-redondo/carrera-volei" }],
   demoUrl: "https://voley.pablo-redondo.dev",
   images: [
@@ -35,6 +35,31 @@ export const carreraVolei: Project = {
       height: 1000,
     },
   ],
+  flow: {
+    title: "Qué pasa al jugar una temporada",
+    steps: [
+      {
+        name: "Datos",
+        where: "data.js y eventos.js",
+        detail: "Clubes, ligas y todo lo que te puede pasar.",
+      },
+      {
+        name: "Reglas",
+        where: "engine.js",
+        detail: "Hace las cuentas sin tocar la pantalla.",
+      },
+      {
+        name: "Orden",
+        where: "main.js",
+        detail: "Guarda la partida y decide qué pantalla viene después.",
+      },
+      {
+        name: "Pantalla",
+        where: "ui.js y graficos.js",
+        detail: "Pinta lo que recibe, con los escudos dibujados en SVG.",
+      },
+    ],
+  },
   stack: [
     {
       name: "JavaScript (módulos ES nativos)",
@@ -73,26 +98,31 @@ export const carreraVolei: Project = {
     decisions: [
       {
         title: "Cuatro capas con dirección única",
+        swap: { from: "Reglas y pantalla juntas", to: "Cuatro capas" },
         detail:
           "data.js y eventos.js guardan los datos, engine.js hace los cálculos sin tocar el DOM, graficos.js devuelve SVG y ui.js pinta. ui.js no importa nada de main.js, solo llama a las funciones que recibe. Puedo cambiar una regla sin tocar la interfaz, y al revés.",
       },
       {
         title: "El orden de las pantallas está en main.js",
+        swap: { from: "Estado repartido", to: "Un solo objeto" },
         detail:
           "Cada paso del juego es una función pantallaX(): creación, entrenamiento, eventos, partidos decisivos, simulación de la temporada, fichajes, retiro. Todas comparten un objeto estado. Cuando eliges algo, se modifica ese objeto y se llama a la siguiente.",
       },
       {
         title: "Escudos generados en vez de logos reales",
+        swap: { from: "Logos reales", to: "Un escudo por hash" },
         detail:
           "No quería usar marcas registradas. El escudo sale de un hash FNV-1a del nombre del club, que elige colores y patrón. Así el mismo club se ve igual en la ficha, en los fichajes y en el palmarés sin guardar nada.",
       },
       {
         title: "Los logros se guardan aparte",
+        swap: { from: "Junto a la partida", to: "En su propia clave" },
         detail:
           "Hay 33, repartidos en siete categorías, y tienen su propia clave en localStorage. Si empiezas una carrera nueva siguen ahí.",
       },
       {
         title: "Partidas guardadas con versión",
+        swap: { from: "Abrir lo que haya", to: "Validar la versión" },
         detail:
           "Cada guardado lleva un número de versión (ahora el 6). Antes de cargarlo, esGuardadoValido() comprueba que la versión coincide y que el país, la división y la posición siguen existiendo. Si no, se descarta, que es mejor que abrir una pantalla rota.",
       },

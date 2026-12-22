@@ -9,7 +9,7 @@ export const codequestRpg: Project = {
     "Un RPG de navegador en el que se combate programando. Escribes JavaScript en un editor y tu solución se ejecuta en un Web Worker aislado.",
   status: "live",
   featured: true,
-  tags: ["Educación"],
+  tags: ["Educación", "Juegos"],
   repos: [{ label: "Repositorio", url: "https://github.com/pablo-redondo/codequest-rpg" }],
   demoUrl: "https://codequest.pablo-redondo.dev",
   images: [
@@ -35,6 +35,31 @@ export const codequestRpg: Project = {
       height: 1000,
     },
   ],
+  flow: {
+    title: "Qué pasa al ejecutar tu código",
+    steps: [
+      {
+        name: "Editor",
+        where: "CodeMirror 6",
+        detail: "Escribes la solución al reto.",
+      },
+      {
+        name: "Hilo principal",
+        where: "codeRunner.ts",
+        detail: "Manda el código y pone el reloj a dos segundos.",
+      },
+      {
+        name: "Web Worker",
+        where: "sandbox.worker.ts",
+        detail: "Pasa los casos de prueba en otro hilo, sin acceso a la página.",
+      },
+      {
+        name: "Combate",
+        where: "Zustand",
+        detail: "Cada caso superado le arranca un trozo al enemigo.",
+      },
+    ],
+  },
   stack: [
     {
       name: "React 19",
@@ -74,7 +99,12 @@ export const codequestRpg: Project = {
     {
       name: "GitHub Actions",
       category: "tooling",
-      why: "Pasa typecheck, lint, Vitest y Playwright antes de cada merge. Para un proyecto personal es gratis.",
+      why: "Pasa typecheck, lint, Vitest y Playwright en cada push. Para un proyecto personal es gratis.",
+    },
+    {
+      name: "Cloudflare Workers",
+      category: "infra",
+      why: "Sirve el juego como archivos estáticos. Todo pasa en el navegador, así que no hace falta más.",
     },
   ],
   caseStudy: {
@@ -91,6 +121,7 @@ export const codequestRpg: Project = {
     decisions: [
       {
         title: "key={challenge.id} en vez de useEffect para resetear el editor",
+        swap: { from: "useEffect", to: "key={challenge.id}" },
         detail:
           "La primera versión usaba un useEffect que llamaba a setCode y setStatus cuando cambiaba challenge.id. eslint-plugin-react-hooks lo marcó, con razón: un setState síncrono dentro de un efecto provoca renders en cascada. Con <ChallengeRunner key={challenge.id} />, React crea una instancia nueva en cada reto y el estado empieza limpio sin que yo sincronice nada.",
         code: {
@@ -102,11 +133,13 @@ export const codequestRpg: Project = {
       },
       {
         title: "Migrar a TypeScript poco a poco",
+        swap: { from: "Reescribir de golpe", to: "Archivo por archivo" },
         detail:
           "Pasé los .js y .jsx a .ts y .tsx archivo por archivo, comprobando cada vez que compilaba y que se podía jugar. Con una reescritura de golpe, si algo se rompe a mitad no sabes dónde.",
       },
       {
         title: "Cargar CodeMirror solo cuando hace falta",
+        swap: { from: "Cargarlo al entrar", to: "React.lazy()" },
         detail:
           "CodeMirror es, con diferencia, la dependencia más pesada del proyecto, y ni el título ni el mapa la usan. Al cargar ChallengeScreen con React.lazy() y Suspense, el bundle inicial bajó de 734 kB a 216 kB (de 241,96 kB a 68,77 kB con gzip): un 70 % menos de JavaScript al entrar. Hoy, con los gráficos del rediseño dentro, son 240 kB.",
         code: {
@@ -118,6 +151,7 @@ export const codequestRpg: Project = {
       },
       {
         title: "Dibujar el mundo con código",
+        swap: { from: "Imágenes", to: "Bloques en SVG" },
         detail:
           "Los escenarios, las 15 criaturas y el logotipo son cajas 3D que un motor isométrico propio convierte en polígonos SVG. No hay ni una imagen. Como cada criatura está hecha de bloques, se puede romper por partes: cada caso de prueba que superas le arranca un trozo.",
       },
@@ -126,7 +160,18 @@ export const codequestRpg: Project = {
       "El jugador puede escribir lo que quiera, incluido un bucle infinito. Con eval() o new Function() ese bucle corre en el hilo principal y congela la página sin remedio. Un Web Worker es otro hilo, sin acceso al DOM ni memoria compartida, y se puede matar desde fuera. El detalle importante es quién lleva el reloj: un worker atascado en un bucle no puede cancelarse a sí mismo, así que el timeout y el worker.terminate() están en lib/codeRunner.ts, en el hilo principal.",
     challengeCode: {
       file: "src/lib/codeRunner.ts",
-      code: "const worker = new Worker(url, { type: 'module' });\n\n// El reloj vive fuera del worker: si el código del jugador cuelga\n// el hilo síncrono, el worker no puede resolver su propio timeout.\nconst timer = setTimeout(() => {\n  worker.terminate();\n  reject(new Error('timeout'));\n}, LIMIT_MS);\n\nworker.onmessage = (e) => {\n  clearTimeout(timer);\n  resolve(e.data);\n};",
+      code: `// Extracto de runChallenge()
+const finish = (result: ChallengeResult) => {
+  if (settled) return;
+  settled = true;
+  clearTimeout(timer);
+  worker.terminate();
+  resolve(result);
+};
+
+const timer = setTimeout(() => {
+  finish({ outcome: 'timeout', cases: [], durationMs: Date.now() - startedAt });
+}, timeoutMs);`,
     },
     result:
       "El juego tiene 15 retos repartidos en 6 zonas, una por concepto: variables, condicionales, bucles, arrays, funciones y recursión. En el rediseño descubrí que uno no se podía completar: sus argumentos son funciones, y una función no se puede enviar a un Web Worker. Ahora viaja como texto y se reconstruye dentro del worker. Cada push pasa typecheck, lint, Vitest y el e2e de Playwright. Todo ocurre en el navegador, sin backend ni cuentas, y el progreso se guarda en localStorage. Eso tiene límites, y el README los cuenta: los testCase.hidden, por ejemplo, no son seguridad, solo quitan las ganas de hacer trampas.",

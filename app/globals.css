@@ -2314,8 +2314,8 @@
     padding-top: clamp(5.5rem, 14vw, 16rem);
   }
 
-  /* El cable del proyecto baja por el margen y se enchufa en el
-     siguiente. En móvil no hay margen que darle, así que no está. */
+  /* El cable del proyecto baja por el margen a la vez que lees y acaba
+     enchufado en el siguiente. En móvil no hay margen que darle, así que no está. */
   .case-cable {
     display: none;
   }
@@ -2345,6 +2345,7 @@
       gap: 4.5rem;
     }
 
+    /* El hueco por donde pasará el cable. */
     .case-cable {
       display: block;
       position: absolute;
@@ -2353,6 +2354,25 @@
       left: var(--gutter);
       width: 15px;
       z-index: 0;
+      background: color-mix(in oklab, var(--rack), black 7%);
+    }
+
+    /* La punta es sticky y arrastra un tramo larguísimo hacia arriba, que tapa
+       la cabecera: así avanza con la lectura sin medir nada. */
+    .case-cable > span {
+      position: sticky;
+      top: 62vh;
+      display: block;
+      height: 0;
+    }
+
+    .case-cable > span::before {
+      content: "";
+      position: absolute;
+      bottom: 3.4rem;
+      left: 0;
+      width: 15px;
+      height: 999rem;
       background: linear-gradient(
         90deg,
         color-mix(in oklab, var(--c), black 22%) 0 2px,
@@ -2360,6 +2380,14 @@
         var(--c) 7px 12px,
         color-mix(in oklab, var(--c), black 22%) 13px
       );
+    }
+
+    .case-cable .rj45 {
+      position: absolute;
+      bottom: -1.1rem;
+      left: calc(7.5px - 1.35rem);
+      width: 2.7rem;
+      rotate: 180deg;
     }
 
     .case-nav {
@@ -2371,10 +2399,17 @@
     }
 
     .case-nav a {
-      display: block;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
       padding-block: 0.4rem;
       font-weight: 600;
       color: var(--ink-2);
+    }
+
+    .case-nav .port-led {
+      flex: none;
+      background: var(--rule);
     }
 
     .case-nav a:hover {
@@ -2391,22 +2426,32 @@
     }
   }
 
-  .case-plug {
+  .case-toma {
     display: none;
   }
 
   @media (min-width: 1000px) {
-    .case-plug {
-      display: block;
+    .case-toma {
       position: absolute;
       top: 0;
-      left: calc(var(--gutter) - 22px);
+      left: calc(var(--gutter) + 7.5px - 2.1rem);
+      display: grid;
+      place-items: end center;
+      width: 4.2rem;
+      height: 2.6rem;
+      padding-bottom: 0.7rem;
+      border-radius: 0 0 6px 6px;
+      background: #050606;
+    }
+    .case-toma .port-led {
+      width: 1.4rem;
+      height: 0.5rem;
     }
   }
 
   @media (min-width: 88rem) {
-    .case-plug {
-      left: calc((100% - var(--max)) / 2 + var(--gutter) - 22px);
+    .case-toma {
+      left: calc((100% - var(--max)) / 2 + var(--gutter) + 7.5px - 2.1rem);
     }
   }
 
@@ -2415,12 +2460,488 @@
     position: relative;
     z-index: 1;
     padding-block: clamp(3rem, 7vw, 6.5rem);
+    overflow: clip;
+  }
+
+  .next-art {
+    display: none;
+  }
+
+  @media (min-width: 1000px) {
+    .next > .wrap {
+      padding-right: 40vw;
+    }
+    .next-art {
+      display: block;
+      position: absolute;
+      top: 24%;
+      right: calc(var(--gutter) * -0.5);
+      width: min(36vw, 38rem);
+      rotate: -4deg;
+      transition: transform 0.55s var(--ease);
+    }
+    .next-art[data-movil] {
+      top: 16%;
+      right: 9vw;
+      width: 17rem;
+    }
+    .next:hover .next-art,
+    .next:focus-visible .next-art {
+      transform: translate(-3%, -9%) rotate(2.5deg);
+    }
   }
 
   .next:hover .d1 {
     text-decoration: underline;
     text-decoration-thickness: 0.06em;
     text-underline-offset: 0.12em;
+  }
+
+  /* --- Proyecto: por dentro --------------------------------------- */
+  .flow {
+    --dur: calc(var(--n) * 1.6s);
+    --lado: 3.4rem;
+    position: relative;
+    padding: clamp(1.4rem, 2.6vw, 2.25rem);
+    border-radius: 12px;
+    background: var(--chassis);
+    color: var(--on-chassis);
+  }
+
+  .flow ol {
+    display: grid;
+    gap: 1.9rem;
+  }
+
+  .flow li {
+    position: relative;
+    padding-left: calc(var(--lado) + 1.25rem);
+  }
+
+  .flow li > p {
+    color: var(--on-chassis-2);
+    text-wrap: pretty;
+  }
+
+  .flow .flow-where {
+    margin-block: 0.25rem 0.5rem;
+    color: var(--on-chassis);
+    font-stretch: 84%;
+    font-weight: 600;
+  }
+
+  .flow-toma {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: var(--lado);
+    height: 2.8rem;
+    border: 2px solid #4b5152;
+    border-radius: 7px;
+    background: var(--chassis-2);
+  }
+
+  .flow-toma .port-led {
+    width: 1.5rem;
+    height: 0.6rem;
+    animation: flow-luz var(--dur) calc(var(--dur) * 0.86 * var(--i) / (var(--n) - 1)) linear
+      infinite backwards;
+  }
+
+  /* En vertical el último texto puede ser largo: tapa lo que sobra de cable. */
+  .flow li:last-child {
+    background: var(--chassis);
+  }
+
+  .flow-via {
+    container-type: size;
+    position: absolute;
+    top: 3rem;
+    bottom: 5rem;
+    left: calc(clamp(1.4rem, 2.6vw, 2.25rem) + var(--lado) / 2 - 5px);
+    width: 10px;
+    background: var(--c);
+  }
+
+  .flow-via i {
+    position: absolute;
+    top: -0.85rem;
+    left: -0.4rem;
+    width: 1.15rem;
+    height: 1.7rem;
+    border: 3px solid var(--chassis);
+    border-radius: 5px;
+    background: var(--paper);
+    transform: translateY(100cqh);
+    animation: flow-baja var(--dur) linear infinite;
+  }
+
+  @keyframes flow-baja {
+    0% {
+      transform: none;
+    }
+    86%,
+    100% {
+      transform: translateY(100cqh);
+    }
+  }
+
+  @keyframes flow-luz {
+    0%,
+    34% {
+      background: var(--led-on);
+      box-shadow: 0 0 10px 1px rgb(61 240 125 / 0.6);
+    }
+    44%,
+    100% {
+      background: #4b5152;
+      box-shadow: none;
+    }
+  }
+
+  @media (min-width: 760px) {
+    .flow ol {
+      grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .flow li {
+      padding: calc(2.8rem + 1.4rem) 0 0;
+    }
+    .flow-via {
+      --pad: clamp(1.4rem, 2.6vw, 2.25rem);
+      top: calc(var(--pad) + 1.4rem - 5px);
+      bottom: auto;
+      left: calc(var(--pad) + var(--lado) / 2);
+      /* Hasta el centro de la última toma, que está pegada a la izquierda de su columna. */
+      width: calc((100% - 2 * var(--pad) + 1.5rem) / var(--n) * (var(--n) - 1));
+      height: 10px;
+    }
+    .flow-via i {
+      top: -0.35rem;
+      left: -0.85rem;
+      width: 1.7rem;
+      height: 1.15rem;
+      transform: translateX(100cqw);
+      animation-name: flow-cruza;
+    }
+  }
+
+  @keyframes flow-cruza {
+    0% {
+      transform: none;
+    }
+    86%,
+    100% {
+      transform: translateX(100cqw);
+    }
+  }
+
+  /* --- Proyecto: capturas en escalera ------------------------------ */
+  .shots {
+    display: grid;
+  }
+
+  .shots .shot:not(:only-child) {
+    width: 86%;
+  }
+
+  .shots .shot:nth-child(2n):not(:only-child) {
+    justify-self: end;
+    margin-top: -9%;
+  }
+
+  /* --- Proyecto: decisiones --------------------------------------- */
+  .decision {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .decision > * {
+    min-width: 0;
+  }
+
+  .swap {
+    --alto: 3.6rem;
+    --boca: 2.7rem;
+    position: relative;
+    align-self: start;
+    width: 100%;
+    max-width: 24rem;
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--chassis);
+    color: var(--on-chassis);
+    font-weight: 700;
+    font-stretch: 90%;
+  }
+
+  .swap p {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: var(--alto);
+    padding: 0 5.6rem 0 1rem;
+    line-height: 1.15;
+  }
+
+  .swap p + p {
+    border-top: 2px solid #34393a;
+  }
+
+  .swap [data-toma="antes"] {
+    color: var(--on-chassis-2);
+    font-weight: 500;
+  }
+
+  .swap .port-led {
+    flex: none;
+    width: 0.65rem;
+    height: 0.65rem;
+  }
+
+  .swap .port-hole {
+    position: absolute;
+    right: 2.9rem;
+    width: 2.3rem;
+  }
+
+  /* El cable entra por la derecha y va recto: al cambiar de toma se mueve entero. */
+  .swap-cable {
+    position: absolute;
+    top: calc(var(--alto) * 1.5 + 2px - 6px);
+    right: -3rem;
+    width: 4.2rem;
+    height: 12px;
+    background: var(--c);
+  }
+
+  .swap-cable .rj45 {
+    position: absolute;
+    top: 50%;
+    left: -0.4rem;
+    width: 1.75rem;
+    translate: -50% -50%;
+    rotate: -90deg;
+  }
+
+  @media (min-width: 1200px) {
+    .decision {
+      grid-template-columns: minmax(0, 1fr) 21rem;
+      column-gap: 3rem;
+    }
+    .decision > h3 {
+      grid-column: 1;
+    }
+    .decision > .swap {
+      grid-area: 1 / 2 / span 2;
+    }
+    .decision > .code {
+      grid-column: 1 / -1;
+    }
+    .decision > .prose {
+      grid-column: 1;
+    }
+  }
+
+  /* --- Proyecto: fases y stack ------------------------------------- */
+  .phases > li {
+    position: relative;
+    padding: 0 0 2.25rem 2.4rem;
+  }
+
+  .phases > li::before {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    bottom: -0.6rem;
+    left: 0.4rem;
+    width: 6px;
+    background: var(--c);
+  }
+
+  .phases > li:last-child::before {
+    display: none;
+  }
+
+  .phases .port-led {
+    position: absolute;
+    top: 0.15rem;
+    left: 0;
+    width: calc(0.8rem + 6px);
+    height: calc(0.8rem + 6px);
+    border: 5px solid var(--chassis);
+    border-radius: 5px;
+    background-clip: padding-box;
+    box-shadow: none;
+  }
+
+  @media (min-width: 800px) {
+    .phases > li {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: 0 2.5rem;
+    }
+  }
+
+  .taps > div {
+    display: grid;
+    gap: 0.4rem 2.5rem;
+    padding-block: 0.95rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .taps dt {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .tap {
+    position: relative;
+    flex: none;
+    display: flex;
+    justify-content: flex-end;
+    width: 4.4rem;
+    overflow: hidden;
+  }
+
+  .tap .port-hole {
+    width: 2.1rem;
+  }
+
+  .tap > span {
+    position: absolute;
+    top: calc(50% - 4px);
+    left: 0;
+    z-index: 1;
+    width: 1.5rem;
+    height: 8px;
+    background: var(--c);
+  }
+
+  .tap .rj45 {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 0.55rem);
+    width: 1.3rem;
+    translate: -50% -50%;
+    rotate: 90deg;
+  }
+
+  @media (min-width: 800px) {
+    .taps > div {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .swap {
+        view-timeline: --swap block;
+      }
+      .swap-cable,
+      .swap .port-led {
+        animation: swap-cambia linear both;
+        animation-timeline: --swap;
+        animation-range: cover 24% cover 48%;
+      }
+      .swap [data-toma="antes"] .port-led {
+        animation-name: swap-apaga;
+      }
+      .swap [data-toma="ahora"] .port-led {
+        animation-name: swap-enciende;
+      }
+      .tap > span {
+        animation: tap-entra linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 26%;
+      }
+      .shots .shot {
+        animation: tile-sube linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0% entry 60%;
+      }
+      .phases .port-led {
+        animation: fase-luz linear both;
+        animation-timeline: view();
+        animation-range: cover 20% cover 38%;
+      }
+      .case-toma .port-led {
+        animation: fase-luz linear both;
+        animation-timeline: view();
+        animation-range: cover 30% cover 38%;
+      }
+      /* La sección está activa mientras cruza la altura de la punta del cable. */
+      .case-nav .port-led {
+        animation: nav-luz linear both;
+        animation-range: cover 38vh cover calc(100% - 62vh);
+      }
+    }
+  }
+
+  @keyframes swap-cambia {
+    0%,
+    15% {
+      transform: translateY(calc(-1 * var(--alto) - 2px));
+    }
+    40% {
+      transform: translate(2.2rem, calc(-1 * var(--alto) - 2px));
+    }
+    70% {
+      transform: translateX(2.2rem);
+    }
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes swap-apaga {
+    0%,
+    30% {
+      background: var(--led-on);
+    }
+    31% {
+      background: #3a3e3f;
+    }
+  }
+
+  @keyframes swap-enciende {
+    0%,
+    96% {
+      background: #3a3e3f;
+      box-shadow: none;
+    }
+  }
+
+  @keyframes tap-entra {
+    from {
+      transform: translateX(-2.6rem);
+    }
+  }
+
+  @keyframes fase-luz {
+    0%,
+    98% {
+      background-color: var(--led-wait);
+      box-shadow: none;
+    }
+  }
+
+  @keyframes nav-luz {
+    0%,
+    100% {
+      background: var(--rule);
+    }
+    0.1%,
+    99.9% {
+      background: var(--c);
+      box-shadow: 0 0 0 3px var(--ink);
+    }
   }
 
   /* --- Código ----------------------------------------------------- */
@@ -2458,12 +2979,12 @@
 
   /* --- Contacto --------------------------------------------------- */
   .hello {
-    --px: clamp(1.75rem, 8.6vw, 2.6rem);
+    --px: clamp(1.75rem, 8.4vw, 2.6rem);
     --py: 1.15rem;
-    --alto: 21rem;
+    --alto: 27rem;
     position: relative;
     overflow: clip;
-    padding-block: 8rem calc(var(--alto) + 1rem);
+    padding-block: 8rem calc(var(--alto) + 2.5rem);
   }
 
   .mailbox {
@@ -2506,50 +3027,166 @@
   /* Cada cable es una caja con borde solo abajo y a la derecha. El radio crece
      lo mismo que la separación, así que las curvas salen concéntricas. */
   .loose {
+    --grosor: 0.8rem;
+    --panel: 6.1rem;
     position: absolute;
     inset: auto 0 0;
     height: var(--alto);
     max-width: calc(50vw + var(--max) / 2);
     pointer-events: none;
-    filter: drop-shadow(5px 7px 0 rgb(0 0 0 / 0.13));
+  }
+
+  .loose-panel,
+  .loose-name {
+    position: absolute;
+    top: 0;
+    right: var(--gutter);
+    width: calc(7 * var(--px) + 1rem);
+    padding: 0.7rem 0.9rem;
+    font-weight: 700;
+    font-stretch: 92%;
+    line-height: 1.2;
+    color: var(--on-chassis);
+  }
+
+  .loose-panel {
+    height: var(--panel);
+    border-radius: 9px;
+    background: var(--chassis);
+  }
+
+  /* El nombre del que señalas tapa el rótulo del panel. */
+  .loose-name {
+    z-index: 1;
+    border-radius: 9px 9px 0 0;
+    background: var(--c);
+    color: var(--k);
+    opacity: 0;
+  }
+
+  .loose li {
+    --hueco: calc(6 - var(--i));
+    --x: calc(var(--gutter) + 0.5rem + (var(--hueco) + 0.5) * var(--px) - var(--grosor) / 2);
+  }
+
+  .jack {
+    position: absolute;
+    z-index: 2;
+    top: 2.6rem;
+    right: calc(var(--x) + var(--grosor) / 2 - var(--px) / 2);
+    bottom: 40%;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+    gap: 0.35rem;
+    width: var(--px);
+    pointer-events: auto;
+  }
+
+  .jack .port-hole {
+    width: 82%;
+    aspect-ratio: auto;
+    height: 1.9rem;
+  }
+
+  .jack .port-led {
+    width: 0.9rem;
+    height: 0.35rem;
   }
 
   .loose i {
-    --hueco: calc(6 - var(--i));
     position: absolute;
     left: -1rem;
-    right: calc(var(--gutter) + 0.5rem + var(--hueco) * var(--px));
+    right: var(--x);
     bottom: calc(1.5rem + var(--hueco) * var(--py));
-    top: var(--t, 4rem);
+    top: calc(var(--panel) + var(--t, 4rem));
     border: 0 solid var(--c);
-    border-width: 0 0.8rem 0.8rem 0;
+    border-width: 0 var(--grosor) var(--grosor) 0;
     border-bottom-right-radius: calc(3rem + var(--i) * var(--px)) calc(2rem + var(--i) * var(--py));
+    filter: drop-shadow(4px 6px 0 rgb(0 0 0 / 0.13));
+    transition: top 0.4s var(--ease);
     animation: loose-sube 0.9s var(--ease) backwards;
     animation-delay: calc(var(--i) * 60ms);
   }
 
-  .loose i:nth-child(3n + 1) {
-    --t: 7.5rem;
+  /* Un paquete recorre el tramo recto y se pierde en la curva: por ahí llega el correo. */
+  .loose i::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: calc(3rem + var(--i) * var(--px));
+    bottom: calc(-1 * var(--grosor));
+    height: var(--grosor);
+    background: linear-gradient(var(--paper), var(--paper)) 100% 50% / 1.5rem calc(100% - 4px)
+      no-repeat;
+    transform: translateX(-101%);
+    animation: loose-paquete 7s calc(1.4s + var(--i) * 0.93s) linear infinite backwards;
   }
 
-  .loose i:nth-child(3n + 2) {
-    --t: 5rem;
+  .loose li:nth-child(3n + 1) {
+    --t: 5.5rem;
   }
 
-  .loose i:nth-child(4n) {
-    --t: 9rem;
+  .loose li:nth-child(3n + 2) {
+    --t: 3.6rem;
+  }
+
+  .loose li:nth-child(4n) {
+    --t: 6.6rem;
+  }
+
+  .loose li:is(:hover, :focus-within) i {
+    top: calc(2.6rem + 4.2rem);
+  }
+
+  .loose li:is(:hover, :focus-within) i .rj45 {
+    z-index: 3;
+  }
+
+  .loose li:is(:hover, :focus-within) .loose-name {
+    opacity: 1;
+  }
+
+  .loose li:is(:hover, :focus-within) .port-led {
+    background: var(--led-on);
+    box-shadow: 0 0 10px 1px rgb(61 240 125 / 0.6);
   }
 
   .loose .rj45 {
     position: absolute;
-    width: 1.9rem;
-    right: -1.35rem;
+    width: 1.6rem;
+    right: calc(var(--grosor) / -2 - 0.8rem);
     bottom: calc(100% - 0.6rem);
+  }
+
+  .loose .tape {
+    position: absolute;
+    top: 1.4rem;
+    right: calc(var(--grosor) / -2);
+    max-width: none;
+    padding: 0.35rem 0.1rem;
+    translate: 50% 0;
+    writing-mode: vertical-rl;
   }
 
   @keyframes loose-sube {
     from {
       transform: translateY(70%);
+    }
+  }
+
+  @keyframes loose-paquete {
+    0% {
+      transform: translateX(-101%);
+    }
+    34% {
+      transform: none;
+      opacity: 1;
+    }
+    37%,
+    100% {
+      transform: none;
+      opacity: 0;
     }
   }
 
@@ -2563,21 +3200,81 @@
     .hello-text {
       max-width: calc(100% - 7 * var(--px) - 3rem);
     }
-    .loose i {
-      top: calc(var(--t, 4rem) * 2.6 + 6svh);
+    .loose {
+      --grosor: 0.95rem;
+      --panel: 7rem;
+      top: 7.5rem;
+      height: auto;
     }
     .loose i {
-      border-width: 0 0.95rem 0.95rem 0;
+      top: calc(var(--panel) + var(--t, 4rem) * 1.5);
+    }
+    .loose li:is(:hover, :focus-within) i {
+      top: calc(2.9rem + 4.9rem);
+    }
+    .jack {
+      top: 2.9rem;
+    }
+    .jack .port-hole {
+      width: 2.5rem;
+      height: 2.3rem;
     }
     .loose .rj45 {
-      width: 2.2rem;
-      right: -1.6rem;
+      width: 2rem;
+      right: calc(var(--grosor) / -2 - 1rem);
     }
     .mailbox {
       padding: 1.25rem 1.25rem 1.25rem 1.6rem;
     }
     .mailbox .btn {
       flex: none;
+    }
+  }
+
+  .cv {
+    overflow: clip;
+  }
+
+  .cv > .wrap {
+    display: grid;
+    gap: 2.5rem;
+    padding-top: clamp(3.5rem, 7vw, 6.5rem);
+  }
+
+  .cv img {
+    width: min(100%, 34rem);
+    height: auto;
+    margin-bottom: -58%;
+    border-radius: 4px;
+    rotate: 2.5deg;
+    box-shadow: 0 24px 44px -18px rgb(20 22 23 / 0.6);
+    transition: transform 0.55s var(--ease);
+  }
+
+  .cv:hover img {
+    transform: translateY(-7%) rotate(-2.5deg);
+  }
+
+  @media (min-width: 900px) {
+    .cv > .wrap {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 34rem);
+      gap: 4rem;
+    }
+    .cv > .wrap > div {
+      padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
+    }
+    .cv img {
+      margin-bottom: -72%;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .cv img {
+        animation: tile-sube linear backwards;
+        animation-timeline: view();
+        animation-range: entry 0% entry 55%;
+      }
     }
   }
 
@@ -2594,6 +3291,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .loose i,
+    .loose i::after,
     .uplink-fan,
     .unit-ports .port-led,
     .cable-draw path[data-c],
@@ -2604,14 +3302,18 @@
       opacity: 1;
     }
     .tile-art > *,
-    .pile .shot {
+    .pile .shot,
+    .next-art,
+    .loose i,
+    .cv img {
       transition: none;
     }
     .ping-via i {
       display: none;
     }
     /* !important: varias piezas eligen su animación con :nth-of-type y ganan. */
-    .scene * {
+    .scene *,
+    .flow * {
       animation: none !important;
     }
     /* Parados, pero repartidos: los retardos negativos ya los colocan. */

@@ -43,7 +43,7 @@ el panel de parcheo, las OG, el sitemap y el endpoint de estado.
 
 - `content/types.ts` — el tipo `Project` (`label` corto para su puerto, `cable` con color y
   tinta, `images` con las capturas, stack con el *porqué* de cada tecnología,
-  `caseStudy` con `audit`/`decisions`/`challengeCode` opcionales, `timeline`, `metric`
+  `flow` con lo que pasa por dentro, `caseStudy` con `audit`/`decisions`/`challengeCode`, `timeline`, `metric`
   antes/después). Cambiarlo repercute en todo.
 - `content/projects/*.ts` + `index.ts` — un archivo por proyecto; el orden del array de
   `index.ts` es el orden de la rejilla. `featured: true` solo en `codequest-rpg`. Incluye
@@ -52,7 +52,10 @@ el panel de parcheo, las OG, el sitemap y el endpoint de estado.
 - `content/site.ts`, `home.ts`, `about.ts`, `experience.ts`, `stack.ts` — datos del sitio,
   hero, costumbres/carencias/reglas de IA, experiencia y stack de `/sobre-mi`.
 - `content/stack-usage.ts` — deriva de `content/projects` qué proyectos usan cada tecnología;
-  lo pinta `<StackBay>` en `/sobre-mi`, con un cable por proyecto. No se edita a mano.
+  lo pinta `<StackBay>` en `/sobre-mi`, con un cable por proyecto. A mano solo va `ADEMAS`.
+- `assets/cv/cv.html` — fuente del CV. `public/cv-pablo-redondo.pdf` es esa página impresa desde
+  Chrome en A4, sin márgenes y con gráficos de fondo, y `.webp` su vista previa en `/contacto`.
+  Si cambia un proyecto, un trabajo o una tecnología, cambia también ahí. Cabe en una hoja.
 - `public/proyectos/<slug>-<n>-<ancho>.webp` — capturas reales de cada demo en dos anchos
   (800/1600 las de escritorio, 390/780 las de móvil). Las pinta `<Shot>` con `srcset`.
 
@@ -86,7 +89,7 @@ proyecto. Reglas:
 
 - **El color significa proyecto.** Sale de `cable` en `content/projects` y se pasa por las
   variables `--c` (color) y `--k` (tinta) en `style`. Fuera de eso, gris y negro; el amarillo
-  de esta web se usa además en el cierre de la portada y en `#workflow-ia`. Nada de colores
+  de esta web se usa además en el cierre de la portada, en `#workflow-ia` y en el CV de `/contacto`. Nada de colores
   sueltos en los componentes.
 - **Una sola familia, Archivo variable**, y el contraste sale de su eje de anchura: `.d1`,
   `.d2` y `.d3` ensanchadas, `.tape` estrecha. JetBrains Mono solo en bloques de código.
@@ -107,6 +110,12 @@ escriben con el último fotograma como estado base, para que sin animación se e
 aplicaciones), `<JobRack>` (trabajos como equipos), `<AiGate>` (los controles antes de `main`),
 `<StackBay>` y `<FreePorts>`. Los cables que no son de un proyecto van en gris, por la primera
 regla. Todo es CSS y componentes de servidor; lo decorativo lleva `aria-hidden`.
+
+En la página de proyecto el cable del margen avanza con la lectura: su punta es `sticky` y arrastra
+hacia arriba un tramo larguísimo que tapa la cabecera. `<FlowRail>` cuenta qué pasa por dentro y
+cada decisión lleva un `<Swap>` (`swap: { from, to }`), con el cable cambiando de toma. Lo que digan
+tiene que poder comprobarse en el código del proyecto. En `/contacto`, los cables de `<LooseCables>`
+son enlaces al correo con el asunto puesto.
 
 ### Client components
 
