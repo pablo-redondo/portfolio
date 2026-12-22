@@ -158,7 +158,7 @@ export default async function ProyectoPage({ params }: Props) {
             </Seccion>
 
             {moviles.length === 0 && resto.length > 0 && (
-              <div className="case-section">
+              <div className="case-section grid gap-6 md:gap-10">
                 {resto.map((img) => (
                   <Shot key={img.base} image={img} sizes="(min-width: 1000px) 60rem, 92vw" />
                 ))}
