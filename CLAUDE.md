@@ -129,6 +129,8 @@ reglas que ya se pagaron caras:
 - `open-next.config.ts` — `buildCommand: "npm run build"` está fijado a mano (aunque ya
   coincide con el valor por defecto) para no depender de qué signifique "build" en
   `package.json` si vuelve a cambiar.
+- `esbuild` está en `devDependencies` aunque el código no lo importe: lo usa
+  `@opennextjs/cloudflare` sin declararlo, y sin él `build:cloudflare` no arranca.
 - No hay caché incremental en R2 (está comentada). No introduzcas rutas con `revalidate` sin
   activarla antes: el fallback en memoria no persiste entre invocaciones de Worker.
 - `public/_headers` fija el `Cache-Control` inmutable de `/_next/static/*`.

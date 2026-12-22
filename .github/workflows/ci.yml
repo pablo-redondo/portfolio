@@ -28,4 +28,7 @@ jobs:
       # en un checkout limpio porque .next/types todavía no existe.
       - run: npx next typegen
       - run: npx tsc --noEmit
-      - run: npm run build
+      # El build de OpenNext, no `next build` a secas: ya envuelve al otro, y
+      # es el que despliega Cloudflare. Con el simple, una dependencia que
+      # solo usa OpenNext puede faltar y el CI sale verde igual.
+      - run: npm run build:cloudflare
