@@ -15,14 +15,21 @@ export const codequestRpg: Project = {
   images: [
     {
       base: "/proyectos/codequest-rpg-1",
-      alt: "Mapa del mundo de CodeQuest RPG con sus seis zonas",
+      alt: "Mapa de CodeQuest RPG: seis zonas isométricas en franjas de color, del amanecer a la noche",
       widths: [800, 1600],
       width: 1600,
       height: 1000,
     },
     {
       base: "/proyectos/codequest-rpg-2",
-      alt: "Reto de CodeQuest RPG: un enemigo, la misión y el editor de código",
+      alt: "Combate de CodeQuest RPG: al golem le faltan trozos, uno por cada caso superado, y un caso sigue en rojo",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+    {
+      base: "/proyectos/codequest-rpg-3",
+      alt: "Portada de CodeQuest RPG con el logotipo hecho de bloques isométricos",
       widths: [800, 1600],
       width: 1600,
       height: 1000,
@@ -87,7 +94,7 @@ export const codequestRpg: Project = {
         detail:
           "La primera versión usaba un useEffect que llamaba a setCode y setStatus cuando cambiaba challenge.id. eslint-plugin-react-hooks lo marcó, con razón: un setState síncrono dentro de un efecto provoca renders en cascada. Con <ChallengeRunner key={challenge.id} />, React crea una instancia nueva en cada reto y el estado empieza limpio sin que yo sincronice nada.",
         code: {
-          file: "src/screens/ChallengeScreen.tsx",
+          file: "src/components/challenge/ChallengeScreen.tsx",
           before:
             "useEffect(() => {\n  setCode(challenge.starterCode);\n  setStatus('idle');\n  setOutput(null);\n}, [challenge.id]);",
           after: "<ChallengeRunner key={challenge.id} challenge={challenge} />",
@@ -101,13 +108,18 @@ export const codequestRpg: Project = {
       {
         title: "Cargar CodeMirror solo cuando hace falta",
         detail:
-          "CodeMirror es, con diferencia, la dependencia más pesada del proyecto, y ni el título ni el mapa la usan. Al cargar ChallengeScreen con React.lazy() y Suspense, el bundle inicial bajó de 734 kB a 216 kB (de 241,96 kB a 68,77 kB con gzip): un 70 % menos de JavaScript al entrar.",
+          "CodeMirror es, con diferencia, la dependencia más pesada del proyecto, y ni el título ni el mapa la usan. Al cargar ChallengeScreen con React.lazy() y Suspense, el bundle inicial bajó de 734 kB a 216 kB (de 241,96 kB a 68,77 kB con gzip): un 70 % menos de JavaScript al entrar. Hoy, con los gráficos del rediseño dentro, son 240 kB.",
         code: {
           file: "src/App.tsx",
-          before: "import ChallengeScreen from './screens/ChallengeScreen';",
+          before: "import ChallengeScreen from './components/challenge/ChallengeScreen';",
           after:
-            "const ChallengeScreen = lazy(() => import('./screens/ChallengeScreen'));\n// ...\n<Suspense fallback={<Loading />}>\n  <ChallengeScreen />\n</Suspense>",
+            "const ChallengeScreen = lazy(() => import('./components/challenge/ChallengeScreen'));\n// ...\n<Suspense fallback={<ChallengeScreenFallback />}>\n  <ChallengeScreen />\n</Suspense>",
         },
+      },
+      {
+        title: "Dibujar el mundo con código",
+        detail:
+          "Los escenarios, las 15 criaturas y el logotipo son cajas 3D que un motor isométrico propio convierte en polígonos SVG. No hay ni una imagen. Como cada criatura está hecha de bloques, se puede romper por partes: cada caso de prueba que superas le arranca un trozo.",
       },
     ],
     challenge:
@@ -117,8 +129,8 @@ export const codequestRpg: Project = {
       code: "const worker = new Worker(url, { type: 'module' });\n\n// El reloj vive fuera del worker: si el código del jugador cuelga\n// el hilo síncrono, el worker no puede resolver su propio timeout.\nconst timer = setTimeout(() => {\n  worker.terminate();\n  reject(new Error('timeout'));\n}, LIMIT_MS);\n\nworker.onmessage = (e) => {\n  clearTimeout(timer);\n  resolve(e.data);\n};",
     },
     result:
-      "El juego tiene 11 retos que cubren 6 zonas y 6 conceptos: variables, condicionales, bucles, arrays, funciones y recursión. Cada push pasa typecheck, lint, Vitest y el e2e de Playwright. Todo ocurre en el navegador, sin backend ni cuentas, y el progreso se guarda en localStorage. Eso tiene límites, y el README los cuenta: los testCase.hidden, por ejemplo, no son seguridad, solo quitan las ganas de hacer trampas.",
-    stat: { label: "retos de código", value: "11" },
+      "El juego tiene 15 retos repartidos en 6 zonas, una por concepto: variables, condicionales, bucles, arrays, funciones y recursión. En el rediseño descubrí que uno no se podía completar: sus argumentos son funciones, y una función no se puede enviar a un Web Worker. Ahora viaja como texto y se reconstruye dentro del worker. Cada push pasa typecheck, lint, Vitest y el e2e de Playwright. Todo ocurre en el navegador, sin backend ni cuentas, y el progreso se guarda en localStorage. Eso tiene límites, y el README los cuenta: los testCase.hidden, por ejemplo, no son seguridad, solo quitan las ganas de hacer trampas.",
+    stat: { label: "retos de código", value: "15" },
   },
   // Los dos números salen tal cual de decisions[2] ("Code-splitting de
   // CodeMirror"): aquí solo se extraen para poder pintarlos como dato.
@@ -156,7 +168,7 @@ export const codequestRpg: Project = {
     {
       order: 4,
       label: "Contenido",
-      summary: "De 4 a 11 retos, hasta cubrir las 6 zonas.",
+      summary: "De 4 a 15 retos, hasta cubrir las 6 zonas.",
       detail:
         "Lo amplié en dos tandas: primero 7 retos en 3 zonas y luego 4 más. Así los 6 conceptos tienen retos propios y se pueden conseguir los hechizos sin repetir zona.",
       commitRange: "17fb41b, 99c2ecb",
@@ -166,16 +178,24 @@ export const codequestRpg: Project = {
       label: "CI/CD",
       summary: "Typecheck, lint, Vitest y Playwright en cada push, y despliegue documentado.",
       detail:
-        "GitHub Actions pasa la suite completa en cada push. El despliegue a Cloudflare Workers se hace con Wrangler desde ese mismo pipeline, y si faltan los secrets se salta sin dar error.",
+        "GitHub Actions pasa la suite completa en cada push. El despliegue empezó dentro de ese mismo pipeline; hoy lo hace Cloudflare, que publica cada push a main.",
       commitRange: "9ef5487–f2d5c9e",
     },
     {
       order: 6,
-      label: "Rediseño",
-      summary: "Estética pixel-art retro, en 5 pasos.",
+      label: "Pixel-art",
+      summary: "Primer rediseño: estética retro, en 5 pasos.",
       detail:
         "Primero la paleta y la tipografía, después la vida por segmentos, las animaciones con steps(), el sonido con Web Audio API y el efecto CRT. Al final de cada paso el juego se podía jugar entero.",
       commitRange: "7998db1–95fb652",
+    },
+    {
+      order: 7,
+      label: "Isométrico",
+      summary: "Segundo rediseño: un día en seis franjas, del amanecer a la noche.",
+      detail:
+        "Fuera el pixel-art y el efecto CRT. Cada zona es una hora del día con su propio escenario, el mapa cabe entero en cualquier pantalla y los enemigos se rompen a trozos. El e2e comprueba en 7 tamaños de pantalla que las 6 zonas se ven sin hacer scroll.",
+      commitRange: "4223924",
     },
   ],
 };

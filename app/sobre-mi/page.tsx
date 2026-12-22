@@ -1,15 +1,8 @@
 import type { Metadata } from "next";
+import { StackBay } from "@/components/StackBay";
 import { AI_RULES, GAPS } from "@/content/about";
 import { EXPERIENCE } from "@/content/experience";
-import { projects } from "@/content/projects";
 import { SITE } from "@/content/site";
-import { aboutStack } from "@/content/stack";
-import { buildStackUsage } from "@/content/stack-usage";
-
-const stackUsage = buildStackUsage(
-  aboutStack.map((t) => t.name),
-  projects,
-);
 
 const TITLE = "Sobre mí";
 const DESCRIPTION =
@@ -97,6 +90,16 @@ export default function SobreMiPage() {
         </div>
       </section>
 
+      <section className="live">
+        <div className="wrap py-24 md:py-32">
+          <h2 className="d2">Con qué trabajo y por qué</h2>
+          <p className="lead mt-5 mb-12 max-w-xl">
+            Cada cable es un proyecto y está enchufado en lo que usa.
+          </p>
+          <StackBay />
+        </div>
+      </section>
+
       <section className="wrap split py-24 md:py-32">
         <h2 className="d2 mb-10">Lo que todavía no sé hacer</h2>
         <ul className="rows">
@@ -106,28 +109,6 @@ export default function SobreMiPage() {
             </li>
           ))}
         </ul>
-      </section>
-
-      <section className="wrap pb-28 md:pb-40">
-        <h2 className="d2 mb-10">Con qué trabajo y por qué</h2>
-        <dl className="stack-grid">
-          {aboutStack.map((t) => {
-            const n = stackUsage.get(t.name) ?? 0;
-            return (
-              <div key={t.name}>
-                <dt className="d3">{t.name}</dt>
-                <dd>
-                  <p className="soft mt-2">{t.why}</p>
-                  <p className="mt-2 font-semibold">
-                    {t.note
-                      ? t.note.charAt(0).toUpperCase() + t.note.slice(1)
-                      : `En ${n} ${n === 1 ? "proyecto" : "proyectos"}`}
-                  </p>
-                </dd>
-              </div>
-            );
-          })}
-        </dl>
       </section>
     </>
   );
