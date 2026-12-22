@@ -216,8 +216,8 @@
     }
   }
 
-  /* El blanco solo hace falta en el campo violeta; en el resto manda la
-     tinta. La cabecera vive en el layout, así que se entera por :has(). */
+  /* El blanco solo hace falta en los campos oscuros (violeta y azul); en el
+     resto manda la tinta. La cabecera vive en el layout, así que se entera por :has(). */
   :root:has([data-hero-ink="light"]) .top {
     color: #ffffff;
   }
