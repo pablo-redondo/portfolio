@@ -2,8 +2,8 @@ import type { Project } from "@/content/types";
 
 export const carreraVolei: Project = {
   slug: "carrera-volei",
-  title: "Carrera Vóley",
-  label: "Vóley",
+  title: "Carrera de Voleibol",
+  label: "Volei",
   cable: { color: "#ff8a1f", ink: "#141617" },
   tagline:
     "Un juego en el que llevas la carrera de un jugador de voleibol: lo creas, lo entrenas, ficha por clubes de 12 países y decides cuándo se retira. HTML, CSS y JavaScript a secas.",
@@ -15,14 +15,21 @@ export const carreraVolei: Project = {
   images: [
     {
       base: "/proyectos/carrera-volei-1",
-      alt: "Creación del jugador en Carrera Vóley, con su camiseta y su selección",
+      alt: "Portada de Carrera de Voleibol: el título asoma por encima de la red",
       widths: [800, 1600],
       width: 1600,
       height: 1000,
     },
     {
       base: "/proyectos/carrera-volei-2",
-      alt: "Elección de posición sobre la pista",
+      alt: "Creación del jugador: el nombre se escribe directamente en la camiseta",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+    {
+      base: "/proyectos/carrera-volei-3",
+      alt: "La final de liga: eliges por dónde bloquear mientras cambian los porcentajes",
       widths: [800, 1600],
       width: 1600,
       height: 1000,
@@ -42,7 +49,7 @@ export const carreraVolei: Project = {
     {
       name: "SVG generado por código",
       category: "frontend",
-      why: "Los escudos, banderas, emblemas y trofeos son funciones que devuelven SVG. No hay imágenes que cargar ni logos reales.",
+      why: "Los escudos, banderas, camisetas y trofeos son funciones que devuelven SVG. No hay imágenes que cargar ni logos reales.",
     },
     {
       name: "localStorage",
@@ -67,12 +74,12 @@ export const carreraVolei: Project = {
       {
         title: "Cuatro capas con dirección única",
         detail:
-          "data.js guarda los datos, engine.js hace los cálculos sin tocar el DOM, graficos.js devuelve SVG y ui.js pinta. ui.js no importa nada de main.js, solo llama a las funciones que recibe. Puedo cambiar una regla sin tocar la interfaz, y al revés.",
+          "data.js y eventos.js guardan los datos, engine.js hace los cálculos sin tocar el DOM, graficos.js devuelve SVG y ui.js pinta. ui.js no importa nada de main.js, solo llama a las funciones que recibe. Puedo cambiar una regla sin tocar la interfaz, y al revés.",
       },
       {
         title: "El orden de las pantallas está en main.js",
         detail:
-          "Cada paso del juego es una función pantallaX(): creación, entrenamiento, eventos, simulación de la temporada, fichajes, retiro. Todas comparten un objeto estado. Cuando eliges algo, se modifica ese objeto y se llama a la siguiente.",
+          "Cada paso del juego es una función pantallaX(): creación, entrenamiento, eventos, partidos decisivos, simulación de la temporada, fichajes, retiro. Todas comparten un objeto estado. Cuando eliges algo, se modifica ese objeto y se llama a la siguiente.",
       },
       {
         title: "Escudos generados en vez de logos reales",
@@ -82,7 +89,7 @@ export const carreraVolei: Project = {
       {
         title: "Los logros se guardan aparte",
         detail:
-          "Hay 29, repartidos en seis categorías, y tienen su propia clave en localStorage. Si empiezas una carrera nueva siguen ahí.",
+          "Hay 33, repartidos en siete categorías, y tienen su propia clave en localStorage. Si empiezas una carrera nueva siguen ahí.",
       },
       {
         title: "Partidas guardadas con versión",
@@ -91,29 +98,31 @@ export const carreraVolei: Project = {
       },
     ],
     challenge:
-      "Quería que durante la carrera el juego ocupara justo la ventana, sin scroll. El problema es que las pantallas no miden lo mismo: un resumen de temporada con estadísticas es mucho más alto que otras. encajar() compara lo que ocupa el contenido con lo que hay disponible y va reduciendo el zoom hasta un mínimo. Si ni así cabe, deja hacer scroll dentro del panel, porque peor sería cortar contenido. A cambio, cada pantalla tiene que colgar de un único panel raíz.",
+      "Quería que durante la carrera el juego ocupara justo la ventana, sin scroll. El problema es que las pantallas no miden lo mismo: un resumen de temporada con estadísticas es mucho más alto que otras. encajar() mira si el contenido se sale y baja el zoom de cuatro en cuatro puntos hasta que cabe o llega a un mínimo. Va poco a poco porque, al encoger, los textos ocupan menos líneas, y calcular el zoom de una vez reducía de más. Si ni así cabe, deja hacer scroll dentro del panel, porque peor sería cortar contenido. A cambio, cada pantalla tiene que colgar de un único panel raíz.",
     challengeCode: {
       file: "js/ui.js",
-      code: `function encajar(raiz, medir = altoNecesario) {
+      code: `function encajar(raiz) {
   if (!raiz || !raiz.isConnected) return;
   raiz.style.zoom = "";
   raiz.classList.remove("desborda");
   if (!document.body.classList.contains("marco-fijo")) return;
-  let z = 1;
-  for (let i = 0; i < 6; i++) {
-    const disponible = raiz.clientHeight;
-    const necesario = medir(raiz);
-    if (!disponible || necesario <= disponible + 1) return;
-    z = Math.max(ZOOM_MINIMO, Math.floor((z * disponible / necesario) * 1000) / 1000);
-    raiz.style.zoom = String(z);
-    if (z === ZOOM_MINIMO) break;
-  }
+  // Las que recortan a propósito (la camiseta que se sale) no cuentan.
+  if (getComputedStyle(raiz).overflowY !== "visible") return;
+  // El último bloque puede comerse el margen de abajo sin llegar a desbordar:
+  // también cuenta, porque se queda pegado al borde.
+  const ultimo = raiz.lastElementChild;
+  const corta = () => raiz.scrollHeight - raiz.clientHeight > 1;
+  const sobra = () => corta()
+    || ultimo.getBoundingClientRect().bottom > raiz.getBoundingClientRect().bottom - parseFloat(getComputedStyle(raiz).paddingBottom) * (raiz.style.zoom || 1) + 2;
+  // Se baja poco a poco: al reducir, los textos se reparten en menos líneas
+  // y una regla de tres directa encogería más de la cuenta.
+  for (let z = .96; sobra() && z >= ZOOM_MINIMO; z -= .04) raiz.style.zoom = z.toFixed(2);
   // Último recurso: si ni al mínimo cabe, mejor desplazar dentro que cortar.
-  if (medir(raiz) > raiz.clientHeight + 1) raiz.classList.add("desborda");
+  if (corta()) raiz.classList.add("desborda");
 }`,
     },
     result:
-      "Se puede jugar una carrera entera y empezar otra. Hay cinco posiciones, 143 clubes en 24 ligas de 12 países, 26 eventos, cuatro torneos de selección y 29 logros. No tiene dependencias ni build y está publicado en Cloudflare Workers.",
+      "Se puede jugar una carrera entera y empezar otra. Hay cinco posiciones, 143 clubes en 24 ligas de 12 países, 61 eventos, cuatro torneos de selección y 33 logros. Los partidos que deciden algo, como una final o un ascenso, los juegas tú, al mejor de tres jugadas. No tiene dependencias ni build y está publicado en Cloudflare Workers.",
     stat: { label: "clubes", value: "143" },
   },
 };
