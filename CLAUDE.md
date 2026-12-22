@@ -99,6 +99,10 @@ proyecto. Reglas:
 - La cabecera es absoluta y vive en el layout. Sobre un campo de tinta blanca se vuelve
   blanca por `:has([data-hero-ink="light"])`.
 
+En la portada, el paquete de cada fila de `<LiveStatus>` va y vuelve en `latencyMs` × 20: es un
+dato, no un adorno, y el texto de la sección cita esa cifra. Las escenas de `<HabitScene>` se
+escriben con el último fotograma como estado base, para que sin animación se entiendan igual.
+
 `/sobre-mi` es una sola instalación contada por tramos: `<Uplink>` (del equipo a las siete
 aplicaciones), `<JobRack>` (trabajos como equipos), `<AiGate>` (los controles antes de `main`),
 `<StackBay>` y `<FreePorts>`. Los cables que no son de un proyecto van en gris, por la primera
