@@ -14,7 +14,6 @@ npm run preview           # build:cloudflare + Worker servido en local con wrang
 npm run deploy            # build:cloudflare + deploy a Cloudflare Workers
 npm run lint               # eslint (flat config)
 npx tsc --noEmit           # chequeo de tipos
-npm run screenshots        # capturas de los despliegues con Playwright (normalmente solo en CI)
 npm run cf-typegen         # regenera cloudflare-env.d.ts desde wrangler.jsonc (gitignored, regenerar tras tocar bindings)
 ```
 
@@ -38,7 +37,7 @@ el deploy real a Cloudflare pasa siempre por `build:cloudflare`, que envuelve es
 ### El contenido es la fuente de verdad
 
 `content/` no es una carpeta de datos sueltos: es el modelo del que dependen las páginas,
-el OG image, el sitemap, el endpoint de estado, el grafo de topología y el script de capturas.
+el OG image, el sitemap, el endpoint de estado y el grafo de topología.
 
 - `content/types.ts` — el tipo `Project` (stack con el *porqué* de cada tecnología,
   `caseStudy` con `audit`/`decisions`/`challengeCode` opcionales, `timeline`, `metric`
@@ -75,14 +74,6 @@ Todo es estático salvo `app/api/status/route.ts`, que es `force-dynamic`. Ese e
 
 `app/opengraph-image.tsx` y `app/proyectos/[slug]/opengraph-image.tsx` generan las OG con
 `ImageResponse`.
-
-### Capturas de las demos
-
-`scripts/capture-screenshots.ts` (tsx + Playwright) lee las `demoUrl` de `content/projects` y
-escribe `public/screenshots/<slug>.png`. Corre **solo en CI** (`.github/workflows/screenshots.yml`,
-semanal + manual, commitea los cambios) — nunca en el build, que no puede depender de que los
-sitios ajenos estén levantados. Ninguna página las muestra desde que se quitó la
-sección «Demo en vivo» de los casos de estudio.
 
 ### Estilos
 
