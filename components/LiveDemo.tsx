@@ -94,7 +94,7 @@ export function LiveDemo({ slug, url, title, note, hasPoster = false }: Props) {
               </button>
               <p className="max-w-[46ch] text-sm text-ink-soft">
                 {note ??
-                  "La aplicación real, embebida aquí. No se carga hasta que la pides, para no penalizar la carga de esta página."}
+                  "Es la aplicación publicada. Se carga cuando la pides, para que esta página no vaya más lenta."}
               </p>
             </div>
           </div>

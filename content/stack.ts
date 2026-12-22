@@ -9,47 +9,47 @@ export const aboutStack: TechChoice[] = [
   {
     name: "React",
     category: "frontend",
-    why: "Rendimiento y estabilidad en interfaces con pantallas que se montan y desmontan mucho, no solo formularios estáticos.",
+    why: "Lo uso en interfaces con pantallas que se montan y desmontan mucho.",
   },
   {
     name: "Next.js (App Router)",
     category: "frontend",
-    why: "Server components para no exponer claves de API al navegador y cachear datos con fetch + revalidate, sin montar una capa de caché propia.",
+    why: "Con server components las claves de API se quedan en el servidor, y fetch con revalidate me evita montar una caché propia.",
   },
   {
     name: "Tailwind CSS",
     category: "frontend",
-    why: "Utilidades para iterar rápido en la maquetación sin mantener una hoja de estilos propia a mano.",
+    why: "Maqueto rápido y no tengo que mantener una hoja de estilos aparte.",
   },
   {
     name: "Zustand",
     category: "frontend",
-    why: "Un único store organizado por dominios, sin la ceremonia de Redux para el estado que de verdad necesita ser global.",
+    why: "Un store dividido por dominios, con mucho menos código que Redux, para el estado que de verdad es global.",
   },
   {
     name: "Node.js + Express",
     category: "backend",
-    why: "API REST clásica cuando el cliente ya es un proyecto frontend separado, sin necesidad de un framework full-stack.",
+    why: "Para una API REST cuando la web ya es un proyecto aparte. No necesito más.",
   },
   {
     name: "NestJS",
     category: "backend",
-    why: "Estructura por módulos y servicios que encaja con patrones de estrategia (un tipo de comprobación, una clase) y con schedulers propios.",
+    why: "Sus módulos y servicios ordenan bien un backend con piezas intercambiables, como un tipo de check por clase, y trae scheduler.",
   },
   {
     name: "PostgreSQL",
     category: "backend",
-    why: "Relaciones reales (FKs, UNIQUE constraints) y agregados con índices compuestos que encajan mejor en un modelo relacional que en un documento.",
+    why: "Mis datos suelen estar relacionados. Las claves foráneas, las restricciones UNIQUE y los índices compuestos evitan muchos errores antes de llegar al código.",
   },
   {
     name: "Prisma",
     category: "backend",
-    why: "Migraciones versionadas y modelo tipado, en vez de escribir SQL a mano en cada cambio de esquema.",
+    why: "Migraciones versionadas y un modelo tipado, sin escribir SQL a mano en cada cambio de esquema.",
   },
   {
     name: "Docker",
     category: "infra",
-    why: "Build multi-stage: la imagen final lleva solo el compilado y las dependencias de producción, así que pesa menos y no arrastra las herramientas de compilación.",
+    why: "Build en varias etapas: la imagen final lleva solo el compilado y las dependencias de producción, y pesa menos.",
     // No aparece en el stack declarado de ningún proyecto porque no es
     // parte de lo que se ejecuta: vive en el build.
     note: "solo en el build",
@@ -57,31 +57,31 @@ export const aboutStack: TechChoice[] = [
   {
     name: "Fly.io / Render",
     category: "infra",
-    why: "PaaS con capa gratuita, barata para un proyecto de portfolio, a cambio de cold starts que hay que mitigar explícitamente (keepalive, reintentos).",
+    why: "Sirven para tener un backend en marcha por poco dinero. A cambio se duermen, y hay que contar con ello (keepalive, reintentos).",
   },
   {
     name: "Cloudflare Workers",
     category: "infra",
-    why: "Despliegue automático desde main vía Wrangler, en el edge y sin los cold starts del resto del stack, sin infraestructura propia que mantener.",
+    why: "Despliego desde main con Wrangler, no hay arranque en frío que se note y no mantengo ningún servidor.",
   },
   {
     name: "TypeScript",
     category: "tooling",
-    why: "Tipado en cliente y servidor; strict cuando el proyecto lo permite desde el principio, progresivo cuando se parte de JS existente.",
+    why: "En cliente y en servidor. Con strict desde el principio si el proyecto es nuevo, y poco a poco si vengo de JavaScript.",
   },
   {
     name: "Vitest + Playwright",
     category: "tooling",
-    why: "Vitest para la lógica de negocio sin levantar navegador; Playwright para un e2e real del flujo completo cuando hace falta.",
+    why: "Vitest para la lógica, sin abrir un navegador. Playwright cuando quiero probar el recorrido entero.",
   },
   {
     name: "pnpm",
     category: "tooling",
-    why: "Workspaces para compartir tipos entre backend y frontend en un monorepo sin duplicar interfaces que se desincronizan.",
+    why: "Con workspaces, la API y la web comparten tipos dentro del mismo repositorio.",
   },
   {
     name: "GitHub Actions",
     category: "tooling",
-    why: "CI (lint, typecheck, test) en cada push y pull request, gratuito para proyectos personales.",
+    why: "Pasa lint, tipos y tests en cada push. Para proyectos personales es gratis.",
   },
 ];

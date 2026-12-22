@@ -4,7 +4,7 @@ export const miPlan: Project = {
   slug: "mi-plan",
   title: "Mi Plan",
   tagline:
-    "App personal de nutrición, gimnasio y diario de entrenos pensada para turnos de trabajo rotativos. Está desplegada y en uso.",
+    "Mi app de comidas, gimnasio y diario de entrenos, pensada para trabajar a turnos.",
   status: "live",
   featured: false,
   tags: ["Herramientas"],
@@ -15,67 +15,67 @@ export const miPlan: Project = {
     {
       name: "Vite + React 19",
       category: "frontend",
-      why: "Arranque instantáneo para una SPA personal, sin necesidad de SSR.",
+      why: "Es una SPA personal y no necesita SSR. Vite arranca al instante.",
     },
     {
       name: "TypeScript",
       category: "tooling",
-      why: "Tipar el contenido del plan (src/types/plan.ts) obliga a que el JSON y los componentes no se desincronicen.",
+      why: "El plan está tipado en src/types/plan.ts. Si el JSON y los componentes dejan de cuadrar, no compila.",
     },
     {
       name: "Tailwind CSS v4 (CSS-first)",
       category: "frontend",
-      why: "Theming vía @theme sin tailwind.config.js; paleta deliberadamente restringida a un único acento para no recargar la UI.",
+      why: "El tema se define con @theme, sin tailwind.config.js. Hay un solo color de acento para no recargar la interfaz.",
     },
     {
       name: "vite-plugin-pwa",
       category: "tooling",
-      why: "Instalable en el móvil y funciona offline — se consulta en el gimnasio o haciendo la compra, y ahí no siempre hay cobertura.",
+      why: "Se instala en el móvil y funciona sin conexión. La consulto en el gimnasio y haciendo la compra, donde no siempre hay cobertura.",
     },
     {
       name: "localStorage + export/import JSON",
       category: "frontend",
-      why: "Sin backend por diseño; el diario de entrenos es la única fuente de verdad de meses de progresión, así que se le añadió una red de seguridad exportable en vez de un backend solo para eso.",
+      why: "No hay backend. Como el diario guarda meses de progresión y vive solo en el navegador, se puede exportar e importar por si acaso.",
     },
     {
       name: "Vitest + Testing Library",
       category: "tooling",
-      why: "Cobertura de la lógica de src/lib y src/hooks (conversión a envases, validación de la importación), no de una app trivial.",
+      why: "Cubre la lógica de src/lib y src/hooks, sobre todo la conversión a envases y la validación al importar.",
     },
     {
       name: "GitHub Actions",
       category: "tooling",
-      why: "CI (lint, test, build) en cada push y pull request.",
+      why: "Lint, tests y build en cada push y pull request.",
     },
     {
       name: "Cloudflare Workers",
       category: "infra",
-      why: "Despliegue automático vía Wrangler, coherente con ser una app personal de un solo usuario sin necesidad de infraestructura propia.",
+      why: "Se despliega solo con Wrangler. Para una app con un único usuario no quería un servidor que mantener.",
     },
   ],
   caseStudy: {
     problem:
-      "Los planes de nutrición y gimnasio genéricos asumen horarios fijos: desayuno, comida, cena y entreno a la misma hora todos los días. Eso no funciona con turnos de trabajo rotativos, donde el turno de la semana determina qué comidas aplican y a qué hora. Nació como un prototipo HTML de una sola página y se reescribió en React + TypeScript cuando el HTML se volvió difícil de mantener — es una app que se usa, no un ejercicio hecho para el portfolio.",
+      "Los planes de comidas y gimnasio dan por hecho que desayunas, comes y entrenas a la misma hora todos los días. Si trabajas a turnos rotativos, no sirven: el turno de la semana decide qué comidas tocan y cuándo. Empecé con un HTML de una sola página y lo reescribí en React y TypeScript cuando se volvió difícil de mantener.",
     decisions: [
       {
-        title: "Contenido editorial como JSON tipado, no JSX hardcodeado",
+        title: "El plan es un JSON tipado",
         detail:
-          "Todo el contenido (comidas, macros, rutina, reglas) vive en src/data/plan.json, tipado por src/types/plan.ts; los componentes solo mapean sobre esos datos. Separa \"cambiar qué come Pablo esta semana\" (editar JSON) de \"cambiar cómo se ve la app\" (editar componentes) — el plan cambia con más frecuencia que el código.",
+          "Las comidas, los macros, la rutina y las reglas están en src/data/plan.json, y los componentes solo los pintan. Cambiar lo que como esta semana es editar el JSON. El plan cambia bastante más a menudo que el código, así que me interesaba tenerlos separados.",
       },
       {
-        title: "Sin backend, con red de seguridad para lo que sí importa",
+        title: "Sin backend, pero con copia de seguridad",
         detail:
-          "El diario de entrenos vive en localStorage y es la única fuente de verdad de meses de progresión de cargas. En vez de añadir un backend solo para eso, se implementó export/import a JSON con validación de forma (parseSessionsExport): un archivo malformado falla con un aviso en vez de corromper el historial.",
+          "El diario de entrenos vive en localStorage y es el único sitio donde están meses de progresión. Montar un backend solo para eso me parecía demasiado, así que se exporta y se importa en JSON. parseSessionsExport valida el archivo antes de tocar nada: si está mal, avisa y el historial se queda como estaba.",
       },
       {
-        title: "Paleta de un único acento",
+        title: "Un solo color de acento",
         detail:
-          "Corrección consciente tras una primera pasada que aplicaba un color de fondo distinto por categoría (turnos, tipos de comida, PUSH/PULL/LEGS) y quedaba recargada. Ahora esas categorías se diferencian por tipografía e iconos, y el color de acento queda reservado al estado interactivo.",
+          "La primera versión tenía un color de fondo por categoría (turnos, tipos de comida, PUSH/PULL/LEGS) y quedó recargadísima. Ahora las categorías se distinguen por la tipografía y los iconos, y el color marca solo lo que se puede tocar.",
       },
     ],
     challenge:
-      "La primera versión de la lista de la compra sumaba ingredientes y mostraba el peso total en gramos — correcto y a la vez inútil (\"Queso cottage 2400g\" no dice cuántos botes comprar). src/lib/shoppingList.ts mapea cada ingrediente a su formato de venta real (tarrina de 250g, cartón de 1L, docena de huevos...) y redondea hacia arriba al envase más cercano, mostrando el peso exacto solo como referencia secundaria. Esto solo lo vi al usar la app para hacer la compra.",
+      "La primera lista de la compra sumaba ingredientes y daba el total en gramos. Era correcto y no servía para nada: «Queso cottage 2400g» no te dice cuántos botes coger. Me di cuenta en el supermercado. Ahora src/lib/shoppingList.ts sabe en qué formato se vende cada cosa (tarrina de 250 g, cartón de 1 L, docena de huevos) y redondea al envase siguiente. El peso exacto sigue ahí, en segundo plano.",
     result:
-      "En uso real desde su reescritura: desplegada en Cloudflare Workers, instalable como PWA en el móvil, con CI (lint, test, build) en cada push. El diario de entrenos acumula sesiones reales de progresión de cargas, con export/import como red de seguridad frente a la pérdida de datos de localStorage.",
+      "La uso desde que la reescribí. Está en Cloudflare Workers, la tengo instalada en el móvil como PWA y el diario acumula sesiones de entrenamiento reales. Si un día se borran los datos del navegador, tengo la exportación.",
   },
 };

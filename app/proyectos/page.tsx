@@ -72,8 +72,8 @@ export default async function ProyectosPage({ searchParams }: Props) {
               </h1>
 
               <p data-enter="3" className="text-body text-ink-soft">
-                Siete proyectos con su caso de estudio: el problema real que resuelven,
-                las decisiones técnicas y lo que no salió bien.
+                Siete proyectos, cada uno con su caso de estudio: qué problema resuelve,
+                qué decidí y por qué, y qué fue lo más difícil.
               </p>
             </div>
 

@@ -17,5 +17,5 @@ export const HOME_HERO = {
   // de que el criterio de esta web sea "¿dónde miro cuando algo falla?" en
   // vez de solo "¿qué construyo?".
   intro:
-    "React, Next.js, Node y TypeScript sobre PostgreSQL, con tests, CI y despliegue real. Antes administraba infraestructura en 24×7, y se me nota al trabajar: cuando algo va lento o se cae, sé por dónde empezar a mirar (la petición, la latencia, el proceso que falla). No escribo el código línea a línea, dirijo a una IA (Claude). La arquitectura y las decisiones son mías.",
+    "Vengo de dar soporte a una red en 24×7, así que cuando algo va lento o se cae sé por dónde empezar a mirar. Ahora hago aplicaciones con React, Next.js, Node y PostgreSQL, con sus tests y desplegadas. El código lo escribo dirigiendo a una IA (Claude); la arquitectura y las decisiones son mías.",
 };

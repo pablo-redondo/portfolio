@@ -127,11 +127,11 @@ export default function HomePage() {
         <Container rail>
           <Reveal>
             <SectionLabel>netstat --graph proyectos</SectionLabel>
-            <h2 className="text-h2 mb-2.5 text-ink">La topología de lo que he construido</h2>
+            <h2 className="text-h2 mb-2.5 text-ink">Qué comparten mis proyectos</h2>
             <p className="text-body mb-[30px] max-w-[62ch] text-ink-soft">
               Cada nodo es un proyecto; cada arista, las tecnologías que comparten.
-              Las aristas gruesas son stack repetido a propósito. Pasa el foco o el
-              ratón por un nodo para aislar sus vecinos.
+              Cuanto más gruesa, más comparten. Pasa el ratón por un nodo para ver solo
+              sus vecinos.
             </p>
           </Reveal>
 

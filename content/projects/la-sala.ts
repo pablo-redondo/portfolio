@@ -4,7 +4,7 @@ export const laSala: Project = {
   slug: "la-sala",
   title: "La Sala",
   tagline:
-    "Explorador de películas y series sobre la API de TMDB, con disponibilidad real por plataforma de streaming en España.",
+    "Un buscador de películas y series que te dice en qué plataforma puedes verlas en España. Usa la API de TMDB.",
   status: "live",
   featured: false,
   tags: ["Herramientas"],
@@ -15,57 +15,57 @@ export const laSala: Project = {
     {
       name: "Next.js (App Router) + React 19",
       category: "frontend",
-      why: "Server components para llamar a TMDB desde el servidor sin exponer la API key al navegador.",
+      why: "Los server components llaman a TMDB desde el servidor, y la clave de la API no sale de ahí.",
     },
     {
       name: "TypeScript",
       category: "tooling",
-      why: "Tipos propios para las respuestas de TMDB (TmdbMovieResult, TmdbCollection, TmdbTVSeason...) en vez de consumir la API sin tipar.",
+      why: "Las respuestas de TMDB tienen sus propios tipos (TmdbMovieResult, TmdbCollection, TmdbTVSeason...).",
     },
     {
       name: "TanStack Query",
       category: "frontend",
-      why: "Para las interacciones de cliente (watchlist, filtros) que sí necesitan estado y revalidación en el navegador, sin duplicar la caché de servidor de Next.",
+      why: "Para lo que sí pasa en el navegador, como la lista de pendientes y los filtros. Lo demás ya lo cachea Next en el servidor.",
     },
     {
       name: "Tailwind CSS v4",
       category: "frontend",
-      why: "Utilidades para el grueso de la maquetación de páginas de catálogo, ficha y descubrimiento.",
+      why: "Casi toda la maquetación: catálogo, fichas y descubrimiento.",
     },
     {
       name: "TMDB API",
       category: "infra",
-      why: "Catálogo de películas, series, personas y temporadas, más disponibilidad por plataforma (datos de JustWatch) en un único proveedor con soporte de es-ES nativo.",
+      why: "Películas, series, personas, temporadas y plataformas (con datos de JustWatch) en un solo proveedor, y con textos en español de España.",
     },
     {
       name: "localStorage",
       category: "frontend",
-      why: "La watchlist vive en el navegador, sin backend propio ni cuentas de usuario.",
+      why: "La lista de pendientes se guarda en el navegador. No hay cuentas ni backend.",
     },
   ],
   caseStudy: {
     problem:
-      "Encontrar qué ver y, sobre todo, dónde verlo: la mayoría de exploradores de películas se quedan en la ficha técnica y la nota media, sin decir en qué plataforma de streaming está disponible ahora mismo en España, ni distinguir si es una suscripción, un alquiler o una compra.",
+      "Saber si una película es buena es fácil. Lo pesado es averiguar dónde verla. Muchos buscadores se quedan en la ficha y la nota, sin decirte en qué plataforma está ahora en España ni si va incluida en la suscripción o hay que alquilarla o comprarla.",
     decisions: [
       {
-        title: "La API key de TMDB nunca llega al navegador",
+        title: "La clave de TMDB no llega al navegador",
         detail:
-          "Todas las peticiones a TMDB pasan por funciones de servidor (lib/tmdb.ts, services/tmdb.ts) consumidas desde server components; el cliente nunca ve la clave ni hace la petición directamente.",
+          "Todas las peticiones salen de funciones de servidor (lib/tmdb.ts y services/tmdb.ts) que usan los server components. La clave está en una variable de entorno sin el prefijo NEXT_PUBLIC_, así que no acaba en el bundle.",
       },
       {
-        title: "Caché vía fetch + revalidate, no una capa propia",
+        title: "Usar la caché de Next",
         detail:
-          "Cada petición usa next: { revalidate: 3600 }, apoyándose en la caché del App Router de Next en vez de montar una capa de caché manual para datos que cambian poco, como la ficha de una película o el catálogo de géneros.",
+          "Cada petición lleva next: { revalidate: 3600 }. La ficha de una película o la lista de géneros cambian muy poco, y una hora de caché me ahorra montar una capa propia.",
       },
       {
-        title: "Filtros de Discover como estado de URL, no de React",
+        title: "Los filtros van en la URL",
         detail:
-          "Tipo, género, orden, nota mínima y año viven en los searchParams, no en un useState: los filtros son enlaces compartibles y funcionan con navegación server-rendered, sin sincronizar un estado de cliente con la URL a mano.",
+          "Tipo, género, orden, nota mínima y año son parámetros de la URL. Puedes compartir una búsqueda con un enlace, y no tengo que sincronizar a mano el estado de React con la dirección.",
       },
     ],
     challenge:
-      "La disponibilidad por plataforma viene de los datos de JustWatch que expone la propia API de TMDB, ya segmentados en incluido en suscripción, alquiler y compra para la región de España. Esa consulta, como la de todo el catálogo, pasa por funciones que corren en el servidor, con la clave de API en una variable de entorno sin prefijo NEXT_PUBLIC_, así que nunca llega al bundle del cliente.",
+      "Lo que da sentido a la app es la disponibilidad por plataforma. TMDB la incluye en su API con datos de JustWatch, separada en suscripción, alquiler y compra, y yo pido la de España. La consulta se hace en el servidor, igual que el resto del catálogo.",
     result:
-      "Tiene descubrimiento con filtros (género, orden, nota mínima, año), fichas de película, serie y temporada, reparto y equipo, tráilers, reseñas, colecciones y fichas de persona, watchlist persistida en localStorage y disponibilidad real por plataforma de streaming. Usa tanto la API de TMDB como la de OMDb según la pantalla.",
+      "Puedes explorar con filtros, ver fichas de películas, series, temporadas, colecciones y personas, con reparto, tráilers y reseñas, y guardar pendientes. Cada título indica en qué plataformas está en España. Los datos salen de TMDB y, en algunas pantallas, de OMDb.",
   },
 };

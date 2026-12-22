@@ -215,7 +215,7 @@ export default async function ProjectPage({ params }: Props) {
         <HopSection
           id="decisiones"
           n={(hopN += 1)}
-          eyebrow="el porqué, no solo el qué"
+          eyebrow="qué elegí y por qué"
           title="Decisiones técnicas"
         >
           <div className="flex flex-col gap-3">
