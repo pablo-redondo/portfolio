@@ -54,14 +54,14 @@ const STAGES: [Stage, Stage, Stage] = [
     hash: "e6a19c2",
     command: "git log -1 --stat",
     title: "Cómodo en código que no es mío",
-    body: "En las prácticas en Indra no partía de cero: eran endpoints REST sobre microservicios ya en producción, con su propio flujo de revisión. Entender una convención ajena antes de tocarla es un hábito, no una excepción.",
+    body: "En las prácticas en Indra no partía de cero: eran endpoints REST sobre microservicios ya en producción, con su propio flujo de revisión. Desde entonces, antes de tocar código ajeno intento entender sus convenciones.",
     cue: "entrada: código que no es mío",
   },
   {
     hash: "4f2b8d1",
     command: "checks --tcp --dns --tls",
     title: "Diagnóstico antes que reinicio",
-    body: "Dando soporte a una red corporativa en 24×7 aprendes a no conformarte con 'no responde': hay que mirar dónde se rompe de verdad. Es el mismo criterio detrás de NetPulse: checks reales por TCP, DNS y TLS, no un ping que solo dice sí o no.",
+    body: "Dando soporte a una red corporativa en 24×7 aprendes a no conformarte con 'no responde': hay que mirar dónde se rompe de verdad. Por eso NetPulse comprueba TCP, DNS y TLS por separado en vez de quedarse en un sí o un no.",
     cue: "salida: causa identificada",
   },
   {
@@ -77,7 +77,7 @@ const STAGES: [Stage, Stage, Stage] = [
 // demasiado", etc). Son las tres carencias reales frente a lo que pide un
 // primer puesto de desarrollador.
 const KNOWN_ISSUES = [
-  "Todos los proyectos de esta web los he decidido yo. No he trabajado todavía en un equipo de producto grande, con roadmap ajeno y prioridades que no controlo — es exactamente lo que busco ahora.",
+  "Todos los proyectos de esta web los he decidido yo. No he trabajado todavía en un equipo de producto grande, con roadmap ajeno y prioridades que no controlo. Es justo lo que busco ahora.",
   "Docker y los PaaS los uso para desplegar lo mío, pero no he operado contenedores a escala ni montado observabilidad de verdad (métricas, trazas, alertas). Sé lo que falta porque lo he visto funcionar desde el otro lado.",
   "Mi experiencia con datos es relacional. NoSQL, colas y todo lo que va con procesamiento asíncrono lo he leído, no lo he puesto en producción.",
 ];
@@ -86,9 +86,9 @@ const KNOWN_ISSUES = [
 // poder comprobarse en el propio repo: las decisiones documentadas en cada
 // caso de estudio, los commits, la propia arquitectura.
 const IA_RULES = [
-  "La arquitectura, el modelo de datos y qué se descarta los decido yo antes de pedirle nada a la IA — no le paso el problema entero y espero una app hecha.",
+  "La arquitectura, el modelo de datos y qué se descarta los decido yo antes de pedirle nada a la IA. No le paso el problema entero esperando una app hecha.",
   "Reviso cada diff como si fuera de un compañero de equipo: nada se sube sin que entienda por qué está ahí y qué pasaría si lo quitara.",
-  "Si no puedo defender una línea en una entrevista, no está terminada — el criterio de 'hecho' no es que compile, es que sea mía de verdad.",
+  "Si no puedo defender una línea en una entrevista, no está terminada, aunque compile.",
 ];
 
 // Los cuatro puestos anteriores al desarrollo, tal como constan en el CV.
@@ -103,7 +103,7 @@ const EXPERIENCIA: TraceHop[] = [
     start: "2024-03",
     end: null,
     detail:
-      "Compaginado con la búsqueda de mi primera posición como desarrollador. Gestión, soporte y monitorización de una red corporativa 24×7 — datos, voz, WiFi y seguridad — con resolución de incidencias de primer nivel, tickets, informes periódicos y copias de seguridad.",
+      "Compaginado con la búsqueda de mi primera posición como desarrollador. Gestión, soporte y monitorización de una red corporativa 24×7 (datos, voz, WiFi y seguridad), con resolución de incidencias de primer nivel, tickets, informes periódicos y copias de seguridad.",
   },
   {
     role: "Desarrollador de aplicaciones web",
@@ -192,9 +192,8 @@ export default function SobreMiPage() {
                 Soy desarrollador full-stack, titulado en Desarrollo de
                 Aplicaciones Web. Pero antes de tocar el primer componente ya
                 llevaba años dando soporte a sistemas en producción 24×7, y eso
-                cambia cómo abordo un problema: primero busco la causa, no el
-                parche más rápido. Debajo van tres ejemplos reales de eso, no
-                adjetivos sueltos.
+                cambia cómo abordo un problema: busco la causa antes de parchear. Más abajo
+                hay tres ejemplos.
               </p>
 
               <div data-enter="4" className="flex flex-wrap gap-3">
@@ -260,8 +259,8 @@ export default function SobreMiPage() {
             title="Por dónde he pasado"
           >
             <p className="text-body mb-[30px] max-w-[62ch] text-ink-soft">
-              Cuatro puestos antes de dedicarme al desarrollo. Cada uno se
-              despliega con lo que de verdad aporta.
+              Cuatro puestos antes de dedicarme al desarrollo. Abre cada uno para ver qué
+              hacía.
             </p>
           </SectionHead>
 
@@ -277,9 +276,7 @@ export default function SobreMiPage() {
             title="Cómo trabajo"
           >
             <p className="text-body mb-[30px] max-w-[62ch] text-ink-soft">
-              No son tres virtudes en una lista — es el mismo criterio
-              dejando un rastro distinto cada vez, con un proyecto real
-              detrás de cada uno. Elige cuál mirar.
+              Tres costumbres, cada una con un ejemplo detrás. Elige cuál mirar.
             </p>
           </SectionHead>
 
@@ -303,10 +300,9 @@ export default function SobreMiPage() {
             <div className="grid gap-9 px-6 py-[26px] lg:grid-cols-[minmax(0,1fr)_306px]">
               <p className="max-w-[70ch] text-[17px] leading-relaxed text-ink-soft">
                 En Sistema de Reservas, la API y el frontend son dos repositorios
-                separados que se despliegan por separado (Fly.io / Cloudflare Workers) y
-                solo se hablan por una variable de entorno — el mismo criterio
-                de tratar un servicio ajeno como una caja negra con un contrato,
-                no como código propio a medio camino.
+                separados que se despliegan por separado (Fly.io / Cloudflare Workers) y la
+                web solo conoce la API por una variable de entorno. La trato como trataría
+                un servicio ajeno: una caja negra con un contrato.
               </p>
 
               <div className="lg:border-l lg:border-line lg:pl-6">
@@ -355,9 +351,9 @@ export default function SobreMiPage() {
             title="El papel real de la IA en mi trabajo"
           >
             <p className="text-body mb-[30px] max-w-[62ch] text-ink-soft">
-              Escribo estos proyectos dirigiendo a Claude, no a mano línea a línea. No lo
-              escondo porque no hay nada que esconder: acelera la escritura, pero no decide
-              qué construir, ni por qué, ni cuándo algo está terminado.
+              Escribo estos proyectos dirigiendo a Claude en lugar de teclear cada línea. Me
+              hace ir más rápido, pero qué construir, por qué y cuándo está terminado lo
+              decido yo.
             </p>
           </SectionHead>
 
@@ -393,9 +389,8 @@ export default function SobreMiPage() {
             title="Stack, con el motivo de cada elección"
           >
             <p className="text-body mb-[30px] max-w-[62ch] text-ink-soft">
-              No es una lista de logos: cada tecnología está aquí por un motivo
-              concreto, el mismo que aparece en los casos de estudio. Abre una
-              ficha para leerlo y ver en cuántos proyectos está viva.
+              Cada tecnología está aquí por un motivo, el mismo que cuento en los casos de
+              estudio. Abre una ficha para leerlo y ver en cuántos proyectos la uso.
             </p>
           </SectionHead>
 

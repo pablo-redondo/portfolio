@@ -64,8 +64,8 @@ export const laSala: Project = {
       },
     ],
     challenge:
-      "La disponibilidad por plataforma viene de los datos de JustWatch que expone la propia API de TMDB, ya segmentados en incluido en suscripción, alquiler y compra para la región de España. Esa consulta —y la de todo el catálogo— pasa por funciones que corren en el servidor, con la clave de API en una variable de entorno sin prefijo NEXT_PUBLIC_, así que nunca llega al bundle del cliente.",
+      "La disponibilidad por plataforma viene de los datos de JustWatch que expone la propia API de TMDB, ya segmentados en incluido en suscripción, alquiler y compra para la región de España. Esa consulta, como la de todo el catálogo, pasa por funciones que corren en el servidor, con la clave de API en una variable de entorno sin prefijo NEXT_PUBLIC_, así que nunca llega al bundle del cliente.",
     result:
-      "Cobertura funcional amplia: descubrimiento con filtros (género, orden, nota mínima, año), fichas de película, serie y temporada, reparto y equipo, tráilers, reseñas, colecciones y fichas de persona, watchlist persistida en localStorage y disponibilidad real por plataforma de streaming. Usa tanto la API de TMDB como la de OMDb según la pantalla.",
+      "Tiene descubrimiento con filtros (género, orden, nota mínima, año), fichas de película, serie y temporada, reparto y equipo, tráilers, reseñas, colecciones y fichas de persona, watchlist persistida en localStorage y disponibilidad real por plataforma de streaming. Usa tanto la API de TMDB como la de OMDb según la pantalla.",
   },
 };

@@ -66,12 +66,12 @@ export const restaurant: Project = {
   ],
   caseStudy: {
     problem:
-      "Sistema de reservas real para un restaurante: comprobar disponibilidad de mesa sin dobles reservas, gestionar el ciclo de vida de una reserva (de pendiente a confirmada o cancelada) y permitir reseñas solo a quien realmente tuvo una reserva confirmada — con un backend y un frontend que se despliegan y evolucionan por separado.",
+      "Sistema de reservas real para un restaurante: comprobar disponibilidad de mesa sin dobles reservas, gestionar el ciclo de vida de una reserva (de pendiente a confirmada o cancelada) y permitir reseñas solo a quien tuvo una reserva confirmada. El backend y el frontend se despliegan por separado.",
     decisions: [
       {
         title: "Disponibilidad garantizada a nivel de base de datos, no solo de aplicación",
         detail:
-          "La restricción UNIQUE(table_id, date, time) en PostgreSQL evita reservas duplicadas de la misma mesa en el mismo turno a nivel de base de datos, además de la comprobación de disponibilidad en la capa de aplicación — la garantía real vive en la BD, no solo en el código.",
+          "La restricción UNIQUE(table_id, date, time) en PostgreSQL evita reservas duplicadas de la misma mesa en el mismo turno aunque falle la comprobación de disponibilidad que hace antes la aplicación.",
       },
       {
         title: "Autorización por rol a nivel de middleware, no de controlador",
@@ -81,12 +81,12 @@ export const restaurant: Project = {
       {
         title: "El frontend no tiene lógica de negocio propia",
         detail:
-          "restaurant-web no tiene base de datos ni reglas propias: toda la comunicación con el backend pasa por una única variable de entorno (NEXT_PUBLIC_API_URL) y un cliente fetch propio, sin proxy ni API routes intermedias — separación limpia entre dos despliegues independientes.",
+          "restaurant-web no tiene base de datos ni reglas propias: toda la comunicación con el backend pasa por una única variable de entorno (NEXT_PUBLIC_API_URL) y un cliente fetch propio, sin proxy ni API routes intermedias.",
       },
     ],
     challenge:
-      "El manejo de errores está centralizado en un único middleware (errorHandler) que traduce excepciones de negocio (AppError) y códigos nativos de Postgres (23505 duplicado, 23503 FK inválida) a respuestas HTTP consistentes, evitando try/catch repetido en cada controlador (patrón asyncHandler). En producción, el backend en Fly.io \"duerme\" tras un rato de inactividad: la primera petición tras la inactividad puede tardar varios segundos en responder (cold start) mientras la máquina arranca. La mitigación es un workflow de GitHub Actions (keepalive.yml) que hace ping periódico a /health — el mismo endpoint pensado originalmente para probes de un orquestador, reutilizado para mantener la máquina despierta.",
+      "El manejo de errores está centralizado en un único middleware (errorHandler) que traduce excepciones de negocio (AppError) y códigos nativos de Postgres (23505 duplicado, 23503 FK inválida) a respuestas HTTP consistentes, evitando try/catch repetido en cada controlador (patrón asyncHandler). En producción, el backend en Fly.io \"duerme\" tras un rato de inactividad: la primera petición tras la inactividad puede tardar varios segundos en responder (cold start) mientras la máquina arranca. La mitigación es un workflow de GitHub Actions (keepalive.yml) que hace ping periódico a /health — el mismo endpoint pensado para las probes de un orquestador, reutilizado para mantener la máquina despierta.",
     result:
-      "Ambos servicios están desplegados y comunicándose en producción de forma independiente: la web en Cloudflare Workers, la API en Fly.io, vía HTTPS y JWT. La API tiene su propia suite de tests (Jest + Supertest, mocks de Postgres, sin dependencias externas) centrada en lógica de negocio — disponibilidad, ownership, reglas de reseñas — no en CRUDs triviales, y CI ejecuta lint, typecheck y tests en cada push y pull request.",
+      "Ambos servicios están desplegados y comunicándose en producción de forma independiente: la web en Cloudflare Workers, la API en Fly.io, vía HTTPS y JWT. La API tiene su propia suite de tests (Jest + Supertest, mocks de Postgres, sin dependencias externas) que cubre la lógica de negocio (disponibilidad, ownership, reglas de reseñas) más que los CRUD. CI ejecuta lint, typecheck y tests en cada push y pull request.",
   },
 };

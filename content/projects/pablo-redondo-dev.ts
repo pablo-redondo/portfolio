@@ -16,7 +16,7 @@ export const pabloRedondoDev: Project = {
     {
       name: "Next.js 16 (App Router)",
       category: "frontend",
-      why: "Server Components por defecto para el contenido estático de content/, y un puñado de islas cliente (el filtro del stack, el terminal de /contacto) solo donde hace falta interactividad.",
+      why: "Server Components por defecto para el contenido estático de content/, y un puñado de islas cliente (el filtro del stack, el panel de estado) solo donde hace falta interactividad.",
     },
     {
       name: "React 19 + TypeScript estricto",
@@ -31,7 +31,7 @@ export const pabloRedondoDev: Project = {
     {
       name: "next/font (Manrope + JetBrains Mono)",
       category: "frontend",
-      why: "Autoalojadas con next/font/google — cero peticiones a fonts.googleapis.com y cero salto de layout por fuente de sistema mientras cargan.",
+      why: "Autoalojadas con next/font/google: el navegador no pide nada a fonts.googleapis.com y el texto no salta mientras cargan.",
     },
     {
       name: "OpenNext + Cloudflare Workers",
@@ -51,7 +51,7 @@ export const pabloRedondoDev: Project = {
   ],
   caseStudy: {
     problem:
-      "Un portfolio que enumera tecnologías es una lista de la compra. Este sitio intenta ser, además, la prueba: un panel de estado que monitoriza en vivo los despliegues del resto de proyectos (incluido el suyo propio), un sistema de diseño con tokens y escala tipográfica documentados en el propio CSS en vez de valores sueltos por componente, y una página de contacto que es literalmente una terminal interactiva en vez de un formulario.",
+      "Una lista de tecnologías no demuestra gran cosa, así que quise que el propio sitio sirviera de ejemplo. Tiene un panel de estado que monitoriza en vivo los despliegues del resto de proyectos (incluido el suyo propio), un sistema de diseño con tokens y escala tipográfica documentados en el propio CSS en vez de valores sueltos por componente, y una página de contacto con forma de terminal en vez de formulario.",
     decisions: [
       {
         title: "Tema único, sin alternar claro/oscuro",
@@ -70,7 +70,7 @@ export const pabloRedondoDev: Project = {
       },
     ],
     challenge:
-      "El estado de cada despliegue (DeploymentStatusPanel) hace una comprobación HTTP real desde el servidor contra las demos de los demás proyectos — no un badge estático que miente en cuanto algo se cae. Vive cacheada 5 minutos en memoria del proceso para no lanzar una ronda de peticiones contra servicios ajenos cada vez que alguien abre la página, el mismo criterio de discreción que aplica NetPulse con sus propios checks.",
+      "El estado de cada despliegue (DeploymentStatusPanel) hace una comprobación HTTP real desde el servidor contra las demos de los demás proyectos — así que si algo se cae, se ve. Un badge estático seguiría diciendo que funciona. Vive cacheada 5 minutos en memoria del proceso para no lanzar una ronda de peticiones contra servicios ajenos cada vez que alguien abre la página, el mismo criterio de discreción que aplica NetPulse con sus propios checks.",
     result:
       "Desplegado en Cloudflare Workers bajo dominio propio, con puntuaciones de Lighthouse en producción habitualmente entre 97 y 100. Sigue siendo un proyecto vivo: este mismo rediseño visual se está haciendo por fases (tokens, componentes, páginas, movimiento) para poder revisar cada una antes de pasar a la siguiente.",
   },
