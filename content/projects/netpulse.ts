@@ -14,6 +14,14 @@ export const netpulse: Project = {
   demoUrl: "https://netpulse.pablo-redondo.dev",
   demoNote:
     "La API está en el plan gratuito de Render y se duerme tras 15 minutos sin tráfico. La primera carga puede tardar mientras arranca, y el histórico tiene huecos de esos ratos.",
+  frase: "Un panel que vigila 21 servicios públicos y registra cada caída.",
+  ficha: {
+    base: "/proyectos/netpulse-ficha",
+    alt: "Tres puertos del panel de NetPulse, con su luz y su etiqueta",
+    widths: [800, 1600],
+    width: 1600,
+    height: 1000,
+  },
   images: [
     {
       base: "/proyectos/netpulse-1",

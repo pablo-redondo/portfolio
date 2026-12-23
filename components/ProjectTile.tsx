@@ -38,7 +38,7 @@ export function ProjectTile({
             </div>
           ) : (
             <Shot
-              image={project.images[project.ficha ?? 0]}
+              image={project.ficha ?? project.images[0]}
               sizes={destacada ? "(min-width: 900px) 55vw, 100vw" : "(min-width: 900px) 45vw, 100vw"}
               priority={destacada}
               decorative
@@ -47,7 +47,7 @@ export function ProjectTile({
         </div>
         <div className="tile-text">
           <h2 className="d2">{project.title}</h2>
-          <p className="tile-frase">{project.tagline}</p>
+          <p className="tile-frase">{project.frase ?? project.tagline}</p>
           {destacada && project.metric && (
             <div className="mt-6 max-w-md">
               <MetricBars metric={project.metric} />

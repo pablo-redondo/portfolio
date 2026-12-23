@@ -123,8 +123,13 @@ export interface Project {
    */
   demoNote?: string;
   images: ProjectImage[];
-  /** Cuál de `images` va en la ficha de /proyectos, si no es la primera. */
-  ficha?: number;
+  /**
+   * Imagen de la ficha de /proyectos, si la primera de `images` no vale. A ese
+   * tamaño una pantalla entera es ruido: mejor un primer plano de una sola cosa.
+   */
+  ficha?: ProjectImage;
+  /** Texto de la ficha, si `tagline` pasa de dos líneas. */
+  frase?: string;
   /** Qué pasa por dentro, en orden: tres o cuatro pasos comprobables en el código. */
   flow: { title: string; steps: FlowStep[] };
   caseStudy: CaseStudy;
