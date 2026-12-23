@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { Toma } from "@/components/Toma";
 import { useDeploymentStatus } from "@/hooks/useDeploymentStatus";
 import type { ProjectImage } from "@/content/types";
 import { CAMARA_LENTA } from "@/content/camara-lenta";
@@ -375,17 +374,6 @@ export function PatchPanel({
   };
 
   const actual = ports[sel];
-  const servicio = services.find((s) => s.slug === actual.slug);
-  const estado =
-    suelto === sel
-      ? "Desenchufado. Suéltalo y vuelve solo."
-      : state === "loading"
-        ? "Comprobando si responde…"
-        : servicio?.state === "up"
-          ? `En línea, ${servicio.latencyMs} ms`
-          : servicio?.state === "down"
-            ? "Ahora mismo no responde"
-            : "Sin datos de estado";
 
   return (
     <div ref={root} className="patch">
@@ -494,7 +482,9 @@ export function PatchPanel({
             </li>
           ))}
         </ul>
-        <p className="hint">Cada luz tarda lo que tarda ese proyecto en contestar, veinte veces más lento. Tira de un cable.</p>
+        <p className="hint">
+          {suelto === null ? "Tira de un cable" : "Suéltalo y vuelve solo"}
+        </p>
         </div>
 
         <div className="readout">
@@ -504,20 +494,29 @@ export function PatchPanel({
           </p>
         </div>
 
-        <div className="tira">
-          <Toma
+        {/* Sin cables: ya hay siete encima. El primero va del color del que estás mirando. */}
+        <div className="saltos">
+          <Link
             href={`/proyectos/${actual.slug}`}
-            color={actual.color}
-            led={led(actual.slug, sel)}
-            detalle={estado}
+            style={{ "--c": actual.color, "--k": actual.ink } as React.CSSProperties}
           >
             Ver {actual.label === "Esta web" ? "esta web" : actual.label}
-          </Toma>
-          <Toma href="/proyectos" mazo={ports.map((p) => p.color)}>
-            Ver los siete proyectos
-          </Toma>
+            <Flecha />
+          </Link>
+          <Link href="/proyectos">
+            Todos los proyectos
+            <Flecha />
+          </Link>
         </div>
       </div>
     </div>
+  );
+}
+
+function Flecha() {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.75" aria-hidden>
+      <path d="M3 12h17M13 5l7 7-7 7" />
+    </svg>
   );
 }

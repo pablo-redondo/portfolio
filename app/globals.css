@@ -703,10 +703,47 @@
     }
   }
 
-  .chassis .tira {
+  .saltos {
+    /* La portada entera lleva el color del proyecto señalado: sin esto lo heredaban los dos. */
+    --c: var(--chassis-2);
+    --k: var(--on-chassis);
     grid-column: 1 / -1;
+    display: grid;
     margin-inline: calc(var(--lado) * -1);
-    border-top: 2px solid #3a3e3f;
+  }
+
+  .saltos a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.75rem;
+    padding: 0.6rem 1.25rem;
+    background: var(--c);
+    color: var(--k);
+    font-size: 1.125rem;
+    line-height: 1.15;
+    font-weight: 700;
+    font-stretch: 108%;
+    outline-offset: -5px;
+    transition:
+      background 0.18s,
+      color 0.18s;
+  }
+
+  .saltos a:is(:hover, :focus-visible) {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .saltos svg {
+    flex: none;
+    width: 1.35rem;
+    transition: transform 0.32s var(--ease);
+  }
+
+  .saltos a:is(:hover, :focus-visible) svg {
+    transform: translateX(0.3rem);
   }
 
   .panel-side {
@@ -756,9 +793,12 @@
       align-items: stretch;
     }
 
-    /* La primera acaba donde la pantalla de arriba, para que la raya sea una sola. */
-    .chassis .tira {
+    /* La primera acaba donde el texto de arriba. */
+    .saltos {
       grid-template-columns: calc((100% - 2 * var(--lado) - 2rem) * 5 / 12 + var(--lado)) minmax(0, 1fr);
+    }
+    .saltos a {
+      padding-inline: 1.8rem;
     }
 
     .readout {
@@ -861,16 +901,6 @@
     width: 5.6rem;
   }
 
-  /* Aquí el cable es lo que se cuenta: que se vean los siete. */
-  .toma-boca[data-mazo] {
-    width: clamp(6.5rem, 14vw, 13rem);
-  }
-
-  .toma-boca[data-mazo] .toma-cable {
-    top: calc(50% - 10.5px);
-    height: 21px;
-  }
-
   .toma-boca .port-hole {
     position: absolute;
     top: 50%;
@@ -885,7 +915,7 @@
     left: 4.3rem;
     width: 14rem;
     height: 12px;
-    background: var(--mazo, var(--cable, #8b938e));
+    background: var(--cable, #8b938e);
     transition: transform 0.32s var(--ease);
   }
 
@@ -4168,6 +4198,7 @@
     .next-art,
     .vias a,
     .vias .btn,
+    .saltos svg,
     .cv img,
     .pie-cable {
       transition: none;
