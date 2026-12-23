@@ -10,10 +10,10 @@ import { projects } from "@/content/projects";
  * navegador una petición a otro origen devuelve una respuesta opaca, así que
  * no hay forma de saber si el servicio está arriba ni cuánto tardó.
  *
- * Se cachea en memoria del proceso para no lanzar una ronda de peticiones
- * contra los despliegues ajenos cada vez que alguien abre la página. Es el
- * mismo criterio que aplica NetPulse con su intervalo de cinco minutos:
- * ante servicios que no son míos, mejor pasarse de discreto.
+ * Se comprueba como mucho cada cinco minutos, para no lanzar una ronda de
+ * peticiones contra los despliegues cada vez que alguien abre la página. La
+ * última ronda se guarda en KV además de en memoria: Cloudflare reparte las
+ * visitas entre muchas copias del Worker y la memoria de una no la ve otra.
  *
  * Va con http/https de bajo nivel y no con fetch: solo así se pueden leer
  * los eventos de socket (lookup/connect/secureConnect) y sacar un desglose
@@ -156,8 +156,19 @@ function check(slug: string, title: string, url: string): Promise<Check> {
   });
 }
 
-function historyKey(slug: string) {
-  return `history:${slug}`;
+/**
+ * Todo en una sola clave. Con una por proyecto cada ronda costaba siete
+ * escrituras, y el plan gratuito de KV corta a las mil al día.
+ */
+const KV_KEY = "estado";
+
+/** El histórico de antes de juntarlo todo: solo se lee hasta que exista `KV_KEY`. */
+async function historicoAntiguo(kv: KVNamespace): Promise<Map<string, HistoryPoint[]>> {
+  const pares = projects.map(async (p) => {
+    const puntos = await kv.get<HistoryPoint[]>(`history:${p.slug}`, "json");
+    return [p.slug, puntos ?? []] as const;
+  });
+  return new Map(await Promise.all(pares));
 }
 
 /** Descarta lo que ya salió de la ventana de 30 días y aplica el tope duro. */
@@ -181,15 +192,6 @@ export async function GET() {
     return Response.json(cache.payload);
   }
 
-  const targets = projects.filter((p) => p.demoUrl);
-
-  // En paralelo: el timeout de uno no puede arrastrar a los demás.
-  const checked = await Promise.all(
-    targets.map((p) => check(p.slug, p.title, p.demoUrl as string)),
-  );
-  const checkedAt = new Date().toISOString();
-  const now = Date.now();
-
   // Sin el binding (por ejemplo en un entorno que no lo expone) el panel
   // sigue funcionando: solo se queda sin histórico ni uptime, nunca roto.
   let kv: KVNamespace | null = null;
@@ -200,30 +202,58 @@ export async function GET() {
     kv = null;
   }
 
-  const services: ServiceStatus[] = await Promise.all(
-    checked.map(async (result) => {
-      const key = historyKey(result.slug);
-      const prior = kv ? ((await kv.get<HistoryPoint[]>(key, "json")) ?? []) : [];
-      const updated = trimHistory(
-        [...prior, { at: checkedAt, latencyMs: result.latencyMs, state: result.state }],
-        now,
-      );
+  const targets = projects.filter((p) => p.demoUrl);
 
-      if (kv) {
-        try {
-          await kv.put(key, JSON.stringify(updated));
-        } catch {
-          // Persistir el histórico es un extra, no el propio check: si KV
-          // falla, la respuesta sigue siendo válida con lo que ya había.
-        }
-      }
+  // Vale la ronda de otra copia del Worker, salvo que sea de una versión de la
+  // web con otros proyectos.
+  let guardado: Payload | null = null;
+  let previo = new Map<string, HistoryPoint[]>();
+  try {
+    guardado = (await kv?.get<Payload>(KV_KEY, "json")) ?? null;
+    if (guardado) previo = new Map(guardado.services.map((s) => [s.slug, s.history]));
+    else if (kv) previo = await historicoAntiguo(kv);
+  } catch {
+    // Sin haber podido leer el histórico no se escribe: lo borraría.
+    kv = null;
+  }
 
-      return { ...result, history: updated, uptimePct: uptimePct(updated) };
-    }),
+  if (guardado) {
+    const at = new Date(guardado.checkedAt).getTime();
+    const mismos =
+      guardado.services.map((s) => s.url).join() === targets.map((p) => p.demoUrl).join();
+    if (mismos && Date.now() - at < TTL_MS) {
+      cache = { at, payload: guardado };
+      return Response.json(guardado);
+    }
+  }
+
+  // En paralelo: el timeout de uno no puede arrastrar a los demás.
+  const checked = await Promise.all(
+    targets.map((p) => check(p.slug, p.title, p.demoUrl as string)),
   );
+  const checkedAt = new Date().toISOString();
+  const now = Date.now();
+
+  const services: ServiceStatus[] = checked.map((result) => {
+    const updated = trimHistory(
+      [
+        ...(previo.get(result.slug) ?? []),
+        { at: checkedAt, latencyMs: result.latencyMs, state: result.state },
+      ],
+      now,
+    );
+    return { ...result, history: updated, uptimePct: uptimePct(updated) };
+  });
 
   const payload: Payload = { checkedAt, services };
-  cache = { at: Date.now(), payload };
+  cache = { at: now, payload };
+
+  try {
+    await kv?.put(KV_KEY, JSON.stringify(payload));
+  } catch {
+    // Persistir el histórico es un extra, no el propio check: si KV
+    // falla, la respuesta sigue siendo válida con lo que ya había.
+  }
 
   return Response.json(payload);
 }

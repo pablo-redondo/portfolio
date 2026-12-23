@@ -70,9 +70,11 @@ Todo es estático salvo `app/api/status/route.ts`, que es `force-dynamic`. Ese e
   cross-origin sería opaca), con `http`/`https` de bajo nivel — no `fetch` — para poder
   leer los eventos de socket (`lookup`/`connect`/`secureConnect`) y sacar un desglose real
   por fase (dns/tcp/tls/ttfb), no un único RTT total.
-- Cachea el resultado 5 min en memoria del proceso, para no martillear servicios ajenos.
+- Comprueba como mucho cada 5 min: la última ronda vale para todas las copias del Worker porque se lee de KV,
+  y cada una la guarda además en memoria.
 - Persiste cada comprobación en el KV binding `STATUS_HISTORY` (declarado en
-  `wrangler.jsonc`, leído vía `getCloudflareContext`) con una ventana de 30 días y un tope
+  `wrangler.jsonc`, leído vía `getCloudflareContext`), entera en una sola clave (`estado`): con una por
+  proyecto se pasaba de las 1.000 escrituras al día del plan gratuito. Guarda una ventana de 30 días y un tope
   de 500 puntos, y calcula el `uptimePct` real a partir de ese histórico — nunca un valor
   de muestra. Si el binding no está disponible (p. ej. en local sin `wrangler`), el panel
   sigue funcionando sin histórico ni uptime en vez de romperse.
