@@ -6,16 +6,19 @@ const sinProtocolo = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").rep
 
 const TOMAS = [
   { label: "Email", detalle: SITE.email, href: `mailto:${SITE.email}` },
-  { label: "GitHub", detalle: sinProtocolo(SITE.github), href: SITE.github, fuera: true },
+  { label: "GitHub", detalle: sinProtocolo(SITE.github).replace("github.com/", ""), href: SITE.github, fuera: true },
   ...(SITE.linkedin
     ? [{ label: "LinkedIn", detalle: sinProtocolo(SITE.linkedin).replace("linkedin.com/", ""), href: SITE.linkedin, fuera: true }]
     : []),
   ...(SITE.cvUrl
-    ? [{ label: "CV", detalle: "Descargar el PDF, una hoja", href: SITE.cvUrl, descarga: true }]
+    ? [{ label: "CV", detalle: "PDF, una hoja", href: SITE.cvUrl, descarga: true }]
     : []),
 ] as { label: string; detalle: string; href: string; fuera?: boolean; descarga?: boolean }[];
 
-/** Cuatro tomas a todo lo ancho, que se ceden sitio como las casillas de la cabecera. */
+/**
+ * Cuatro tomas a todo lo ancho, que se ceden sitio como las casillas de la cabecera, y una quinta
+ * con la tapa puesta: ahí no se conecta nada, es la firma y el enlace a la privacidad.
+ */
 export function Footer() {
   return (
     <footer className="live">
@@ -39,13 +42,17 @@ export function Footer() {
             </a>
           </li>
         ))}
+        <li className="pie-firma">
+          <Link href="/privacidad">
+            <span className="pie-boca" aria-hidden>
+              <i className="port-led" />
+              <i className="port-hole" />
+            </span>
+            <span className="d3">Privacidad</span>
+            <span className="pie-detalle">© {new Date().getFullYear()} Pablo Redondo</span>
+          </Link>
+        </li>
       </ul>
-      <p className="wrap pie-legal">
-        <span>© {new Date().getFullYear()} Pablo Redondo</span>
-        <Link href="/privacidad" className="link">
-          Privacidad
-        </Link>
-      </p>
     </footer>
   );
 }
