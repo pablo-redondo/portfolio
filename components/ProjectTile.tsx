@@ -5,24 +5,20 @@ import { Flecha } from "@/components/Flecha";
 import { MetricBars } from "@/components/MetricBars";
 import { Shot, esMovil } from "@/components/Shot";
 
-/** Ficha grande de /proyectos: el color del cable y sus capturas, en montón. */
+/**
+ * Ficha de /proyectos. El fondo es el del panel de la portada y el color del
+ * proyecto va solo en el botón: con la ficha entera de color y las capturas
+ * trayendo los suyos, la página era un arcoíris.
+ */
 export function ProjectTile({
   project,
-  size,
-  priority = false,
+  destacada = false,
 }: {
   project: Project;
-  size: "full" | "wide" | "normal";
-  /** La primera asoma al abrir la página: su captura no puede esperar. */
-  priority?: boolean;
+  /** La primera: a lo ancho, con su cifra, y asoma al abrir la página. */
+  destacada?: boolean;
 }) {
   const moviles = project.images.filter(esMovil);
-  const sizes =
-    size === "full"
-      ? "(min-width: 900px) 58vw, 100vw"
-      : size === "wide"
-        ? "(min-width: 900px) 55vw, 100vw"
-        : "(min-width: 900px) 40vw, 100vw";
 
   return (
     // El mismo nombre que la portada de su página: al abrirla, la ficha se convierte en ella.
@@ -30,29 +26,31 @@ export function ProjectTile({
       <Link
         href={`/proyectos/${project.slug}`}
         className="tile"
-        data-size={size}
+        data-destacada={destacada || undefined}
         style={{ "--c": project.cable.color, "--k": project.cable.ink } as React.CSSProperties}
       >
-        <div className="tile-text">
-          <h2 className="d2">{project.title}</h2>
-          <p className="lead">{project.tagline}</p>
-          {size === "full" && project.metric && (
-            <div className="mt-4 max-w-md">
-              <MetricBars metric={project.metric} />
-            </div>
-          )}
-        </div>
         <div className="tile-art">
           {moviles.length > 0 ? (
             <div className="phones">
               {moviles.map((img) => (
-                <Shot key={img.base} image={img} sizes="(min-width: 900px) 13vw, 30vw" decorative />
+                <Shot key={img.base} image={img} sizes="(min-width: 900px) 13vw, 28vw" decorative />
               ))}
             </div>
           ) : (
-            <div className="pile">
-              {project.images[1] && <Shot image={project.images[1]} sizes={sizes} decorative />}
-              <Shot image={project.images[0]} sizes={sizes} priority={priority} decorative />
+            <Shot
+              image={project.images[project.ficha ?? 0]}
+              sizes={destacada ? "(min-width: 900px) 55vw, 100vw" : "(min-width: 900px) 45vw, 100vw"}
+              priority={destacada}
+              decorative
+            />
+          )}
+        </div>
+        <div className="tile-text">
+          <h2 className="d2">{project.title}</h2>
+          <p className="tile-frase">{project.tagline}</p>
+          {destacada && project.metric && (
+            <div className="mt-6 max-w-md">
+              <MetricBars metric={project.metric} />
             </div>
           )}
         </div>
