@@ -996,151 +996,94 @@
   /* --- Fichas de proyecto ----------------------------------------- */
   .tiles {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(0.75rem, 1.4vw, 1.25rem);
+    gap: clamp(1rem, 1.8vw, 1.75rem);
   }
 
   .tile {
-    position: relative;
     display: flex;
     flex-direction: column;
     overflow: clip;
     border-radius: 12px;
-    background: var(--c);
-    color: var(--k);
-    --aire: clamp(1.4rem, 2.6vw, 2.5rem);
-    padding: var(--aire) var(--aire) 0;
-  }
-
-  /* Encima de las capturas, que se cuelan por debajo. */
-  .tile .salto {
-    position: relative;
-    z-index: 1;
-    margin-inline: calc(var(--aire) * -1);
-    padding-inline: var(--aire);
-    border-top: 2px solid var(--k);
-  }
-
-  /* Columna estrecha: «pablo-redondo.dev» no cabe al tamaño normal. */
-  .tile[data-size="normal"] .d2 {
-    font-size: clamp(2rem, 3.5vw, 3.4rem);
-  }
-
-  .tile-text {
-    display: grid;
-    gap: 0.75rem;
-    max-width: 34rem;
+    background: var(--chassis);
+    color: var(--on-chassis);
+    --aire: clamp(1.25rem, 2vw, 1.85rem);
   }
 
   .tile-art {
-    flex: 1;
-    display: grid;
-    align-items: end;
-    padding-top: 2rem;
-  }
-
-  /* La segunda captura asoma por detrás todo lo que deje el hueco: en las
-     fichas estrechas, que son altas, se ve casi entera. */
-  .pile {
-    position: relative;
-    display: grid;
-    align-items: end;
-    height: 100%;
-    padding-top: clamp(1.75rem, 3.4vw, 3.25rem);
-  }
-
-  .pile .shot {
-    transition: transform 0.55s var(--ease);
-  }
-
-  .pile .shot:not(:last-child) {
-    position: absolute;
-    top: 0;
-    right: -7%;
-    width: 86%;
-    border-radius: 8px;
-    transform-origin: 100% 0;
-  }
-
-  .pile .shot:last-child {
-    position: relative;
-  }
-
-  .tile-art .shot {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
-    margin-bottom: -7%;
+    overflow: clip;
+    aspect-ratio: 16 / 10;
+    background: var(--chassis-2);
   }
 
   .tile-art > * {
-    transition: transform 0.5s var(--ease);
+    transition: transform 0.6s var(--ease);
   }
 
-  .tile:hover .phones,
-  .tile:focus-visible .phones {
-    transform: translateY(-4%);
+  .tile-art > .shot {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 0;
+    box-shadow: none;
   }
 
-  .tile:hover .pile .shot:last-child:not(:first-child),
-  .tile:focus-visible .pile .shot:last-child:not(:first-child) {
-    transform: translate(-3%, 30%) rotate(-2.5deg);
+  .tile-art .phones {
+    padding: 8% 8% 0;
   }
 
-  .tile:hover .pile .shot:not(:last-child),
-  .tile:focus-visible .pile .shot:not(:last-child) {
-    transform: translateX(-5%) rotate(1.5deg);
+  .tile:is(:hover, :focus-visible) .tile-art > * {
+    transform: scale(1.035);
+  }
+
+  .tile-text {
+    flex: 1;
+    padding: var(--aire);
+  }
+
+  .tile-text .d2 {
+    font-size: clamp(1.6rem, 2.7vw, 2.6rem);
+  }
+
+  .tile-frase {
+    max-width: 34rem;
+    margin-top: 0.75rem;
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    color: var(--on-chassis-2);
+  }
+
+  .tile .salto {
+    padding-inline: var(--aire);
   }
 
   .tile:focus-visible {
     outline-color: var(--ink);
   }
 
-  @media (min-width: 900px) {
+  @media (min-width: 760px) {
     .tiles {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .tile {
-      grid-column: span 5;
-      min-height: 40rem;
-    }
-
-    .tile[data-size="wide"] {
-      grid-column: span 7;
-    }
-
-    /* Se salen por la derecha: a su ancho dejaban media ficha vacía. */
-    .tile[data-size="normal"] .phones {
-      width: 152%;
-    }
-
-    .tile[data-size="full"] {
+    .tile[data-destacada] {
       grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .tile[data-destacada] {
       display: grid;
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: 0 3rem;
-      min-height: 0;
-      padding-right: 0;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+      grid-template-rows: 1fr auto;
     }
 
-    .tile[data-size="full"] .salto {
-      grid-column: 1 / -1;
-      margin-right: 0;
+    .tile[data-destacada] .tile-art {
+      grid-area: 1 / 2 / 3;
     }
 
-    .tile[data-size="full"] .tile-text {
-      align-content: start;
-      padding-bottom: 2.5rem;
-    }
-
-    .tile[data-size="full"] .tile-art {
-      padding-top: 0.5rem;
-    }
-
-    .tile[data-size="full"] .shot {
-      width: 108%;
-      max-width: none;
-      border-top-right-radius: 0;
+    .tile[data-destacada] .d2 {
+      font-size: clamp(2.4rem, 4.2vw, 4rem);
     }
   }
 
@@ -1703,11 +1646,6 @@
         animation: final-luz linear both;
         animation-timeline: --final;
         animation-range: entry 0% entry 145%;
-      }
-      .tile-art > * {
-        animation: tile-sube linear backwards;
-        animation-timeline: view();
-        animation-range: entry 0% entry 75%;
       }
       .bar i {
         animation: bar-crece linear both;
@@ -4269,7 +4207,6 @@
       animation: none;
     }
     .tile-art > *,
-    .pile .shot,
     .next-art,
     .vias a,
     .vias .btn,

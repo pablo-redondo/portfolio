@@ -11,9 +11,6 @@ export const metadata: Metadata = {
   openGraph: { title: `${TITLE} · Pablo Redondo`, description: DESCRIPTION },
 };
 
-// Una fila entera para el insignia y luego parejas 7/5 que se alternan.
-const TAMANOS = ["full", "wide", "normal", "normal", "wide", "wide", "normal"] as const;
-
 export default function ProyectosPage() {
   return (
     <div className="wrap pt-32 pb-24 md:pt-44 md:pb-36">
@@ -24,12 +21,7 @@ export default function ProyectosPage() {
       </p>
       <div className="tiles">
         {projects.map((p, i) => (
-          <ProjectTile
-            key={p.slug}
-            project={p}
-            size={TAMANOS[i] ?? "normal"}
-            priority={i === 0}
-          />
+          <ProjectTile key={p.slug} project={p} destacada={i === 0} />
         ))}
       </div>
     </div>
