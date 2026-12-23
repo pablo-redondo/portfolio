@@ -720,7 +720,7 @@
     margin-inline: calc(var(--lado) * -1);
   }
 
-  .saltos a {
+  .salto {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -739,18 +739,20 @@
       color 0.18s;
   }
 
-  .saltos a:is(:hover, :focus-visible) {
+  .salto:is(:hover, :focus-visible),
+  .tile:is(:hover, :focus-visible) .salto {
     background: var(--paper);
     color: var(--ink);
   }
 
-  .saltos svg {
+  .salto svg {
     flex: none;
     width: 1.35rem;
     transition: transform 0.32s var(--ease);
   }
 
-  .saltos a:is(:hover, :focus-visible) svg {
+  .salto:is(:hover, :focus-visible) svg,
+  .tile:is(:hover, :focus-visible) .salto svg {
     transform: translateX(0.3rem);
   }
 
@@ -805,7 +807,7 @@
     .saltos {
       grid-template-columns: calc((100% - 2 * var(--lado) - 2rem) * 5 / 12 + var(--lado)) minmax(0, 1fr);
     }
-    .saltos a {
+    .saltos .salto {
       padding-inline: 1.8rem;
     }
 
@@ -874,12 +876,6 @@
 
   .toma-letra {
     flex: 1;
-    /* Si el detalle no cabe al lado, baja debajo en vez de cortarse. */
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0 1.25rem;
     min-width: 0;
     padding-block: 0.6rem;
   }
@@ -892,13 +888,6 @@
     font-stretch: 100%;
     letter-spacing: -0.01em;
     transition: font-stretch 0.35s var(--ease);
-  }
-
-  .toma-detalle {
-    min-width: 0;
-    font-size: 0.9375rem;
-    font-stretch: 88%;
-    color: var(--on-chassis-2);
   }
 
   /* En el flujo, para que la recorte su tira aunque ella no esté posicionada. */
@@ -938,14 +927,10 @@
   }
 
   .toma:is(:hover, :focus-visible),
-  :is(.habit, .tile):is(:hover, :focus-within) .toma,
-  .tile:focus-visible .toma {
+  .habit:is(:hover, :focus-within) .toma {
     background: var(--paper);
     color: var(--ink);
 
-    .toma-detalle {
-      color: var(--ink-2);
-    }
     .toma-texto {
       font-stretch: 112%;
     }
@@ -1028,10 +1013,12 @@
   }
 
   /* Encima de las capturas, que se cuelan por debajo. */
-  .tile .toma {
+  .tile .salto {
+    position: relative;
     z-index: 1;
     margin-inline: calc(var(--aire) * -1);
-    padding-left: var(--aire);
+    padding-inline: var(--aire);
+    border-top: 2px solid var(--k);
   }
 
   /* Columna estrecha: «pablo-redondo.dev» no cabe al tamaño normal. */
@@ -1136,7 +1123,7 @@
       padding-right: 0;
     }
 
-    .tile[data-size="full"] .toma {
+    .tile[data-size="full"] .salto {
       grid-column: 1 / -1;
       margin-right: 0;
     }
@@ -4286,7 +4273,7 @@
     .next-art,
     .vias a,
     .vias .btn,
-    .saltos svg,
+    .salto svg,
     .mesa-cv,
     .pie-cable {
       transition: none;
