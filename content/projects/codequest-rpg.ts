@@ -22,7 +22,14 @@ export const codequestRpg: Project = {
     },
     {
       base: "/proyectos/codequest-rpg-2",
-      alt: "Combate de CodeQuest RPG: al golem le faltan trozos, uno por cada caso superado, y un caso sigue en rojo",
+      alt: "Combate de CodeQuest RPG: el golem, con tres trozos menos, se burla del código que ha devuelto un daño negativo",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+    {
+      base: "/proyectos/codequest-rpg-4",
+      alt: "Duelo de CodeQuest RPG: la copia del golem tiene un fallo y hay que dar con los valores que la delatan",
       widths: [800, 1600],
       width: 1600,
       height: 1000,
@@ -79,7 +86,7 @@ export const codequestRpg: Project = {
     {
       name: "Zustand + persist",
       category: "frontend",
-      why: "Un único store dividido por dominios (player, challenge, session, skills), con menos código que Redux. persist(partialize) guarda player y skills, pero no el reto que tengas a medias.",
+      why: "Un único store dividido por dominios (jugador, reto, sesión, hechizos, enemigos y ajustes), con menos código que Redux. persist(partialize) guarda tu progreso, pero no el reto que tengas a medias.",
     },
     {
       name: "CodeMirror 6",
@@ -89,12 +96,12 @@ export const codequestRpg: Project = {
     {
       name: "Vitest",
       category: "tooling",
-      why: "Prueba la lógica (store, sandbox, codeRunner) sin levantar un Worker ni simular timers.",
+      why: "Prueba la lógica (store, sandbox, codeRunner y duelos) sin levantar un Worker ni simular timers.",
     },
     {
       name: "Playwright",
       category: "tooling",
-      why: "Un solo e2e que recorre el juego entero: título, mapa, reto y resultados. Es el único test que abre un navegador, y es a propósito.",
+      why: "Un solo e2e que juega de verdad: completa dos zonas, gana un duelo y comprueba que el progreso sigue ahí al recargar. Es el único test que abre un navegador, y es a propósito.",
     },
     {
       name: "GitHub Actions",
@@ -128,7 +135,7 @@ export const codequestRpg: Project = {
           file: "src/components/challenge/ChallengeScreen.tsx",
           before:
             "useEffect(() => {\n  setCode(challenge.starterCode);\n  setStatus('idle');\n  setOutput(null);\n}, [challenge.id]);",
-          after: "<ChallengeRunner key={challenge.id} challenge={challenge} />",
+          after: "<ChallengeRunner key={challenge.id} zone={zone} challenge={challenge} />",
         },
       },
       {
@@ -141,12 +148,12 @@ export const codequestRpg: Project = {
         title: "Cargar CodeMirror solo cuando hace falta",
         swap: { from: "Cargarlo al entrar", to: "React.lazy()" },
         detail:
-          "CodeMirror es, con diferencia, la dependencia más pesada del proyecto, y ni el título ni el mapa la usan. Al cargar ChallengeScreen con React.lazy() y Suspense, el bundle inicial bajó de 734 kB a 216 kB (de 241,96 kB a 68,77 kB con gzip): un 70 % menos de JavaScript al entrar. Hoy, con los gráficos del rediseño dentro, son 240 kB.",
+          "CodeMirror es, con diferencia, la dependencia más pesada del proyecto, y ni el título ni el mapa la usan. Al cargar ChallengeScreen con React.lazy() y Suspense, el bundle inicial bajó de 734 kB a 216 kB (de 241,96 kB a 68,77 kB con gzip): un 70 % menos de JavaScript al entrar. Hoy, con los gráficos del rediseño dentro, son 244 kB.",
         code: {
           file: "src/App.tsx",
-          before: "import ChallengeScreen from './components/challenge/ChallengeScreen';",
+          before: "import { ChallengeScreen } from './components/challenge/ChallengeScreen';",
           after:
-            "const ChallengeScreen = lazy(() => import('./components/challenge/ChallengeScreen'));\n// ...\n<Suspense fallback={<ChallengeScreenFallback />}>\n  <ChallengeScreen />\n</Suspense>",
+            "const ChallengeScreen = lazy(() =>\n  import('./components/challenge/ChallengeScreen').then((module) => ({\n    default: module.ChallengeScreen,\n  })),\n);\n// ...\n<Suspense fallback={<ChallengeScreenFallback />}>\n  <ChallengeScreen />\n</Suspense>",
         },
       },
       {
@@ -154,6 +161,12 @@ export const codequestRpg: Project = {
         swap: { from: "Imágenes", to: "Bloques en SVG" },
         detail:
           "Los escenarios, las 15 criaturas y el logotipo son cajas 3D que un motor isométrico propio convierte en polígonos SVG. No hay ni una imagen. Como cada criatura está hecha de bloques, se puede romper por partes: cada caso de prueba que superas le arranca un trozo.",
+      },
+      {
+        title: "Buscar el fallo también es programar",
+        swap: { from: "Repetir el reto", to: "Romper una copia" },
+        detail:
+          "Al vencer a un enemigo puedes batirte en duelo con él. Saca una versión de tu hechizo con un bug que los casos de prueba no detectan, y ganas si encuentras unos valores con los que falle. Para saber quién tiene razón se compara con el código con el que ganaste, así que el juego no lleva las soluciones dentro.",
       },
     ],
     challenge:
@@ -174,7 +187,7 @@ const timer = setTimeout(() => {
 }, timeoutMs);`,
     },
     result:
-      "El juego tiene 15 retos repartidos en 6 zonas, una por concepto: variables, condicionales, bucles, arrays, funciones y recursión. En el rediseño descubrí que uno no se podía completar: sus argumentos son funciones, y una función no se puede enviar a un Web Worker. Ahora viaja como texto y se reconstruye dentro del worker. Cada push pasa typecheck, lint, Vitest y el e2e de Playwright. Todo ocurre en el navegador, sin backend ni cuentas, y el progreso se guarda en localStorage. Eso tiene límites, y el README los cuenta: los testCase.hidden, por ejemplo, no son seguridad, solo quitan las ganas de hacer trampas.",
+      "El juego tiene 15 retos repartidos en 6 zonas, una por concepto: variables, condicionales, bucles, arrays, funciones y recursión. En el rediseño descubrí que uno no se podía completar: sus argumentos son funciones, y una función no se puede enviar a un Web Worker. Ahora viaja como texto y se reconstruye dentro del worker. Lo último que he añadido son los duelos, enemigos que se burlan de lo que devuelve tu código, un premio por encadenar victorias y pistas que se compran con oro. Cada push pasa typecheck, lint, Vitest y el e2e de Playwright. Todo ocurre en el navegador, sin backend ni cuentas, y el progreso se guarda en localStorage. Eso tiene límites, y el README los cuenta: los testCase.hidden, por ejemplo, no son seguridad, solo quitan las ganas de hacer trampas.",
     stat: { label: "retos de código", value: "15" },
   },
   // Los dos números salen tal cual de decisions[2] ("Code-splitting de
@@ -241,6 +254,14 @@ const timer = setTimeout(() => {
       detail:
         "Fuera el pixel-art y el efecto CRT. Cada zona es una hora del día con su propio escenario, el mapa cabe entero en cualquier pantalla y los enemigos se rompen a trozos. El e2e comprueba en 7 tamaños de pantalla que las 6 zonas se ven sin hacer scroll.",
       commitRange: "4223924",
+    },
+    {
+      order: 8,
+      label: "Duelos",
+      summary: "Los enemigos contestan, y vencerlos ya no es el final.",
+      detail:
+        "Cada enemigo replica según lo que devuelve tu código, y eso ya es una pista. Una vez vencido se puede repetir contra una copia con un bug escondido. También entran las rachas, las pistas de pago y un bestiario.",
+      commitRange: "3a47fbd",
     },
   ],
 };

@@ -44,7 +44,7 @@ export const GAPS = [
   },
   {
     title: "NoSQL y colas",
-    body: "Con datos, lo mío es lo relacional. Sobre NoSQL, colas y procesamiento asíncrono he leído, pero no he puesto nada en producción.",
+    body: "Con datos, lo mío es lo relacional. De NoSQL solo he usado Cloudflare KV, para el historial de esta web. Sobre colas y procesamiento asíncrono he leído, pero no he puesto nada en producción.",
   },
 ];
 

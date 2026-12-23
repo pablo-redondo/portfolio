@@ -2649,6 +2649,9 @@
 
   .shots .shot:nth-child(2n):not(:only-child) {
     justify-self: end;
+  }
+
+  .shots .shot + .shot {
     margin-top: -9%;
   }
 
