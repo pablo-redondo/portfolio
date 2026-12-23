@@ -3670,265 +3670,234 @@
   }
 
   /* --- Contacto --------------------------------------------------- */
-  .hello {
-    --px: clamp(1.75rem, 8.4vw, 2.6rem);
-    --py: 1.15rem;
-    --alto: 27rem;
-    position: relative;
-    overflow: clip;
-    padding-block: 8rem calc(var(--alto) + 2.5rem);
+  .hola > .wrap {
+    display: grid;
+    gap: 3rem;
+    padding-block: 7.5rem 4rem;
   }
 
-  .mailbox {
-    max-width: 46rem;
-    overflow: clip;
-    border-radius: 12px;
-    background: var(--chassis);
-    color: var(--on-chassis);
+  .vias {
+    margin-top: 2.5rem;
+    border-bottom: 2px solid var(--k);
   }
 
-  .mailbox-correo {
+  .vias li {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem 1.5rem;
-    padding: 1.1rem 1.1rem 1.1rem 1.25rem;
+    border-top: 2px solid var(--k);
+    transition:
+      background 0.18s,
+      color 0.18s;
   }
 
-  .mailbox .tira {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    border-top: 2px solid #3a3e3f;
+  .vias li:is(:hover, :focus-within) {
+    background: var(--k);
+    color: var(--c);
   }
 
-  .mailbox .btn {
-    flex: 1 0 auto;
-    max-width: 100%;
-    background: var(--paper);
-    border-color: var(--paper);
-    color: var(--ink);
+  .vias a {
+    flex: 1;
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+    padding: 0.9rem 0;
+    outline-offset: -4px;
+    transition: transform 0.32s var(--ease);
   }
 
-  .mail {
-    /* En el móvil tiene que caber en una línea: se partía por la última letra. */
-    font-size: clamp(0.85rem, 4.35vw, 1.55rem);
+  /* Con `transform` y no con relleno: el relleno partía el correo en dos líneas. */
+  .vias li:is(:hover, :focus-within) a {
+    transform: translateX(0.75rem);
+  }
+
+  .vias strong {
+    /* En el móvil el correo tiene que caber en una línea junto a su botón. */
+    font-size: clamp(0.7rem, 3.75vw, 1.5rem);
     line-height: 1.2;
     font-weight: 700;
-    font-stretch: 108%;
-    letter-spacing: -0.02em;
+    font-stretch: 86%;
+    letter-spacing: -0.015em;
     overflow-wrap: anywhere;
   }
 
-  .mail:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.22em;
+  .vias .btn {
+    flex: none;
+    padding-inline: 0.75rem;
+    margin-inline: 0.75rem 0;
+    transition: margin 0.32s var(--ease);
   }
 
-  /* Cada cable es una caja con borde solo abajo y a la derecha. El radio crece
-     lo mismo que la separación, así que las curvas salen concéntricas. */
-  .loose {
-    --grosor: 0.8rem;
-    --panel: 6.1rem;
-    position: absolute;
-    inset: auto 0 0;
-    height: var(--alto);
-    max-width: calc(50vw + var(--max) / 2);
-    pointer-events: none;
+  .vias li:is(:hover, :focus-within) .btn {
+    margin-right: 0.75rem;
+    border-color: var(--c);
+    background: var(--c);
+    color: var(--k);
   }
 
-  .loose-panel,
-  .loose-name {
-    position: absolute;
-    top: 0;
-    right: var(--gutter);
-    width: calc(7 * var(--px) + 1rem);
-    padding: 0.7rem 0.9rem;
+  /* El hueco se guarda para «No se pudo», que es lo más largo que dice. */
+  .copiar {
+    justify-content: center;
+    min-width: 6.75rem;
+  }
+
+  .fono {
+    --tecla: #2a2d2e;
+    /* Lo que tarda en marcar cada cifra. */
+    --paso: 0.26s;
+    width: 100%;
+    max-width: 25rem;
+    margin-inline: auto;
+    padding: 1.1rem;
+    border-radius: 24px;
+    background: var(--chassis);
+    color: var(--on-chassis);
+    box-shadow: 0 30px 50px -24px rgb(20 22 23 / 0.65);
+  }
+
+  .fono-pantalla {
+    padding: 0.9rem 1.1rem 1rem;
+    border-radius: 12px;
+    background: #050606;
+    color: var(--on-chassis-2);
+  }
+
+  .fono-pantalla p {
+    font-size: clamp(1.75rem, 8.6vw, 2.35rem);
+    line-height: 1.15;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: var(--paper);
+  }
+
+  .fono-pantalla b {
+    animation: fono-cifra 0.12s calc(0.7s + var(--n) * var(--paso)) backwards;
+  }
+
+  .fono-teclas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-block: 0.75rem;
+  }
+
+  .fono-teclas button {
+    position: relative;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    height: 3.6rem;
+    border-radius: 10px;
+    background: var(--tecla);
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    transition: transform 0.1s;
+  }
+
+  .fono-teclas button:hover {
+    background: #3a3e3f;
+  }
+
+  .fono-teclas button:active {
+    transform: translateY(2px) scale(0.97);
+    background: var(--c);
+    color: var(--k);
+  }
+
+  .fono-teclas span,
+  .fono-teclas small {
+    position: relative;
+  }
+
+  .fono-teclas span {
+    font-size: 1.4rem;
     font-weight: 700;
-    font-stretch: 92%;
-    line-height: 1.2;
+    font-stretch: 112%;
+  }
+
+  .fono-teclas small {
+    min-height: 0.75rem;
+    margin-top: 0.2rem;
+    font-size: 0.6875rem;
+    font-stretch: 88%;
+    letter-spacing: 0.08em;
+  }
+
+  .fono-teclas i {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: color-mix(in oklab, var(--c), black 42%);
+    opacity: 0;
+    animation: fono-luz 0.34s calc(0.7s + var(--n) * var(--paso));
+  }
+
+  .fono-pie {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+  }
+
+  .fono-pie .btn {
+    justify-content: center;
+    border-color: var(--c);
+    background: var(--c);
+    color: var(--k);
+  }
+
+  .fono-pie .btn:hover {
+    border-color: var(--paper);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .fono-pie .copiar {
+    border-color: #4a4f50;
+    background: transparent;
     color: var(--on-chassis);
   }
 
-  .loose-panel {
-    height: var(--panel);
-    border-radius: 9px;
-    background: var(--chassis);
-  }
-
-  /* El nombre del que señalas tapa el rótulo del panel. */
-  .loose-name {
-    z-index: 1;
-    border-radius: 9px 9px 0 0;
-    background: var(--c);
-    color: var(--k);
-    opacity: 0;
-  }
-
-  .loose li {
-    --hueco: calc(6 - var(--i));
-    --x: calc(var(--gutter) + 0.5rem + (var(--hueco) + 0.5) * var(--px) - var(--grosor) / 2);
-  }
-
-  .jack {
-    position: absolute;
-    z-index: 2;
-    top: 2.6rem;
-    right: calc(var(--x) + var(--grosor) / 2 - var(--px) / 2);
-    bottom: 40%;
-    display: grid;
-    align-content: start;
-    justify-items: center;
-    gap: 0.35rem;
-    width: var(--px);
-    pointer-events: auto;
-  }
-
-  .jack .port-hole {
-    width: 82%;
-    aspect-ratio: auto;
-    height: 1.9rem;
-  }
-
-  .jack .port-led {
-    width: 0.9rem;
-    height: 0.35rem;
-  }
-
-  .loose i {
-    position: absolute;
-    left: -1rem;
-    right: var(--x);
-    bottom: calc(1.5rem + var(--hueco) * var(--py));
-    top: calc(var(--panel) + var(--t, 4rem));
-    border: 0 solid var(--c);
-    border-width: 0 var(--grosor) var(--grosor) 0;
-    border-bottom-right-radius: calc(3rem + var(--i) * var(--px)) calc(2rem + var(--i) * var(--py));
-    filter: drop-shadow(4px 6px 0 rgb(0 0 0 / 0.13));
-    transition: top 0.4s var(--ease);
-    animation: loose-sube 0.9s var(--ease) backwards;
-    animation-delay: calc(var(--i) * 60ms);
-  }
-
-  /* Un paquete recorre el tramo recto y se pierde en la curva: por ahí llega el correo. */
-  .loose i::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: calc(3rem + var(--i) * var(--px));
-    bottom: calc(-1 * var(--grosor));
-    height: var(--grosor);
-    background: linear-gradient(var(--paper), var(--paper)) 100% 50% / 1.5rem calc(100% - 4px)
-      no-repeat;
-    transform: translateX(-101%);
-    animation: loose-paquete 7s calc(1.4s + var(--i) * 0.93s) linear infinite backwards;
-  }
-
-  .loose li:nth-child(3n + 1) {
-    --t: 5.5rem;
-  }
-
-  .loose li:nth-child(3n + 2) {
-    --t: 3.6rem;
-  }
-
-  .loose li:nth-child(4n) {
-    --t: 6.6rem;
-  }
-
-  .loose li:is(:hover, :focus-within) i {
-    top: calc(2.6rem + 4.2rem);
-  }
-
-  .loose li:is(:hover, :focus-within) i .rj45 {
-    z-index: 3;
-  }
-
-  .loose li:is(:hover, :focus-within) .loose-name {
-    opacity: 1;
-  }
-
-  .loose li:is(:hover, :focus-within) .port-led {
-    background: var(--led-on);
-    box-shadow: 0 0 10px 1px rgb(61 240 125 / 0.6);
-  }
-
-  .loose .rj45 {
-    position: absolute;
-    width: 1.6rem;
-    right: calc(var(--grosor) / -2 - 0.8rem);
-    bottom: calc(100% - 0.6rem);
-  }
-
-  .loose .tape {
-    position: absolute;
-    top: 1.4rem;
-    right: calc(var(--grosor) / -2);
-    max-width: none;
-    padding: 0.35rem 0.1rem;
-    translate: 50% 0;
-    writing-mode: vertical-rl;
-  }
-
-  @keyframes loose-sube {
+  @keyframes fono-cifra {
     from {
-      transform: translateY(70%);
+      opacity: 0.16;
     }
   }
 
-  @keyframes loose-paquete {
-    0% {
-      transform: translateX(-101%);
-    }
-    34% {
-      transform: none;
+  @keyframes fono-luz {
+    0%,
+    60% {
       opacity: 1;
-    }
-    37%,
-    100% {
-      transform: none;
-      opacity: 0;
     }
   }
 
   @media (min-width: 900px) {
-    .hello {
-      --px: clamp(2.5rem, 3.4vw, 3.25rem);
-      --alto: 100%;
-      min-height: 100svh;
-      padding-block: 11rem 13rem;
+    .hola > .wrap {
+      grid-template-columns: minmax(0, 1fr) minmax(20rem, 25rem);
+      align-items: center;
+      gap: clamp(2.5rem, 6vw, 6rem);
+      min-height: min(100svh, 60rem);
+      padding-block: 7rem 4.5rem;
     }
-    .hello-text {
-      max-width: calc(100% - 7 * var(--px) - 3rem);
+    .hola .d1 {
+      font-size: min(7.4vw, 6.9rem);
     }
-    .loose {
-      --grosor: 0.95rem;
-      --panel: 7rem;
-      top: 7.5rem;
-      height: auto;
+    .vias li {
+      min-height: 4.75rem;
     }
-    .loose i {
-      top: calc(var(--panel) + var(--t, 4rem) * 1.5);
+    .vias strong {
+      font-size: clamp(1.05rem, 1.8vw, 1.5rem);
     }
-    .loose li:is(:hover, :focus-within) i {
-      top: calc(2.9rem + 4.9rem);
+  }
+
+  @media (min-width: 1240px) {
+    .vias a {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      align-items: baseline;
     }
-    .jack {
-      top: 2.9rem;
-    }
-    .jack .port-hole {
-      width: 2.5rem;
-      height: 2.3rem;
-    }
-    .loose .rj45 {
-      width: 2rem;
-      right: calc(var(--grosor) / -2 - 1rem);
-    }
-    .mailbox-correo {
-      padding: 1.25rem;
-    }
-    .mailbox .btn {
-      flex: none;
+    .vias strong {
+      font-stretch: 100%;
     }
   }
 
@@ -4181,8 +4150,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .loose i,
-    .loose i::after,
+    .fono-pantalla b,
     .unit-ports .port-led,
     .cable-draw path[data-c],
     .cable-draw .plug,
@@ -4191,10 +4159,15 @@
       stroke-dashoffset: 0;
       opacity: 1;
     }
+    /* Aparte de las de arriba: su estado final es apagada, no encendida. */
+    .fono-teclas i {
+      animation: none;
+    }
     .tile-art > *,
     .pile .shot,
     .next-art,
-    .loose i,
+    .vias a,
+    .vias .btn,
     .cv img,
     .pie-cable {
       transition: none;

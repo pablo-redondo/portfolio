@@ -3,13 +3,13 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * Copia el email al portapapeles.
+ * Copia un dato de contacto al portapapeles.
  *
  * Se pinta siempre, igual en servidor que en navegador: comprobar
  * `navigator.clipboard` antes obligaría a decidirlo tras montar. Si la API
  * no está, el fallo se ve al pulsar, que es cuando importa.
  */
-export function CopyEmail({ value }: { value: string }) {
+export function Copiar({ value, que }: { value: string; que: string }) {
   const [estado, setEstado] = useState<"listo" | "copiado" | "error">("listo");
   const temporizador = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
@@ -27,12 +27,16 @@ export function CopyEmail({ value }: { value: string }) {
   };
 
   return (
-    <button type="button" onClick={copiar} className="btn min-w-[11.5rem]" aria-live="polite">
-      {estado === "copiado"
-        ? "Copiado"
-        : estado === "error"
-          ? "No se pudo copiar"
-          : "Copiar el email"}
+    <button type="button" onClick={copiar} className="btn copiar" aria-live="polite">
+      {estado === "copiado" ? (
+        "Copiado"
+      ) : estado === "error" ? (
+        "No se pudo"
+      ) : (
+        <>
+          Copiar<span className="sr-only"> {que}</span>
+        </>
+      )}
     </button>
   );
 }
