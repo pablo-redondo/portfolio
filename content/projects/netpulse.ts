@@ -69,9 +69,9 @@ export const netpulse: Project = {
       why: "Los server components llaman a la API desde el servidor, así que no hay CORS que configurar.",
     },
     {
-      name: "Tailwind CSS v4",
+      name: "CSS y SVG propios",
       category: "frontend",
-      why: "La maquetación del panel. Las gráficas son SVG propio, sin librería.",
+      why: "El switch, el armario y las gráficas están dibujados a mano, sin librería de componentes ni de gráficas.",
     },
     {
       name: "NestJS",
@@ -116,7 +116,7 @@ export const netpulse: Project = {
     {
       name: "GitHub Actions",
       category: "tooling",
-      why: "Lint, tests, build de la web y la API contra PostgreSQL en cada push.",
+      why: "En cada push pasa lint y tests, construye la web y la imagen del agente, y prueba la API contra un PostgreSQL con las migraciones aplicadas desde cero.",
     },
   ],
   caseStudy: {
@@ -145,7 +145,7 @@ export const netpulse: Project = {
         title: "Uptime calculado sobre agregados por hora",
         swap: { from: "Contar 8.600 filas", to: "Leer 720" },
         detail:
-          "Sacar el uptime de un mes contando filas de CheckResult son unas 8.600 filas por servicio cada vez que se abre el panel. Con el agregado por hora son unas 720, sobre un índice compuesto. La latencia media se divide entre latencyChecks y no entre totalChecks, porque un timeout no tiene latencia y tiraría la media hacia abajo.",
+          "Sacar el uptime de un mes contando filas de CheckResult son unas 8.600 filas por servicio cada vez que se abre el panel. Con el agregado por hora son unas 720, sobre un índice compuesto. La latencia media se divide entre latencyChecks y no entre totalChecks, porque un timeout no tiene latencia y tiraría la media hacia abajo. Las medidas sueltas se borran a los 90 días, menos las de alrededor de cada caída. Los resúmenes se quedan.",
       },
       {
         title: "Una sola sonda no basta para dar algo por caído",
@@ -157,6 +157,6 @@ export const netpulse: Project = {
     challenge:
       "Lo difícil de un monitor es que no acuse a quien funciona. El correo de Gmail salía caído siempre, y era Render, que bloquea ese puerto en el plan gratuito. La API de GitHub caía a ratos, y era su límite de peticiones. Ahora vigila otro puerto y distingue una caída de un «ve más despacio». Por debajo, los cinco tipos de check (HTTP, DNS, TCP, TLS y NTP) comparten una interfaz, CheckStrategy, así que añadir otro no obliga a tocar el scheduler. Este los lanza todos a la vez, y cada uno lleva su propio límite de tiempo para que un servicio colgado no retrase la ronda. El más laborioso fue el de NTP: monta a mano un paquete NTPv3 de 48 bytes sobre node:dgram y calcula el desfase del reloj con las cuatro marcas de tiempo del protocolo (T1 a T4).",
     result:
-      "Está en marcha: la API en Render, comprobando los 21 servicios, y la web en Cloudflare Workers. Los tests cubren los checks, la votación entre sondas y el resumen por hora, incluido uno que reproduce un bug que tuve con la media. Quedan dos cosas pendientes. De momento solo mide una sonda, la de Oregón, así que el voto todavía es suyo. Y el plan gratuito de Render duerme la API y deja huecos en el histórico. Para que sea un monitor serio tiene que pasar a uno de pago.",
+      "Está en marcha: la API en Render, comprobando los 21 servicios, y la web en Cloudflare Workers. Cada caída tiene su informe, con lo que vio la sonda minuto a minuto y qué más falló a la vez. Los tests cubren los checks, la votación entre sondas y el resumen por hora, incluido uno que reproduce un bug que tuve con la media. Quedan dos cosas pendientes. De momento solo mide una sonda, la de Oregón, así que el voto todavía es suyo. Y el plan gratuito de Render duerme la API y deja huecos en el histórico. Para que sea un monitor serio tiene que pasar a uno de pago.",
   },
 };

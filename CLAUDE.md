@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 npm run dev              # Next dev server (localhost:3000); inicializa los bindings de Cloudflare en local
-npm run build             # `next build` a secas — build "estándar" (también el que espera Vercel)
+npm run build             # `next build` a secas; lo usa el CI y, por dentro, el de Cloudflare
 npm run build:cloudflare  # build de OpenNext para Cloudflare (por dentro invoca `npm run build`)
 npm run preview           # build:cloudflare + Worker servido en local con wrangler
 npm run deploy            # build:cloudflare + deploy a Cloudflare Workers
@@ -31,10 +31,9 @@ hace el código — escribe en ese registro o no escribas comentario.
 ## Arquitectura
 
 Portfolio personal (Next.js 16 App Router + React 19 + Tailwind v4), desplegado en
-**Cloudflare Workers** vía `@opennextjs/cloudflare`. `npm run build` (`next build` puro) es
-ahora el build por defecto porque otras plataformas (p. ej. Vercel) lo invocan así de serie;
-el deploy real a Cloudflare pasa siempre por `build:cloudflare`, que envuelve ese mismo
-`next build` y lo adapta al runtime de Workers.
+**Cloudflare Workers** vía `@opennextjs/cloudflare`. `npm run build` es `next build` puro, y
+el despliegue pasa siempre por `build:cloudflare`, que envuelve ese mismo `next build` y lo
+adapta al runtime de Workers.
 
 ### El contenido es la fuente de verdad
 

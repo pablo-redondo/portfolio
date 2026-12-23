@@ -12,11 +12,8 @@ const config = {
 		// ver https://opennext.js.org/cloudflare/caching
 		// incrementalCache: r2IncrementalCache,
 	}),
-	// Explícito y no por defecto: `npm run build` es ahora un `next build`
-	// normal (desde que Vercel también construye este repo, y su build
-	// estándar espera eso, no la salida de OpenNext), así que este override
-	// ya no evita una recursión — pero lo dejamos apuntado a mano para no
-	// depender de qué signifique "build" en package.json en el futuro.
+	// Coincide con el valor por defecto, pero va escrito a mano: si "build"
+	// pasara a llamar a OpenNext en package.json, esto sería una recursión.
 	buildCommand: "npm run build",
 };
 

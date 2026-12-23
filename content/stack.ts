@@ -19,7 +19,7 @@ export const aboutStack: TechChoice[] = [
   {
     name: "Tailwind CSS",
     category: "frontend",
-    why: "Maqueto rápido y no tengo que mantener una hoja de estilos aparte.",
+    why: "Coloco y ajusto sin salir del componente. Lo que se repite, como un botón o una tarjeta, lo defino una sola vez en CSS.",
   },
   {
     name: "Zustand",
@@ -59,7 +59,7 @@ export const aboutStack: TechChoice[] = [
   {
     name: "Cloudflare Workers",
     category: "infra",
-    why: "Publica cada push a main, no hay arranque en frío que se note y no mantengo ningún servidor.",
+    why: "Publica cada push a la rama principal, no hay arranque en frío que se note y no mantengo ningún servidor.",
   },
   {
     name: "TypeScript",

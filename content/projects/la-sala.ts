@@ -22,7 +22,7 @@ export const laSala: Project = {
     },
     {
       base: "/proyectos/la-sala-2",
-      alt: "Buscador de La Sala con filtros por género",
+      alt: "Buscador de La Sala con filtros por género, año, nota y plataforma",
       widths: [800, 1600],
       width: 1600,
       height: 1000,
@@ -67,9 +67,9 @@ export const laSala: Project = {
       why: "Los server components llaman a TMDB desde el servidor, y la clave de la API no sale de ahí.",
     },
     {
-      name: "Tailwind CSS v4",
+      name: "CSS propio (oklch)",
       category: "frontend",
-      why: "Casi toda la maquetación: catálogo, fichas y descubrimiento.",
+      why: "Toda la paleta sale de dos números, el tono y la intensidad. Al abrir una ficha se cambian por los del póster y la página entera se tiñe con él.",
     },
     {
       name: "localStorage + useSyncExternalStore",
@@ -79,7 +79,7 @@ export const laSala: Project = {
     {
       name: "TMDB API",
       category: "backend",
-      why: "Películas, series, personas, temporadas y plataformas (con datos de JustWatch) en un solo proveedor, y con textos en español de España. Algunas pantallas añaden datos de OMDb.",
+      why: "Películas, series, personas, temporadas y plataformas (con datos de JustWatch) en un solo proveedor, y con textos en español de España. Las fichas antiguas, que van por código de IMDb, todavía usan OMDb.",
     },
     {
       name: "Cloudflare Workers + OpenNext",
@@ -117,12 +117,12 @@ export const laSala: Project = {
         title: "Los filtros van en la URL",
         swap: { from: "Filtros en el estado", to: "Filtros en la URL" },
         detail:
-          "Tipo, género, orden, nota mínima y año son parámetros de la URL. Puedes compartir una búsqueda con un enlace, y no tengo que sincronizar a mano el estado de React con la dirección.",
+          "Tipo, género, orden, nota mínima, año y plataforma son parámetros de la URL. Puedes compartir una búsqueda con un enlace, y no tengo que sincronizar a mano el estado de React con la dirección.",
       },
     ],
     challenge:
-      "Lo que da sentido a la app es la disponibilidad por plataforma. TMDB la incluye en su API con datos de JustWatch, separada en suscripción, alquiler y compra, y yo pido la de España. La consulta se hace en el servidor, igual que el resto del catálogo.",
+      "Que cupiera en el plan gratuito de Cloudflare. Da 10 ms de CPU por petición, y pintar una página gasta bastante más. La salida fue que casi nunca haya que pintarla: el Worker de delante sirve la copia guardada y solo se trabaja cuando caduca. El otro quebradero de cabeza fueron los títulos, que llenan el ancho como en un cartel de cine. El servidor calcula con las medidas de cada letra cuánto hay que estirar cada línea, así que la página llega compuesta y nada salta al cargar.",
     result:
-      "Puedes explorar con filtros, ver fichas de películas, series, temporadas, colecciones y personas, con reparto, tráilers y reseñas, y guardar pendientes. Cada título indica en qué plataformas está en España. Los datos salen de TMDB y, en algunas pantallas, de OMDb.",
+      "Puedes explorar con filtros, ver fichas de películas, series, temporadas, colecciones y personas, con reparto, tráilers y reseñas, y guardar pendientes. Cada ficha dice en qué plataformas está en España y si va con la suscripción, en alquiler o en venta. Si no hay datos de aquí enseña los de Estados Unidos, y lo avisa.",
   },
 };
