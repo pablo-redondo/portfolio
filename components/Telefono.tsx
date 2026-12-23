@@ -43,7 +43,7 @@ export function Telefono({ numero, prefijo }: { numero: string; prefijo: string 
   const puestos = [...numero].map((_, i) => numero.slice(0, i).replace(/\s/g, "").length);
 
   return (
-    <div className="fono">
+    <div className="aparato">
       <div className="fono-pantalla">
         <span>Mi móvil</span>
         <span className="sr-only">{numero}</span>
@@ -70,7 +70,7 @@ export function Telefono({ numero, prefijo }: { numero: string; prefijo: string 
           </button>
         ))}
       </div>
-      <div className="fono-pie">
+      <div className="aparato-pie">
         <a href={`tel:${prefijo}${cifras}`} className="btn">
           Llamar
         </a>

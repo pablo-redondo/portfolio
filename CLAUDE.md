@@ -139,7 +139,7 @@ tiene que poder comprobarse en el código del proyecto.
 
 `/contacto` no lleva cables: tenía siete con luces en bucle y se quedaba a 30 imágenes por segundo. Es un
 campo amarillo con `<Telefono>`, que marca el número una vez con una animación de CSS y se para; las teclas
-suenan con los tonos de verdad. El número sale de `SITE.telefono` y va también en el CV. Cabe entera en una pantalla: las
+suenan con los tonos de verdad. A su lado va el CV en una pieza gemela, del mismo tamaño (en el móvil es una fila más de la lista). El número sale de `SITE.telefono` y va también en el CV. Cabe entera en una pantalla: las
 medidas de alto van en `svh`, en el móvil el teléfono va sin teclado y el pie se queda en la firma (sus otras cuatro
 tomas ya son las filas de la página). Si se le añade algo, comprueba que sigue cabiendo en 1280×600 y en 390×664.
 
