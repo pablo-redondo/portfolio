@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Archivo, JetBrains_Mono } from "next/font/google";
-import { Header } from "@/components/Header";
+import { Header, type HeaderProject } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ImageRetry } from "@/components/ImageRetry";
+import { projects } from "@/content/projects";
 import { SITE } from "@/content/site";
 import "./globals.css";
 
@@ -21,6 +22,14 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400"],
   preload: false,
 });
+
+// Lo justo para la cabecera y el pie, que son de cliente.
+const PROYECTOS: HeaderProject[] = projects.map((p) => ({
+  slug: p.slug,
+  label: p.label,
+  color: p.cable.color,
+  ink: p.cable.ink,
+}));
 
 const DEFAULT_TITLE = "Pablo Redondo — Desarrollador full-stack";
 const DEFAULT_DESCRIPTION =
@@ -53,11 +62,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#contenido" className="skip">
           Saltar al contenido
         </a>
-        <Header />
+        <Header projects={PROYECTOS} />
         <main id="contenido" className="flex-1">
           {children}
         </main>
-        <Footer />
+        <Footer projects={PROYECTOS} />
         <ImageRetry />
       </body>
     </html>

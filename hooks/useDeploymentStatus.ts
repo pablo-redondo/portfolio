@@ -28,11 +28,13 @@ function pedirEstado(): Promise<Payload> {
   return enVuelo;
 }
 
-export function useDeploymentStatus() {
+/** Con `activo` a false espera: quien está al final de la página no lo necesita al cargar. */
+export function useDeploymentStatus(activo = true) {
   const [state, setState] = useState<DeploymentStatusState>("loading");
   const [services, setServices] = useState<ServiceStatus[]>([]);
 
   useEffect(() => {
+    if (!activo) return;
     let cancelled = false;
     let timer = 0;
 
@@ -58,7 +60,7 @@ export function useDeploymentStatus() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, []);
+  }, [activo]);
 
   return { state, services };
 }

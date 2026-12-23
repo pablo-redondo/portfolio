@@ -99,8 +99,12 @@ proyecto. Reglas:
   se usan para colocar. Busca ahí antes de inventar una clase.
 - Nada arranca en `opacity: 0` por encima del pliegue salvo las clavijas del panel: Chrome no
   contabiliza como LCP lo que está invisible.
-- La cabecera es absoluta y vive en el layout. Sobre un campo de tinta blanca se vuelve
-  blanca por `:has([data-hero-ink="light"])`.
+- La cabecera es fija y vive en el layout: una placa del armario con un cable que une el nombre con
+  la página actual, se llena según bajas (del color del proyecto en su página, amarillo en el resto)
+  y se mueve con el scroll. En la portada y el 404 la clavija queda suelta. Lo que sea `sticky` o se
+  enlace con un ancla necesita 7,5rem por arriba para no quedar debajo.
+- El pie (`<Footer>`) tiene las tomas de contacto, los siete LEDs reales (`<FooterStatus>`, que no pide
+  el estado hasta que se llega abajo) y `<BigName>`, que mueve el eje de anchura letra a letra.
 
 En la portada, el paquete de cada fila de `<LiveStatus>` y la luz de cada cable de `<PatchPanel>`
 van y vuelven en `latencyMs` × 20 (`content/camara-lenta.ts`): es un dato, no un adorno, y los dos
@@ -120,9 +124,9 @@ son enlaces al correo con el asunto puesto.
 
 ### Client components
 
-Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `CopyEmail`,
-`EvalVsWorkerDemo` e `ImageRetry`, que vuelve a pedir las imágenes que fallan. `useDeploymentStatus` comparte la petición a `/api/status` entre los LEDs
-y la tabla.
+Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `CopyEmail`, `FooterStatus`, `BigName`,
+`EvalVsWorkerDemo` e `ImageRetry`, que vuelve a pedir las imágenes que fallan. `useDeploymentStatus` comparte la petición a `/api/status` entre los LEDs,
+la tabla y el pie.
 
 `HeroStage` es la portada: toma el color del puerto en el que te paras (130 ms, para que cruzar el
 panel no sea una ráfaga de colores) y enseña su captura. El titular le llega como `children`, así
