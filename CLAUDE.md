@@ -112,7 +112,8 @@ proyecto. Reglas:
   `<ProjectTile>`, en la cabecera del proyecto y en «Siguiente proyecto». El nombre no puede repetirse en la
   misma página.
 - Las fichas de `/proyectos` son oscuras, con una sola captura y el color del proyecto solo en el botón. Con la ficha
-  entera de color y dos capturas encimadas chillaban: no las vuelvas a teñir.
+  entera de color y dos capturas encimadas chillaban: no las vuelvas a teñir. Si la captura a ese tamaño es ruido, la
+  ficha lleva la suya (`ficha`, un primer plano de una sola cosa) y un texto de dos líneas como mucho (`frase`).
 - La portada solo enseña los proyectos en el panel del Hero y en la tabla de estado; las fichas grandes
   (`<ProjectTile>`) están en `/proyectos`. No vuelvas a poner una lista: salían repetidos tres veces.
 - `<AiDeal>` (portada) cuenta el reparto con la IA y `<AiGate>` (`/sobre-mi`) los controles. El ejemplo de
