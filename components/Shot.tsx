@@ -18,12 +18,13 @@ export function Shot({
   decorative?: boolean;
 }) {
   const [small, large] = image.widths;
+  const url = (ancho: number) => `${image.base}-${ancho}.webp?v=${process.env.VERSION_CAPTURAS}`;
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
       className="shot"
-      src={`${image.base}-${small}.webp`}
-      srcSet={`${image.base}-${small}.webp ${small}w, ${image.base}-${large}.webp ${large}w`}
+      src={url(small)}
+      srcSet={`${url(small)} ${small}w, ${url(large)} ${large}w`}
       sizes={sizes}
       width={image.width}
       height={image.height}
