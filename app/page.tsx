@@ -36,9 +36,9 @@ export default function HomePage() {
         <div className="hero-intro">
           <p className="lead">{HOME_HERO.intro}</p>
           <div className="hero-actions">
-            <a href={`mailto:${SITE.email}`} className="btn">
+            <Link href="/contacto" className="btn">
               Escríbeme
-            </a>
+            </Link>
             {SITE.cvUrl && (
               <a href={SITE.cvUrl} download className="btn btn-line">
                 Descargar CV
