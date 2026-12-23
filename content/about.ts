@@ -70,10 +70,13 @@ export const AI_DEAL = {
   yo: ["Decido la arquitectura y los datos", "Digo qué se queda fuera", "Reviso cada diff"],
 };
 
-/** Una decisión de verdad; `decision` es su título en el caso de estudio, de donde sale el cambio. */
+/** El ejemplo de la portada. Las cifras son las de src/lib/shoppingList.ts de Mi Plan. */
 export const AI_CASE = {
-  slug: "restaurant",
-  decision: "Las dobles reservas las impide la base de datos",
-  title: "Una de esas decisiones, en Marqués",
-  body: "Dos personas pueden pedir la misma mesa a la vez, y mirar antes si está libre no basta. Por eso lo impide la base de datos: un test lanza ocho reservas a la vez y solo entra una.",
+  slug: "mi-plan",
+  title: ["El código estaba bien.", "La lista no servía."],
+  body: "La primera lista de la compra de Mi Plan sumaba los ingredientes sin fallar y daba el total en gramos. Me di cuenta en el supermercado: así no sabes cuántos botes coger. Ahora sabe en qué envase se vende cada cosa.",
+  producto: "Queso cottage",
+  antes: "2400g",
+  ahora: "10 tarrinas",
+  envases: 10,
 };
