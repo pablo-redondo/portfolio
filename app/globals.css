@@ -238,23 +238,27 @@
     color: #ffffff;
   }
 
-  .field .btn {
+  .field .btn,
+  .hero[data-tinta] .hero-actions .btn {
     border-color: var(--k);
     background: var(--k);
     color: var(--c);
   }
 
-  .field .btn:hover {
+  .field .btn:hover,
+  .hero[data-tinta] .hero-actions .btn:hover {
     background: transparent;
     color: var(--k);
   }
 
-  .field .btn-line {
+  .field .btn-line,
+  .hero[data-tinta] .hero-actions .btn-line {
     background: transparent;
     color: var(--k);
   }
 
-  .field .btn-line:hover {
+  .field .btn-line:hover,
+  .hero[data-tinta] .hero-actions .btn-line:hover {
     background: var(--k);
     color: var(--c);
   }
@@ -290,6 +294,106 @@
     max-width: 11.5em;
   }
 
+  /* El color del proyecto elegido. Acaba a media altura del panel para que el
+     chasis quede montado entre el campo y el gris, no apoyado en un corte. */
+  .hero-olas {
+    position: absolute;
+    inset: 0 0 5.5rem;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-olas i {
+    position: absolute;
+    inset: 0;
+    background: var(--ola);
+    clip-path: circle(var(--r) at var(--x) var(--y));
+    transition: clip-path 0.75s cubic-bezier(0.3, 0.6, 0.2, 1);
+  }
+
+  .hero-olas i[data-sale] {
+    clip-path: circle(0px at var(--x) var(--y));
+    transition-duration: 0.5s;
+  }
+
+  @starting-style {
+    .hero-olas i {
+      clip-path: circle(0px at var(--x) var(--y));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-olas i,
+    .hero .hero-shot {
+      transition: none;
+    }
+  }
+
+  .hero,
+  .top {
+    transition: color 0.15s;
+  }
+
+  .hero[data-tinta] {
+    color: var(--k);
+  }
+
+  /* El texto blanco espera a que el color llegue arriba: tinta sobre violeta
+     se lee un instante, blanco sobre gris no. */
+  .hero[data-hero-ink="light"],
+  :root:has(.hero[data-hero-ink="light"]) .top {
+    transition-delay: 0.28s;
+  }
+
+  .hero[data-tinta] .chassis {
+    color: var(--on-chassis);
+  }
+
+  .hero-shots {
+    display: none;
+  }
+
+  /* El hueco que deja el titular a su derecha: las dos primeras líneas son
+     más cortas que la tercera, y la captura entra por ahí. Todo va en `em` del propio titular. */
+  @media (min-width: 900px) {
+    .hero-shots {
+      display: block;
+      position: absolute;
+      inset: 0;
+      font-size: clamp(3.5rem, min(7.9vw, 13.2vh), 8.25rem);
+      pointer-events: none;
+    }
+
+    .hero-shot {
+      position: absolute;
+      top: 1.35em;
+      left: calc(max(0px, (100% - var(--max)) / 2) + var(--gutter) + 9.4em);
+      width: 4.6em;
+      opacity: 0;
+      transform: translateX(45%) rotate(9deg);
+      transition:
+        transform 0.3s var(--ease),
+        opacity 0.2s;
+    }
+
+    .hero-shot[data-movil] {
+      display: flex;
+      gap: 0.14em;
+    }
+
+    .hero-shot[data-movil] .shot {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .hero-shot[data-on] {
+      opacity: 1;
+      transform: rotate(-4deg);
+      transition-duration: 0.7s, 0.15s;
+      transition-delay: 0.12s;
+    }
+  }
+
   /* También según el alto: en un portátil bajo el panel no puede quedarse
      fuera de la primera pantalla. */
   @media (min-width: 900px) {
@@ -303,6 +407,13 @@
     z-index: 3;
     max-width: 29rem;
     margin-top: 1.5rem;
+  }
+
+  /* Aquí el primer cable baja más a la izquierda y cruzaba el texto. */
+  @media (min-width: 900px) and (max-width: 1100px) {
+    .hero-intro {
+      max-width: 24rem;
+    }
   }
 
   .hero-actions {
@@ -331,6 +442,23 @@
     stroke-dashoffset: 1;
     animation: cable-in 1s var(--ease) forwards;
     animation-delay: calc(var(--i) * 70ms);
+  }
+
+  /* La luz que va y vuelve por el cable. El guion mide `--luz` y se mueve
+     con el desplazamiento: así sigue la curva aunque el cable vibre. */
+  .patch-svg path[data-luz] {
+    --luz: calc(var(--g) * 1.7);
+    stroke-width: calc(var(--g) * 0.56);
+    stroke-dasharray: var(--luz) 9999px;
+    opacity: 0;
+  }
+
+  .patch-svg path[data-luz="borde"] {
+    stroke-width: calc(var(--g) * 0.94);
+  }
+
+  .patch-svg [data-suelto] path[data-luz] {
+    visibility: hidden;
   }
 
   .cable-draw .plug {
@@ -457,6 +585,7 @@
       margin-top: auto;
       padding-top: 1rem;
       text-align: center;
+      text-wrap: balance;
       font-size: 0.9375rem;
       color: var(--on-chassis-2);
     }

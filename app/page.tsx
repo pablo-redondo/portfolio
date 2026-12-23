@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { HabitScene } from "@/components/HabitScene";
+import { HeroStage } from "@/components/HeroStage";
 import { LiveStatus } from "@/components/LiveStatus";
-import { PatchPanel, type PatchPort } from "@/components/PatchPanel";
+import type { PatchPort } from "@/components/PatchPanel";
 import { Plug } from "@/components/Plug";
 import { ProjectTile } from "@/components/ProjectTile";
+import { esMovil } from "@/components/Shot";
 import { HABITS } from "@/content/about";
 import { HOME_HERO } from "@/content/home";
 import { projects } from "@/content/projects";
@@ -18,6 +20,8 @@ const PORTS: PatchPort[] = projects.map((p) => ({
   tagline: p.tagline,
   color: p.cable.color,
   ink: p.cable.ink,
+  // Las de móvil son estrechas: con una sola quedaría un hueco.
+  images: esMovil(p.images[0]) ? p.images : p.images.slice(0, 1),
 }));
 
 const DESPLIEGUES = projects.flatMap((p) =>
@@ -30,25 +34,22 @@ const TAMANOS = ["full", "wide", "normal", "normal", "wide", "wide", "normal"] a
 export default function HomePage() {
   return (
     <>
-      <section className="hero">
-        <div className="wrap">
-          <h1 className="d1">{HOME_HERO.headline}</h1>
-          <div className="hero-intro">
-            <p className="lead">{HOME_HERO.intro}</p>
-            <div className="hero-actions">
-              <a href={`mailto:${SITE.email}`} className="btn">
-                Escríbeme
+      <HeroStage ports={PORTS}>
+        <h1 className="d1">{HOME_HERO.headline}</h1>
+        <div className="hero-intro">
+          <p className="lead">{HOME_HERO.intro}</p>
+          <div className="hero-actions">
+            <a href={`mailto:${SITE.email}`} className="btn">
+              Escríbeme
+            </a>
+            {SITE.cvUrl && (
+              <a href={SITE.cvUrl} download className="btn btn-line">
+                Descargar CV
               </a>
-              {SITE.cvUrl && (
-                <a href={SITE.cvUrl} download className="btn btn-line">
-                  Descargar CV
-                </a>
-              )}
-            </div>
+            )}
           </div>
-          <PatchPanel ports={PORTS} />
         </div>
-      </section>
+      </HeroStage>
 
       <section className="pt-24 pb-24 md:pt-36 md:pb-36">
         <div className="wrap">

@@ -102,8 +102,9 @@ proyecto. Reglas:
 - La cabecera es absoluta y vive en el layout. Sobre un campo de tinta blanca se vuelve
   blanca por `:has([data-hero-ink="light"])`.
 
-En la portada, el paquete de cada fila de `<LiveStatus>` va y vuelve en `latencyMs` × 20: es un
-dato, no un adorno, y el texto de la sección cita esa cifra. Las escenas de `<HabitScene>` se
+En la portada, el paquete de cada fila de `<LiveStatus>` y la luz de cada cable de `<PatchPanel>`
+van y vuelven en `latencyMs` × 20 (`content/camara-lenta.ts`): es un dato, no un adorno, y los dos
+textos citan esa cifra. Las escenas de `<HabitScene>` se
 escriben con el último fotograma como estado base, para que sin animación se entiendan igual.
 
 `/sobre-mi` es una sola instalación contada por tramos: `<Uplink>` (del equipo a las siete
@@ -119,9 +120,13 @@ son enlaces al correo con el asunto puesto.
 
 ### Client components
 
-Casi todo es server component. Cliente: `Header`, `PatchPanel`, `LiveStatus`, `CopyEmail`,
+Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `CopyEmail`,
 `EvalVsWorkerDemo` e `ImageRetry`, que vuelve a pedir las imágenes que fallan. `useDeploymentStatus` comparte la petición a `/api/status` entre los LEDs
 y la tabla.
+
+`HeroStage` es la portada: toma el color del puerto en el que te paras (130 ms, para que cruzar el
+panel no sea una ráfaga de colores) y enseña su captura. El titular le llega como `children`, así
+que se sigue pintando en el servidor.
 
 `PatchPanel` es el panel de la portada. Los puertos son enlaces normales (teclado, móvil, sin
 JS) y los cables un SVG encima con `pointer-events: none`. La física escribe en los atributos

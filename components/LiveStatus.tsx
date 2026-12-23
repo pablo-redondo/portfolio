@@ -2,6 +2,7 @@
 
 import { useDeploymentStatus } from "@/hooks/useDeploymentStatus";
 import type { ServiceStatus } from "@/app/api/status/route";
+import { CAMARA_LENTA } from "@/content/camara-lenta";
 
 const TEXTO = { up: "En línea", down: "No responde", unknown: "Sin datos" } as const;
 
@@ -25,9 +26,6 @@ function Traza({ history }: { history: ServiceStatus["history"] }) {
     </svg>
   );
 }
-
-/** A tamaño real, 45 ms no se ven. El texto de la sección dice esta misma cifra. */
-const CAMARA_LENTA = 20;
 
 /** El paquete va y vuelve en lo que tardó la respuesta. Si no la hubo, no llega. */
 function Cable({ estado, latencia }: { estado: string; latencia: number | null }) {
