@@ -159,6 +159,9 @@ los campos que use, no el `Project` entero: mandaría todos los casos de estudio
   `package.json` si vuelve a cambiar.
 - `esbuild` está en `devDependencies` aunque el código no lo importe: lo usa
   `@opennextjs/cloudflare` sin declararlo, y sin él `build:cloudflare` no arranca.
-- No hay caché incremental en R2 (está comentada). No introduzcas rutas con `revalidate` sin
-  activarla antes: el fallback en memoria no persiste entre invocaciones de Worker.
+- Las páginas se sirven ya hechas desde los assets (`staticAssetsIncrementalCache` en `open-next.config.ts`;
+  las copia `wrangler deploy`, no el build). Sin eso el Worker las montaba en cada visita, se pasaba del
+  límite de CPU y una de cada diez daba un 500 o un 503. Es de solo lectura: no introduzcas rutas con
+  `revalidate` sin pasar antes a la caché de R2. Y no actives `enableCacheInterception`: con Next 16 deja
+  al navegador repitiendo precargas sin parar.
 - `public/_headers` fija el `Cache-Control` inmutable de `/_next/static/*` y de las capturas.
