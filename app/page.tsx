@@ -4,7 +4,7 @@ import { HeroStage } from "@/components/HeroStage";
 import { LiveStatus } from "@/components/LiveStatus";
 import type { PatchPort } from "@/components/PatchPanel";
 import { Plug } from "@/components/Plug";
-import { ProjectTile } from "@/components/ProjectTile";
+import { ProjectIndex } from "@/components/ProjectIndex";
 import { esMovil } from "@/components/Shot";
 import { HABITS } from "@/content/about";
 import { HOME_HERO } from "@/content/home";
@@ -28,9 +28,6 @@ const DESPLIEGUES = projects.flatMap((p) =>
   p.demoUrl ? [{ slug: p.slug, title: p.title, url: p.demoUrl, color: p.cable.color }] : [],
 );
 
-// Una fila entera para el insignia y luego parejas 7/5 que se alternan.
-const TAMANOS = ["full", "wide", "normal", "normal", "wide", "wide", "normal"] as const;
-
 export default function HomePage() {
   return (
     <>
@@ -53,18 +50,13 @@ export default function HomePage() {
 
       <section className="pt-24 pb-24 md:pt-36 md:pb-36">
         <div className="wrap">
-          <div className="mb-10 grid items-end gap-6 md:mb-14 lg:grid-cols-[7fr_5fr] lg:gap-16">
-            <h2 className="d2">Siete proyectos, todos en marcha</h2>
-            <p className="lead soft max-w-2xl">
-              Cada uno cuenta qué decidí, qué se me complicó y cómo quedó. El código lo escribo
-              dirigiendo a una IA (Claude); la arquitectura y las decisiones son mías.
-            </p>
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-x-12 gap-y-4 md:mb-14">
+            <h2 className="d2">Proyectos</h2>
+            <Link href="/proyectos" className="link">
+              Verlos en grande
+            </Link>
           </div>
-          <div className="tiles">
-            {projects.map((p, i) => (
-              <ProjectTile key={p.slug} project={p} size={TAMANOS[i] ?? "normal"} />
-            ))}
-          </div>
+          <ProjectIndex />
         </div>
       </section>
 

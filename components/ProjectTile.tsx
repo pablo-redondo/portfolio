@@ -3,13 +3,16 @@ import type { Project } from "@/content/types";
 import { MetricBars } from "@/components/MetricBars";
 import { Shot, esMovil } from "@/components/Shot";
 
-/** Ficha grande de la portada: el color del cable y sus capturas, en montón. */
+/** Ficha grande de /proyectos: el color del cable y sus capturas, en montón. */
 export function ProjectTile({
   project,
   size,
+  priority = false,
 }: {
   project: Project;
   size: "full" | "wide" | "normal";
+  /** La primera asoma al abrir la página: su captura no puede esperar. */
+  priority?: boolean;
 }) {
   const moviles = project.images.filter(esMovil);
   const sizes =
@@ -27,7 +30,7 @@ export function ProjectTile({
       style={{ "--c": project.cable.color, "--k": project.cable.ink } as React.CSSProperties}
     >
       <div className="tile-text">
-        <h3 className="d2">{project.title}</h3>
+        <h2 className="d2">{project.title}</h2>
         <p className="lead">{project.tagline}</p>
         {size === "full" && project.metric && (
           <div className="mt-4 max-w-md">
@@ -46,7 +49,7 @@ export function ProjectTile({
         ) : (
           <div className="pile">
             {project.images[1] && <Shot image={project.images[1]} sizes={sizes} decorative />}
-            <Shot image={project.images[0]} sizes={sizes} decorative />
+            <Shot image={project.images[0]} sizes={sizes} priority={priority} decorative />
           </div>
         )}
       </div>

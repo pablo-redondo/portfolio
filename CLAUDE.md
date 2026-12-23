@@ -104,6 +104,8 @@ proyecto. Reglas:
   en el resto). Arriba del todo es transparente, y sobre un campo de tinta blanca se vuelve blanca por
   `:has([data-hero-ink="light"])`. «Proyectos» abre un menú con las siete bandas. Lo que sea `sticky` o
   se enlace con un ancla necesita 6rem por arriba para no quedar debajo.
+- La portada lleva los proyectos en una línea cada uno (`<ProjectIndex>`) y las fichas grandes con capturas
+  (`<ProjectTile>`) están solo en `/proyectos`: con las dos cosas en la portada, los siete salían repetidos.
 - El pie (`<Footer>`) son solo las cuatro tomas de contacto, a todo lo ancho.
 
 En la portada, el paquete de cada fila de `<LiveStatus>` y la luz de cada cable de `<PatchPanel>`
