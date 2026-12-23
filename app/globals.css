@@ -34,6 +34,13 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
+/* Registrada para que se pueda animar: es la tinta de la cabecera arriba del todo. */
+@property --tinta-top {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #141617;
+}
+
 @layer base {
   html {
     background: var(--rack);
@@ -168,187 +175,251 @@
   }
 
   /* --- Cabecera ---------------------------------------------------
-     Un equipo del armario, siempre a la vista. El cable cuelga por debajo de
-     la placa y se pinta detrás de ella, así que las clavijas entran de verdad. */
+     Cuatro casillas a todo lo ancho, sin caja: arriba del todo es solo línea
+     y letra sobre el fondo de la página, y al bajar se vuelve opaca. */
   .top {
     --c: #ffc917;
     --k: #141617;
+    --tinta-top: var(--ink);
     position: fixed;
     inset: 0 0 auto;
     z-index: 30;
-    pointer-events: none;
+    background: var(--rack);
+    color: var(--ink);
+    transition: --tinta-top 0.15s;
   }
 
-  .top-in {
-    position: relative;
+  /* El blanco solo hace falta en los campos oscuros (violeta y azul). La
+     cabecera vive en el layout, así que se entera por :has(). El retraso es el
+     mismo que el del titular: el color tarda en llegar arriba. */
+  :root:has([data-hero-ink="light"]) .top {
+    --tinta-top: #ffffff;
+    transition-delay: 0.28s;
   }
 
-  .top-placa {
-    position: relative;
+  .top-tira {
     display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    height: 4rem;
-    padding-inline: 1.4rem;
-    border-radius: 0 0 9px 9px;
-    background: var(--chassis);
-    color: var(--on-chassis);
-    /* El filo claro la separa de las secciones oscuras. */
-    box-shadow:
-      inset 0 0 0 1px rgb(255 255 255 / 0.09),
-      0 12px 22px -14px rgb(20 22 23 / 0.6);
-    pointer-events: auto;
+    height: 3.75rem;
+    border-bottom: 2px solid currentColor;
   }
 
-  .top-placa a {
+  .top-casilla {
     position: relative;
-    display: flex;
-    align-items: center;
-    padding-bottom: 0.95rem;
-    white-space: nowrap;
-    outline-offset: -3px;
-  }
-
-  .top-name {
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    border-left: 2px solid currentColor;
+    font-size: clamp(1.05rem, 1.45vw, 1.35rem);
     font-weight: 800;
-    font-stretch: 118%;
-    letter-spacing: -0.02em;
+    font-stretch: 78%;
+    letter-spacing: -0.015em;
+    white-space: nowrap;
+    outline-offset: -5px;
+    transition:
+      flex-grow 0.45s var(--ease),
+      font-stretch 0.45s var(--ease);
   }
 
-  .top nav {
-    display: flex;
-    gap: clamp(0.9rem, 2.6vw, 2.5rem);
-    font-weight: 600;
+  .top-casilla:first-child {
+    border-left: 0;
   }
 
   .top-rotulo {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .top-rotulo .tape {
-    background: var(--c);
-    color: var(--k);
-  }
-
-  .top nav a:hover .top-rotulo,
-  .top-name:hover > span {
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.25em;
-  }
-
-  /* La toma, abierta por abajo: la clavija llega desde fuera de la placa. */
-  .top-boca {
-    position: absolute;
-    bottom: 0;
-    left: calc(50% - 1.1rem);
-    width: 2.2rem;
-    height: 0.8rem;
-    border-radius: 3px 3px 0 0;
-    background: #050606;
-    box-shadow: inset 0 0 0 2px #3a3e3f;
-  }
-
-  .top-name .top-boca {
-    left: 0;
-  }
-
-  .top-cable {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    padding-inline: 1.1rem;
   }
 
-  .top-cable [data-c] {
-    stroke-width: var(--g);
+  /* El nombre empieza donde empieza el texto de la página, y ese margen no
+     cuenta en el reparto: en pantallas anchas se comía la casilla entera. */
+  .top-casilla:first-child {
+    flex-basis: calc(max(0px, (100vw - var(--max)) / 2) + var(--gutter) - 1.1rem);
   }
 
-  .top-sombra {
-    stroke: rgb(20 22 23 / 0.18);
-    transform: translate(3px, 6px);
+  .top-casilla:first-child .top-rotulo {
+    padding-left: calc(max(0px, (100vw - var(--max)) / 2) + var(--gutter));
   }
 
-  .top-borde {
-    stroke: #5d6561;
+  .top-casilla[aria-current],
+  .top-tira:not(:has([aria-current])) .top-casilla:first-child {
+    flex-grow: 2.3;
+    font-stretch: 125%;
   }
 
-  .top-cable .top-gris,
-  .top-cable .top-color {
-    stroke: #8b938e;
-    stroke-width: calc(var(--g) - 2.5px);
+  .top-proyecto::before {
+    content: "/";
+    margin-right: 0.7em;
   }
 
-  /* Lo leído. Se corta con el guion, y sin remate redondo para que no sume. */
-  .top-cable .top-lleno {
-    stroke: color-mix(in oklab, var(--c), black 45%);
-    stroke-linecap: butt;
+  .top-lleno {
+    background: var(--c);
+    color: var(--k);
+    clip-path: inset(0 100% 0 0);
   }
 
-  .top-cable .top-color {
-    stroke: var(--c);
-    stroke-linecap: butt;
-  }
-
-  .top-cable .top-brillo {
-    stroke: rgb(255 255 255 / 0.5);
-    stroke-width: 1.5px;
-    transform: translateY(-1.5px);
-  }
-
-  .top-bota {
-    fill: #8b938e;
-    stroke: #5d6561;
-    transition: fill 0.2s;
-  }
-
-  /* Leído entero: el color llega a la clavija y el LED da un latido. */
-  [data-fin] .top-bota {
-    fill: var(--c);
-    stroke: color-mix(in oklab, var(--c), black 45%);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    [data-fin] .port-led[data-led="up"] {
-      animation: top-latido 0.5s var(--ease);
+  @media (hover: hover) {
+    .top-tira:hover .top-casilla:not(:hover) {
+      flex-grow: 1;
+      font-stretch: 78%;
+    }
+    .top-tira .top-casilla:hover {
+      flex-grow: 2.3;
+      font-stretch: 125%;
     }
   }
 
-  @keyframes top-latido {
-    40% {
-      transform: scale(2);
+  /* Con el menú abierto, su casilla sigue ancha aunque el ratón esté abajo. */
+  .top[data-abierto] .top-casilla {
+    flex-grow: 1;
+    font-stretch: 78%;
+  }
+
+  .top[data-abierto] .top-casilla[data-menu] {
+    flex-grow: 2.3;
+    font-stretch: 125%;
+  }
+
+  /* Sin esto se queda opaca y sin llenar, que también vale. */
+  @supports (animation-timeline: scroll()) {
+    .top-lleno {
+      animation: top-llena linear both;
+      animation-timeline: scroll(root);
+    }
+    .top:not([data-abierto]) {
+      animation: top-opaca linear both;
+      animation-timeline: scroll(root);
+      /* Antes de que el titular llegue a ella: después se leería a través. */
+      animation-range: 0 2.5rem;
+    }
+  }
+
+  @keyframes top-llena {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+
+  @keyframes top-opaca {
+    from {
+      background: transparent;
+      color: var(--tinta-top);
+    }
+  }
+
+  /* El menú de proyectos: siete bandas que se ceden sitio, como las casillas. */
+  .top-bandas {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: flex;
+    height: min(21rem, 60vh);
+    overflow: hidden;
+    box-shadow: 0 26px 34px -20px rgb(20 22 23 / 0.55);
+  }
+
+  .top-bandas li {
+    flex: 1 1 0;
+    min-width: 0;
+    background: var(--c);
+    color: var(--k);
+    transition: flex-grow 0.45s var(--ease);
+    animation: top-banda 0.42s var(--ease) backwards;
+    animation-delay: calc(var(--i) * 28ms);
+  }
+
+  .top-bandas li:is(:hover, :focus-within) {
+    flex-grow: 3.1;
+  }
+
+  .top-bandas a {
+    position: relative;
+    display: block;
+    height: 100%;
+    padding: 1.1rem;
+    overflow: hidden;
+    outline-offset: -6px;
+  }
+
+  .top-banda-nombre {
+    display: block;
+    font-size: clamp(1.2rem, 1.9vw, 1.75rem);
+    line-height: 1.1;
+    font-weight: 800;
+    font-stretch: 78%;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    transition: font-stretch 0.45s var(--ease);
+  }
+
+  .top-bandas li:is(:hover, :focus-within) .top-banda-nombre {
+    font-stretch: 125%;
+  }
+
+  /* De ancho fijo: la banda no la encoge, la destapa. */
+  .top-banda-foto {
+    position: absolute;
+    top: 4.4rem;
+    left: 1.1rem;
+    width: 27rem;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .top-banda-foto[data-movil] {
+    width: 13rem;
+  }
+
+  .top-banda-foto .shot {
+    border-radius: 6px 6px 0 0;
+  }
+
+  .top-bandas li:is(:hover, :focus-within) .top-banda-foto {
+    transform: translateY(-0.4rem) rotate(-1.5deg);
+  }
+
+  @keyframes top-banda {
+    from {
+      transform: translateY(-101%);
     }
   }
 
   @media (max-width: 699px) {
-    .top > .wrap {
-      padding-inline: 0.5rem;
+    .top-tira {
+      height: 3.25rem;
     }
-    .top-placa {
-      height: 3.3rem;
-      padding-inline: 0.9rem;
+    .top-casilla {
       font-size: 0.9375rem;
+      font-stretch: 70%;
     }
-    .top-placa a {
-      padding-bottom: 0.75rem;
+    .top-rotulo {
+      padding-inline: 0.65rem;
     }
-    .top-boca {
-      left: calc(50% - 0.8rem);
-      width: 1.6rem;
-      height: 0.6rem;
+    .top-casilla[aria-current],
+    .top-tira:not(:has([aria-current])) .top-casilla:first-child {
+      flex-grow: 1.75;
+      font-stretch: 108%;
     }
-    .top-rotulo .port-led,
-    .top-rotulo .tape {
+    .top-casilla:first-child[aria-current] {
+      flex-grow: 2.1;
+      font-stretch: 100%;
+    }
+    .top-proyecto,
+    .top-casilla:not([aria-current]) .top-apellido {
       display: none;
     }
   }
 
-  @media (max-width: 460px) {
-    .top-apellido {
-      display: none;
+  @media (prefers-reduced-motion: reduce) {
+    .top-casilla,
+    .top-bandas li,
+    .top-banda-nombre,
+    .top-banda-foto {
+      transition: none;
+      animation: none;
     }
   }
 
@@ -357,10 +428,14 @@
     .d1 {
       font-size: 2.15rem;
     }
-    .top nav {
-      gap: 0.75rem;
-      font-size: 0.875rem;
-      font-stretch: 90%;
+    .top-casilla {
+      font-size: 0.8125rem;
+    }
+    .top-casilla .top-apellido {
+      display: none;
+    }
+    .top-rotulo {
+      padding-inline: 0.5rem;
     }
   }
 
@@ -1565,7 +1640,7 @@
     }
     .split-sticky {
       position: sticky;
-      top: 7.5rem;
+      top: 6rem;
     }
   }
 
@@ -2574,8 +2649,8 @@
   }
 
   .case-section {
-    /* Lo que ocupa la cabecera con su cable. */
-    scroll-margin-top: 7.5rem;
+    /* Lo que ocupa la cabecera, más aire. */
+    scroll-margin-top: 6rem;
     padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
   }
 
@@ -2647,7 +2722,7 @@
     .case-nav {
       display: block;
       position: sticky;
-      top: 7.5rem;
+      top: 6rem;
       align-self: start;
       padding-left: 2.75rem;
     }
@@ -3536,33 +3611,30 @@
   }
 
   /* --- Pie -------------------------------------------------------- */
-  .pie {
-    overflow: clip;
-  }
-
-  .pie > .wrap {
-    padding-top: clamp(2.5rem, 5vw, 4.5rem);
-  }
-
   .pie-tomas {
+    --margen: calc(max(0px, (100vw - var(--max)) / 2) + var(--gutter));
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2px;
-    border-radius: 10px;
-    overflow: hidden;
+    background: #3a3e3f;
+  }
+
+  .pie-tomas li {
+    min-width: 0;
   }
 
   .pie-tomas a {
     --boca: 2.9rem;
+    --lado: 1.1rem;
     position: relative;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
     height: 100%;
     min-height: 8.75rem;
-    padding: 1rem;
+    padding: 1.1rem var(--lado);
     overflow: hidden;
-    background: var(--chassis-2);
+    background: var(--chassis);
     outline-offset: -5px;
     transition:
       background 0.18s,
@@ -3574,30 +3646,30 @@
     color: var(--ink);
   }
 
-  /* En el móvil no cabe junto a la clavija, y el enlace ya dice adónde va. */
+  .pie-tomas .d3 {
+    font-size: clamp(1.15rem, 1.9vw, 1.75rem);
+    white-space: nowrap;
+  }
+
+  /* Con menos ancho no cabe junto a la clavija, y el enlace ya dice adónde va. */
   .pie-detalle {
     display: none;
     margin-top: 0.35rem;
-    padding-right: calc(var(--boca) + 0.75rem);
     font-size: 0.9375rem;
     line-height: 1.3;
     font-stretch: 88%;
+    white-space: nowrap;
     color: var(--on-chassis-2);
-    overflow-wrap: anywhere;
   }
 
   .pie-tomas a:is(:hover, :focus-visible) .pie-detalle {
     color: var(--ink-2);
   }
 
-  .pie-tomas .d3 {
-    font-size: clamp(1.15rem, 1.9vw, 1.75rem);
-  }
-
   .pie-boca {
     position: absolute;
-    top: 1rem;
-    right: 1rem;
+    top: 1.1rem;
+    right: var(--lado);
     display: grid;
     justify-items: center;
     gap: 0.5rem;
@@ -3608,10 +3680,20 @@
     width: 100%;
   }
 
+  .pie-boca .port-led {
+    width: 1.4rem;
+    height: 0.4rem;
+    transition: background 0.1s 0.16s;
+  }
+
+  .pie-tomas a:is(:hover, :focus-visible) .port-led {
+    background: #19b36b;
+  }
+
   .pie-cable {
     position: absolute;
-    right: calc(1rem + var(--boca) / 2 - 6px);
-    top: 7.1rem;
+    right: calc(var(--lado) + var(--boca) / 2 - 6px);
+    top: 7.2rem;
     bottom: -4rem;
     width: 12px;
     background: linear-gradient(
@@ -3652,91 +3734,49 @@
     }
   }
 
-  .pie-boca .port-led {
-    width: 1.4rem;
-    height: 0.4rem;
-    transition: background 0.1s 0.16s;
-  }
-
-  .pie-tomas a:is(:hover, :focus-visible) .port-led {
-    background: #19b36b;
-  }
-
-  .pie-estado {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem 2rem;
-    padding-block: 2rem clamp(3rem, 7vw, 6rem);
-  }
-
-  .pie-estado ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem 1.1rem;
-  }
-
-  .pie-estado a {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding-block: 0.2rem;
-  }
-
-  .pie-estado a:is(:hover, :focus-visible) .tape {
-    background: var(--c);
-    color: var(--k);
-  }
-
-  /* Sin letras que bajen de la línea, el nombre se apoya en el borde de la
-     página. El tamaño sale del ancho: el divisor es lo que mide en `em`. */
-  .pie-nombre {
-    container-type: inline-size;
-    display: flex;
-    flex-direction: column;
-    font-weight: 850;
-    letter-spacing: -0.045em;
-    user-select: none;
-    touch-action: pan-y;
-  }
-
-  .pie-nombre [data-palabra] {
-    display: flex;
-    font-size: calc(100cqi / 4.35);
-    line-height: 0.78;
-    font-stretch: 94%;
-  }
-
-  .pie-nombre i {
-    font-style: normal;
-  }
-
   @media (min-width: 800px) {
     .pie-tomas {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      display: flex;
+    }
+    .pie-tomas li {
+      flex: 1 1 0;
+      transition: flex-grow 0.45s var(--ease);
+    }
+    .pie-tomas li:is(:hover, :focus-within) {
+      flex-grow: 1.35;
     }
     .pie-tomas a {
-      min-height: 11.5rem;
-      padding: 1.4rem;
+      --lado: 1.5rem;
+      min-height: 12.5rem;
+      padding-block: 1.4rem;
     }
+    .pie-tomas li:is(:first-child, :last-child) {
+      flex-basis: calc(var(--margen) - 1.5rem);
+    }
+    .pie-tomas li:first-child a {
+      padding-left: var(--margen);
+    }
+    .pie-tomas li:last-child a {
+      --lado: var(--margen);
+      padding-left: 1.5rem;
+    }
+    /* En una línea: la casilla cambia de ancho y el texto no puede bailar. */
     .pie-detalle {
-      display: block;
+      max-width: calc(100% - var(--boca) - 0.75rem);
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
     .pie-boca {
       top: 1.4rem;
-      right: 1.4rem;
     }
     .pie-cable {
-      right: calc(1.4rem + var(--boca) / 2 - 6px);
-      top: 7.8rem;
+      top: 7.6rem;
     }
-    .pie-nombre {
-      flex-direction: row;
-      justify-content: space-between;
-    }
-    .pie-nombre [data-palabra] {
-      font-size: calc(100cqi / 7.7);
+  }
+
+  @media (min-width: 1200px) {
+    .pie-detalle {
+      display: block;
     }
   }
 
@@ -3768,6 +3808,7 @@
     .next-art,
     .loose i,
     .cv img,
+    .pie-tomas li,
     .pie-cable {
       transition: none;
     }

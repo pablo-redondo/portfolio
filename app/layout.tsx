@@ -23,12 +23,13 @@ const jetbrainsMono = JetBrains_Mono({
   preload: false,
 });
 
-// Lo justo para la cabecera y el pie, que son de cliente.
+// Lo justo para la cabecera, que es de cliente.
 const PROYECTOS: HeaderProject[] = projects.map((p) => ({
   slug: p.slug,
   label: p.label,
   color: p.cable.color,
   ink: p.cable.ink,
+  image: p.images[0],
 }));
 
 const DEFAULT_TITLE = "Pablo Redondo — Desarrollador full-stack";
@@ -66,7 +67,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="contenido" className="flex-1">
           {children}
         </main>
-        <Footer projects={PROYECTOS} />
+        <Footer />
         <ImageRetry />
       </body>
     </html>
