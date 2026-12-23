@@ -12,8 +12,8 @@ export const codequestRpg: Project = {
   tags: ["Educación", "Juegos"],
   repos: [{ label: "Repositorio", url: "https://github.com/pablo-redondo/codequest-rpg" }],
   demoUrl: "https://codequest.pablo-redondo.dev",
-  // El duelo y no el mapa: seis franjas de color a media pantalla se comían la página.
-  ficha: 2,
+  // La portada: lo primero que se ve al abrir el juego.
+  ficha: 3,
   images: [
     {
       base: "/proyectos/codequest-rpg-1",
