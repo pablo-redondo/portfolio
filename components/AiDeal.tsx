@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { Toma } from "@/components/Toma";
 import { AI_CASE, AI_DEAL } from "@/content/about";
 import { projects } from "@/content/projects";
 
@@ -46,23 +46,28 @@ export function AiDeal() {
 
       {caso && (
         <div
-          className="deal-case field"
+          className="deal-case"
           style={{ "--c": caso.cable.color, "--k": caso.cable.ink } as React.CSSProperties}
         >
-          <div>
-            <h3 className="d2">
-              {AI_CASE.title.map((frase) => (
-                <span key={frase} className="block">
-                  {frase}{" "}
-                </span>
-              ))}
-            </h3>
-            <p className="mt-5 max-w-xl">{AI_CASE.body}</p>
-            <Link href={`/proyectos/${caso.slug}`} className="link mt-5 inline-block">
-              Ver {caso.title}
-            </Link>
+          <div className="deal-cuerpo">
+            <div>
+              <h3 className="d2">
+                {AI_CASE.title.map((frase) => (
+                  <span key={frase} className="block">
+                    {frase}{" "}
+                  </span>
+                ))}
+              </h3>
+              <p className="mt-6 max-w-xl">{AI_CASE.body}</p>
+            </div>
+            <Ticket />
           </div>
-          <Ticket />
+          <div className="tira">
+            <Toma href={`/proyectos/${caso.slug}`} color={caso.cable.color}>
+              Ver {caso.title}
+            </Toma>
+            <Toma href="/sobre-mi#workflow-ia">Ver cómo reviso lo que escribe</Toma>
+          </div>
         </div>
       )}
     </>

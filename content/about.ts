@@ -4,8 +4,9 @@ export type HabitSceneId = "causa" | "fases" | "leer";
 export const HABITS: {
   title: string;
   body: string;
-  /** Proyecto que la explica: pone el enlace y el color de la escena. */
-  slug: string;
+  href: string;
+  /** Proyecto que la explica, si lo hay: pone el color de la escena y del cable. */
+  slug?: string;
   link: string;
   scene: HabitSceneId;
 }[] = [
@@ -13,6 +14,7 @@ export const HABITS: {
     title: "Primero la causa, luego el parche",
     body: "En soporte 24×7, «no responde» es donde empieza el trabajo: puede ser el DNS, la conexión o un certificado caducado. NetPulse sale de ahí, y por eso comprueba cada cosa por separado.",
     slug: "netpulse",
+    href: "/proyectos/netpulse",
     link: "Ver NetPulse",
     scene: "causa",
   },
@@ -20,14 +22,15 @@ export const HABITS: {
     title: "Por fases, sin romper nada por el camino",
     body: "CodeQuest RPG era una prueba de concepto a medias. Lo reconstruí por fases y pasé a TypeScript archivo por archivo, comprobando cada vez que compilaba y que se podía jugar. Tardas más, pero siempre sabes qué cambio rompió algo.",
     slug: "codequest-rpg",
+    href: "/proyectos/codequest-rpg",
     link: "Ver CodeQuest RPG",
     scene: "fases",
   },
   {
     title: "Leer antes de tocar",
     body: "En las prácticas en Indra trabajé sobre microservicios que ya estaban en producción, con el flujo de revisión del equipo. Primero intento entender por qué algo está hecho así, y después lo cambio.",
-    slug: "restaurant",
-    link: "Ver Marqués",
+    href: "/sobre-mi#experiencia",
+    link: "Ver dónde he trabajado",
     scene: "leer",
   },
 ];

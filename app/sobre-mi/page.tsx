@@ -28,14 +28,14 @@ export default function SobreMiPage() {
     <>
       <section className="wrap pt-32 pb-24 md:pt-44 md:pb-32">
         <h1 className="d1">De mantener redes a construir aplicaciones</h1>
-        <div className="mt-8 mb-12 flex flex-wrap items-end justify-between gap-x-12 gap-y-7 md:mt-10 md:mb-16">
+        <div className="mt-8 mb-12 md:mt-10 md:mb-16">
           <p className="lead max-w-2xl">
             Trabajo en soporte de redes y me formé como desarrollador web. Hago proyectos
             completos, de la base de datos al despliegue, y me quedo con ellos después para
             arreglar lo que se rompe.
           </p>
           {SITE.cvUrl && (
-            <a href={SITE.cvUrl} download className="btn">
+            <a href={SITE.cvUrl} download className="btn mt-7">
               Descargar CV
             </a>
           )}
@@ -43,7 +43,7 @@ export default function SobreMiPage() {
         <Uplink facts={FICHA} />
       </section>
 
-      <section className="live overflow-x-clip">
+      <section id="experiencia" className="live overflow-x-clip">
         <div className="wrap py-24 md:py-32">
           <h2 className="d2 mb-12">Dónde he trabajado</h2>
           <JobRack />

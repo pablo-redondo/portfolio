@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ViewTransition } from "react";
 import { CodeBlock, CodeDiff } from "@/components/Code";
 import { EvalVsWorkerDemo } from "@/components/EvalVsWorkerDemo";
 import { FlowRail } from "@/components/FlowRail";
@@ -78,54 +79,54 @@ export default async function ProyectoPage({ params }: Props) {
     <article
       style={{ "--c": project.cable.color, "--k": project.cable.ink } as React.CSSProperties}
     >
-      <header
-        className="field case-hero"
-        data-hero-ink={project.cable.ink === "#ffffff" ? "light" : undefined}
-      >
-        <div className="wrap">
-          <h1 className="d1">{project.title}</h1>
-          <div className="cols mt-8 mb-12 items-end md:mb-16">
-            <div className="order-2 mt-5 flex flex-wrap gap-3 md:order-1 md:mt-0">
-              {project.demoUrl && (
-                <a
-                  href={project.demoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn"
-                >
-                  Abrir la demo
-                </a>
-              )}
-              {project.repos.map((repo) => (
-                <a
-                  key={repo.url}
-                  href={repo.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-line"
-                >
-                  {project.repos.length === 1 ? "Ver el código" : `Código: ${repo.label}`}
-                </a>
-              ))}
-            </div>
-            <div className="order-1 md:order-2">
+      <ViewTransition name={`campo-${project.slug}`} share="campo" default="none">
+        <header
+          className="field case-hero"
+          data-hero-ink={project.cable.ink === "#ffffff" ? "light" : undefined}
+        >
+          <div className="wrap">
+            <h1 className="d1">{project.title}</h1>
+            <div className="mt-6 mb-12 md:mt-8 md:mb-14">
               <p className="lead max-w-3xl">{project.tagline}</p>
               {project.demoNote && <p className="mt-4 max-w-2xl">{project.demoNote}</p>}
-            </div>
-          </div>
-          <div className="case-art">
-            {moviles.length > 0 ? (
-              <div className="phones mx-auto max-w-4xl pb-[6%]">
-                {moviles.map((img) => (
-                  <Shot key={img.base} image={img} sizes="(min-width: 900px) 18rem, 30vw" priority />
+              <div className="mt-6 flex flex-wrap gap-3">
+                {project.demoUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn"
+                  >
+                    Abrir la demo
+                  </a>
+                )}
+                {project.repos.map((repo) => (
+                  <a
+                    key={repo.url}
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-line"
+                  >
+                    {project.repos.length === 1 ? "Ver el código" : `Código: ${repo.label}`}
+                  </a>
                 ))}
               </div>
-            ) : (
-              <Shot image={principal} sizes="(min-width: 88rem) 80rem, 92vw" priority />
-            )}
+            </div>
+            <div className="case-art">
+              {moviles.length > 0 ? (
+                <div className="phones mx-auto max-w-4xl pb-[6%]">
+                  {moviles.map((img) => (
+                    <Shot key={img.base} image={img} sizes="(min-width: 900px) 18rem, 30vw" priority />
+                  ))}
+                </div>
+              ) : (
+                <Shot image={principal} sizes="(min-width: 88rem) 80rem, 92vw" priority />
+              )}
+            </div>
           </div>
-        </div>
-      </header>
+        </header>
+      </ViewTransition>
 
       <div className="case-body">
         <div className="case-cable" aria-hidden>
@@ -248,24 +249,26 @@ export default async function ProyectoPage({ params }: Props) {
         </div>
       </div>
 
-      <Link
-        href={`/proyectos/${siguiente.slug}`}
-        className="field next"
-        style={
-          { "--c": siguiente.cable.color, "--k": siguiente.cable.ink } as React.CSSProperties
-        }
-      >
-        <span className="case-toma" aria-hidden>
-          <span className="port-led" data-led="up" />
-        </span>
-        <span className="wrap block">
-          <span className="lead">Siguiente proyecto</span>
-          <span className="d1 mt-2 block">{siguiente.title}</span>
-        </span>
-        <span className="next-art" data-movil={esMovil(siguiente.images[0]) || undefined}>
-          <Shot image={siguiente.images[0]} sizes="(min-width: 1000px) 34rem, 1px" decorative />
-        </span>
-      </Link>
+      <ViewTransition name={`campo-${siguiente.slug}`} share="campo" default="none">
+        <Link
+          href={`/proyectos/${siguiente.slug}`}
+          className="field next"
+          style={
+            { "--c": siguiente.cable.color, "--k": siguiente.cable.ink } as React.CSSProperties
+          }
+        >
+          <span className="case-toma" aria-hidden>
+            <span className="port-led" data-led="up" />
+          </span>
+          <span className="wrap block">
+            <span className="lead">Siguiente proyecto</span>
+            <span className="d1 mt-2 block">{siguiente.title}</span>
+          </span>
+          <span className="next-art" data-movil={esMovil(siguiente.images[0]) || undefined}>
+            <Shot image={siguiente.images[0]} sizes="(min-width: 1000px) 34rem, 1px" decorative />
+          </span>
+        </Link>
+      </ViewTransition>
     </article>
   );
 }
