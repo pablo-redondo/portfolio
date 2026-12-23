@@ -16,13 +16,23 @@ const TOMAS = [
 ] as { label: string; detalle: string; href: string; fuera?: boolean; descarga?: boolean }[];
 
 /**
- * Cuatro tomas a todo lo ancho, que se ceden sitio como las casillas de la cabecera, y una quinta
- * con la tapa puesta: ahí no se conecta nada, es la firma y el enlace a la privacidad.
+ * Cinco casillas iguales a todo lo ancho. La primera lleva la tapa puesta: ahí no se conecta nada,
+ * es la firma y el enlace a la privacidad. Las otras cuatro son las tomas de contacto.
  */
 export function Footer() {
   return (
     <footer className="live">
       <ul className="pie-tomas">
+        <li className="pie-firma">
+          <Link href="/privacidad">
+            <span className="pie-boca" aria-hidden>
+              <i className="port-led" />
+              <i className="port-hole" />
+            </span>
+            <span className="d3">Privacidad</span>
+            <span className="pie-detalle">© {new Date().getFullYear()} Pablo Redondo</span>
+          </Link>
+        </li>
         {TOMAS.map((t) => (
           <li key={t.label}>
             <a
@@ -42,16 +52,6 @@ export function Footer() {
             </a>
           </li>
         ))}
-        <li className="pie-firma">
-          <Link href="/privacidad">
-            <span className="pie-boca" aria-hidden>
-              <i className="port-led" />
-              <i className="port-hole" />
-            </span>
-            <span className="d3">Privacidad</span>
-            <span className="pie-detalle">© {new Date().getFullYear()} Pablo Redondo</span>
-          </Link>
-        </li>
       </ul>
     </footer>
   );

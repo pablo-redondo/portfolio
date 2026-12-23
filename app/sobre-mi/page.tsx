@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { AiGate } from "@/components/AiGate";
-import { FreePorts } from "@/components/FreePorts";
 import { JobRack } from "@/components/JobRack";
 import { StackBay } from "@/components/StackBay";
 import { Uplink } from "@/components/Uplink";
+import { GAPS } from "@/content/about";
 import { SITE } from "@/content/site";
 
 const TITLE = "Sobre mí";
@@ -75,12 +75,17 @@ export default function SobreMiPage() {
         </div>
       </section>
 
-      <section className="wrap overflow-y-clip pt-24 md:pt-32">
+      <section className="wrap py-24 md:py-32">
         <h2 className="d2">Lo que todavía no sé hacer</h2>
-        <p className="lead mt-5 mb-12 max-w-xl">
-          Tres tomas libres. El cable va en gris porque aún no hay proyecto al otro lado.
-        </p>
-        <FreePorts />
+        <p className="lead mt-5 mb-12 max-w-xl">Prefiero decirlo yo antes de la entrevista.</p>
+        <ul className="faltas">
+          {GAPS.map((g) => (
+            <li key={g.title}>
+              <h3 className="d3">{g.title}</h3>
+              <p className="soft mt-3">{g.body}</p>
+            </li>
+          ))}
+        </ul>
       </section>
     </>
   );
