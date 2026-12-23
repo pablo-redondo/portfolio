@@ -140,6 +140,8 @@ los campos que use, no el `Project` entero: mandaría todos los casos de estudio
   `wrangler.jsonc` con `portfolio` (→ pablo-redondo.dev). El binding `WORKER_SELF_REFERENCE`
   tiene que apuntar a ese mismo nombre, siempre. El binding KV `STATUS_HISTORY` respalda el
   histórico de `/api/status` (ver arriba); tiene `id` y `preview_id` reales, no de plantilla.
+- En Cloudflare, el Worker `portfolio` tiene `main` excluida de sus compilaciones de prueba: las
+  lanzaba con `npm run build`, que no genera `.open-next`, y dejaba una cruz roja en cada commit.
 - `open-next.config.ts` — `buildCommand: "npm run build"` está fijado a mano (aunque ya
   coincide con el valor por defecto) para no depender de qué signifique "build" en
   `package.json` si vuelve a cambiar.
