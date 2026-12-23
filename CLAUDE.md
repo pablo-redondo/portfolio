@@ -105,7 +105,8 @@ proyecto. Reglas:
   `:has([data-hero-ink="light"])`. Lo que sea `sticky` o
   se enlace con un ancla necesita 6rem por arriba para no quedar debajo.
 - **Lo que lleva a otro sitio es una toma**: `<Toma>`, una tira negra pegada a la pieza de la que habla, con
-  un cable que se enchufa al pasar por encima. Nada de enlaces subrayados sueltos ni botones flotando a la
+  un cable que se enchufa al pasar por encima. Donde ya hay cables o la pieza es de un proyecto
+  (los dos enlaces del panel y las fichas de `/proyectos`) va `.salto`: banda lisa del color del proyecto con una flecha. Nada de enlaces subrayados sueltos ni botones flotando a la
   derecha de un título. Los títulos de sección van en `.cabeza`: título y texto apilados, a todo lo ancho.
 - Al entrar en un proyecto, su ficha crece hasta ser la portada: `<ViewTransition name="campo-<slug>">` en
   `<ProjectTile>`, en la cabecera del proyecto y en «Siguiente proyecto». El nombre no puede repetirse en la

@@ -1,16 +1,9 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
 import type { Project } from "@/content/types";
+import { Flecha } from "@/components/Flecha";
 import { MetricBars } from "@/components/MetricBars";
 import { Shot, esMovil } from "@/components/Shot";
-import { Toma } from "@/components/Toma";
-
-/** Las tres primeras tecnologías, sin lo que va entre paréntesis: en la tira no cabe. */
-const principales = (project: Project) =>
-  project.stack
-    .flatMap((t) => t.name.replace(/ \(.*?\)/g, "").split(" + "))
-    .slice(0, 3)
-    .join(", ");
 
 /** Ficha grande de /proyectos: el color del cable y sus capturas, en montón. */
 export function ProjectTile({
@@ -63,9 +56,10 @@ export function ProjectTile({
             </div>
           )}
         </div>
-        <Toma color={project.cable.color} detalle={principales(project)}>
-          Ver el caso
-        </Toma>
+        <span className="salto">
+          Ver {project.label === "Esta web" ? "esta web" : project.label}
+          <Flecha />
+        </span>
       </Link>
     </ViewTransition>
   );

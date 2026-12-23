@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Flecha } from "@/components/Flecha";
 import { useEffect, useRef, useState } from "react";
 import { useDeploymentStatus } from "@/hooks/useDeploymentStatus";
 import type { ProjectImage } from "@/content/types";
@@ -498,25 +499,18 @@ export function PatchPanel({
         <div className="saltos">
           <Link
             href={`/proyectos/${actual.slug}`}
+            className="salto"
             style={{ "--c": actual.color, "--k": actual.ink } as React.CSSProperties}
           >
             Ver {actual.label === "Esta web" ? "esta web" : actual.label}
             <Flecha />
           </Link>
-          <Link href="/proyectos">
+          <Link href="/proyectos" className="salto">
             Todos los proyectos
             <Flecha />
           </Link>
         </div>
       </div>
     </div>
-  );
-}
-
-function Flecha() {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.75" aria-hidden>
-      <path d="M3 12h17M13 5l7 7-7 7" />
-    </svg>
   );
 }
