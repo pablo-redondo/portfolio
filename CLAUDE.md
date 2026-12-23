@@ -115,8 +115,8 @@ proyecto. Reglas:
 - `<AiDeal>` (portada) cuenta el reparto con la IA y `<AiGate>` (`/sobre-mi`) los controles. El ejemplo de
   la portada, `AI_CASE`, es la lista de la compra de Mi Plan; sus cifras salen de su código.
   Va en negro, con el lima solo en los detalles: justo debajo está el cierre amarillo y los dos campos chillaban.
-- El pie (`<Footer>`) son solo las cuatro tomas de contacto, a todo lo ancho, y una quinta con la tapa
-  puesta: el año y `/privacidad`. Esa página describe lo que hay configurado de verdad en Cloudflare (registros del Worker,
+- El pie (`<Footer>`) son cinco casillas iguales a todo lo ancho: la primera, con la tapa puesta, es el año
+  y `/privacidad`, y las otras cuatro son las tomas de contacto. No crecen al pasar por encima. Esa página describe lo que hay configurado de verdad en Cloudflare (registros del Worker,
   medición sin la UE, cookie de bots): si cambia, o si se añade algo que guarde datos, hay que cambiarla.
 
 En la portada, el paquete de cada fila de `<LiveStatus>` y la luz de cada cable de `<PatchPanel>`
@@ -125,8 +125,8 @@ textos citan esa cifra. Las escenas de `<HabitScene>` se
 escriben con el último fotograma como estado base, para que sin animación se entiendan igual.
 
 `/sobre-mi` es una sola instalación contada por tramos: `<Uplink>` (del equipo a las siete
-aplicaciones), `<JobRack>` (trabajos como equipos), `<AiGate>` (los controles antes de `main`),
-`<StackBay>` y `<FreePorts>`. Los cables que no son de un proyecto van en gris, por la primera
+aplicaciones), `<JobRack>` (trabajos como equipos), `<AiGate>` (los controles antes de `main`)
+y `<StackBay>`. Las carencias del final van sin cables, solo texto: pegadas al pie repetían el recurso. Los cables que no son de un proyecto van en gris, por la primera
 regla. Todo es CSS y componentes de servidor; lo decorativo lleva `aria-hidden`.
 
 En la página de proyecto el cable del margen avanza con la lectura: su punta es `sticky` y arrastra
