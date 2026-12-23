@@ -15,21 +15,21 @@ export const miPlan: Project = {
   images: [
     {
       base: "/proyectos/mi-plan-1",
-      alt: "Mi Plan en el móvil: macros y turno de la semana",
+      alt: "Reloj de 24 horas con las comidas, el gimnasio y el trabajo del turno de tarde",
       widths: [390, 780],
       width: 780,
       height: 1492,
     },
     {
       base: "/proyectos/mi-plan-2",
-      alt: "Lista de la compra según el turno",
+      alt: "Lista de la compra en forma de ticket, con productos tachados",
       widths: [390, 780],
       width: 780,
       height: 1492,
     },
     {
       base: "/proyectos/mi-plan-3",
-      alt: "Rutina de gimnasio según el turno",
+      alt: "Próximo entreno, con la rutina de empuje, tirón y pierna debajo",
       widths: [390, 780],
       width: 780,
       height: 1492,
@@ -69,12 +69,12 @@ export const miPlan: Project = {
     {
       name: "Tailwind CSS v4 (CSS-first)",
       category: "frontend",
-      why: "El tema se define con @theme, sin tailwind.config.js. Hay un solo color de acento para no recargar la interfaz.",
+      why: "El tema se define con @theme, sin tailwind.config.js. Los layouts de móvil, tablet y escritorio son variantes propias en el mismo CSS.",
     },
     {
       name: "vite-plugin-pwa",
       category: "tooling",
-      why: "Se instala en el móvil y funciona sin conexión. La consulto en el gimnasio y haciendo la compra, donde no siempre hay cobertura.",
+      why: "Se instala en el móvil y funciona sin conexión. La consulto en el gimnasio y haciendo la compra, donde no siempre hay cobertura. La tipografía va dentro, así que se ve igual sin red.",
     },
     {
       name: "localStorage + export/import JSON",
@@ -84,7 +84,7 @@ export const miPlan: Project = {
     {
       name: "Vitest + Testing Library",
       category: "tooling",
-      why: "Cubre la lógica de src/lib y src/hooks, sobre todo la conversión a envases y la validación al importar.",
+      why: "Cubre la lógica de src/lib y src/hooks, sobre todo la conversión a envases, la validación al importar y qué comida toca a cada hora.",
     },
     {
       name: "GitHub Actions",
@@ -102,6 +102,12 @@ export const miPlan: Project = {
       "Los planes de comidas y gimnasio dan por hecho que desayunas, comes y entrenas a la misma hora todos los días. Si trabajas a turnos rotativos, no sirven: el turno de la semana decide qué comidas tocan y cuándo. Empecé con un HTML de una sola página y lo reescribí en React y TypeScript cuando se volvió difícil de mantener.",
     decisions: [
       {
+        title: "El día no empieza a medianoche",
+        swap: { from: "Una lista de horas", to: "Un reloj de 24 horas" },
+        detail:
+          "La app abre con una esfera de 24 horas: las comidas, el trabajo, el gimnasio, la hora actual y cuánto falta para la próxima comida. El día empieza en la primera comida y no a las 00:00. En turno de noche esa primera comida es a las 15:30, así que a las 23:00 el tupper de las 00:30 es el siguiente y no uno que ya pasó. Está en src/lib/clock.ts, con tests.",
+      },
+      {
         title: "El plan es un JSON tipado",
         swap: { from: "Textos dentro del JSX", to: "Un JSON con tipos" },
         detail:
@@ -117,7 +123,7 @@ export const miPlan: Project = {
         title: "Un solo color de acento",
         swap: { from: "Un color por categoría", to: "Un solo acento" },
         detail:
-          "La primera versión tenía un color de fondo por categoría (turnos, tipos de comida, PUSH/PULL/LEGS) y quedó recargadísima. Ahora las categorías se distinguen por la tipografía y los iconos, y el color marca solo lo que se puede tocar.",
+          "La primera versión tenía un color de fondo por categoría (turnos, tipos de comida, PUSH/PULL/LEGS) y quedó recargadísima. Ahora las categorías se distinguen por la tipografía y los iconos, y el lima queda para lo activo y para el panel grande de cada sección. De 22:00 a 07:00 ese panel pasa a fondo oscuro, para que no deslumbre en el turno de noche.",
       },
     ],
     challenge:
