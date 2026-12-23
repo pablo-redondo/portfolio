@@ -25,7 +25,7 @@ export default function ContactoPage() {
         <div className="wrap">
           <div>
             <h1 className="d1">Hablemos</h1>
-            <p className="lead mt-6 max-w-2xl">
+            <p className="lead max-w-2xl">
               Busco mi primer puesto como desarrollador full-stack. Si crees que encajo, o quieres
               preguntarme algo de un proyecto, llámame o escríbeme. Al correo contesto en menos de
               24 horas.
@@ -52,41 +52,45 @@ export default function ContactoPage() {
                   <strong>{usuario(SITE.github)}</strong>
                 </a>
               </li>
+              {SITE.cvUrl && (
+                <li>
+                  <a href={SITE.cvUrl} target="_blank" rel="noopener noreferrer">
+                    <span>CV</span>
+                    <strong>En una hoja, PDF</strong>
+                  </a>
+                  <a href={SITE.cvUrl} download className="btn">
+                    Descargar<span className="sr-only"> el CV</span>
+                  </a>
+                </li>
+              )}
             </ul>
           </div>
-          <Telefono {...SITE.telefono} />
+          <div className="mesa">
+            {/* La misma dirección que la fila del CV: aquí es solo para quien va con el ratón. */}
+            {SITE.cvUrl && (
+              <a
+                href={SITE.cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mesa-cv"
+                tabIndex={-1}
+                aria-hidden
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/cv-pablo-redondo.webp"
+                  alt=""
+                  width={1000}
+                  height={1415}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+            )}
+            <Telefono {...SITE.telefono} />
+          </div>
         </div>
       </section>
-      {SITE.cvUrl && (
-        <section className="cv">
-          <div className="wrap">
-            <div>
-              <h2 className="d2">Mi CV, en una hoja</h2>
-              <p className="lead mt-6 max-w-lg">
-                Proyectos, tecnologías, experiencia y formación. Cada proyecto lleva el enlace a su
-                demo.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a href={SITE.cvUrl} download className="btn">
-                  Descargar el PDF
-                </a>
-                <a href={SITE.cvUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line">
-                  Verlo aquí
-                </a>
-              </div>
-            </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/cv-pablo-redondo.webp"
-              alt="Vista previa del CV de Pablo Redondo"
-              width={1000}
-              height={1415}
-              loading="lazy"
-              decoding="async"
-            />
-          </div>
-        </section>
-      )}
     </div>
   );
 }
