@@ -89,7 +89,7 @@ proyecto. Reglas:
 
 - **El color significa proyecto.** Sale de `cable` en `content/projects` y se pasa por las
   variables `--c` (color) y `--k` (tinta) en `style`. Fuera de eso, gris y negro; el amarillo
-  de esta web se usa además en el cierre de la portada, en `#workflow-ia` y en el CV de `/contacto`. Nada de colores
+  de esta web se usa además en el cierre de la portada, en `#workflow-ia` y en `/contacto`. Nada de colores
   sueltos en los componentes.
 - **Una sola familia, Archivo variable**, y el contraste sale de su eje de anchura: `.d1`,
   `.d2` y `.d3` ensanchadas, `.tape` estrecha. JetBrains Mono solo en bloques de código.
@@ -132,12 +132,15 @@ regla. Todo es CSS y componentes de servidor; lo decorativo lleva `aria-hidden`.
 En la página de proyecto el cable del margen avanza con la lectura: su punta es `sticky` y arrastra
 hacia arriba un tramo larguísimo que tapa la cabecera. `<FlowRail>` cuenta qué pasa por dentro y
 cada decisión lleva un `<Swap>` (`swap: { from, to }`), con el cable cambiando de toma. Lo que digan
-tiene que poder comprobarse en el código del proyecto. En `/contacto`, los cables de `<LooseCables>`
-son enlaces al correo con el asunto puesto.
+tiene que poder comprobarse en el código del proyecto.
+
+`/contacto` no lleva cables: tenía siete con luces en bucle y se quedaba a 30 imágenes por segundo. Es un
+campo amarillo con `<Telefono>`, que marca el número una vez con una animación de CSS y se para; las teclas
+suenan con los tonos de verdad. El número sale de `SITE.telefono` y va también en el CV.
 
 ### Client components
 
-Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `CopyEmail`,
+Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Copiar`, `Telefono`,
 `EvalVsWorkerDemo` e `ImageRetry`, que vuelve a pedir las imágenes que fallan. `useDeploymentStatus` comparte la petición a `/api/status` entre los LEDs
 y la tabla.
 
