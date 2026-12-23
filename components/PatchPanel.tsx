@@ -159,6 +159,8 @@ export function PatchPanel({
     };
 
     const medir = () => {
+      // Al cambiar de página puede llegar una medida cuando el panel ya no está.
+      if (!el.isConnected) return;
       const r = el.getBoundingClientRect();
       const ancho = document.documentElement.clientWidth;
       const grande = ancho >= 900;
