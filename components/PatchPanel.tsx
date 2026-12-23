@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useDeploymentStatus } from "@/hooks/useDeploymentStatus";
+import type { ProjectImage } from "@/content/types";
+import { CAMARA_LENTA } from "@/content/camara-lenta";
 
 export type PatchPort = {
   slug: string;
@@ -11,6 +13,7 @@ export type PatchPort = {
   tagline: string;
   color: string;
   ink: string;
+  images: ProjectImage[];
 };
 
 type Punto = { x: number; y: number };
@@ -24,6 +27,9 @@ type Cable = {
   fin: Punto;
   finV: Punto;
 };
+
+/** Lo que descansa la luz en su puerto entre una vuelta y la siguiente. */
+const PAUSA_MS = 1400;
 
 /** Puntos por cable. Suficientes para que la curva no se vea facetada. */
 const N = 36;
@@ -65,7 +71,16 @@ function aTrazo(p: Punto[]): string {
  * montar. La física escribe directamente en los atributos del SVG: pasar 7
  * trazados por React en cada fotograma sería tirar trabajo.
  */
-export function PatchPanel({ ports }: { ports: PatchPort[] }) {
+export function PatchPanel({
+  ports,
+  onElegir,
+  onPasar,
+}: {
+  ports: PatchPort[];
+  onElegir?: (i: number, puerto: HTMLElement) => void;
+  /** El ratón se ha ido del puerto, quizá sin llegar a pararse. */
+  onPasar?: () => void;
+}) {
   const root = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const holes = useRef<(HTMLSpanElement | null)[]>([]);
@@ -100,7 +115,7 @@ export function PatchPanel({ ports }: { ports: PatchPort[] }) {
           return { x: b.x + c.d[j].x + c.fin.x * w, y: b.y + c.d[j].y + c.fin.y * w };
         });
         const trazo = aTrazo(pts);
-        g.querySelectorAll("path[data-c]").forEach((p) => p.setAttribute("d", trazo));
+        g.querySelectorAll("path[data-c], path[data-luz]").forEach((p) => p.setAttribute("d", trazo));
         const f = pts[N - 1];
         const a = pts[N - 4];
         const giro = (Math.atan2(f.y - a.y, f.x - a.x) * 180) / Math.PI - 90;
@@ -169,6 +184,13 @@ export function PatchPanel({ ports }: { ports: PatchPort[] }) {
           fin: { x: 0, y: 0 },
           finV: { x: 0, y: 0 },
         };
+      });
+      cables.forEach((c, i) => {
+        let largo = 0;
+        for (let j = 1; j < N; j++) {
+          largo += Math.hypot(c.base[j].x - c.base[j - 1].x, c.base[j].y - c.base[j - 1].y);
+        }
+        groups.current[i]?.style.setProperty("--largo", `${largo.toFixed(0)}px`);
       });
       pintar();
       lienzo.style.visibility = "visible";
@@ -268,6 +290,73 @@ export function PatchPanel({ ports }: { ports: PatchPort[] }) {
     };
   }, [ports]);
 
+  // La luz de cada cable: sale del puerto, llega al borde y vuelve en lo que
+  // tardó de verdad la última respuesta. Si el proyecto no contesta, no vuelve.
+  // Con la API de animaciones y no con CSS: el viaje dura distinto en cada
+  // cable y la pausa no, y eso en un `@keyframes` no se puede escribir.
+  useEffect(() => {
+    const el = root.current;
+    if (!el || state !== "ready") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const enPuerto = "calc(var(--luz) - var(--largo))";
+    const vivas = ports.flatMap((p, i) => {
+      const s = services.find((x) => x.slug === p.slug);
+      if (!s || s.state === "unknown") return [];
+      const cae = s.state === "down" || s.latencyMs === null;
+      const viaje = (cae ? 150 : s.latencyMs!) * CAMARA_LENTA;
+      const total = viaje + PAUSA_MS;
+      const llega = viaje / total;
+      // El retraso escalona las salidas y deja que antes entren los cables.
+      const reloj = { duration: total, iterations: Infinity, delay: 1300 + i * 170 };
+
+      const luces = [...(groups.current[i]?.querySelectorAll("path[data-luz]") ?? [])].map((luz) =>
+        luz.animate(
+          cae
+            ? [
+                { strokeDashoffset: enPuerto, opacity: 1 },
+                { strokeDashoffset: "calc(var(--largo) * -0.5)", opacity: 1, offset: llega / 2 },
+                { strokeDashoffset: "calc(var(--largo) * -0.5)", opacity: 0, offset: llega },
+                { strokeDashoffset: "calc(var(--largo) * -0.5)", opacity: 0 },
+              ]
+            : [
+                { strokeDashoffset: enPuerto, opacity: 1 },
+                { strokeDashoffset: "0px", opacity: 1, offset: llega / 2 },
+                { strokeDashoffset: enPuerto, opacity: 1, offset: llega },
+                { strokeDashoffset: enPuerto, opacity: 1 },
+              ],
+          reloj,
+        ),
+      );
+      const bombilla = holes.current[i]?.parentElement?.querySelector(".port-led");
+      if (cae || !bombilla) return luces;
+      const golpe = Math.min(0.98, llega + 260 / total);
+      return [
+        ...luces,
+        bombilla.animate(
+          [
+            { transform: "scale(1)" },
+            { transform: "scale(1)", offset: llega },
+            { transform: "scale(1.7)", offset: (llega + golpe) / 2 },
+            { transform: "scale(1)", offset: golpe },
+            { transform: "scale(1)" },
+          ],
+          reloj,
+        ),
+      ];
+    });
+
+    // Fuera de la pantalla no hay nadie mirando: se paran.
+    const io = new IntersectionObserver(([e]) =>
+      vivas.forEach((a) => (e.isIntersecting ? a.play() : a.pause())),
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      vivas.forEach((a) => a.cancel());
+    };
+  }, [ports, services, state]);
+
   const led = (slug: string, i: number) => {
     if (suelto === i) return "off";
     if (state !== "ready") return state === "loading" ? "loading" : "off";
@@ -275,6 +364,8 @@ export function PatchPanel({ ports }: { ports: PatchPort[] }) {
   };
 
   const elegir = (i: number) => {
+    const puerto = holes.current[i];
+    if (puerto) onElegir?.(i, puerto);
     if (i === sel) return;
     setSel(i);
     pulsar.current(i);
@@ -309,6 +400,7 @@ export function PatchPanel({ ports }: { ports: PatchPort[] }) {
             ref={(g) => {
               groups.current[i] = g;
             }}
+            data-suelto={suelto === i || undefined}
             style={{ "--i": i } as React.CSSProperties}
             fill="none"
             strokeLinecap="round"
@@ -337,6 +429,9 @@ export function PatchPanel({ ports }: { ports: PatchPort[] }) {
               stroke="rgb(255 255 255 / 0.45)"
               style={{ strokeWidth: 2, transform: "translate(-2px, -2px)" }}
             />
+            {/* Escondida hasta que se sabe cuánto tarda. */}
+            <path data-luz="borde" stroke="var(--chassis)" />
+            <path data-luz="" stroke="var(--paper)" />
             <g data-plug>
               <g className="plug">
                 <rect x="-13" y="-4" width="26" height="30" rx="2" fill="#e9ece8" />
@@ -373,6 +468,7 @@ export function PatchPanel({ ports }: { ports: PatchPort[] }) {
                   antesDelToque.current = sel;
                 }}
                 onPointerEnter={(e) => e.pointerType !== "touch" && elegir(i)}
+                onPointerLeave={(e) => e.pointerType !== "touch" && onPasar?.()}
                 onFocus={() => elegir(i)}
                 onClick={(e) => {
                   // Sin ratón no hay hover: el primer toque enseña el
@@ -395,7 +491,7 @@ export function PatchPanel({ ports }: { ports: PatchPort[] }) {
             </li>
           ))}
         </ul>
-        <p className="hint">Los cables se mueven. Tira de uno.</p>
+        <p className="hint">Cada luz tarda lo que tarda ese proyecto en contestar, veinte veces más lento. Tira de un cable.</p>
         </div>
 
         <div className="readout">
