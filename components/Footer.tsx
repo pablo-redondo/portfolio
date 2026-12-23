@@ -1,28 +1,50 @@
+import { BigName } from "@/components/BigName";
+import { FooterStatus } from "@/components/FooterStatus";
+import type { HeaderProject } from "@/components/Header";
+import { Plug } from "@/components/Plug";
 import { SITE } from "@/content/site";
 
-export function Footer() {
+const sinProtocolo = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+const TOMAS = [
+  { label: "Email", detalle: SITE.email, href: `mailto:${SITE.email}` },
+  { label: "GitHub", detalle: sinProtocolo(SITE.github), href: SITE.github, fuera: true },
+  ...(SITE.linkedin
+    ? [{ label: "LinkedIn", detalle: sinProtocolo(SITE.linkedin), href: SITE.linkedin, fuera: true }]
+    : []),
+  ...(SITE.cvUrl
+    ? [{ label: "CV", detalle: "Descargar el PDF, una hoja", href: SITE.cvUrl, descarga: true }]
+    : []),
+] as { label: string; detalle: string; href: string; fuera?: boolean; descarga?: boolean }[];
+
+/** La base del armario: las tomas de contacto, el estado de todo y el nombre. */
+export function Footer({ projects }: { projects: HeaderProject[] }) {
   return (
-    <footer className="live">
-      <div className="wrap flex flex-col gap-5 py-10 sm:flex-row sm:items-center sm:justify-between">
-        <p className="top-name">Pablo Redondo</p>
-        <div className="flex flex-wrap gap-x-7 gap-y-3">
-          <a className="link" href={`mailto:${SITE.email}`}>
-            Email
-          </a>
-          <a className="link" href={SITE.github} target="_blank" rel="noopener noreferrer">
-            GitHub
-          </a>
-          {SITE.linkedin && (
-            <a className="link" href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-          )}
-          {SITE.cvUrl && (
-            <a className="link" href={SITE.cvUrl} download>
-              CV en PDF
-            </a>
-          )}
-        </div>
+    <footer className="live pie">
+      <div className="wrap">
+        <ul className="pie-tomas">
+          {TOMAS.map((t) => (
+            <li key={t.label}>
+              <a
+                href={t.href}
+                download={t.descarga}
+                {...(t.fuera && { target: "_blank", rel: "noopener noreferrer" })}
+              >
+                <span className="pie-boca" aria-hidden>
+                  <i className="port-led" />
+                  <i className="port-hole" />
+                </span>
+                <span className="pie-cable" aria-hidden>
+                  <Plug color="#8b938e" />
+                </span>
+                <span className="d3">{t.label}</span>
+                <span className="pie-detalle">{t.detalle}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <FooterStatus projects={projects} />
+        <BigName />
       </div>
     </footer>
   );

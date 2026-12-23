@@ -78,10 +78,7 @@ export default async function ProyectoPage({ params }: Props) {
     <article
       style={{ "--c": project.cable.color, "--k": project.cable.ink } as React.CSSProperties}
     >
-      <header
-        className="field case-hero"
-        data-hero-ink={project.cable.ink === "#ffffff" ? "light" : undefined}
-      >
+      <header className="field case-hero">
         <div className="wrap">
           <h1 className="d1">{project.title}</h1>
           <div className="cols mt-8 mb-12 items-end md:mb-16">
