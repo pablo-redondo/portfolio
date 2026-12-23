@@ -104,7 +104,7 @@ export const restaurant: Project = {
     {
       name: "Docker",
       category: "infra",
-      why: "La imagen de la API se construye en dos etapas y solo lleva lo compilado. Con Docker Compose, la API y su PostgreSQL arrancan en local con un comando.",
+      why: "Fly.io construye la API con su Dockerfile, en dos etapas, para que la imagen final solo lleve lo compilado y las dependencias de producción. Con Docker Compose, la API y su PostgreSQL arrancan en local con un comando.",
     },
     {
       name: "TypeScript",

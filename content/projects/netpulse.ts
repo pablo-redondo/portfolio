@@ -101,7 +101,7 @@ export const netpulse: Project = {
     {
       name: "Docker",
       category: "infra",
-      why: "Empaqueta el agente, la sonda que se puede instalar en otro sitio. Corre sin privilegios y con el sistema de archivos en solo lectura.",
+      why: "Empaqueta el agente, la sonda que se puede instalar en otro sitio. GitHub Actions construye la imagen y la arranca en cada push. Todavía no la tengo puesta en ninguna máquina: la API y la web van sin contenedor.",
     },
     {
       name: "TypeScript + pnpm workspaces",
