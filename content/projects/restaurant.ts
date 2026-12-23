@@ -16,7 +16,7 @@ export const restaurant: Project = {
   ],
   demoUrl: "https://marques.pablo-redondo.dev",
   demoNote:
-    "La API está en Fly.io y se duerme cuando nadie la usa. La primera petición puede tardar unos segundos mientras arranca la máquina.",
+    "La API está en Fly.io y se duerme cuando nadie la usa. La primera petición puede tardar unos segundos mientras arranca la máquina. Para ver el panel de administración, inicia sesión con admin@restaurant.com y la contraseña «password». Todo es ficticio y puedes tocar lo que quieras, pero no dejes datos tuyos: los vería cualquiera que entre.",
   images: [
     {
       base: "/proyectos/restaurant-1",
