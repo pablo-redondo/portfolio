@@ -108,8 +108,8 @@ proyecto. Reglas:
   (`<ProjectTile>`) están en `/proyectos`. No vuelvas a poner una lista: salían repetidos tres veces.
 - `<AiDeal>` (portada) cuenta el reparto con la IA y `<AiGate>` (`/sobre-mi`) los controles. El ejemplo de
   la portada, `AI_CASE`, es la lista de la compra de Mi Plan; sus cifras salen de su código.
-- El pie (`<Footer>`) son solo las cuatro tomas de contacto, a todo lo ancho, y una línea con el año y
-  `/privacidad`. Esa página describe lo que hay configurado de verdad en Cloudflare (registros del Worker,
+- El pie (`<Footer>`) son solo las cuatro tomas de contacto, a todo lo ancho, y una quinta con la tapa
+  puesta: el año y `/privacidad`. Esa página describe lo que hay configurado de verdad en Cloudflare (registros del Worker,
   medición sin la UE, cookie de bots): si cambia, o si se añade algo que guarde datos, hay que cambiarla.
 
 En la portada, el paquete de cada fila de `<LiveStatus>` y la luz de cada cable de `<PatchPanel>`

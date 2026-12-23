@@ -3873,7 +3873,6 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 2px;
-    border-bottom: 2px solid #3a3e3f;
     background: #3a3e3f;
   }
 
@@ -3909,16 +3908,6 @@
     white-space: nowrap;
   }
 
-  .pie-legal {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 0.25rem 2rem;
-    padding-block: 1.1rem;
-    font-size: 0.9375rem;
-    color: var(--on-chassis-2);
-  }
-
   /* Con menos ancho no cabe junto a la clavija, y el enlace ya dice adónde va. */
   .pie-detalle {
     display: none;
@@ -3946,6 +3935,34 @@
 
   .pie-boca .port-hole {
     width: 100%;
+  }
+
+  /* La tapa: se levanta al pasar y deja ver la toma vacía. */
+  .pie-firma .port-hole::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 2px solid #4a4f50;
+    border-radius: inherit;
+    background: linear-gradient(#4a4f50, #4a4f50) center / 45% 3px no-repeat #2a2d2e;
+    transform-origin: top;
+    transition: transform 0.32s var(--ease);
+  }
+
+  .pie-firma a:is(:hover, :focus-visible) .port-hole::after {
+    transform: scaleY(0.18);
+  }
+
+  .pie-firma {
+    grid-column: 1 / -1;
+  }
+
+  .pie-firma a {
+    min-height: 6.25rem;
+  }
+
+  .pie-firma .pie-detalle {
+    display: block;
   }
 
   .pie-boca .port-led {
@@ -4002,24 +4019,25 @@
     }
   }
 
-  @media (min-width: 800px) {
+  @media (min-width: 1000px) {
     .pie-tomas {
       display: flex;
     }
     .pie-tomas li {
-      flex: 1 1 0;
+      flex: 1 1 auto;
       transition: flex-grow 0.45s var(--ease);
     }
     .pie-tomas li:is(:hover, :focus-within) {
-      flex-grow: 1.35;
+      flex-grow: 2;
     }
     .pie-tomas a {
       --lado: 1.5rem;
       min-height: 12.5rem;
       padding-block: 1.4rem;
     }
-    .pie-tomas li:is(:first-child, :last-child) {
-      flex-basis: calc(var(--margen) - 1.5rem);
+    /* El hueco de la clavija va en el relleno, para que cada casilla mida lo que ocupa su texto. */
+    .pie-tomas li:not(.pie-firma) a {
+      padding-right: calc(var(--lado) + var(--boca) + 0.75rem);
     }
     .pie-tomas li:first-child a {
       padding-left: var(--margen);
@@ -4028,11 +4046,14 @@
       --lado: var(--margen);
       padding-left: 1.5rem;
     }
-    /* En una línea: la casilla cambia de ancho y el texto no puede bailar. */
+    /* Aún no caben los detalles, pero su renglón se guarda: si no, los nombres quedan más bajos
+       que el de la firma, que sí enseña el suyo. */
     .pie-detalle {
-      max-width: calc(100% - var(--boca) - 0.75rem);
-      overflow: hidden;
-      text-overflow: ellipsis;
+      display: block;
+    }
+    .pie-tomas li:not(.pie-firma) .pie-detalle {
+      width: 0;
+      visibility: hidden;
     }
     .pie-boca {
       top: 1.4rem;
@@ -4042,9 +4063,10 @@
     }
   }
 
-  @media (min-width: 1200px) {
-    .pie-detalle {
-      display: block;
+  @media (min-width: 1240px) {
+    .pie-tomas li:not(.pie-firma) .pie-detalle {
+      width: auto;
+      visibility: visible;
     }
   }
 
