@@ -12,6 +12,13 @@ export const laSala: Project = {
   tags: ["Herramientas"],
   repos: [{ label: "Repositorio", url: "https://github.com/pablo-redondo/la-sala" }],
   demoUrl: "https://la-sala.pablo-redondo.dev",
+  ficha: {
+    base: "/proyectos/la-sala-ficha",
+    alt: "Título de una película en la portada de La Sala, sobre su imagen",
+    widths: [800, 1068],
+    width: 1068,
+    height: 668,
+  },
   images: [
     {
       base: "/proyectos/la-sala-1",
