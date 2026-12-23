@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Plug } from "@/components/Plug";
 import { SITE } from "@/content/site";
 
@@ -39,6 +40,12 @@ export function Footer() {
           </li>
         ))}
       </ul>
+      <p className="wrap pie-legal">
+        <span>© {new Date().getFullYear()} Pablo Redondo</span>
+        <Link href="/privacidad" className="link">
+          Privacidad
+        </Link>
+      </p>
     </footer>
   );
 }
