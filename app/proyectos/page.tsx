@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Shot } from "@/components/Shot";
+import { ProjectTile } from "@/components/ProjectTile";
 import { projects } from "@/content/projects";
 
 const TITLE = "Proyectos";
@@ -12,27 +11,25 @@ export const metadata: Metadata = {
   openGraph: { title: `${TITLE} · Pablo Redondo`, description: DESCRIPTION },
 };
 
+// Una fila entera para el insignia y luego parejas 7/5 que se alternan.
+const TAMANOS = ["full", "wide", "normal", "normal", "wide", "wide", "normal"] as const;
+
 export default function ProyectosPage() {
   return (
-    <div className="wrap pt-32 pb-28 md:pt-44 md:pb-40">
-      <h1 className="d1 mb-12 md:mb-16">Proyectos</h1>
-      <div className="border-b-2 border-[var(--ink)]">
-        {projects.map((p) => (
-          <Link
+    <div className="wrap pt-32 pb-24 md:pt-44 md:pb-36">
+      <h1 className="d1">Siete proyectos, todos en marcha</h1>
+      <p className="lead soft mt-8 mb-12 max-w-2xl md:mb-16">
+        Cada uno cuenta qué decidí, qué se me complicó y cómo quedó. El código lo escribo
+        dirigiendo a una IA (Claude); la arquitectura y las decisiones son mías.
+      </p>
+      <div className="tiles">
+        {projects.map((p, i) => (
+          <ProjectTile
             key={p.slug}
-            href={`/proyectos/${p.slug}`}
-            className="index-row"
-            style={{ "--c": p.cable.color, "--k": p.cable.ink } as React.CSSProperties}
-          >
-            <h2 className="d2">{p.title}</h2>
-            <div>
-              <p className="soft">{p.tagline}</p>
-              <p className="index-tags">{p.tags.join(", ")}</p>
-            </div>
-            <span className="index-thumb">
-              <Shot image={p.images[0]} sizes="13rem" decorative />
-            </span>
-          </Link>
+            project={p}
+            size={TAMANOS[i] ?? "normal"}
+            priority={i === 0}
+          />
         ))}
       </div>
     </div>
