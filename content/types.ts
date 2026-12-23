@@ -123,7 +123,7 @@ export interface Project {
    */
   demoNote?: string;
   images: ProjectImage[];
-  /** Cuál de `images` va en la ficha de /proyectos, si la primera no es la más tranquila. */
+  /** Cuál de `images` va en la ficha de /proyectos, si no es la primera. */
   ficha?: number;
   /** Qué pasa por dentro, en orden: tres o cuatro pasos comprobables en el código. */
   flow: { title: string; steps: FlowStep[] };
