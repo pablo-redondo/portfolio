@@ -107,7 +107,7 @@ proyecto. Reglas:
 - La portada solo enseña los proyectos en el panel del Hero y en la tabla de estado; las fichas grandes
   (`<ProjectTile>`) están en `/proyectos`. No vuelvas a poner una lista: salían repetidos tres veces.
 - `<AiDeal>` (portada) cuenta el reparto con la IA y `<AiGate>` (`/sobre-mi`) los controles. El ejemplo de
-  la portada, `AI_CASE`, toma su cambio de toma del caso de estudio.
+  la portada, `AI_CASE`, es la lista de la compra de Mi Plan; sus cifras salen de su código.
 - El pie (`<Footer>`) son solo las cuatro tomas de contacto, a todo lo ancho.
 
 En la portada, el paquete de cada fila de `<LiveStatus>` y la luz de cada cable de `<PatchPanel>`
