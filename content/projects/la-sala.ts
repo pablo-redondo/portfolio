@@ -12,6 +12,7 @@ export const laSala: Project = {
   tags: ["Herramientas"],
   repos: [{ label: "Repositorio", url: "https://github.com/pablo-redondo/la-sala" }],
   demoUrl: "https://la-sala.pablo-redondo.dev",
+  frase: "Dónde ver películas y series en España.",
   ficha: {
     base: "/proyectos/la-sala-ficha",
     alt: "Título de una película en la portada de La Sala, sobre su imagen",

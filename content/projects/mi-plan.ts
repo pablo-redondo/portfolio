@@ -12,6 +12,14 @@ export const miPlan: Project = {
   tags: ["Herramientas"],
   repos: [{ label: "Repositorio", url: "https://github.com/pablo-redondo/mi-plan" }],
   demoUrl: "https://mi-plan.pablo-redondo.dev",
+  frase: "Comidas y gimnasio para quien trabaja a turnos.",
+  ficha: {
+    base: "/proyectos/mi-plan-ficha",
+    alt: "Reloj de comidas de Mi Plan",
+    widths: [800, 1600],
+    width: 1600,
+    height: 1000,
+  },
   images: [
     {
       base: "/proyectos/mi-plan-1",

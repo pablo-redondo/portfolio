@@ -12,7 +12,7 @@ export const pabloRedondoDev: Project = {
   tags: ["Full-stack"],
   repos: [{ label: "Repositorio", url: "https://github.com/pablo-redondo/portfolio" }],
   demoUrl: "https://pablo-redondo.dev",
-  frase: "Esta misma web: un panel de red con un cable por proyecto.",
+  frase: "Esta misma web.",
   ficha: {
     base: "/proyectos/pablo-redondo-dev-ficha",
     alt: "Titular de la portada: «Construyo los sistemas que antes sostenía»",
