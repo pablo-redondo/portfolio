@@ -12,10 +12,10 @@ export const codequestRpg: Project = {
   tags: ["Educación", "Juegos"],
   repos: [{ label: "Repositorio", url: "https://github.com/pablo-redondo/codequest-rpg" }],
   demoUrl: "https://codequest.pablo-redondo.dev",
-  // La portada: lo primero que se ve al abrir el juego.
+  frase: "Un RPG en el que se combate programando.",
   ficha: {
-    base: "/proyectos/codequest-rpg-3",
-    alt: "Portada de CodeQuest RPG con el logotipo hecho de bloques isométricos",
+    base: "/proyectos/codequest-rpg-ficha",
+    alt: "Rótulo de CodeQuest hecho de bloques sobre las franjas de sus mundos",
     widths: [800, 1600],
     width: 1600,
     height: 1000,

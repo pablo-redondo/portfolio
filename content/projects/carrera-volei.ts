@@ -12,7 +12,7 @@ export const carreraVolei: Project = {
   tags: ["Juegos"],
   repos: [{ label: "Repositorio", url: "https://github.com/pablo-redondo/carrera-volei" }],
   demoUrl: "https://voley.pablo-redondo.dev",
-  frase: "Un juego en el que llevas la carrera de un jugador, desde los 16 años hasta que se retira.",
+  frase: "Un juego sobre la carrera de un jugador.",
   ficha: {
     base: "/proyectos/carrera-volei-ficha",
     alt: "Rótulo de Carrera de Voleibol apoyado en la red, con el balón en el aire",

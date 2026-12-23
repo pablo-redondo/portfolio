@@ -41,7 +41,7 @@ adapta al runtime de Workers.
 el panel de parcheo, las OG, el sitemap y el endpoint de estado.
 
 - `content/types.ts` — el tipo `Project` (`label` corto para su puerto, `cable` con color y
-  tinta, `images` con las capturas, stack con el *porqué* de cada tecnología,
+  tinta, `images` con las capturas, `ficha` y `frase` para `/proyectos`, stack con el *porqué* de cada tecnología,
   `flow` con lo que pasa por dentro, `caseStudy` con `audit`/`decisions`/`challengeCode`, `timeline`, `metric`
   antes/después). Cambiarlo repercute en todo.
 - `content/projects/*.ts` + `index.ts` — un archivo por proyecto; el orden del array de
@@ -59,7 +59,7 @@ el panel de parcheo, las OG, el sitemap y el endpoint de estado.
   (800/1600 las de escritorio, 390/780 las de móvil). Las pinta `<Shot>` con `srcset` y un `?v=` que
   calcula `next.config.ts` con su contenido, así que se pueden guardar para siempre en el navegador.
 
-Añadir un proyecto = crear `content/projects/<slug>.ts` (con su `cable` y sus capturas) e importarlo en `index.ts`. La ruta
+Añadir un proyecto = crear `content/projects/<slug>.ts` (con su `cable`, sus capturas y su `ficha`) e importarlo en `index.ts`. La ruta
 `/proyectos/[slug]`, el sitemap, el OG por proyecto y la comprobación de estado salen solos.
 
 ### Rutas y renderizado
@@ -105,15 +105,16 @@ proyecto. Reglas:
   `:has([data-hero-ink="light"])`. Lo que sea `sticky` o
   se enlace con un ancla necesita 6rem por arriba para no quedar debajo.
 - **Lo que lleva a otro sitio es una toma**: `<Toma>`, una tira negra pegada a la pieza de la que habla, con
-  un cable que se enchufa al pasar por encima. Donde ya hay cables o la pieza es de un proyecto
-  (los dos enlaces del panel y las fichas de `/proyectos`) va `.salto`: banda lisa del color del proyecto con una flecha. Nada de enlaces subrayados sueltos ni botones flotando a la
+  un cable que se enchufa al pasar por encima. Donde ya hay cables (los dos enlaces del
+  panel) va `.salto`, banda lisa del color del proyecto con una flecha, y en las fichas de `/proyectos`, solo la flecha. Nada de enlaces subrayados sueltos ni botones flotando a la
   derecha de un título. Los títulos de sección van en `.cabeza`: título y texto apilados, a todo lo ancho.
 - Al entrar en un proyecto, su ficha crece hasta ser la portada: `<ViewTransition name="campo-<slug>">` en
   `<ProjectTile>`, en la cabecera del proyecto y en «Siguiente proyecto». El nombre no puede repetirse en la
   misma página.
-- Las fichas de `/proyectos` son oscuras, con una sola captura y el color del proyecto solo en el botón. Con la ficha
-  entera de color y dos capturas encimadas chillaban: no las vuelvas a teñir. Si la captura a ese tamaño es ruido, la
-  ficha lleva la suya (`ficha`, un primer plano de una sola cosa) y un texto de dos líneas como mucho (`frase`).
+- Las fichas de `/proyectos` llevan lo mínimo: una imagen de una sola cosa (`ficha`, sacada de la demo sin menús,
+  botones ni letra pequeña), el nombre y una línea (`frase`). Son oscuras y el color del proyecto va solo en el
+  cuadrado de la flecha. Han saturado ya de tres maneras (ficha teñida, capturas enteras, banda de color con párrafo):
+  no les añadas nada.
 - La portada solo enseña los proyectos en el panel del Hero y en la tabla de estado; las fichas grandes
   (`<ProjectTile>`) están en `/proyectos`. No vuelvas a poner una lista: salían repetidos tres veces.
 - `<AiDeal>` (portada) cuenta el reparto con la IA y `<AiGate>` (`/sobre-mi`) los controles. El ejemplo de
