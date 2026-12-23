@@ -120,8 +120,8 @@ proyecto. Reglas:
   medición sin la UE, cookie de bots): si cambia, o si se añade algo que guarde datos, hay que cambiarla.
 
 En la portada, el paquete de cada fila de `<LiveStatus>` y la luz de cada cable de `<PatchPanel>`
-van y vuelven en `latencyMs` × 20 (`content/camara-lenta.ts`): es un dato, no un adorno, y los dos
-textos citan esa cifra. Las escenas de `<HabitScene>` se
+van y vuelven en `latencyMs` × 20 (`content/camara-lenta.ts`): es un dato, no un adorno, y el
+texto de la tabla cita esa cifra. Los dos enlaces de abajo del panel van sin toma: con siete cables encima sobraban. Las escenas de `<HabitScene>` se
 escriben con el último fotograma como estado base, para que sin animación se entiendan igual.
 
 `/sobre-mi` es una sola instalación contada por tramos: `<Uplink>` (del equipo a las siete

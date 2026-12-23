@@ -8,9 +8,6 @@ type Props = {
   detalle?: React.ReactNode;
   /** El del proyecto al que lleva. Lo que no es de un proyecto va en gris. */
   color?: string;
-  /** Varios cables en uno, para lo que lleva a todos los proyectos. */
-  mazo?: string[];
-  led?: string;
   fuera?: boolean;
 };
 
@@ -18,24 +15,17 @@ type Props = {
  * La forma de pasar de un sitio a otro en toda la web: una toma con su cable a
  * medio meter, pegada a la pieza de la que sale. Al señalarla, se enchufa.
  */
-export function Toma({ href, children, detalle, color, mazo, led, fuera }: Props) {
-  const style = {
-    ...(color && { "--cable": color }),
-    ...(mazo && {
-      "--mazo": `linear-gradient(${mazo
-        .map((c, i) => `${c} ${(i / mazo.length) * 100}% ${((i + 1) / mazo.length) * 100}%`)
-        .join(", ")})`,
-    }),
-  } as React.CSSProperties;
+export function Toma({ href, children, detalle, color, fuera }: Props) {
+  const style = (color ? { "--cable": color } : undefined) as React.CSSProperties | undefined;
 
   const dentro = (
     <>
-      <span className="port-led" data-led={led} aria-hidden />
+      <span className="port-led" aria-hidden />
       <span className="toma-letra">
         <span className="toma-texto">{children}</span>
         {detalle && <span className="toma-detalle">{detalle}</span>}
       </span>
-      <span className="toma-boca" data-mazo={mazo && ""} aria-hidden>
+      <span className="toma-boca" aria-hidden>
         <i className="port-hole" />
         <span className="toma-cable">
           <Plug color="var(--cable, #8b938e)" />
