@@ -102,10 +102,12 @@ proyecto. Reglas:
 - La cabecera es fija y vive en el layout: cuatro casillas a todo lo ancho que se ceden sitio con el eje
   de anchura. La de la página actual se llena según bajas (del color del proyecto en su página, amarillo
   en el resto). Arriba del todo es transparente, y sobre un campo de tinta blanca se vuelve blanca por
-  `:has([data-hero-ink="light"])`. «Proyectos» abre un menú con las siete bandas. Lo que sea `sticky` o
+  `:has([data-hero-ink="light"])`. Lo que sea `sticky` o
   se enlace con un ancla necesita 6rem por arriba para no quedar debajo.
-- La portada lleva los proyectos en una línea cada uno (`<ProjectIndex>`) y las fichas grandes con capturas
-  (`<ProjectTile>`) están solo en `/proyectos`: con las dos cosas en la portada, los siete salían repetidos.
+- La portada solo enseña los proyectos en el panel del Hero y en la tabla de estado; las fichas grandes
+  (`<ProjectTile>`) están en `/proyectos`. No vuelvas a poner una lista: salían repetidos tres veces.
+- `<AiDeal>` (portada) cuenta el reparto con la IA y `<AiGate>` (`/sobre-mi`) los controles. El ejemplo de
+  la portada, `AI_CASE`, toma su cambio de toma del caso de estudio.
 - El pie (`<Footer>`) son solo las cuatro tomas de contacto, a todo lo ancho.
 
 En la portada, el paquete de cada fila de `<LiveStatus>` y la luz de cada cable de `<PatchPanel>`

@@ -63,3 +63,17 @@ export const AI_RULES = [
     body: "Que compile no basta: tengo que poder explicarlo en una entrevista.",
   },
 ];
+
+/** El reparto, en corto, para la portada. Los controles van en AI_RULES. */
+export const AI_DEAL = {
+  ia: ["Propone soluciones", "Escribe el código"],
+  yo: ["Decido la arquitectura y los datos", "Digo qué se queda fuera", "Reviso cada diff"],
+};
+
+/** Una decisión de verdad; `decision` es su título en el caso de estudio, de donde sale el cambio. */
+export const AI_CASE = {
+  slug: "restaurant",
+  decision: "Las dobles reservas las impide la base de datos",
+  title: "Una de esas decisiones, en Marqués",
+  body: "Dos personas pueden pedir la misma mesa a la vez, y mirar antes si está libre no basta. Por eso lo impide la base de datos: un test lanza ocho reservas a la vez y solo entra una.",
+};

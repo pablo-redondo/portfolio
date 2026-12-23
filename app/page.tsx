@@ -1,10 +1,10 @@
 import Link from "next/link";
+import { AiDeal } from "@/components/AiDeal";
 import { HabitScene } from "@/components/HabitScene";
 import { HeroStage } from "@/components/HeroStage";
 import { LiveStatus } from "@/components/LiveStatus";
 import type { PatchPort } from "@/components/PatchPanel";
 import { Plug } from "@/components/Plug";
-import { ProjectIndex } from "@/components/ProjectIndex";
 import { esMovil } from "@/components/Shot";
 import { HABITS } from "@/content/about";
 import { HOME_HERO } from "@/content/home";
@@ -48,15 +48,21 @@ export default function HomePage() {
         </div>
       </HeroStage>
 
-      <section className="pt-24 pb-24 md:pt-36 md:pb-36">
+      <section className="overflow-x-clip pt-20 pb-24 md:pt-28 md:pb-36">
         <div className="wrap">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-x-12 gap-y-4 md:mb-14">
-            <h2 className="d2">Proyectos</h2>
-            <Link href="/proyectos" className="link">
-              Verlos en grande
-            </Link>
+          <div className="grid items-end gap-6 lg:grid-cols-[7fr_5fr] lg:gap-16">
+            <h2 className="d2">La IA escribe, yo decido</h2>
+            <div>
+              <p className="lead soft max-w-md">
+                El código de estos proyectos lo escribe Claude y lo dirijo yo. Nada llega a main sin
+                que lo entienda.
+              </p>
+              <Link href="/sobre-mi#workflow-ia" className="btn btn-line mt-6">
+                Cómo uso la IA
+              </Link>
+            </div>
           </div>
-          <ProjectIndex />
+          <AiDeal />
         </div>
       </section>
 

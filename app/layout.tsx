@@ -29,7 +29,6 @@ const PROYECTOS: HeaderProject[] = projects.map((p) => ({
   label: p.label,
   color: p.cable.color,
   ink: p.cable.ink,
-  image: p.images[0],
 }));
 
 const DEFAULT_TITLE = "Pablo Redondo — Desarrollador full-stack";

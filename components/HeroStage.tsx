@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { PatchPanel, type PatchPort } from "@/components/PatchPanel";
 import { Shot, esMovil } from "@/components/Shot";
@@ -119,6 +120,11 @@ export function HeroStage({ ports, children }: { ports: PatchPort[]; children: R
       <div className="wrap">
         {children}
         <PatchPanel ports={ports} onElegir={tenir} onPasar={() => window.clearTimeout(espera.current)} />
+        <p className="hero-todos">
+          <Link href="/proyectos" className="link">
+            Ver todos los proyectos
+          </Link>
+        </p>
       </div>
     </section>
   );
