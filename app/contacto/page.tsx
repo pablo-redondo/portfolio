@@ -16,11 +16,12 @@ const usuario = (url: string) => url.replace(/\/$/, "").split("/").pop();
 
 export default function ContactoPage() {
   return (
-    <>
-      <section
-        className="field hola"
-        style={{ "--c": "#ffc917", "--k": "#141617" } as React.CSSProperties}
-      >
+    <div
+      className="field"
+      data-campo-entero
+      style={{ "--c": "#ffc917", "--k": "#141617" } as React.CSSProperties}
+    >
+      <section className="hola">
         <div className="wrap">
           <div>
             <h1 className="d1">Hablemos</h1>
@@ -86,6 +87,6 @@ export default function ContactoPage() {
           </div>
         </section>
       )}
-    </>
+    </div>
   );
 }
