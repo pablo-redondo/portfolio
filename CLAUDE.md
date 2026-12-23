@@ -95,7 +95,7 @@ proyecto. Reglas:
   `.d2` y `.d3` ensanchadas, `.tape` estrecha. JetBrains Mono solo en bloques de código.
 - **Tema único claro**, sin `prefers-color-scheme`.
 - Tailwind v4 sin `tailwind.config`: los tokens y las piezas recurrentes (`.btn`, `.tile`,
-  `.field`, `.live`, `.rows`, `.split`, `.code`...) viven en `app/globals.css`; las utilidades
+  `.field`, `.live`, `.rows`, `.cabeza`, `.toma`, `.code`...) viven en `app/globals.css`; las utilidades
   se usan para colocar. Busca ahí antes de inventar una clase.
 - Nada arranca en `opacity: 0` por encima del pliegue salvo las clavijas del panel: Chrome no
   contabiliza como LCP lo que está invisible.
@@ -104,10 +104,17 @@ proyecto. Reglas:
   en el resto). Arriba del todo es transparente, y sobre un campo de tinta blanca se vuelve blanca por
   `:has([data-hero-ink="light"])`. Lo que sea `sticky` o
   se enlace con un ancla necesita 6rem por arriba para no quedar debajo.
+- **Lo que lleva a otro sitio es una toma**: `<Toma>`, una tira negra pegada a la pieza de la que habla, con
+  un cable que se enchufa al pasar por encima. Nada de enlaces subrayados sueltos ni botones flotando a la
+  derecha de un título. Los títulos de sección van en `.cabeza`: título y texto apilados, a todo lo ancho.
+- Al entrar en un proyecto, su ficha crece hasta ser la portada: `<ViewTransition name="campo-<slug>">` en
+  `<ProjectTile>`, en la cabecera del proyecto y en «Siguiente proyecto». El nombre no puede repetirse en la
+  misma página.
 - La portada solo enseña los proyectos en el panel del Hero y en la tabla de estado; las fichas grandes
   (`<ProjectTile>`) están en `/proyectos`. No vuelvas a poner una lista: salían repetidos tres veces.
 - `<AiDeal>` (portada) cuenta el reparto con la IA y `<AiGate>` (`/sobre-mi`) los controles. El ejemplo de
   la portada, `AI_CASE`, es la lista de la compra de Mi Plan; sus cifras salen de su código.
+  Va en negro, con el lima solo en los detalles: justo debajo está el cierre amarillo y los dos campos chillaban.
 - El pie (`<Footer>`) son solo las cuatro tomas de contacto, a todo lo ancho, y una quinta con la tapa
   puesta: el año y `/privacidad`. Esa página describe lo que hay configurado de verdad en Cloudflare (registros del Worker,
   medición sin la UE, cookie de bots): si cambia, o si se añade algo que guarde datos, hay que cambiarla.

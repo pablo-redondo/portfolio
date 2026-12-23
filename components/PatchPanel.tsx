@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Toma } from "@/components/Toma";
 import { useDeploymentStatus } from "@/hooks/useDeploymentStatus";
 import type { ProjectImage } from "@/content/types";
 import { CAMARA_LENTA } from "@/content/camara-lenta";
@@ -501,12 +502,20 @@ export function PatchPanel({
           <p className="mt-2 text-[0.975rem] leading-snug text-[var(--on-chassis-2)]">
             {actual.tagline}
           </p>
-          <div className="readout-foot">
-            <span className="text-[0.9375rem]">{estado}</span>
-            <Link href={`/proyectos/${actual.slug}`} className="link">
-              Ver el caso
-            </Link>
-          </div>
+        </div>
+
+        <div className="tira">
+          <Toma
+            href={`/proyectos/${actual.slug}`}
+            color={actual.color}
+            led={led(actual.slug, sel)}
+            detalle={estado}
+          >
+            Ver {actual.label === "Esta web" ? "esta web" : actual.label}
+          </Toma>
+          <Toma href="/proyectos" mazo={ports.map((p) => p.color)}>
+            Ver los siete proyectos
+          </Toma>
         </div>
       </div>
     </div>

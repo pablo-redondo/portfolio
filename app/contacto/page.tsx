@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CopyEmail } from "@/components/CopyEmail";
 import { LooseCables } from "@/components/LooseCables";
+import { Toma } from "@/components/Toma";
 import { SITE } from "@/content/site";
 
 const TITLE = "Contacto";
@@ -24,30 +25,22 @@ export default function ContactoPage() {
               preguntarme algo de un proyecto, escríbeme. Contesto en menos de 24 horas.
             </p>
             <div className="mailbox mt-10 md:mt-12">
-              <a href={`mailto:${SITE.email}`} className="mail">
-                {SITE.email}
-              </a>
-              <CopyEmail value={SITE.email} />
-            </div>
-            <div className="mt-4 flex flex-wrap gap-3">
-              {SITE.linkedin && (
-                <a
-                  href={SITE.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn-line"
-                >
-                  LinkedIn
+              <div className="mailbox-correo">
+                <a href={`mailto:${SITE.email}`} className="mail">
+                  {SITE.email}
                 </a>
-              )}
-              <a
-                href={SITE.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-line"
-              >
-                GitHub
-              </a>
+                <CopyEmail value={SITE.email} />
+              </div>
+              <div className="tira">
+                {SITE.linkedin && (
+                  <Toma href={SITE.linkedin} fuera>
+                    LinkedIn
+                  </Toma>
+                )}
+                <Toma href={SITE.github} fuera>
+                  GitHub
+                </Toma>
+              </div>
             </div>
           </div>
         </div>

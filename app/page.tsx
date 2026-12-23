@@ -6,6 +6,7 @@ import { LiveStatus } from "@/components/LiveStatus";
 import type { PatchPort } from "@/components/PatchPanel";
 import { Plug } from "@/components/Plug";
 import { esMovil } from "@/components/Shot";
+import { Toma } from "@/components/Toma";
 import { HABITS } from "@/content/about";
 import { HOME_HERO } from "@/content/home";
 import { projects } from "@/content/projects";
@@ -50,16 +51,11 @@ export default function HomePage() {
 
       <section className="pt-20 pb-24 md:pt-28 md:pb-36">
         <div className="wrap">
-          <div className="mb-10 grid items-end gap-6 md:mb-14 lg:grid-cols-[7fr_5fr] lg:gap-16">
+          <div className="cabeza">
             <h2 className="d2">Lo que me traigo de la red</h2>
-            <div>
-              <p className="lead soft max-w-md">
-                Trabajo dando soporte a una red corporativa. Eso se nota en cómo programo.
-              </p>
-              <Link href="/sobre-mi" className="btn btn-line mt-6">
-                Más sobre mí
-              </Link>
-            </div>
+            <p className="lead soft">
+              Trabajo dando soporte a una red corporativa. Eso se nota en cómo programo.
+            </p>
           </div>
           <div className="habits">
             {HABITS.map((h) => {
@@ -67,14 +63,15 @@ export default function HomePage() {
               return (
                 <article
                   key={h.title}
-                  style={{ "--c": cable?.color, "--k": cable?.ink } as React.CSSProperties}
+                  className="habit"
+                  style={cable && ({ "--c": cable.color, "--k": cable.ink } as React.CSSProperties)}
                 >
                   <HabitScene id={h.scene} />
+                  <Toma href={h.href} color={cable?.color}>
+                    {h.link}
+                  </Toma>
                   <h3 className="d3">{h.title}</h3>
                   <p className="soft mt-3">{h.body}</p>
-                  <Link href={`/proyectos/${h.slug}`} className="link mt-4 inline-block">
-                    {h.link}
-                  </Link>
                 </article>
               );
             })}
@@ -84,9 +81,9 @@ export default function HomePage() {
 
       <section className="live py-20 md:py-28">
         <div className="wrap">
-          <div className="mb-10 grid items-end gap-6 md:mb-14 lg:grid-cols-[7fr_5fr] lg:gap-16">
+          <div className="cabeza">
             <h2 className="d2">Si algo se cae, se ve aquí</h2>
-            <p className="lead max-w-2xl text-[var(--on-chassis-2)]">
+            <p className="lead text-[var(--on-chassis-2)]">
               El servidor de esta web pide cada proyecto y enseña lo que contesta, también cuando
               falla. Cada paquete va y vuelve al ritmo real de esa respuesta, veinte veces más
               despacio para que se vea.
@@ -98,17 +95,12 @@ export default function HomePage() {
 
       <section className="overflow-x-clip py-24 md:py-36">
         <div className="wrap">
-          <div className="grid items-end gap-6 lg:grid-cols-[7fr_5fr] lg:gap-16">
+          <div className="cabeza">
             <h2 className="d2">La IA escribe, yo decido</h2>
-            <div>
-              <p className="lead soft max-w-md">
-                El código de estos proyectos lo escribe Claude y lo dirijo yo. Nada llega a main sin
-                que lo entienda.
-              </p>
-              <Link href="/sobre-mi#workflow-ia" className="btn btn-line mt-6">
-                Cómo uso la IA
-              </Link>
-            </div>
+            <p className="lead soft">
+              El código de estos proyectos lo escribe Claude y lo dirijo yo. Nada llega a main sin
+              que lo entienda.
+            </p>
           </div>
           <AiDeal />
         </div>
@@ -119,6 +111,7 @@ export default function HomePage() {
   );
 }
 
+/** El botón es la propia toma: el cable llega con el scroll y se enchufa en ella. */
 function Cierre() {
   return (
     <section
@@ -127,23 +120,18 @@ function Cierre() {
     >
       <div className="wrap">
         <h2 className="d1">Busco mi primer puesto como desarrollador.</h2>
-        <div className="mt-10 flex flex-wrap items-center gap-3">
-          <a href={`mailto:${SITE.email}`} className="btn">
-            Escríbeme
-          </a>
-          <Link href="/contacto" className="btn btn-line">
-            Otras formas de contacto
-          </Link>
-        </div>
       </div>
-      <div className="final" aria-hidden>
-        <span className="final-cable">
+      <div className="final">
+        <span className="final-cable" aria-hidden>
           <Plug color="var(--ink)" />
         </span>
-        <span className="final-toma">
-          <span className="port-led" data-led="up" />
-          Tu equipo
-        </span>
+        <Link href="/contacto" className="final-toma">
+          <span className="port-led" data-led="up" aria-hidden />
+          <span>
+            Escríbeme
+            <small>Contesto en menos de 24 horas</small>
+          </span>
+        </Link>
       </div>
     </section>
   );
