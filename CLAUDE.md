@@ -101,7 +101,7 @@ proyecto. Reglas:
   contabiliza como LCP lo que está invisible.
 - La cabecera es fija y vive en el layout: cuatro casillas a todo lo ancho que se ceden sitio con el eje
   de anchura. La de la página actual se llena según bajas (del color del proyecto en su página, amarillo
-  en el resto). Arriba del todo es transparente, y sobre un campo de tinta blanca se vuelve blanca por
+  en el resto; en `/contacto`, que es amarilla entera, al revés: cabecera amarilla y casilla negra). Arriba del todo es transparente, y sobre un campo de tinta blanca se vuelve blanca por
   `:has([data-hero-ink="light"])`. Lo que sea `sticky` o
   se enlace con un ancla necesita 6rem por arriba para no quedar debajo.
 - **Lo que lleva a otro sitio es una toma**: `<Toma>`, una tira negra pegada a la pieza de la que habla, con

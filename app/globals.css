@@ -198,6 +198,14 @@
     transition-delay: 0.28s;
   }
 
+  /* Contacto es amarilla de arriba abajo: con la cabecera en gris y su casilla
+     en amarillo, la casilla se fundía con la página. */
+  :root:has([data-campo-entero]) .top {
+    --c: #141617;
+    --k: #ffc917;
+    background: #ffc917;
+  }
+
   .top-tira {
     display: flex;
     height: 3.75rem;
@@ -3938,7 +3946,7 @@
   .cv > .wrap {
     display: grid;
     gap: 2.5rem;
-    padding-top: clamp(3.5rem, 7vw, 6.5rem);
+    padding-top: clamp(2rem, 3vw, 3rem);
   }
 
   .cv img {
