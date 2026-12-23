@@ -120,6 +120,12 @@ export const miPlan: Project = {
           "El diario de entrenos vive en localStorage y es el único sitio donde están meses de progresión. Montar un backend solo para eso me parecía demasiado, así que se exporta y se importa en JSON. parseSessionsExport valida el archivo antes de tocar nada: si está mal, avisa y el historial se queda como estaba.",
       },
       {
+        title: "Navegar con lo que trae el navegador",
+        swap: { from: "Una librería de rutas", to: "Enlaces y view transitions" },
+        detail:
+          "Cada pantalla tiene su dirección, así que el botón atrás y los enlaces compartidos funcionan. Son enlaces normales y un hook que escucha el cambio de hash, en src/hooks/useRoute.ts. Al pasar de una sección a otra, el panel lima se estira de una forma a la siguiente con la View Transitions API. Si el navegador no la tiene, o has pedido menos movimiento, cambia al instante.",
+      },
+      {
         title: "Un solo color de acento",
         swap: { from: "Un color por categoría", to: "Un solo acento" },
         detail:
