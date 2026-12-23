@@ -56,7 +56,8 @@ el panel de parcheo, las OG, el sitemap y el endpoint de estado.
   Chrome en A4, sin márgenes y con gráficos de fondo, y `.webp` su vista previa en `/contacto`.
   Si cambia un proyecto, un trabajo o una tecnología, cambia también ahí. Cabe en una hoja.
 - `public/proyectos/<slug>-<n>-<ancho>.webp` — capturas reales de cada demo en dos anchos
-  (800/1600 las de escritorio, 390/780 las de móvil). Las pinta `<Shot>` con `srcset`.
+  (800/1600 las de escritorio, 390/780 las de móvil). Las pinta `<Shot>` con `srcset` y un `?v=` que
+  calcula `next.config.ts` con su contenido, así que se pueden guardar para siempre en el navegador.
 
 Añadir un proyecto = crear `content/projects/<slug>.ts` (con su `cable` y sus capturas) e importarlo en `index.ts`. La ruta
 `/proyectos/[slug]`, el sitemap, el OG por proyecto y la comprobación de estado salen solos.
@@ -118,8 +119,8 @@ son enlaces al correo con el asunto puesto.
 
 ### Client components
 
-Casi todo es server component. Cliente: `Header`, `PatchPanel`, `LiveStatus`, `CopyEmail` y
-`EvalVsWorkerDemo`. `useDeploymentStatus` comparte la petición a `/api/status` entre los LEDs
+Casi todo es server component. Cliente: `Header`, `PatchPanel`, `LiveStatus`, `CopyEmail`,
+`EvalVsWorkerDemo` e `ImageRetry`, que vuelve a pedir las imágenes que fallan. `useDeploymentStatus` comparte la petición a `/api/status` entre los LEDs
 y la tabla.
 
 `PatchPanel` es el panel de la portada. Los puertos son enlaces normales (teclado, móvil, sin
@@ -149,4 +150,4 @@ los campos que use, no el `Project` entero: mandaría todos los casos de estudio
   `@opennextjs/cloudflare` sin declararlo, y sin él `build:cloudflare` no arranca.
 - No hay caché incremental en R2 (está comentada). No introduzcas rutas con `revalidate` sin
   activarla antes: el fallback en memoria no persiste entre invocaciones de Worker.
-- `public/_headers` fija el `Cache-Control` inmutable de `/_next/static/*`.
+- `public/_headers` fija el `Cache-Control` inmutable de `/_next/static/*` y de las capturas.
