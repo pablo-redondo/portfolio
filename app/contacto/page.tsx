@@ -23,8 +23,8 @@ export default function ContactoPage() {
     >
       <section className="hola">
         <div className="wrap">
-          <div>
-            <h1 className="d1">Hablemos</h1>
+          <h1 className="d1">Hablemos</h1>
+          <div className="hola-texto">
             <p className="lead max-w-2xl">
               Busco mi primer puesto como desarrollador full-stack. Si crees que encajo, o quieres
               preguntarme algo de un proyecto, llámame o escríbeme. Al correo contesto en menos de
@@ -52,8 +52,9 @@ export default function ContactoPage() {
                   <strong>{usuario(SITE.github)}</strong>
                 </a>
               </li>
+              {/* En el móvil no hay sitio para la pieza del CV, y va aquí. */}
               {SITE.cvUrl && (
-                <li>
+                <li className="vias-cv">
                   <a href={SITE.cvUrl} target="_blank" rel="noopener noreferrer">
                     <span>CV</span>
                     <strong>En una hoja, PDF</strong>
@@ -65,14 +66,14 @@ export default function ContactoPage() {
               )}
             </ul>
           </div>
-          <div className="mesa">
-            {/* La misma dirección que la fila del CV: aquí es solo para quien va con el ratón. */}
-            {SITE.cvUrl && (
+          {SITE.cvUrl && (
+            <div className="aparato aparato-cv">
+              {/* El botón «Abrir» lleva al mismo sitio: esto es solo para quien va con el ratón. */}
               <a
                 href={SITE.cvUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mesa-cv"
+                className="hoja"
                 tabIndex={-1}
                 aria-hidden
               >
@@ -86,9 +87,17 @@ export default function ContactoPage() {
                   decoding="async"
                 />
               </a>
-            )}
-            <Telefono {...SITE.telefono} />
-          </div>
+              <div className="aparato-pie">
+                <a href={SITE.cvUrl} download className="btn">
+                  Descargar<span className="sr-only"> el CV</span>
+                </a>
+                <a href={SITE.cvUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line">
+                  Abrir<span className="sr-only"> el CV</span>
+                </a>
+              </div>
+            </div>
+          )}
+          <Telefono {...SITE.telefono} />
         </div>
       </section>
     </div>
