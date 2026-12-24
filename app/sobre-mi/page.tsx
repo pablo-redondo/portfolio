@@ -21,7 +21,7 @@ const FICHA = [
   { label: "Formación", value: "DAW (2024) y ASIR (2018)" },
   { label: "Ubicación", value: "Galicia, España" },
   { label: "Idiomas", value: "Español, gallego e inglés" },
-  { label: "Busco", value: "Mi primer puesto como desarrollador", wait: true },
+  { label: "Busco", value: "Un equipo de desarrollo en Galicia o en remoto", wait: true },
 ];
 
 export default function SobreMiPage() {

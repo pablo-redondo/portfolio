@@ -107,7 +107,7 @@ function Cierre() {
       style={{ "--c": "#ffc917", "--k": "#141617" } as React.CSSProperties}
     >
       <div className="wrap">
-        <Titular className="d1">Busco mi primer puesto como desarrollador.</Titular>
+        <Titular className="d1">Busco un equipo de desarrollo en Galicia o en remoto.</Titular>
       </div>
       <div className="final">
         <span className="final-cable" aria-hidden>
