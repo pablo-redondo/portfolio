@@ -27,7 +27,7 @@ export default function ContactoPage() {
           <Titular as="h1" className="d1">Hablemos</Titular>
           <div className="hola-texto">
             <p className="lead max-w-2xl">
-              Busco mi primer puesto como desarrollador full-stack. Si crees que encajo, o quieres
+              Busco un equipo de desarrollo en Galicia o en remoto. Si crees que encajo, o quieres
               preguntarme algo de un proyecto, llámame o escríbeme. Al correo contesto en menos de
               24 horas.
             </p>
