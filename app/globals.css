@@ -2539,353 +2539,154 @@
     }
   }
 
-  /* --- Portada: la IA y yo ------------------------------------------ */
-  .deal {
-    --dur: 5.4s;
+  /* --- Portada: los escudos ------------------------------------------
+     Dos campos lisos, como una bandera, con los colores del club que escribas. */
+  .escudos {
     display: grid;
-  }
-
-  .deal-box {
-    position: relative;
-    z-index: 1;
-    padding: 1.5rem;
-    border-radius: 10px;
-    background: var(--chassis);
-    color: var(--on-chassis);
-  }
-
-  .deal-box[data-quien="yo"] {
-    background: var(--paper);
-    color: var(--ink);
-  }
-
-  .deal-box ul {
-    margin-top: 1rem;
-  }
-
-  .deal-box li {
-    padding: 0.7rem 0;
-    border-top: 2px solid #34393a;
-    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
-    line-height: 1.25;
-  }
-
-  .deal-box[data-quien="yo"] li {
-    border-color: var(--rack-deep);
-  }
-
-  .deal-cables {
-    display: flex;
-    justify-content: center;
-    gap: 3rem;
-    height: 7.5rem;
-  }
-
-  .deal-via {
-    container-type: size;
-    position: relative;
-    width: 1.6rem;
-  }
-
-  .deal-via::before {
-    content: "";
-    position: absolute;
-    inset: 0 auto 0 50%;
-    width: 5px;
-    translate: -50%;
-    background: var(--ink);
-  }
-
-  .deal-via b {
-    position: absolute;
-    top: 50%;
-    left: calc(100% + 0.6rem);
-    translate: 0 -50%;
-    font-weight: 650;
-    font-stretch: 88%;
-    white-space: nowrap;
-  }
-
-  .deal-via[data-va] b {
-    right: calc(100% + 0.6rem);
-    left: auto;
-  }
-
-  /* Lo que pido va lleno; lo que vuelve, hueco hasta que lo reviso. */
-  .deal-via i {
-    position: absolute;
-    top: -1.1rem;
-    left: 0;
-    width: 100%;
-    height: 1.1rem;
-    border: 3px solid var(--ink);
-    border-radius: 3px;
-    background: var(--rack);
-    animation: deal-baja var(--dur) linear infinite;
-  }
-
-  .deal-via[data-va] i {
-    background: var(--ink);
-    animation-direction: reverse;
-  }
-
-  .deal-via i:nth-of-type(2) {
-    animation-delay: calc(var(--dur) / -2);
-  }
-
-  .deal-via i[data-cae] {
-    animation: deal-cae calc(var(--dur) * 2) calc(var(--dur) / -4) linear infinite;
-  }
-
-  @keyframes deal-baja {
-    to {
-      transform: translateY(calc(100cqb + 1.1rem));
-    }
-  }
-
-  @keyframes deal-cae {
-    0% {
-      transform: none;
-      opacity: 1;
-    }
-    40% {
-      transform: translateY(calc(100cqb - 0.6rem));
-      opacity: 1;
-      animation-timing-function: ease-in;
-    }
-    52%,
-    100% {
-      transform: translate(3.5rem, calc(100cqb + 0.2rem)) rotate(80deg);
-      opacity: 0;
-    }
-  }
-
-  /* En negro: a todo color chocaba con el amarillo del cierre, que va justo debajo. */
-  .deal-case {
-    margin-top: 1.25rem;
-    background: var(--chassis);
-    color: var(--on-chassis);
-    /* `hidden` la haría de scroll, y el tique se animaría con ella y no con la página. */
     overflow: clip;
     border-radius: 12px;
   }
 
-  .deal-cuerpo {
+  .escudos-texto {
     display: grid;
-    gap: 2.5rem;
-    padding: 1.75rem 1.5rem 2.75rem;
+    align-content: center;
+    gap: 1.5rem;
+    padding: 2rem 1.5rem;
+    background: var(--base);
+    color: #fff;
+    transition: background 0.4s;
   }
 
-  .deal-cuerpo h3 span:first-child {
-    color: var(--on-chassis-2);
+  .escudos-texto p {
+    max-width: 34rem;
+    text-wrap: pretty;
   }
 
-  .deal-case .tira {
-    border-top: 2px solid #3a3e3f;
+  .escudos-campo {
+    container-type: inline-size;
   }
 
-  .ticket {
+  /* Encoge según las letras que lleva (`--n`), para que el nombre se vea entero. */
+  .escudos-campo input {
     width: 100%;
-    max-width: 27rem;
-    justify-self: center;
-    padding: 1.5rem 1.5rem 1.75rem;
-    background: var(--paper);
-    color: var(--ink);
-    rotate: 2deg;
-    /* El corte de la impresora. */
-    clip-path: polygon(
-      0 0,
-      100% 0,
-      100% calc(100% - 0.6rem),
-      95% 100%, 90% calc(100% - 0.6rem), 85% 100%, 80% calc(100% - 0.6rem),
-      75% 100%, 70% calc(100% - 0.6rem), 65% 100%, 60% calc(100% - 0.6rem),
-      55% 100%, 50% calc(100% - 0.6rem), 45% 100%, 40% calc(100% - 0.6rem),
-      35% 100%, 30% calc(100% - 0.6rem), 25% 100%, 20% calc(100% - 0.6rem),
-      15% 100%, 10% calc(100% - 0.6rem), 5% 100%, 0 calc(100% - 0.6rem)
-    );
-  }
-
-  .ticket-cabeza {
-    padding-bottom: 0.9rem;
-    border-bottom: 3px dashed var(--rule);
-    font-size: 1.375rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 5px solid var(--acento);
+    background: none;
+    color: inherit;
+    caret-color: var(--acento);
+    font-size: clamp(1.125rem, calc(100cqi / (var(--n) * 0.68)), 4.5rem);
+    line-height: 1.15;
+    height: clamp(3.4rem, 21cqi, 6.1rem);
     font-weight: 800;
-    font-stretch: 118%;
-    letter-spacing: -0.02em;
+    font-stretch: 122%;
+    letter-spacing: -0.035em;
+    outline: none;
+    transition: border-color 0.4s;
   }
 
-  .ticket-fila {
+  .escudos-campo input::placeholder {
+    color: rgb(255 255 255 / 0.72);
+  }
+
+  .escudos-campo input:focus-visible {
+    border-bottom-color: #fff;
+    box-shadow: 0 4px #fff;
+  }
+
+  .escudos-pieza {
+    display: grid;
+    justify-items: center;
+    gap: 1.75rem;
+    padding: 2.25rem 1.5rem 1.75rem;
+    background: var(--acento);
+    color: var(--ink);
+    transition: background 0.4s;
+  }
+
+  .escudos-pieza svg {
+    width: min(68%, 15rem);
+    font-stretch: 100%;
+    filter: drop-shadow(0 10px 0 rgb(20 22 23 / 0.22));
+    animation: escudo-sale 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  @keyframes escudo-sale {
+    from {
+      transform: scale(0.9) rotate(-4deg);
+    }
+  }
+
+  .escudos-pieza dl {
+    justify-self: stretch;
+    line-height: 1.25;
+  }
+
+  .escudos-pieza dl > div {
     display: flex;
     justify-content: space-between;
-    align-items: baseline;
-    gap: 1rem;
-    padding: 0.85rem 0;
-    border-bottom: 2px solid var(--rack-deep);
+    padding: 0.55rem 0;
+    border-top: 2px solid rgb(20 22 23 / 0.25);
   }
 
-  .ticket-fila b {
-    position: relative;
-    font-size: 1.5rem;
-    line-height: 1.1;
+  .escudos-pieza dd {
     font-weight: 800;
-    font-stretch: 84%;
-    text-align: right;
+    font-variant-numeric: tabular-nums;
   }
 
-  .ticket-fila small {
-    display: block;
-    margin-top: 0.2rem;
-    font-size: 0.9375rem;
-    font-weight: 500;
-    color: var(--ink-2);
-  }
-
-  .ticket-fila[data-antes] {
-    color: var(--ink-2);
-  }
-
-  .ticket-fila[data-antes] b::after {
-    content: "";
-    position: absolute;
-    inset: 48% -0.3rem auto;
-    height: 4px;
-    background: var(--ink);
-    rotate: -4deg;
-    transform-origin: left;
-  }
-
-  .ticket-envases {
+  .escudos-enlaces {
+    --c: var(--chassis);
+    --k: var(--on-chassis);
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.6rem 0.7rem;
-    padding: 1.25rem 0 0.5rem;
+    gap: 2px;
+    background: #3a3e3f;
   }
 
-  .ticket-envases svg {
-    width: 100%;
-    filter: drop-shadow(0 2px 0 var(--rule));
-  }
-
-  /* Primero se tacha, luego caen las tarrinas, una por una. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .ticket {
-        view-timeline: --ticket block;
-      }
-      .ticket-fila[data-antes] b::after,
-      .ticket-fila[data-ahora] > *,
-      .ticket-envases svg {
-        animation: ticket-tacha linear both;
-        animation-timeline: --ticket;
-        animation-range: cover 28% cover 34%;
-      }
-      .ticket-fila[data-ahora] > * {
-        animation-name: ticket-sale;
-        animation-range: cover 33% cover 38%;
-      }
-      .ticket-envases svg {
-        animation-name: ticket-cae;
-        animation-timing-function: cubic-bezier(0.3, 0.9, 0.5, 1.2);
-        animation-range: cover calc(36% + var(--i) * 1.3%) cover calc(41% + var(--i) * 1.3%);
-      }
-    }
-  }
-
-  @keyframes ticket-tacha {
-    from {
-      transform: scaleX(0);
-    }
-  }
-
-  @keyframes ticket-sale {
-    from {
-      opacity: 0;
-      transform: translateY(-0.6rem);
-    }
-  }
-
-  @keyframes ticket-cae {
-    from {
-      opacity: 0;
-      transform: translateY(-7rem) rotate(-24deg);
-    }
-    40% {
-      opacity: 1;
-    }
+  .escudos-enlaces .salto {
+    padding-inline: 1.5rem;
   }
 
   @media (min-width: 900px) {
-    .deal {
-      grid-template-columns: minmax(0, 1fr) minmax(9rem, 20rem) minmax(0, 1fr);
+    .escudos {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
-    .deal-box {
-      padding: 2rem;
+    .escudos-texto {
+      gap: 2.25rem;
+      padding: clamp(2.5rem, 4.5vw, 4.5rem);
     }
-    .deal-cables {
-      flex-direction: column;
-      gap: 4.5rem;
-      padding-top: 1.5rem;
-      height: auto;
+    .escudos-pieza {
+      align-content: center;
+      padding: clamp(2.5rem, 4vw, 4rem) 2rem;
     }
-    .deal-via {
-      width: auto;
-      height: 1.6rem;
+    .escudos-pieza svg {
+      width: min(72%, 21rem);
     }
-    .deal-via::before {
-      inset: 50% 0 auto;
-      width: auto;
-      height: 5px;
-      translate: 0 -50%;
+    /* Con «Cuartelado» o un número de diez cifras no puede moverse lo demás. */
+    .escudos-pieza dl {
+      display: grid;
+      grid-template-columns: 7rem 5rem 6rem;
+      justify-self: center;
+      gap: 1.5rem;
     }
-    .deal-via b,
-    .deal-via[data-va] b {
-      inset: auto 0 calc(100% + 0.5rem);
-      translate: none;
-      text-align: center;
+    .escudos-pieza dl > div {
+      display: block;
+      padding: 0;
+      border: 0;
     }
-    .deal-via i {
-      top: 0;
-      left: -2.2rem;
-      width: 2.2rem;
-      height: 100%;
-      border-radius: 4px;
-      animation-name: deal-lado;
+    .escudos-enlaces {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     }
-    .deal-via i[data-cae] {
-      animation-name: deal-cae-lado;
+    .escudos-enlaces .salto:first-child {
+      padding-left: clamp(2.5rem, 4.5vw, 4.5rem);
     }
-    .deal-cuerpo {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 27rem);
-      align-items: center;
-      column-gap: clamp(2.5rem, 6vw, 6rem);
-      padding: clamp(2.5rem, 4.5vw, 4rem);
-    }
-    .deal-case .tira {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .deal-case .toma:first-child {
-      padding-left: clamp(2.5rem, 4.5vw, 4rem);
+    .escudos-enlaces .salto:last-child {
+      padding-left: 2rem;
     }
   }
 
-  @media (max-width: 359px) {
-    .deal-cables {
-      gap: 1.5rem;
-      font-size: 0.8125rem;
-    }
-    .ticket {
-      padding-inline: 1.1rem;
-    }
-    .ticket-cabeza {
-      font-size: 1.125rem;
-    }
-    .ticket-fila {
-      gap: 0.5rem;
-      font-size: 0.9375rem;
-      white-space: nowrap;
-    }
-    .ticket-fila b {
-      font-size: 1.25rem;
+  @media (prefers-reduced-motion: reduce) {
+    .escudos-pieza svg {
+      animation: none;
     }
   }
 
@@ -2919,47 +2720,6 @@
     .privacidad > div {
       grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
       padding: 2.25rem 0;
-    }
-  }
-
-  @keyframes deal-lado {
-    to {
-      transform: translateX(calc(100cqi + 2.2rem));
-    }
-  }
-
-  @keyframes deal-cae-lado {
-    0% {
-      transform: none;
-      opacity: 1;
-    }
-    40% {
-      transform: translateX(100cqi);
-      opacity: 1;
-      animation-timing-function: ease-in;
-    }
-    52%,
-    100% {
-      transform: translate(calc(100cqi - 3rem), 5.5rem) rotate(-110deg);
-      opacity: 0;
-    }
-  }
-
-  /* Quietos, uno en medio de cada cable. */
-  @media (prefers-reduced-motion: reduce) {
-    .deal-via i {
-      top: calc(50% - 0.55rem);
-      animation: none;
-    }
-    .deal-via i ~ i {
-      display: none;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) and (min-width: 900px) {
-    .deal-via i {
-      top: 0;
-      left: calc(50% - 1.1rem);
     }
   }
 

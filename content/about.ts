@@ -66,20 +66,3 @@ export const AI_RULES = [
     body: "Que compile no basta: tengo que poder explicarlo en una entrevista.",
   },
 ];
-
-/** El reparto, en corto, para la portada. Los controles van en AI_RULES. */
-export const AI_DEAL = {
-  ia: ["Propone soluciones", "Escribe el código"],
-  yo: ["Decido la arquitectura y los datos", "Digo qué se queda fuera", "Reviso cada diff"],
-};
-
-/** El ejemplo de la portada. Las cifras son las de src/lib/shoppingList.ts de Mi Plan. */
-export const AI_CASE = {
-  slug: "mi-plan",
-  title: ["El código estaba bien.", "La lista no servía."],
-  body: "La primera lista de la compra de Mi Plan sumaba los ingredientes sin fallar y daba el total en gramos. Me di cuenta en el supermercado: así no sabes cuántos botes coger. Ahora sabe en qué envase se vende cada cosa.",
-  producto: "Queso cottage",
-  antes: "2400g",
-  ahora: "10 tarrinas",
-  envases: 10,
-};

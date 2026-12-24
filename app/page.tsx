@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AiDeal } from "@/components/AiDeal";
+import { Escudos } from "@/components/Escudos";
 import { HabitScene } from "@/components/HabitScene";
 import { HeroStage } from "@/components/HeroStage";
 import { LiveStatus } from "@/components/LiveStatus";
@@ -98,11 +98,11 @@ export default function HomePage() {
           <div className="cabeza">
             <h2 className="d2">La IA escribe, yo decido</h2>
             <p className="lead soft">
-              El código de estos proyectos lo escribe Claude y lo dirijo yo. Nada llega a main sin
-              que lo entienda.
+              Claude propone y escribe el código. Yo decido la arquitectura y los datos, digo qué se
+              queda fuera y reviso cada diff. Nada llega a main sin que lo entienda.
             </p>
           </div>
-          <AiDeal />
+          <Escudos />
         </div>
       </section>
 
