@@ -55,7 +55,7 @@ el panel de parcheo, las OG, el sitemap y el endpoint de estado.
   ponga es `<Logo>`: la cabecera, junto al nombre, y la tapa del pie. Cada uno es
   una sola idea en formas planas, y se tiene que entender a 16 px.
 - `content/stack-usage.ts` — deriva de `content/projects` qué proyectos usan cada tecnología;
-  lo pinta `<StackBay>` en `/sobre-mi`, con un cable por proyecto. A mano solo va `ADEMAS`.
+  lo pinta `<StackMuro>` en `/sobre-mi`. A mano solo va `ADEMAS`.
 - `assets/cv/cv.html` — fuente del CV. `public/cv-pablo-redondo.pdf` es esa página impresa desde
   Chrome en A4, sin márgenes y con gráficos de fondo, y `.webp` su vista previa en `/contacto`.
   Si cambia un proyecto, un trabajo o una tecnología, cambia también ahí. Cabe en una hoja.
@@ -151,7 +151,9 @@ escriben con el último fotograma como estado base, para que sin animación se e
 
 `/sobre-mi` es una sola instalación contada por tramos: `<Uplink>` (del equipo a las siete
 aplicaciones), `<JobRack>` (trabajos como equipos), `<AiGate>` (los controles antes de `main`)
-y `<StackBay>`. Las carencias del final van sin cables, solo texto: pegadas al pie repetían el recurso. Los cables que no son de un proyecto van en gris, por la primera
+y `<StackMuro>`, un muro de letras donde la anchura de cada tecnología es en cuántos proyectos está (`--n`): antes era una
+tabla de cables que ocupaba un tercio de la página. Al elegir una, el panel dice por qué y enciende sus proyectos; al
+señalar un proyecto se marcan las suyas con su color. Las carencias del final van sin cables, solo texto: pegadas al pie repetían el recurso. Los cables que no son de un proyecto van en gris, por la primera
 regla. Todo es CSS y componentes de servidor; lo decorativo lleva `aria-hidden`.
 
 En la página de proyecto el cable del margen avanza con la lectura: su punta es `sticky` y arrastra
@@ -167,7 +169,7 @@ tomas ya son las filas de la página). Si se le añade algo, comprueba que sigue
 
 ### Client components
 
-Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Copiar`, `Telefono`, `Escudos`, `Pagina`,
+Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Muro`, `Copiar`, `Telefono`, `Escudos`, `Pagina`,
 `EvalVsWorkerDemo` e `ImageRetry`, que vuelve a pedir las imágenes que fallan. `useDeploymentStatus` comparte la petición a `/api/status` entre los LEDs
 y la tabla.
 

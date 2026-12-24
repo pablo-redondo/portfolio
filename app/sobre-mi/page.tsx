@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { AiGate } from "@/components/AiGate";
 import { JobRack } from "@/components/JobRack";
-import { StackBay } from "@/components/StackBay";
+import { StackMuro } from "@/components/StackMuro";
 import { Titular } from "@/components/Titular";
 import { Uplink } from "@/components/Uplink";
 import { GAPS } from "@/content/about";
@@ -66,14 +66,14 @@ export default function SobreMiPage() {
         </div>
       </section>
 
-      <section className="placa live">
-        <div className="wrap py-24 md:py-32">
+      <section className="wrap pt-24 md:pt-32">
+        <div className="cabeza">
           <Titular className="d2">Con qué trabajo y por qué</Titular>
-          <p className="lead mt-5 mb-12 max-w-xl">
-            Cada cable es un proyecto y está enchufado en lo que usa.
+          <p className="lead soft">
+            Cuanto más ancha la letra, en más proyectos la uso. Elige una y te digo por qué.
           </p>
-          <StackBay />
         </div>
+        <StackMuro />
       </section>
 
       <section className="wrap py-24 md:py-32">
