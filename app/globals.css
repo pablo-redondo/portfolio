@@ -2422,177 +2422,168 @@
     padding-top: 1.35rem;
   }
 
-  /* --- El stack, cableado -----------------------------------------
-     Una columna por proyecto. El cable es el ::before de cada celda y la
-     toma el ::after: sin SVG ni medidas, la fila puede crecer lo que pida
-     el texto y el cable la sigue. */
-  .bay {
-    --col: 1.05rem;
-    --hilo: 5px;
-    --toma: 0.95rem;
-    width: 100%;
-    table-layout: fixed;
-    border-collapse: collapse;
-    text-align: left;
+  /* --- El stack, un muro de letras ---------------------------------
+     La anchura, el peso y el cuerpo de cada palabra salen de `--n`, en cuántos
+     proyectos está. No hay más leyenda que esa. */
+  .muro-marco {
+    display: grid;
+    gap: 2.25rem;
   }
 
-  .bay th {
-    font-weight: inherit;
+  .muro {
+    container-type: inline-size;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1.1rem;
+    min-width: 0;
+    border: 0;
     padding: 0;
   }
 
-  .bay th:not(:first-child),
-  .bay td {
-    width: var(--col);
-  }
-
-  .bay-head {
-    vertical-align: bottom;
-  }
-
-  /* En el móvil la columna es más estrecha que cualquier nombre: van de pie. */
-  .bay-head span {
-    display: block;
-    width: max-content;
-    margin-inline: auto;
-    padding: 0.4rem 0;
-    writing-mode: vertical-rl;
-    rotate: 180deg;
-    border-radius: 3px;
-    background: var(--c);
-    color: var(--k);
-    font-size: 0.6875rem;
-    line-height: 0.95rem;
-    font-weight: 700;
-    font-stretch: 80%;
+  .muro-letra {
+    /* De 0, en uno solo, a 1, en los siete. */
+    --peso: calc((var(--n) - 1) / 6);
+    position: relative;
+    display: inline-grid;
+    justify-items: start;
+    /* La más ancha llena el muro de lado a lado, mida lo que mida. */
+    --cuerpo: clamp(1.4rem, 4.1cqi, 1.95rem);
+    font-size: calc(var(--cuerpo) + var(--peso) * (8.3cqi - var(--cuerpo)));
+    line-height: 1.12;
+    font-weight: calc(560 + var(--peso) * 290);
+    font-stretch: calc(62% + var(--peso) * 63%);
+    letter-spacing: -0.02em;
     white-space: nowrap;
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      color 0.2s,
+      opacity 0.2s;
   }
 
-  .bay tbody tr {
-    border-bottom: 1px solid #34393a;
+  /* Guarda el sitio de la palabra ya abierta: al entrar se ensancha sin mover a las demás. */
+  .muro-letra::before {
+    content: attr(data-t);
+    visibility: hidden;
   }
 
-  .bay tbody tr:last-child {
-    border-bottom: 0;
+  .muro-letra::before,
+  .muro-letra > span:not(.sr-only) {
+    grid-area: 1 / 1;
   }
 
-  .bay-tech {
-    display: grid;
-    gap: 0.35rem 2rem;
-    padding: 1.15rem 1rem 1.15rem 0;
+  /* Debajo de la elegida, una barra. Y del color del proyecto, detrás de las suyas. */
+  .muro-letra::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 -0.12em;
+    height: 0.13em;
+    border-radius: 2px;
+    background: var(--ink);
+    transform: scaleX(0);
+    transform-origin: 0;
+    transition: transform 0.35s var(--ease);
   }
 
-  .bay-why {
-    font-size: 1rem;
-    line-height: 1.45;
-    color: var(--on-chassis-2);
-    text-wrap: pretty;
+  .muro:not([data-proyecto]) .muro-letra:has(:checked)::after {
+    transform: none;
   }
 
-  .bay-why b {
-    font-weight: 650;
+  .muro-letra:has(:focus-visible) {
+    outline: 3px solid var(--ink);
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
+
+  .muro[data-proyecto] .muro-letra {
+    opacity: 0.3;
+  }
+
+  .muro[data-proyecto] .muro-letra[data-suya] {
+    color: var(--k);
+    opacity: 1;
+  }
+
+  .muro-letra[data-suya]::after {
+    inset: 0.01em -0.22em -0.03em;
+    height: auto;
+    border-radius: 5px;
+    background: var(--c);
+    transform: none;
+  }
+
+  .muro-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.75rem;
+    padding: clamp(1.4rem, 2.2vw, 2rem);
+    border-radius: 12px;
+    background: var(--chassis);
     color: var(--on-chassis);
   }
 
-  .bay td {
-    position: relative;
+  .muro-textos {
+    display: grid;
   }
 
-  .bay td[data-cable]::before {
-    content: "";
-    position: absolute;
-    inset: -1px auto 0 50%;
-    width: var(--hilo);
-    translate: -50%;
-    background: var(--c);
-    transform-origin: top;
+  .muro-textos > div {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    text-wrap: pretty;
   }
 
-  .bay td[data-cable="acaba"]::before {
-    bottom: 50%;
+  .muro-textos > [data-on] {
+    visibility: visible;
   }
 
-  .bay td[data-usa]::after {
-    content: "";
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: var(--toma);
-    height: var(--toma);
-    translate: -50% -50%;
-    border: calc(var(--toma) * 0.27) solid var(--c);
-    border-radius: 4px;
-    background: var(--chassis);
-    transition: scale 0.25s var(--ease);
+  .muro-cuenta {
+    margin-block: 0.3rem 0.9rem;
+    color: var(--on-chassis-2);
+  }
+
+  .muro-logos {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(0.4rem, 0.8vw, 0.75rem);
+  }
+
+  .muro-logos a {
+    display: block;
+    border-radius: 22%;
+    outline-offset: 3px;
+    filter: grayscale(1);
+    opacity: 0.28;
+    scale: 0.86;
+    transition:
+      filter 0.25s,
+      opacity 0.25s,
+      scale 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  .muro-logos a[data-on] {
+    filter: none;
+    opacity: 1;
+    scale: 1;
+  }
+
+  .muro-logos img {
+    width: 100%;
+    height: auto;
   }
 
   @media (min-width: 900px) {
-    .bay {
-      --col: clamp(3.4rem, 5.3vw, 4.9rem);
-      --hilo: 9px;
-      --toma: 1.9rem;
+    .muro-marco {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: clamp(2.5rem, 4vw, 4rem);
     }
-    .bay-head span {
-      writing-mode: horizontal-tb;
-      rotate: none;
-      padding: 0.3rem 0.45rem;
-      font-size: 0.8125rem;
-      line-height: 1.2;
-    }
-    .bay-tech {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      align-items: center;
-      padding: 1.35rem 2rem 1.35rem 0;
-    }
-  }
 
-  @media (min-width: 900px) and (max-width: 1400px) {
-    .bay-head span {
-      padding-inline: 0.25rem;
-      font-size: 0.75rem;
-      font-stretch: 66%;
-    }
-  }
-
-  @media (hover: hover) {
-    .bay tbody tr:hover {
-      background: var(--chassis-2);
-    }
-    .bay tbody tr:hover td[data-usa]::after {
-      scale: 1.2;
-      background: var(--chassis-2);
-    }
-  }
-
-  /* Los cables bajan a medida que se baja. Cada tramo va con su fila, así que
-     el de arriba siempre acaba antes de que empiece el siguiente. */
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .bay tbody tr {
-        view-timeline: --fila block;
-      }
-      .bay td[data-cable]::before {
-        animation: bay-baja linear both;
-        animation-timeline: --fila;
-        animation-range: entry 0% entry 100%;
-      }
-      .bay td[data-usa]::after {
-        animation: bay-enchufa linear both;
-        animation-timeline: --fila;
-        animation-range: entry 50% entry 130%;
-      }
-    }
-  }
-
-  @keyframes bay-baja {
-    from {
-      transform: scaleY(0);
-    }
-  }
-
-  @keyframes bay-enchufa {
-    from {
-      transform: scale(0);
+    .muro {
+      align-content: space-between;
+      gap: 0.6rem 1.6rem;
     }
   }
 
@@ -2875,6 +2866,12 @@
 
     [data-entra="fila"] .tap > span {
       animation: tap-entra 0.55s var(--ease) calc(var(--espera) + 0.45s) backwards;
+    }
+
+    /* El muro: cada palabra se abre hasta su anchura, de la más usada a la menos. */
+    [data-entra="muro"] .muro-letra > span {
+      animation: letra-abre 0.9s cubic-bezier(0.5, 0, 0.1, 1)
+        calc(var(--espera) + var(--i) * 45ms) backwards;
     }
 
     [data-entra] .escudos-pieza svg {
