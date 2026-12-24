@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Logo } from "@/components/Logo";
 
 const PAGINAS = [
   { href: "/proyectos", label: "Proyectos" },
@@ -17,7 +18,7 @@ export type HeaderProject = {
 
 /**
  * Una pieza de chasis suelta sobre la página. Arriba del todo es ancha; al
- * bajar se recoge en el centro y el nombre se queda en las iniciales. La página
+ * bajar se recoge en el centro y el nombre deja su sitio al logotipo. La página
  * en la que estás va en color. Todo el movimiento es CSS.
  */
 export function Header({ projects }: { projects: HeaderProject[] }) {
@@ -32,14 +33,14 @@ export function Header({ projects }: { projects: HeaderProject[] }) {
       }
     >
       <nav className="top-pieza" aria-label="Principal">
-        {/* Partido en trozos, un lector de pantalla lo leería a trozos. */}
         <Link
           href="/"
           className="top-nombre"
           aria-label="Pablo Redondo, inicio"
           aria-current={pathname === "/" ? "page" : undefined}
         >
-          P<span className="top-pliegue">{"ablo "}</span>R<span className="top-pliegue">edondo</span>
+          <Logo className="top-logo" />
+          <span className="top-pliegue">Pablo Redondo</span>
         </Link>
         {PAGINAS.map((p) => (
           <Link

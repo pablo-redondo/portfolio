@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Logo } from "@/components/Logo";
 import { Plug } from "@/components/Plug";
 import { SITE } from "@/content/site";
 
@@ -16,8 +17,8 @@ const TOMAS = [
 ] as { label: string; detalle: string; href: string; fuera?: boolean; descarga?: boolean }[];
 
 /**
- * Cinco casillas iguales a todo lo ancho. La primera lleva la tapa puesta: ahí no se conecta nada,
- * es la firma y el enlace a la privacidad. Las otras cuatro son las tomas de contacto.
+ * Cinco casillas iguales a todo lo ancho. La primera lleva puesta la tapa, con el logotipo: ahí no se conecta
+ * nada, es la firma y el enlace a la privacidad. Las otras cuatro son las tomas de contacto.
  */
 export function Footer() {
   return (
@@ -28,6 +29,9 @@ export function Footer() {
             <span className="pie-boca" aria-hidden>
               <i className="port-led" />
               <i className="port-hole" />
+              <span className="pie-tapa">
+                <Logo />
+              </span>
             </span>
             <span className="d3">Privacidad</span>
             <span className="pie-detalle">© {new Date().getFullYear()} Pablo Redondo</span>

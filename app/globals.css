@@ -255,17 +255,74 @@
     color: var(--k);
   }
 
-  /* El tope va muy justo a cada trozo: con más, al plegarse tardaba en arrancar. */
+  /* El tope va muy justo al nombre: con más, al plegarse tardaba en arrancar. */
   .top-pliegue {
     display: block;
-    max-width: calc((1 - var(--recogida)) * 4.6em);
+    max-width: calc((1 - var(--recogida)) * 9.2em);
     overflow: clip;
-    white-space: pre;
-    transition: max-width 0.5s var(--ease);
+    opacity: calc(1 - var(--recogida));
+    transition:
+      max-width 0.5s var(--ease),
+      opacity 0.2s;
   }
 
-  .top-pliegue:first-of-type {
-    max-width: calc((1 - var(--recogida)) * 3em);
+  /* --- El logotipo ------------------------------------------------ */
+  .logo {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 6.5;
+  }
+
+  .logo circle {
+    stroke-width: 4.6;
+  }
+
+  .logo polygon {
+    fill: currentColor;
+    stroke: none;
+  }
+
+  /* En la cabecera ocupa el sitio del nombre y se traza en el orden de una rama: commit,
+     línea, commit y flecha. El turno no puede salir de --recogida: Chrome tira la transición
+     entera si depende de algo que anima el scroll. */
+  .top-logo {
+    width: calc(var(--recogida) * 2.35rem);
+    height: 1.95rem;
+    overflow: hidden;
+    transition: width 0.5s var(--ease);
+  }
+
+  .top-logo path {
+    stroke-dasharray: 1.02;
+    stroke-dashoffset: calc((1 - var(--recogida)) * 1.02);
+    transition: stroke-dashoffset 0.45s var(--ease) calc(var(--t) * 0.1s);
+  }
+
+  .top-logo :is(circle, polygon) {
+    transform: scale(var(--recogida));
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--t) * 0.1s);
+  }
+
+  .top-logo > * {
+    --t: 0;
+  }
+  .top-logo > :nth-child(2) {
+    --t: 0.5;
+  }
+  .top-logo > :nth-child(3) {
+    --t: 1.5;
+  }
+  .top-logo > :nth-child(4) {
+    --t: 3.5;
+  }
+  .top-logo > :nth-child(5) {
+    --t: 5;
+  }
+  .top-logo > :nth-child(6) {
+    --t: 6;
   }
 
   /* El scroll solo cambia el número, de golpe, y de lo demás se encarga la
@@ -309,8 +366,12 @@
     .top-pliegue {
       display: none;
     }
+    .top-logo {
+      --recogida: 1;
+      width: 2.1rem;
+    }
     .top-pieza > a {
-      padding-inline: 0.85rem;
+      padding-inline: 0.7rem;
     }
   }
 
@@ -2737,6 +2798,15 @@
       .top-pliegue {
         max-width: 0;
       }
+      .top-logo {
+        width: 2.35rem;
+      }
+      .top-logo path {
+        stroke-dashoffset: 0;
+      }
+      .top-logo :is(circle, polygon) {
+        transform: none;
+      }
     }
 
     @supports (animation-timeline: view()) and (animation-range: entry) {
@@ -4067,20 +4137,26 @@
     width: 100%;
   }
 
-  /* La tapa: se levanta al pasar y deja ver la toma vacía. */
-  .pie-firma .port-hole::after {
-    content: "";
+  /* La tapa lleva el logotipo: se levanta al pasar y deja ver la toma vacía. */
+  .pie-tapa {
     position: absolute;
-    inset: 0;
-    border: 2px solid #4a4f50;
-    border-radius: inherit;
-    background: linear-gradient(#4a4f50, #4a4f50) center / 45% 3px no-repeat #2a2d2e;
+    inset: auto 0 0;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1 / 0.92;
+    border-radius: 6px;
+    background: #ffc917;
+    color: #141617;
     transform-origin: top;
     transition: transform 0.32s var(--ease);
   }
 
-  .pie-firma a:is(:hover, :focus-visible) .port-hole::after {
-    transform: scaleY(0.18);
+  .pie-tapa .logo {
+    width: 72%;
+  }
+
+  .pie-firma a:is(:hover, :focus-visible) .pie-tapa {
+    transform: perspective(12rem) rotateX(74deg);
   }
 
   .pie-firma {
