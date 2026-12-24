@@ -14,15 +14,17 @@ export const metadata: Metadata = {
 
 export default function ProyectosPage() {
   return (
-    <div className="wrap pt-32 pb-24 md:pt-44 md:pb-36">
-      <Titular as="h1" className="d1">Siete proyectos, todos en marcha</Titular>
-      <p className="lead soft mt-8 mb-12 max-w-2xl md:mb-16">
-        Cada uno cuenta qué decidí, qué se me complicó y cómo quedó. El código lo escribo
-        dirigiendo a una IA (Claude); la arquitectura y las decisiones son mías.
-      </p>
+    <div className="wrap pt-32 pb-20 md:pt-36 md:pb-28">
+      <div className="proyectos-cabeza">
+        <Titular as="h1" className="d1">Siete proyectos, todos en marcha</Titular>
+        <p className="lead soft">
+          Cada uno cuenta qué decidí, qué se me complicó y cómo quedó. El código lo escribo
+          dirigiendo a una IA (Claude); la arquitectura y las decisiones son mías.
+        </p>
+      </div>
       <div className="tiles">
         {projects.map((p, i) => (
-          <ProjectTile key={p.slug} project={p} destacada={i === 0} />
+          <ProjectTile key={p.slug} project={p} destacada={i === 0} aLaVista={i < 3} />
         ))}
       </div>
     </div>
