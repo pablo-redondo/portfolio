@@ -119,8 +119,8 @@ proyecto. Reglas:
   panel) va `.salto`, banda lisa del color del proyecto con una flecha, y en las fichas de `/proyectos`, solo la flecha. Nada de enlaces subrayados sueltos ni botones flotando a la
   derecha de un título. Los títulos de sección van en `.cabeza`: título y texto apilados, a todo lo ancho.
 - Al entrar en un proyecto, su ficha crece hasta ser la portada: `<ViewTransition name="campo-<slug>">` en
-  `<ProjectTile>`, en la cabecera del proyecto y en «Siguiente proyecto», que es el principio de esa página (nombre,
-  logotipo y captura en su sitio) cortado por el pie; con la captura inclinada tapaba el nombre. El nombre no puede repetirse en la
+  `<ProjectTile>`, en la cabecera del proyecto y en «Siguiente proyecto», que es una franja de una línea (logotipo,
+  nombre y flecha): con la captura ocupaba una pantalla entera. El nombre no puede repetirse en la
   misma página.
 - Las fichas de `/proyectos` llevan lo mínimo: el logotipo del proyecto a sangre (`ficha`, el dibujo de `content/marcas.ts`
   en webp), el nombre y una línea (`frase`). Son oscuras y el color del proyecto va solo en el

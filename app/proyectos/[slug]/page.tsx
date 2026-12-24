@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ViewTransition } from "react";
 import { CodeBlock, CodeDiff } from "@/components/Code";
 import { EvalVsWorkerDemo } from "@/components/EvalVsWorkerDemo";
+import { Flecha } from "@/components/Flecha";
 import { FlowRail } from "@/components/FlowRail";
 import { MetricBars } from "@/components/MetricBars";
 import { Plug } from "@/components/Plug";
@@ -63,7 +64,6 @@ export default async function ProyectoPage({ params }: Props) {
   if (!project) notFound();
 
   const siguiente = projects[(indice + 1) % projects.length];
-  const siguientesMoviles = siguiente.images.filter(esMovil);
   const { caseStudy, timeline, metric } = project;
   const moviles = project.images.filter(esMovil);
   const [principal, ...resto] = project.images;
@@ -292,27 +292,19 @@ export default async function ProyectoPage({ params }: Props) {
           <span className="case-toma" aria-hidden>
             <span className="port-led" data-led="up" />
           </span>
-          <span className="wrap next-portada">
-            <span className="lead">Siguiente proyecto</span>
-            <Titular as="span" className="d1">
-              {siguiente.title}
-            </Titular>
+          <span className="wrap next-fila">
             {/* eslint-disable-next-line @next/next/no-img-element -- es un SVG en línea: no hay nada que optimizar. */}
-            <img src={marca(siguiente.slug)} alt="" width={64} height={64} className="case-marca" />
-            <span className="next-datos">
-              <span className="lead">{siguiente.frase}</span>
-              <span className="btn">Ver el proyecto</span>
+            <img src={marca(siguiente.slug)} alt="" width={64} height={64} className="next-marca" />
+            <span className="next-nombre">
+              Siguiente proyecto
+              <Titular as="span" className="d2">
+                {siguiente.title}
+              </Titular>
             </span>
-            <span className="next-art">
-              {siguientesMoviles.length > 0 ? (
-                <span className="phones mx-auto max-w-4xl">
-                  {siguientesMoviles.map((img) => (
-                    <Shot key={img.base} image={img} sizes="(min-width: 900px) 18rem, 30vw" decorative />
-                  ))}
-                </span>
-              ) : (
-                <Shot image={siguiente.images[0]} sizes="(min-width: 88rem) 80rem, 92vw" decorative />
-              )}
+            {/* Dos flechas: al señalar, una sale por la derecha y la otra entra por la izquierda. */}
+            <span className="next-ir">
+              <Flecha />
+              <Flecha />
             </span>
           </span>
         </Link>
