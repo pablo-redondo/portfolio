@@ -17,7 +17,7 @@ export function StackPorts({ stack }: { stack: TechChoice[] }) {
         if (piezas.length === 0) return null;
         return (
           <section key={g.id}>
-            <h3 className="d3 mb-4">{g.title}</h3>
+            <h3 className="d3 sigue mb-4">{g.title}</h3>
             <dl className="taps">
               {piezas.map((t) => (
                 <div key={t.name}>
