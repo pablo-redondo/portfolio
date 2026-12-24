@@ -1196,6 +1196,146 @@
     }
   }
 
+  [data-de-un-vistazo] {
+    padding-block: 8rem 5rem;
+  }
+
+  @media (min-width: 768px) {
+    [data-de-un-vistazo] {
+      padding-block: 9rem 7rem;
+    }
+  }
+
+  /* Los siete en una pantalla, sin scroll: la rejilla se queda con el alto que dejan el titular y
+     el pie. En una ventana más baja que esto las fichas no se leerían, y vuelve a haber scroll. */
+  @media (min-width: 1200px) and (min-height: 560px), (min-width: 1000px) and (min-height: 740px) {
+    main:has(> [data-de-un-vistazo]) {
+      display: grid;
+    }
+
+    [data-de-un-vistazo] {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      /* El tope es para los monitores muy altos: más allá la ficha es casi todo fondo. */
+      height: 100%;
+      max-height: 62rem;
+      align-self: center;
+      gap: clamp(1rem, 3.2svh, 2.25rem);
+      padding-block: clamp(5.4rem, 12svh, 8rem) clamp(1rem, 2.6svh, 2rem);
+    }
+
+    [data-de-un-vistazo] .cabeza {
+      gap: clamp(0.4rem, 1.7svh, 1.1rem);
+      margin: 0;
+    }
+
+    [data-de-un-vistazo] .d1 {
+      font-size: min(4.6vw, 4.05rem, 8.4svh);
+    }
+
+    [data-de-un-vistazo] .lead {
+      max-width: none;
+      font-size: clamp(1rem, 1.2vw, 1.125rem);
+    }
+
+    [data-de-un-vistazo] .tiles {
+      grid-template-rows: repeat(2, minmax(8.75rem, 1fr));
+      gap: clamp(0.75rem, 1.8svh, 1.25rem);
+    }
+
+    [data-de-un-vistazo] .tile {
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    [data-de-un-vistazo] .tile[data-destacada] {
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    /* Suelta: si contara su alto, sería ella la que estirase la fila. */
+    [data-de-un-vistazo] .tile-art {
+      position: relative;
+      aspect-ratio: auto;
+    }
+
+    [data-de-un-vistazo] .tile-art > .shot {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Se ajusta con la ventana: lo que suelta el texto es para que el logotipo no salga cortado. */
+    [data-de-un-vistazo] .tile-text {
+      min-height: clamp(5.5rem, 12svh, 6.9rem);
+      padding-block: clamp(0.8rem, 2svh, var(--aire));
+    }
+
+    /* El pie, en una tira: con sus tomas enteras se llevaba el sitio de media fila de fichas. */
+    :root:has([data-de-un-vistazo]) .pie-boca,
+    :root:has([data-de-un-vistazo]) .pie-cable {
+      display: none;
+    }
+
+    :root:has([data-de-un-vistazo]) .pie-tomas a {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 3rem;
+      padding-block: 0.4rem;
+    }
+
+    :root:has([data-de-un-vistazo]) .pie-tomas .d3 {
+      font-size: 1rem;
+    }
+
+    :root:has([data-de-un-vistazo]) .pie-detalle {
+      margin-top: 0;
+    }
+  }
+
+  /* Aquí la firma no cabe al lado de «Privacidad». */
+  @media (min-width: 1000px) and (max-width: 1199px) and (min-height: 740px) {
+    :root:has([data-de-un-vistazo]) .pie-detalle {
+      display: none;
+    }
+  }
+
+  /* Con poco alto, el logotipo encima del texto quedaba en una rendija: va al lado, como en la primera. */
+  @media (min-width: 1200px) and (min-height: 560px) and (max-height: 700px) {
+    [data-de-un-vistazo] .tile {
+      --aire: 1rem;
+      --ir: 2.6rem;
+      grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    [data-de-un-vistazo] .tile .tile-art {
+      grid-area: 1 / 2;
+    }
+
+    [data-de-un-vistazo] .tile .tile-text {
+      grid-area: 1 / 1;
+      align-self: end;
+      min-height: 0;
+      padding-right: 0.35rem;
+    }
+
+    /* Aquí la flecha cae sobre el logotipo, y en esta web o en Mi Plan son del mismo color. */
+    [data-de-un-vistazo] .tile-ir {
+      background: var(--chassis);
+      color: var(--on-chassis);
+    }
+
+    /* La palabra más larga, «redondo.dev», tiene que caber en media ficha. */
+    [data-de-un-vistazo] .tile:not([data-destacada]) .d2 {
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+    }
+
+    [data-de-un-vistazo] .tile-frase {
+      padding-right: 0;
+      font-size: 0.9375rem;
+    }
+  }
+
   /* --- Antes y después -------------------------------------------- */
   .bars {
     display: grid;
