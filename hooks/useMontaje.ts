@@ -17,7 +17,6 @@ const GUION = [
   ["muro", ".muro"],
   ["unidad", ".unit, .final-toma"],
   ["barras", ".bars"],
-  ["asoma", ".next-art"],
   ["pieza", ".monta, .case-section > .live, .flow, .swap, .code, .shots .shot"],
   ["pie", ".pie-tomas"],
 ] as const;
@@ -33,7 +32,6 @@ const GESTOS = new Set([
   "fila-corre",
   "monta",
   "unidad-entra",
-  "asoma",
   "bar-crece",
   "tap-entra",
   "escudo-sella",

@@ -380,7 +380,6 @@
   }
 
   .field .btn:hover,
-  .next:is(:hover, :focus-visible) .btn,
   .hero[data-tinta] .hero-actions .btn:hover {
     background: transparent;
     color: var(--k);
@@ -3126,10 +3125,6 @@
       animation: unidad-entra 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
     }
 
-    [data-entra="asoma"] {
-      animation: asoma 1s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
-    }
-
     /* Lo que se mueve dentro de lo que entra, un poco después que ello. */
     [data-entra="barras"] .bar i {
       animation: bar-crece 0.9s var(--ease) backwards;
@@ -3378,16 +3373,6 @@
       transform: translateX(38%);
     }
     30% {
-      opacity: 1;
-    }
-  }
-
-  @keyframes asoma {
-    from {
-      opacity: 0;
-      transform: translateY(55%);
-    }
-    35% {
       opacity: 1;
     }
   }
@@ -3646,63 +3631,77 @@
     }
   }
 
-  /* El siguiente proyecto es el principio de su página: el nombre, el logotipo y la captura
-     donde van a estar al entrar, cortados por el pie. */
+  /* El siguiente proyecto, en una línea: logotipo, nombre y flecha. Con la captura detrás
+     ocupaba una pantalla entera y pesaba más que el final de lo que se acababa de leer. */
   .next {
     display: block;
     position: relative;
     z-index: 1;
-    padding-top: clamp(3rem, 6vw, 5.5rem);
+    padding-block: 2rem;
     overflow: clip;
   }
 
-  .next-portada {
-    display: grid;
-    justify-items: start;
+  .next-fila {
+    --lado: 3.25rem;
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 2.25rem);
   }
 
-  .next-portada > .d1 {
-    margin-top: 0.5rem;
+  .next-marca,
+  .next-ir {
+    flex: none;
+    width: var(--lado);
+    height: var(--lado);
   }
 
-  .next-datos {
-    display: grid;
-    place-content: start;
-    justify-items: start;
-    gap: 1.5rem;
-    margin-top: 1.5rem;
+  .next-nombre {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
   }
 
-  .next-art {
+  .next-nombre .d2 {
     display: block;
-    width: 100%;
-    /* Lo justo para que se reconozca y se vea que sigue. */
-    height: clamp(7rem, 13vw, 12rem);
-    margin-top: clamp(2rem, 4vw, 3.5rem);
-    transition: transform 0.55s var(--ease);
+    margin-top: 0.15em;
+    font-size: clamp(1.25rem, 6.2vw, 3.75rem);
   }
 
-  .next:is(:hover, :focus-visible) .next-art {
-    transform: translateY(-1.25rem);
+  .next-ir {
+    display: grid;
+    place-items: center;
+    overflow: clip;
+    border-radius: 22%;
+    background: var(--k);
+    color: var(--c);
   }
 
-  @media (min-width: 900px) {
-    .next-portada {
-      grid-template-columns: minmax(0, 1fr) auto;
+  .next-ir svg {
+    grid-area: 1 / 1;
+    width: 44%;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .next-ir svg + svg {
+    transform: translateX(-240%);
+  }
+
+  .next:is(:hover, :focus-visible) .next-ir svg {
+    transform: translateX(240%);
+  }
+
+  .next:is(:hover, :focus-visible) .next-ir svg + svg {
+    transform: none;
+  }
+
+  @media (min-width: 700px) {
+    .next {
+      /* Arriba, además, la toma en la que se enchufa el cable del margen. */
+      padding-block: 4.5rem 3.5rem;
     }
 
-    .next-portada > :is(.lead, .d1, .next-art) {
-      grid-column: 1 / -1;
-    }
-
-    .next-portada > .case-marca {
-      grid-area: 3 / 2;
-      margin: 2rem 0 0 3rem;
-    }
-
-    .next-datos {
-      grid-area: 3 / 1;
-      margin-top: 2rem;
+    .next-fila {
+      --lado: 6rem;
     }
   }
 
@@ -4834,7 +4833,7 @@
     }
     .tile-art > .shot,
     .tile-ir svg,
-    .next-art,
+    .next-ir svg,
     .vias a,
     .vias .btn,
     .salto svg,
