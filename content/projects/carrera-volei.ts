@@ -15,7 +15,7 @@ export const carreraVolei: Project = {
   frase: "Un juego sobre la carrera de un jugador.",
   ficha: {
     base: "/proyectos/carrera-volei-ficha",
-    alt: "Rótulo de Carrera de Voleibol apoyado en la red, con el balón en el aire",
+    alt: "Logotipo de Carrera de Voleibol: un balón con forma de escudo",
     widths: [800, 1600],
     width: 1600,
     height: 1000,

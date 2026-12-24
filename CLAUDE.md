@@ -50,6 +50,9 @@ el panel de parcheo, las OG, el sitemap y el endpoint de estado.
   `demoUrl` apuntando a producción, así que también entra en `/api/status`).
 - `content/site.ts`, `home.ts`, `about.ts`, `experience.ts`, `stack.ts` — datos del sitio,
   hero, costumbres/carencias/reglas de IA, experiencia y stack de `/sobre-mi`.
+- `content/marcas.ts` — el logotipo de cada proyecto en SVG, el mismo que lleva su web en la pestaña. Lo pintan la
+  cabecera del proyecto y su OG. El de esta web (`app/icon.svg`) es «PR» dibujado como una pull request. Cada uno es
+  una sola idea en formas planas, y se tiene que entender a 16 px.
 - `content/stack-usage.ts` — deriva de `content/projects` qué proyectos usan cada tecnología;
   lo pinta `<StackBay>` en `/sobre-mi`, con un cable por proyecto. A mano solo va `ADEMAS`.
 - `assets/cv/cv.html` — fuente del CV. `public/cv-pablo-redondo.pdf` es esa página impresa desde
@@ -59,7 +62,7 @@ el panel de parcheo, las OG, el sitemap y el endpoint de estado.
   (800/1600 las de escritorio, 390/780 las de móvil). Las pinta `<Shot>` con `srcset` y un `?v=` que
   calcula `next.config.ts` con su contenido, así que se pueden guardar para siempre en el navegador.
 
-Añadir un proyecto = crear `content/projects/<slug>.ts` (con su `cable`, sus capturas y su `ficha`) e importarlo en `index.ts`. La ruta
+Añadir un proyecto = crear `content/projects/<slug>.ts` (con su `cable`, sus capturas y su `ficha`), poner su logotipo en `marcas.ts` e importarlo en `index.ts`. La ruta
 `/proyectos/[slug]`, el sitemap, el OG por proyecto y la comprobación de estado salen solos.
 
 ### Rutas y renderizado
@@ -114,8 +117,8 @@ proyecto. Reglas:
 - Al entrar en un proyecto, su ficha crece hasta ser la portada: `<ViewTransition name="campo-<slug>">` en
   `<ProjectTile>`, en la cabecera del proyecto y en «Siguiente proyecto». El nombre no puede repetirse en la
   misma página.
-- Las fichas de `/proyectos` llevan lo mínimo: una imagen de una sola cosa (`ficha`, sacada de la demo sin menús,
-  botones ni letra pequeña; La Sala y NetPulse llevan su símbolo, porque sus capturas no se entendían en pequeño), el nombre y una línea (`frase`). Son oscuras y el color del proyecto va solo en el
+- Las fichas de `/proyectos` llevan lo mínimo: el logotipo del proyecto a sangre (`ficha`, el dibujo de `content/marcas.ts`
+  en webp), el nombre y una línea (`frase`). Son oscuras y el color del proyecto va solo en el
   cuadrado de la flecha. Han saturado ya de tres maneras (ficha teñida, capturas enteras, banda de color con párrafo):
   no les añadas nada.
 - **La web se monta sola**, con cuatro gestos («La web se monta sola» en `globals.css`): la letra se abre

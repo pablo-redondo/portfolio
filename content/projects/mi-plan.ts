@@ -15,7 +15,7 @@ export const miPlan: Project = {
   frase: "Comidas y gimnasio para quien trabaja a turnos.",
   ficha: {
     base: "/proyectos/mi-plan-ficha",
-    alt: "Reloj de comidas de Mi Plan",
+    alt: "Logotipo de Mi Plan: un reloj partido en tres turnos, uno en grueso",
     widths: [800, 1600],
     width: 1600,
     height: 1000,
