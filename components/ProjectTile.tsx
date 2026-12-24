@@ -12,10 +12,13 @@ import { Shot } from "@/components/Shot";
 export function ProjectTile({
   project,
   destacada = false,
+  aLaVista = false,
 }: {
   project: Project;
-  /** La primera: a lo ancho, y asoma al abrir la página. */
+  /** La primera: ocupa dos huecos de la rejilla. */
   destacada?: boolean;
+  /** Asoma al abrir la página: su imagen no espera al scroll. */
+  aLaVista?: boolean;
 }) {
   return (
     // El mismo nombre que la portada de su página: al abrirla, la ficha se convierte en ella.
@@ -30,8 +33,9 @@ export function ProjectTile({
         <div className="tile-art">
           <Shot
             image={project.ficha}
-            sizes={destacada ? "(min-width: 900px) 55vw, 100vw" : "(min-width: 760px) 45vw, 100vw"}
-            priority={destacada}
+            // La imagen es apaisada y se recorta: pide el ancho entero, no el del hueco.
+            sizes="(min-width: 1000px) 34rem, (min-width: 700px) 40vw, 11rem"
+            priority={aLaVista}
             decorative
           />
         </div>

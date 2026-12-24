@@ -120,8 +120,10 @@ proyecto. Reglas:
   misma página.
 - Las fichas de `/proyectos` llevan lo mínimo: el logotipo del proyecto a sangre (`ficha`, el dibujo de `content/marcas.ts`
   en webp), el nombre y una línea (`frase`). Son oscuras y el color del proyecto va solo en el
-  cuadrado de la flecha. Han saturado ya de tres maneras (ficha teñida, capturas enteras, banda de color con párrafo):
-  no les añadas nada.
+  cuadrado de la flecha. Van en una rejilla de cuatro columnas sin huecos (CodeQuest ocupa dos y las demás una: dos filas
+  llenas) para verlas casi de un vistazo; en el móvil son una lista con el logotipo a la izquierda. Con ocho proyectos la cuenta
+  cambia: revisa la rejilla. Han saturado ya de cuatro maneras (ficha teñida, capturas enteras, banda de color con párrafo y
+  fichas de media pantalla): no les añadas nada.
 - **La web se monta sola**: cada sección entra en orden, el titular se abre (`<Titular>`, úsalo en todo `.d1` y `.d2`),
   el texto sale de debajo de él y las piezas van detrás, una a una. El reparto está en `hooks/useMontaje.ts`: la lista
   `GUION` dice qué gesto hace cada selector y cuánto deja pasar antes del siguiente, y los gestos están en «La web se monta sola» de
