@@ -31,7 +31,7 @@ const PROYECTOS: HeaderProject[] = projects.map((p) => ({
   ink: p.cable.ink,
 }));
 
-const DEFAULT_TITLE = "Pablo Redondo — Desarrollador full-stack";
+const SHARE_TITLE = "Pablo Redondo — Desarrollador full-stack";
 const DEFAULT_DESCRIPTION =
   "Portfolio de Pablo Redondo, desarrollador full-stack. Cada proyecto con su caso de estudio: React, Next.js, Node.js y TypeScript, con pruebas automatizadas y despliegue real.";
 
@@ -40,7 +40,8 @@ export const metadata: Metadata = {
   // La de pruebas sirve lo mismo que producción: así Google sabe cuál es la buena.
   alternates: { canonical: "./" },
   title: {
-    default: DEFAULT_TITLE,
+    // En la pestaña, solo el nombre: el oficio se cortaba. Al compartir sí va entero.
+    default: "Pablo Redondo",
     template: "%s · Pablo Redondo",
   },
   description: DEFAULT_DESCRIPTION,
@@ -48,7 +49,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_ES",
     siteName: "Pablo Redondo",
-    title: DEFAULT_TITLE,
+    title: SHARE_TITLE,
     description: DEFAULT_DESCRIPTION,
   },
 };
