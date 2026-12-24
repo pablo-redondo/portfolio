@@ -147,8 +147,11 @@ proyecto. Reglas:
 
 En la portada, el paquete de cada fila de `<LiveStatus>` y la luz de cada cable de `<PatchPanel>`
 van y vuelven en `latencyMs` × 20 (`content/camara-lenta.ts`): es un dato, no un adorno, y el
-texto de la tabla cita esa cifra. Los dos enlaces de abajo del panel van sin toma: con siete cables encima sobraban. Las escenas de `<HabitScene>` se
-escriben con el último fotograma como estado base, para que sin animación se entiendan igual.
+texto de la tabla cita esa cifra. Los dos enlaces de abajo del panel van sin toma: con siete cables encima sobraban. «Lo que me traigo
+de la red» es `<Costumbres>`: tres paneles negros y solo uno abierto, del color de su proyecto (el de Indra, en claro). Eran tres
+tarjetas con el mismo peso y no se leía ninguna. Se abre al señalarlo o pulsarlo, con el nombre pasando de estrecho a ancho, y su
+escena corre una vez, no en bucle. Las escenas se escriben con el último fotograma como estado base, para que sin animación se
+entiendan igual.
 
 `/sobre-mi` es una sola instalación contada por tramos: `<Uplink>` (del equipo a las siete
 aplicaciones), `<JobRack>` (trabajos como equipos), `<AiGate>` (los controles antes de `main`)
@@ -172,7 +175,7 @@ tomas ya son las filas de la página). Si se le añade algo, comprueba que sigue
 
 ### Client components
 
-Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Muro`, `Copiar`, `Telefono`, `Escudos`, `Pagina`,
+Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Costumbres`, `Muro`, `Copiar`, `Telefono`, `Escudos`, `Pagina`,
 `EvalVsWorkerDemo` e `ImageRetry`, que vuelve a pedir las imágenes que fallan. `useDeploymentStatus` comparte la petición a `/api/status` entre los LEDs
 y la tabla.
 

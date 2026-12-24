@@ -2,16 +2,20 @@ export type HabitSceneId = "causa" | "fases" | "leer";
 
 /** Cada costumbre lleva detrás un proyecto o un trabajo que la explica. */
 export const HABITS: {
-  title: string;
+  /** Un renglón por elemento: abierto va en grande y no puede partirse por cualquier sitio. */
+  title: readonly string[];
+  /** Cómo se llama con el panel cerrado. */
+  corto: string;
   body: string;
   href: string;
-  /** Proyecto que la explica, si lo hay: pone el color de la escena y del cable. */
+  /** Proyecto que la explica, si lo hay: pone el color del panel. */
   slug?: string;
   link: string;
   scene: HabitSceneId;
 }[] = [
   {
-    title: "Primero la causa, luego el parche",
+    title: ["Primero la causa,", "luego el parche"],
+    corto: "Primero la causa",
     body: "En soporte 24×7, «no responde» es donde empieza el trabajo: puede ser el DNS, la conexión o un certificado caducado. NetPulse sale de ahí, y por eso comprueba cada cosa por separado.",
     slug: "netpulse",
     href: "/proyectos/netpulse",
@@ -19,7 +23,8 @@ export const HABITS: {
     scene: "causa",
   },
   {
-    title: "Por fases, sin romper nada por el camino",
+    title: ["Por fases, sin romper", "nada por el camino"],
+    corto: "Por fases",
     body: "CodeQuest RPG era una prueba de concepto a medias. Lo reconstruí por fases y pasé a TypeScript archivo por archivo, comprobando cada vez que compilaba y que se podía jugar. Tardas más, pero siempre sabes qué cambio rompió algo.",
     slug: "codequest-rpg",
     href: "/proyectos/codequest-rpg",
@@ -27,7 +32,8 @@ export const HABITS: {
     scene: "fases",
   },
   {
-    title: "Leer antes de tocar",
+    title: ["Leer antes", "de tocar"],
+    corto: "Leer antes de tocar",
     body: "En las prácticas en Indra trabajé sobre microservicios que ya estaban en producción, con el flujo de revisión del equipo. Primero intento entender por qué algo está hecho así, y después lo cambio.",
     href: "/sobre-mi#experiencia",
     link: "Ver dónde he trabajado",

@@ -1,13 +1,12 @@
 import Link from "next/link";
+import { Costumbres } from "@/components/Costumbres";
 import { Escudos } from "@/components/Escudos";
-import { HabitScene } from "@/components/HabitScene";
 import { HeroStage } from "@/components/HeroStage";
 import { LiveStatus } from "@/components/LiveStatus";
 import type { PatchPort } from "@/components/PatchPanel";
 import { Plug } from "@/components/Plug";
 import { esMovil } from "@/components/Shot";
 import { Titular } from "@/components/Titular";
-import { Toma } from "@/components/Toma";
 import { HABITS } from "@/content/about";
 import { marca } from "@/content/marcas";
 import { HOME_HERO } from "@/content/home";
@@ -26,6 +25,11 @@ const PORTS: PatchPort[] = projects.map((p) => ({
   // Las de móvil son estrechas: con una sola quedaría un hueco.
   images: esMovil(p.images[0]) ? p.images : p.images.slice(0, 1),
 }));
+
+const COSTUMBRES = HABITS.map(({ slug, ...h }) => {
+  const cable = projects.find((p) => p.slug === slug)?.cable;
+  return { ...h, color: cable?.color, ink: cable?.ink };
+});
 
 const DESPLIEGUES = projects.flatMap((p) =>
   p.demoUrl ? [{ slug: p.slug, title: p.title, url: p.demoUrl, color: p.cable.color }] : [],
@@ -59,25 +63,7 @@ export default function HomePage() {
               Trabajo dando soporte a una red corporativa. Eso se nota en cómo programo.
             </p>
           </div>
-          <div className="habits">
-            {HABITS.map((h) => {
-              const cable = projects.find((p) => p.slug === h.slug)?.cable;
-              return (
-                <article
-                  key={h.title}
-                  className="habit monta"
-                  style={cable && ({ "--c": cable.color, "--k": cable.ink } as React.CSSProperties)}
-                >
-                  <HabitScene id={h.scene} />
-                  <Toma href={h.href} color={cable?.color}>
-                    {h.link}
-                  </Toma>
-                  <h3 className="d3">{h.title}</h3>
-                  <p className="soft mt-3">{h.body}</p>
-                </article>
-              );
-            })}
-          </div>
+          <Costumbres items={COSTUMBRES} />
         </div>
       </section>
 
