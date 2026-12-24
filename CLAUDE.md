@@ -208,6 +208,10 @@ los campos que use, no el `Project` entero: mandaría todos los casos de estudio
   `wrangler.jsonc` con `portfolio` (→ pablo-redondo.dev). El binding `WORKER_SELF_REFERENCE`
   tiene que apuntar a ese mismo nombre, siempre. El binding KV `STATUS_HISTORY` respalda el
   histórico de `/api/status` (ver arriba); tiene `id` y `preview_id` reales, no de plantilla.
+- Publicar en producción es fusionar `main` en `claude/portfolio-web-personal-h7cve6` y subirla. Esa rama
+  solo se diferencia en tres archivos, y la fusión los respeta: `wrangler.jsonc` (nombre del Worker), `package.json` y
+  `open-next.config.ts`. Su Worker compila con `npm run build`, así que allí ese script es el de OpenNext y el `next build`
+  de dentro se llama `build:next`; si apuntaran los dos al mismo, se llamaría a sí mismo sin fin.
 - En Cloudflare no hay compilaciones de prueba para otras ramas, en ninguno de los dos Workers: se
   lanzaban con `npm run build`, que no genera `.open-next`, y dejaban una cruz roja en cada commit.
   Si se vuelven a activar, tienen que ir con `npm run build:cloudflare`.

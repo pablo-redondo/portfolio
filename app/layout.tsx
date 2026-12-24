@@ -37,6 +37,8 @@ const DEFAULT_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+  // La de pruebas sirve lo mismo que producción: así Google sabe cuál es la buena.
+  alternates: { canonical: "./" },
   title: {
     default: DEFAULT_TITLE,
     template: "%s · Pablo Redondo",
