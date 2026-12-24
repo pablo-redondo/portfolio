@@ -9,6 +9,7 @@ import { esMovil } from "@/components/Shot";
 import { Titular } from "@/components/Titular";
 import { Toma } from "@/components/Toma";
 import { HABITS } from "@/content/about";
+import { marca } from "@/content/marcas";
 import { HOME_HERO } from "@/content/home";
 import { projects } from "@/content/projects";
 import { SITE } from "@/content/site";
@@ -19,7 +20,7 @@ const PORTS: PatchPort[] = projects.map((p) => ({
   slug: p.slug,
   label: p.label,
   title: p.title,
-  tagline: p.tagline,
+  logo: marca(p.slug),
   color: p.cable.color,
   ink: p.cable.ink,
   // Las de móvil son estrechas: con una sola quedaría un hueco.

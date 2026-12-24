@@ -18,7 +18,7 @@ export type HeaderProject = {
 
 /**
  * Una pieza de chasis suelta sobre la página. Arriba del todo es ancha; al
- * bajar se recoge en el centro y el nombre deja su sitio al logotipo. La página
+ * bajar se recoge en el centro, el nombre se pliega y queda el logotipo. La página
  * en la que estás va en color. Todo el movimiento es CSS.
  */
 export function Header({ projects }: { projects: HeaderProject[] }) {

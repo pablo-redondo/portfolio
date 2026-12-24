@@ -11,7 +11,8 @@ export type PatchPort = {
   slug: string;
   label: string;
   title: string;
-  tagline: string;
+  /** Su logotipo, como `src`. */
+  logo: string;
   color: string;
   ink: string;
   images: ProjectImage[];
@@ -489,10 +490,10 @@ export function PatchPanel({
         </div>
 
         <div className="readout">
+          {/* Con `key`, cada logotipo es una pieza nueva y entra con su gesto. */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- es un SVG en línea: no hay nada que optimizar. */}
+          <img key={actual.slug} src={actual.logo} alt="" width={64} height={64} />
           <p className="readout-name">{actual.title}</p>
-          <p className="mt-2 text-[0.975rem] leading-snug text-[var(--on-chassis-2)]">
-            {actual.tagline}
-          </p>
         </div>
 
         {/* Sin cables: ya hay siete encima. El primero va del color del que estás mirando. */}
