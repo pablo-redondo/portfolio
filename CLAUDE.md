@@ -131,7 +131,7 @@ proyecto. Reglas:
 - La portada solo enseña los proyectos en el panel del Hero y en la tabla de estado; las fichas grandes
   (`<ProjectTile>`) están en `/proyectos`. No vuelvas a poner una lista: salían repetidos tres veces.
 - `<AiGate>` (`/sobre-mi`) cuenta los controles de la IA. En la portada, debajo de «La IA escribe, yo decido», va
-  `<Escudos>`: los escudos de Carrera de Voleibol, para probarlos escribiendo un nombre. Las cuentas están en
+  `<Escudos>`: los escudos de Carrera de Voleibol, para probarlos escribiendo un nombre. Empieza vacío y en negro y amarillo. Las cuentas están en
   `content/escudo.ts` y son las mismas que las de `js/graficos.js` del juego: un club tiene que llevar el mismo
   escudo en los dos sitios. Es la excepción a la regla del color: ahí los colores son los del club. Sin cables.
 - El pie (`<Footer>`) son cinco casillas iguales a todo lo ancho: la primera, con la tapa puesta, es el año

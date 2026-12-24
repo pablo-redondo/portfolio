@@ -3,19 +3,27 @@
 import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { Flecha } from "@/components/Flecha";
-import { escudo, PALETAS, SILUETA } from "@/content/escudo";
+import { DIBUJOS, escudo, PALETAS, SILUETA } from "@/content/escudo";
 
-const DE_PARTIDA = "Pablo Redondo";
+const PISTA = "Escribe aquí";
+/** Mientras no hay nombre, los colores de la página: los del club son la respuesta. */
+const EN_BLANCO = {
+  base: "#17191a",
+  acento: "#ffc917",
+  dibujo: DIBUJOS[2],
+  iniciales: "?",
+};
 /** Lo que se espera a teñir el bloque: a cada letra, escribir era una ráfaga de colores. */
 const ESPERA_MS = 220;
 
 /**
  * El ejemplo de «La IA escribe, yo decido»: los escudos de Carrera de Voleibol,
- * para probarlos. Se tiñe con los colores del club, igual que el juego al fichar.
+ * para probarlos. Empieza vacío, en los colores de la página, y al escribir se
+ * tiñe con los del club, igual que el juego al fichar.
  */
 export function Escudos() {
-  const [texto, setTexto] = useState(DE_PARTIDA);
-  const [tinte, setTinte] = useState(DE_PARTIDA);
+  const [texto, setTexto] = useState("");
+  const [tinte, setTinte] = useState("");
   const nombre = texto.trim();
   const campo = useId();
 
@@ -24,8 +32,8 @@ export function Escudos() {
     return () => window.clearTimeout(t);
   }, [nombre]);
 
-  const actual = escudo(nombre);
-  const fondo = escudo(tinte);
+  const actual = nombre ? escudo(nombre) : null;
+  const fondo = tinte ? escudo(tinte) : EN_BLANCO;
 
   return (
     <div
@@ -43,12 +51,12 @@ export function Escudos() {
             value={texto}
             onChange={(e) => setTexto(e.target.value)}
             onFocus={(e) => e.target.select()}
-            placeholder="Tu equipo"
+            placeholder={PISTA}
             maxLength={28}
             autoComplete="off"
             spellCheck={false}
             enterKeyHint="done"
-            style={{ "--n": Math.max(texto.length, 9) } as React.CSSProperties}
+            style={{ "--n": Math.max(texto.length || PISTA.length, 9) } as React.CSSProperties}
           />
         </div>
         <p>
@@ -59,21 +67,21 @@ export function Escudos() {
       </div>
 
       <div className="escudos-pieza">
-        <Escudo key={actual.numero} nombre={nombre} />
+        <Escudo key={actual?.numero} nombre={nombre} />
         <dl>
           <div>
             <dt>Número</dt>
-            <dd>{actual.numero}</dd>
+            <dd>{actual?.numero ?? "?"}</dd>
           </div>
           <div>
             <dt>Colores</dt>
             <dd>
-              {actual.paleta + 1} de {PALETAS.length}
+              {actual ? actual.paleta + 1 : "?"} de {PALETAS.length}
             </dd>
           </div>
           <div>
             <dt>Dibujo</dt>
-            <dd>{actual.dibujo.nombre}</dd>
+            <dd>{actual?.dibujo.nombre ?? "?"}</dd>
           </div>
         </dl>
       </div>
@@ -93,11 +101,11 @@ export function Escudos() {
 }
 
 function Escudo({ nombre }: { nombre: string }) {
-  const { base, acento, dibujo, iniciales } = escudo(nombre);
+  const { base, acento, dibujo, iniciales } = nombre ? escudo(nombre) : EN_BLANCO;
   const id = useId();
 
   return (
-    <svg viewBox="0 0 100 112" role="img" aria-label={`Escudo de ${nombre || "un club sin nombre"}`}>
+    <svg viewBox="0 0 100 112" role="img" aria-label={nombre ? `Escudo de ${nombre}` : "Escudo en blanco"}>
       <defs>
         <clipPath id={`${id}c`}>
           <path d={SILUETA} />

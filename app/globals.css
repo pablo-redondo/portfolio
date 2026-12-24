@@ -2606,6 +2606,8 @@
     --k: var(--on-chassis);
     display: grid;
     gap: 2px;
+    /* Con el bloque aún en negro, los enlaces no se separaban de él. */
+    border-top: 2px solid #3a3e3f;
     background: #3a3e3f;
   }
 
