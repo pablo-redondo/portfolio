@@ -82,7 +82,7 @@ export default function PrivacidadPage() {
           </div>
         ))}
       </dl>
-      <div className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
+      <div className="sigue mt-12 flex flex-wrap items-center gap-x-6 gap-y-4">
         <a href={`mailto:${SITE.email}?subject=Privacidad`} className="btn">
           Escríbeme sobre tus datos
         </a>

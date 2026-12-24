@@ -163,7 +163,7 @@ export default async function ProyectoPage({ params }: Props) {
               {caseStudy.audit && (
                 <div className="mt-10 grid gap-8 sm:grid-cols-2">
                   <div>
-                    <h3 className="d3 mb-3">Me quedé con</h3>
+                    <h3 className="d3 sigue mb-3">Me quedé con</h3>
                     <ul className="rows rows-soft">
                       {caseStudy.audit.keep.map((t) => (
                         <li key={t} className="!py-2.5">
@@ -173,7 +173,7 @@ export default async function ProyectoPage({ params }: Props) {
                     </ul>
                   </div>
                   <div>
-                    <h3 className="d3 mb-3">Tiré</h3>
+                    <h3 className="d3 sigue mb-3">Tiré</h3>
                     <ul className="rows rows-soft">
                       {caseStudy.audit.cut.map((t) => (
                         <li key={t} className="soft !py-2.5 line-through">

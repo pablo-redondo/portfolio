@@ -2,6 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { ViewTransition } from "react";
+import { useMontaje } from "@/hooks/useMontaje";
 
 /**
  * El contenido, con un nombre de transición distinto en cada página: así la que
@@ -10,6 +11,7 @@ import { ViewTransition } from "react";
  */
 export function Pagina({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  useMontaje(pathname);
   const nombre = `pagina${pathname.replace(/[^a-z0-9]+/g, "-")}`;
 
   return (

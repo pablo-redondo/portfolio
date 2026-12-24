@@ -41,14 +41,6 @@
   initial-value: 0;
 }
 
-/* 0 mientras una pieza no ha entrado en pantalla. Vale 1 de partida para que, si el
-   navegador no sabe seguir el scroll, todo se vea en su sitio. */
-@property --visto {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 1;
-}
-
 @layer base {
   html {
     background: var(--rack);
@@ -1701,11 +1693,6 @@
         animation-timeline: --final;
         animation-range: entry 0% entry 145%;
       }
-      .bar i {
-        animation: bar-crece linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 30%;
-      }
     }
   }
 
@@ -1720,12 +1707,6 @@
     96% {
       background: var(--led-wait);
       box-shadow: none;
-    }
-  }
-
-  @keyframes tile-sube {
-    from {
-      translate: 0 28%;
     }
   }
 
@@ -2378,22 +2359,6 @@
     padding-top: 1.35rem;
   }
 
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      .unit {
-        animation: unit-entra linear backwards;
-        animation-timeline: view();
-        animation-range: entry 0% entry 90%;
-      }
-    }
-  }
-
-  @keyframes unit-entra {
-    from {
-      transform: translateX(14%);
-    }
-  }
-
   /* --- El stack, cableado -----------------------------------------
      Una columna por proyecto. El cable es el ::before de cada celda y la
      toma el ::after: sin SVG ni medidas, la fila puede crecer lo que pida
@@ -2744,10 +2709,11 @@
   }
 
   /* --- La web se monta sola ----------------------------------------
-     Cuatro gestos y ninguno más: la letra se abre (.titular), la pieza encaja
-     (.monta, .llega), la sección se acopla a lo ancho (.placa) y el color de una
-     ficha se recoge en su flecha. El scroll mueve las piezas; en la letra y el
-     color solo da la salida (--visto), que a medias no se leen. */
+     Cada sección entra en orden y con un solo reloj: el titular se abre, el
+     texto sale de debajo de él y las piezas encajan una tras otra. Los turnos
+     los reparte hooks/useMontaje.ts: `data-espera` mientras algo está por
+     debajo de la pantalla, `data-entra` con su gesto cuando le toca y `--espera`
+     con lo que tarda en tocarle. Solo la sección a sangre (.placa) va con el scroll. */
   .pal {
     display: inline-grid;
     justify-items: start;
@@ -2764,29 +2730,154 @@
     grid-area: 1 / 1;
   }
 
+  .tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--c);
+    clip-path: inset(calc(100% - 3rem) 0 0 calc(100% - 3rem) round 12px);
+    pointer-events: none;
+  }
+
   @media screen and (prefers-reduced-motion: no-preference) {
-    .pal > span {
-      transition:
-        font-stretch 1s cubic-bezier(0.5, 0, 0.1, 1) calc(var(--i) * 60ms),
-        translate 0.7s var(--ease) calc(var(--i) * 60ms);
+    [data-espera] {
+      opacity: 0;
     }
 
-    /* Dibujar la letra en cada anchura le cuesta a un móvil modesto: menos rato. */
-    @media (max-width: 699px) {
-      .pal > span {
-        transition-duration: 0.65s, 0.55s;
-        transition-delay: calc(var(--i) * 40ms);
-      }
+    [data-espera],
+    [data-espera] * {
+      animation: none !important;
+    }
+
+    /* La línea de una decisión no es de ninguna de sus partes: sin esto esperaba sola. */
+    .decision {
+      transition: border-color 0.5s 0.25s;
+    }
+
+    .decision:has(> h3[data-espera]) {
+      border-color: transparent;
+    }
+
+    /* La letra: cada palabra asoma por su marco y se ensancha. */
+    [data-entra="titular"] .pal {
+      /* Con sitio para tildes y rabos. */
+      clip-path: inset(-0.2em -0.12em -0.24em);
+    }
+
+    [data-entra="titular"] .pal > span {
+      animation:
+        letra-abre 1s cubic-bezier(0.5, 0, 0.1, 1) calc(var(--espera) + var(--i) * 60ms) backwards,
+        letra-sube 0.7s var(--ease) calc(var(--espera) + var(--i) * 60ms) backwards;
+    }
+
+    /* El texto: se despliega hacia abajo, como si saliera del titular. */
+    [data-entra="texto"] {
+      animation: texto-sale 0.85s var(--ease) var(--espera) backwards;
+    }
+
+    /* Las filas: se tienden de lado a lado, con su línea, y lo de dentro llega detrás. */
+    [data-entra="fila"] {
+      animation: fila-tiende 0.8s cubic-bezier(0.6, 0, 0.1, 1) var(--espera) backwards;
+    }
+
+    [data-entra="fila"] > * {
+      animation: fila-corre 0.9s cubic-bezier(0.3, 0.2, 0.1, 1) var(--espera) backwards;
+    }
+
+    /* Las piezas: bisagra por arriba y a su sitio. */
+    [data-entra="pieza"] {
+      --desde: rotateX(-34deg);
+      transform-origin: 50% 0;
+      animation: monta 0.95s cubic-bezier(0.2, 0.75, 0.2, 1) var(--espera) backwards;
+    }
+
+    /* Un equipo entra en el armario por sus raíles. */
+    [data-entra="unidad"] {
+      animation: unidad-entra 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) var(--espera) backwards;
+    }
+
+    [data-entra="asoma"] {
+      animation: asoma 1s cubic-bezier(0.2, 0.75, 0.2, 1) var(--espera) backwards;
+    }
+
+    /* Lo que se mueve dentro de lo que entra, un poco después que ello. */
+    [data-entra="barras"] .bar i {
+      animation: bar-crece 0.9s var(--ease) var(--espera) backwards;
+    }
+
+    [data-entra="barras"] .bar + .bar i {
+      animation-delay: calc(var(--espera) + 0.45s);
+    }
+
+    [data-entra="fila"] .tap > span {
+      animation: tap-entra 0.55s var(--ease) calc(var(--espera) + 0.45s) backwards;
+    }
+
+    [data-entra] .escudos-pieza svg {
+      animation: escudo-sella 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--espera) + 0.45s)
+        backwards;
+    }
+
+    /* El color de la ficha se recoge en su flecha. */
+    .tile[data-entra]::after {
+      animation: color-recoge 0.85s cubic-bezier(0.7, 0, 0.15, 1) calc(var(--espera) + 0.3s)
+        backwards;
+    }
+
+    /* Lo que ya está a la vista al cargar no espera a nadie, ni a JavaScript. Sin
+       tocar la opacidad: lo invisible no cuenta como LCP. */
+    .pal > span {
+      transition: font-stretch 1s cubic-bezier(0.5, 0, 0.1, 1) calc(var(--i) * 60ms);
+    }
+
+    h1.titular ~ :not(.llega, .tiles) {
+      transition: translate 0.9s var(--ease) 0.15s;
+    }
+
+    .vias li {
+      transition:
+        background 0.18s,
+        color 0.18s,
+        translate 0.8s var(--ease) calc(0.25s + var(--orden, 0) * 70ms);
+    }
+
+    .vias li:nth-child(2) {
+      --orden: 1;
+    }
+    .vias li:nth-child(3) {
+      --orden: 2;
+    }
+    .vias li:nth-child(4) {
+      --orden: 3;
     }
 
     .llega {
-      transition: transform 0.9s var(--ease) 0.1s;
+      transition: transform 0.9s var(--ease) 0.3s;
     }
 
-    /* Al cargar. Sin tocar la opacidad: lo invisible no cuenta como LCP. */
+    .llega ~ .llega {
+      transition-delay: 0.42s;
+    }
+
+    .tile::after {
+      transition: clip-path 0.85s cubic-bezier(0.7, 0, 0.15, 1) 0.35s;
+    }
+
     @starting-style {
+      .pal > span {
+        font-stretch: 62%;
+      }
+      h1.titular ~ :not(.llega, .tiles) {
+        translate: 0 2.5rem;
+      }
+      .vias li {
+        translate: 0 3rem;
+      }
       .llega {
         transform: perspective(1200px) translateY(5rem) rotateX(-22deg);
+      }
+      .tile::after {
+        clip-path: inset(0 round 12px);
       }
       .top::before,
       .top::after {
@@ -2809,103 +2900,132 @@
       }
     }
 
-    @supports (animation-timeline: view()) and (animation-range: entry) {
-      .titular {
-        animation: sin-ver steps(1, end) both;
-        animation-timeline: view();
-        animation-range: cover 0% cover 14%;
-      }
-      .pal {
-        /* El marco por el que asoma la palabra, con sitio para tildes y rabos. */
-        clip-path: inset(-0.2em -0.12em -0.24em);
-      }
+    /* Dibujar la letra en cada anchura le cuesta a un móvil modesto: menos rato. */
+    @media (max-width: 699px) {
       .pal > span {
-        font-stretch: calc(62% + var(--visto) * 63%);
-        translate: 0 calc((1 - var(--visto)) * 1.2em);
+        transition-duration: 0.65s;
+        transition-delay: calc(var(--i) * 40ms);
       }
-
-      .monta {
-        --desde: rotateX(-34deg);
-        transform-origin: 50% 0;
-        animation: monta cubic-bezier(0.25, 0.7, 0.35, 1) backwards;
-        animation-timeline: view();
-        animation-range: entry 0% cover 32%;
+      [data-entra="titular"] .pal > span {
+        animation-duration: 0.65s, 0.55s;
+        animation-delay: calc(var(--espera) + var(--i) * 40ms);
       }
+      /* La fila entera y ya: mover además cada celda lo notaba el scroll. */
+      [data-entra="fila"] > * {
+        animation: none;
+      }
+    }
 
+    /* Ahí las piezas son muy altas, y con la misma inclinación se aplastaban. */
+    @media (max-width: 899px) {
+      [data-entra="pieza"] {
+        --desde: rotateX(-15deg);
+      }
+    }
+
+    /* Las tres de una fila cierran como un tríptico. */
+    @media (min-width: 900px) {
+      .habit[data-entra]:nth-child(1) {
+        --desde: rotateY(42deg);
+        transform-origin: 100% 50%;
+      }
+      .habit[data-entra]:nth-child(3) {
+        --desde: rotateY(-42deg);
+        transform-origin: 0 50%;
+      }
+    }
+
+    @supports (animation-timeline: view()) and (animation-range: entry) {
       .placa {
         animation: placa cubic-bezier(0.3, 0.5, 0.4, 1) backwards;
         animation-timeline: view();
         animation-range: entry 0% entry 75svh;
       }
-
-      .tile {
-        animation:
-          monta cubic-bezier(0.25, 0.7, 0.35, 1) backwards,
-          sin-ver steps(1, end) both;
-        animation-timeline: view();
-        animation-range:
-          entry 0% cover 32%,
-          cover 0% cover 18%;
-      }
-      .tile::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        background: var(--c);
-        clip-path: inset(
-          calc(var(--visto) * (100% - 3rem)) 0 0 calc(var(--visto) * (100% - 3rem)) round 12px
-        );
-        pointer-events: none;
-        transition: clip-path 0.85s cubic-bezier(0.7, 0, 0.15, 1);
-      }
-
-    }
-
-    /* Detrás de las de arriba: pesan lo mismo, y antes perdían. */
-    @starting-style {
-      .pal > span {
-        font-stretch: 62%;
-      }
-      .tile::after {
-        clip-path: inset(0 round 12px);
-      }
     }
   }
 
-  /* En el móvil las piezas son muy altas, y con la misma inclinación se aplastaban. */
-  @media (max-width: 899px) {
-    .monta {
-      --desde: rotateX(-15deg);
-    }
-  }
-
-  /* Las tres de una fila cierran como un tríptico. */
-  @media (min-width: 900px) {
-    .habit.monta:nth-child(1) {
-      --desde: rotateY(42deg);
-      transform-origin: 100% 50%;
-    }
-    .habit.monta:nth-child(3) {
-      --desde: rotateY(-42deg);
-      transform-origin: 0 50%;
-    }
-  }
-
-  @keyframes sin-ver {
+  @keyframes letra-abre {
     from {
-      --visto: 0;
+      font-stretch: 62%;
+    }
+  }
+
+  @keyframes letra-sube {
+    from {
+      translate: 0 1.2em;
+    }
+  }
+
+  @keyframes texto-sale {
+    from {
+      /* Se tapa por arriba justo lo que sube: si no, pisaba el titular. */
+      clip-path: inset(1.75rem -1rem calc(100% - 1.75rem));
+      translate: 0 -1.75rem;
     }
     to {
-      --visto: 1;
+      /* Hasta donde llega el cable de cada control de la IA, que se sale por abajo. */
+      clip-path: inset(0 -1rem -2.5rem);
+    }
+  }
+
+  @keyframes fila-tiende {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 -1rem 0 0);
+    }
+  }
+
+  @keyframes fila-corre {
+    from {
+      translate: -2.5rem 0;
     }
   }
 
   @keyframes monta {
     from {
+      opacity: 0;
       transform: perspective(1200px) translateY(6rem) var(--desde) scale(0.9);
+    }
+    35% {
+      opacity: 1;
     }
     to {
       transform: perspective(1200px) translateY(0) rotate(0) scale(1);
+    }
+  }
+
+  @keyframes unidad-entra {
+    from {
+      opacity: 0;
+      transform: translateX(38%);
+    }
+    30% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes asoma {
+    from {
+      opacity: 0;
+      transform: translateX(45%) rotate(7deg);
+    }
+    35% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes escudo-sella {
+    from {
+      opacity: 0;
+      transform: scale(1.5) rotate(-10deg);
+    }
+  }
+
+  @keyframes color-recoge {
+    from {
+      clip-path: inset(0 round 12px);
     }
   }
 
@@ -3542,16 +3662,6 @@
       }
       .swap [data-toma="ahora"] .port-led {
         animation-name: swap-enciende;
-      }
-      .tap > span {
-        animation: tap-entra linear both;
-        animation-timeline: view();
-        animation-range: entry 0% cover 26%;
-      }
-      .shots .shot {
-        animation: tile-sube linear backwards;
-        animation-timeline: view();
-        animation-range: entry 0% entry 60%;
       }
       .phases .port-led {
         animation: fase-luz linear both;

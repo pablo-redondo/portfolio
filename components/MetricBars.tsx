@@ -25,7 +25,7 @@ export function MetricBars({ metric }: { metric: ProjectMetric }) {
           </span>
         </p>
       </div>
-      <p className="mt-3">{metric.note}</p>
+      <p className="sigue mt-3">{metric.note}</p>
     </div>
   );
 }
