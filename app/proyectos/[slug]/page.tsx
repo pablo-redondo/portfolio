@@ -79,6 +79,7 @@ export default async function ProyectoPage({ params }: Props) {
 
   return (
     <article
+      className="case"
       style={{ "--c": project.cable.color, "--k": project.cable.ink } as React.CSSProperties}
     >
       <ViewTransition name={`campo-${project.slug}`} share="campo" default="none">
@@ -133,7 +134,7 @@ export default async function ProyectoPage({ params }: Props) {
       </ViewTransition>
 
       <div className="case-body">
-        <div className="case-cable" aria-hidden>
+        <div className="case-cable" data-movil={moviles.length > 0 || undefined} aria-hidden>
           <span>
             <Plug color="var(--c)" />
           </span>

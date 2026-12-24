@@ -3305,6 +3305,20 @@
     color: var(--k);
   }
 
+  .case {
+    /* Lo que la captura cuelga por debajo de la cabecera. */
+    --vuelo: clamp(3rem, 9vw, 11rem);
+    /* Dónde va el carril del cable. Metido hacia dentro: el conector es más ancho que él y,
+       pegado al borde, asomaba cortado por un lado de la captura. */
+    --carril: calc(var(--gutter) + 1.5rem);
+  }
+
+  @media (min-width: 88rem) {
+    .case {
+      --carril: calc((100% - var(--max)) / 2 + var(--gutter) + 1.5rem);
+    }
+  }
+
   /* flow-root: sin él, el margen negativo de la captura colapsa hacia fuera
      y sube el cuerpo entero en vez de dejarla a caballo entre los dos. */
   .case-hero {
@@ -3344,7 +3358,7 @@
 
   .case-art {
     position: relative;
-    margin-bottom: clamp(-11rem, -9vw, -3rem);
+    margin-bottom: calc(-1 * var(--vuelo));
   }
 
   .case-body {
@@ -3384,24 +3398,33 @@
       gap: 4.5rem;
     }
 
-    /* El hueco por donde pasará el cable. */
+    /* El hueco por donde pasará el cable. Nace en el borde de abajo de la captura y lo de
+       más arriba se recorta: el conector sale entero de debajo de ella. */
     .case-cable {
       display: block;
       position: absolute;
-      top: 0;
+      top: var(--vuelo);
       bottom: 0;
-      left: var(--gutter);
+      left: var(--carril);
+      clip-path: inset(0 -2rem -2rem);
       width: 15px;
       z-index: 0;
       background: color-mix(in oklab, var(--rack), black 7%);
     }
 
-    /* La punta es sticky y arrastra un tramo larguísimo hacia arriba, que tapa
-       la cabecera: así avanza con la lectura sin medir nada. */
+    /* Los móviles van centrados y no llegan al margen: ahí sale de la cabecera. */
+    .case-cable[data-movil] {
+      top: 0;
+    }
+
+    /* La punta es sticky y arrastra un tramo larguísimo hacia arriba: así avanza con la
+       lectura sin medir nada. El margen es lo que cuelga el conector, para que de primeras
+       no se le vean las puntas. */
     .case-cable > span {
       position: sticky;
       top: 62vh;
       display: block;
+      margin-top: -1.1rem;
       height: 0;
     }
 
@@ -3434,7 +3457,7 @@
       position: sticky;
       top: 6rem;
       align-self: start;
-      padding-left: 2.75rem;
+      padding-left: 4rem;
     }
 
     .case-nav a {
@@ -3459,12 +3482,6 @@
     }
   }
 
-  @media (min-width: 88rem) {
-    .case-cable {
-      left: calc((100% - var(--max)) / 2 + var(--gutter));
-    }
-  }
-
   .case-toma {
     display: none;
   }
@@ -3473,7 +3490,7 @@
     .case-toma {
       position: absolute;
       top: 0;
-      left: calc(var(--gutter) + 7.5px - 2.1rem);
+      left: calc(var(--carril) + 7.5px - 2.1rem);
       display: grid;
       place-items: end center;
       width: 4.2rem;
@@ -3485,12 +3502,6 @@
     .case-toma .port-led {
       width: 1.4rem;
       height: 0.5rem;
-    }
-  }
-
-  @media (min-width: 88rem) {
-    .case-toma {
-      left: calc((100% - var(--max)) / 2 + var(--gutter) + 7.5px - 2.1rem);
     }
   }
 
