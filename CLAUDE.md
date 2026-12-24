@@ -58,7 +58,10 @@ el panel de parcheo, las OG, el sitemap y el endpoint de estado.
   lo pinta `<StackMuro>` en `/sobre-mi`. A mano solo va `ADEMAS`.
 - `assets/cv/cv.html` — fuente del CV. `public/cv-pablo-redondo.pdf` es esa página impresa desde
   Chrome en A4, sin márgenes y con gráficos de fondo, y `.webp` su vista previa en `/contacto`.
-  Si cambia un proyecto, un trabajo o una tecnología, cambia también ahí. Cabe en una hoja.
+  Si cambia un proyecto, un trabajo o una tecnología, cambia también ahí. Cabe en una hoja. Cuenta la carrera como un historial de
+  Git, igual que el logotipo: la rama de redes, la de desarrollo y una pull request abierta a «Tu equipo»; tuvo un cable por proyecto y
+  se llevaban toda la atención. Lo leen programas antes que personas: tras tocarlo, saca el texto con `pdftotext -raw` y comprueba que sale en orden
+  y sin palabras pegadas. Sus logotipos (`assets/cv/logos/`) son copia de `content/marcas.ts`.
 - `public/proyectos/<slug>-<n>-<ancho>.webp` — capturas reales de cada demo en dos anchos
   (800/1600 las de escritorio, 390/780 las de móvil). Las pinta `<Shot>` con `srcset` y un `?v=` que
   calcula `next.config.ts` con su contenido, así que se pueden guardar para siempre en el navegador.
