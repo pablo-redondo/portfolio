@@ -102,11 +102,11 @@ proyecto. Reglas:
   se usan para colocar. Busca ahí antes de inventar una clase.
 - Nada arranca en `opacity: 0` por encima del pliegue salvo las clavijas del panel: Chrome no
   contabiliza como LCP lo que está invisible.
-- La cabecera es fija y vive en el layout: cuatro casillas a todo lo ancho que se ceden sitio con el eje
-  de anchura. La de la página actual se llena según bajas (del color del proyecto en su página, amarillo
-  en el resto; en `/contacto`, que es amarilla entera, al revés: cabecera amarilla y casilla negra). Arriba del todo es transparente, y sobre un campo de tinta blanca se vuelve blanca por
-  `:has([data-hero-ink="light"])`. Lo que sea `sticky` o
-  se enlace con un ancla necesita 6rem por arriba para no quedar debajo.
+- La cabecera es fija y vive en el layout: una pieza de chasis suelta, negra en todas las páginas. Arriba del todo
+  es tan ancha como el contenido; al bajar se recoge en el centro y «Pablo Redondo» se pliega en «PR». El scroll
+  solo cambia `--recogida` de 0 a 1 y lo demás son transiciones: siguiendo al dedo, el nombre se quedaba a medias.
+  La página actual va en amarillo, o del color del proyecto en la suya. Sin desplegable: ya se probó y se quitó.
+  Lo que sea `sticky` o se enlace con un ancla necesita 6rem por arriba para no quedar debajo.
 - **Lo que lleva a otro sitio es una toma**: `<Toma>`, una tira negra pegada a la pieza de la que habla, con
   un cable que se enchufa al pasar por encima. Donde ya hay cables (los dos enlaces del
   panel) va `.salto`, banda lisa del color del proyecto con una flecha, y en las fichas de `/proyectos`, solo la flecha. Nada de enlaces subrayados sueltos ni botones flotando a la

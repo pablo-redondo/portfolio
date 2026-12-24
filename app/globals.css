@@ -34,11 +34,11 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-/* Registrada para que se pueda animar: es la tinta de la cabecera arriba del todo. */
-@property --tinta-top {
-  syntax: "<color>";
+/* 0 con la cabecera ancha y 1 recogida. Registrada para que herede como número. */
+@property --recogida {
+  syntax: "<number>";
   inherits: true;
-  initial-value: #141617;
+  initial-value: 0;
 }
 
 @layer base {
@@ -176,184 +176,142 @@
   }
 
   /* --- Cabecera ---------------------------------------------------
-     Cuatro casillas a todo lo ancho, sin caja: arriba del todo es solo línea
-     y letra sobre el fondo de la página, y al bajar se vuelve opaca. */
+     Una pieza de chasis suelta. Al ser negra siempre, se lee encima de
+     cualquier campo sin tener que cambiar de tinta en cada página. */
   .top {
     --c: #ffc917;
     --k: #141617;
-    --tinta-top: var(--ink);
     position: fixed;
-    inset: 0 0 auto;
+    inset: 0.75rem 0 auto;
     z-index: 30;
-    background: var(--rack);
-    color: var(--ink);
-    transition: --tinta-top 0.15s;
-  }
-
-  /* El blanco solo hace falta en los campos oscuros (violeta y azul). La
-     cabecera vive en el layout, así que se entera por :has(). El retraso es el
-     mismo que el del titular: el color tarda en llegar arriba. */
-  :root:has([data-hero-ink="light"]) .top {
-    --tinta-top: #ffffff;
-    transition-delay: 0.28s;
-  }
-
-  /* Contacto es amarilla de arriba abajo: con la cabecera en gris y su casilla
-     en amarillo, la casilla se fundía con la página. */
-  :root:has([data-campo-entero]) .top {
-    --c: #141617;
-    --k: #ffc917;
-    background: #ffc917;
-  }
-
-  .top-tira {
     display: flex;
-    height: 3.75rem;
-    border-bottom: 2px solid currentColor;
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    pointer-events: none;
   }
 
-  .top-casilla {
-    position: relative;
-    flex: 1 1 0;
-    min-width: 0;
-    overflow: hidden;
-    border-left: 2px solid currentColor;
-    font-size: clamp(1.05rem, 1.45vw, 1.35rem);
-    font-weight: 800;
-    font-stretch: 78%;
-    letter-spacing: -0.015em;
+  /* Los dos lados crecen por igual y la pieza se queda en el centro. */
+  .top::before,
+  .top::after {
+    content: "";
+    flex: calc(var(--recogida) / 2) 1 0;
+    transition: flex-grow 0.5s var(--ease);
+  }
+
+  .top-pieza {
+    display: flex;
+    gap: 0.25rem;
+    flex: calc(1 - var(--recogida)) 0 auto;
+    padding: 0.4rem;
+    transition: flex-grow 0.5s var(--ease);
+    height: 3.5rem;
+    border-radius: 12px;
+    background: var(--chassis);
+    color: var(--on-chassis);
+    /* Sobre otra pieza negra no se distinguía dónde acababa. */
+    box-shadow: 0 0 0 2px rgb(255 255 255 / 0.16);
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-stretch: 92%;
     white-space: nowrap;
-    outline-offset: -5px;
-    transition:
-      flex-grow 0.45s var(--ease),
-      font-stretch 0.45s var(--ease);
+    pointer-events: auto;
   }
 
-  .top-casilla:first-child {
-    border-left: 0;
-  }
-
-  .top-rotulo {
-    position: absolute;
-    inset: 0;
+  .top-pieza > a {
     display: flex;
     align-items: center;
-    gap: 0.7em;
-    padding-inline: 1.1rem;
+    padding-inline: 1.15rem;
+    border-radius: 7px;
+    outline-offset: -5px;
+    transition:
+      background 0.18s,
+      color 0.18s;
   }
 
-  /* El nombre empieza donde empieza el texto de la página, y ese margen no
-     cuenta en el reparto: en pantallas anchas se comía la casilla entera. */
-  .top-casilla:first-child {
-    flex-basis: calc(max(0px, (100vw - var(--max)) / 2) + var(--gutter) - 1.1rem);
+  .top-pieza > .top-nombre {
+    margin-right: auto;
+    font-weight: 800;
+    font-stretch: 122%;
+    letter-spacing: -0.02em;
   }
 
-  .top-casilla:first-child .top-rotulo {
-    padding-left: calc(max(0px, (100vw - var(--max)) / 2) + var(--gutter));
+  .top-pieza > a:is(:hover, :focus-visible) {
+    background: var(--paper);
+    color: var(--ink);
   }
 
-  .top-casilla[aria-current],
-  .top-tira:not(:has([aria-current])) .top-casilla:first-child {
-    flex-grow: 2.3;
-    font-stretch: 125%;
-  }
-
-  .top-proyecto::before {
-    content: "/";
-    margin-right: 0.7em;
-  }
-
-  .top-lleno {
+  .top-pieza > a[aria-current] {
     background: var(--c);
     color: var(--k);
-    clip-path: inset(0 100% 0 0);
   }
 
-  @media (hover: hover) {
-    .top-tira:hover .top-casilla:not(:hover) {
-      flex-grow: 1;
-      font-stretch: 78%;
-    }
-    .top-tira .top-casilla:hover {
-      flex-grow: 2.3;
-      font-stretch: 125%;
+  /* El tope va muy justo a cada trozo: con más, al plegarse tardaba en arrancar. */
+  .top-pliegue {
+    display: block;
+    max-width: calc((1 - var(--recogida)) * 4.6em);
+    overflow: clip;
+    white-space: pre;
+    transition: max-width 0.5s var(--ease);
+  }
+
+  .top-pliegue:first-of-type {
+    max-width: calc((1 - var(--recogida)) * 3em);
+  }
+
+  /* El scroll solo cambia el número, de golpe, y de lo demás se encarga la
+     transición: siguiendo al dedo, el nombre se quedaba a medias («Pa Rec»).
+     Donde no exista, o si se pide menos movimiento, se queda ancha. */
+  @supports (animation-timeline: scroll()) and (animation-range: 0% 100%) {
+    @media (prefers-reduced-motion: no-preference) {
+      .top {
+        animation: top-recoge steps(1, end) both;
+        animation-timeline: scroll(root);
+        animation-range: 0 5rem;
+      }
     }
   }
 
-  /* Sin esto se queda opaca y sin llenar, que también vale. */
-  @supports (animation-timeline: scroll()) {
-    .top-lleno {
-      animation: top-llena linear both;
-      animation-timeline: scroll(root);
-    }
-    .top {
-      animation: top-opaca linear both;
-      animation-timeline: scroll(root);
-      /* Antes de que el titular llegue a ella: después se leería a través. */
-      animation-range: 0 2.5rem;
-    }
-  }
-
-  @keyframes top-llena {
-    from {
-      clip-path: inset(0 100% 0 0);
-    }
+  @keyframes top-recoge {
     to {
-      clip-path: inset(0);
-    }
-  }
-
-  @keyframes top-opaca {
-    from {
-      background: transparent;
-      color: var(--tinta-top);
+      --recogida: 1;
     }
   }
 
   @media (max-width: 699px) {
-    .top-tira {
+    .top {
+      padding-inline: 0.75rem;
+    }
+    .top-pieza {
       height: 3.25rem;
+      font-size: 1rem;
+      font-stretch: 80%;
     }
-    .top-casilla {
-      font-size: 0.9375rem;
-      font-stretch: 70%;
+    .top-pieza > a {
+      padding-inline: 0.7rem;
     }
-    .top-rotulo {
-      padding-inline: 0.65rem;
-    }
-    .top-casilla[aria-current],
-    .top-tira:not(:has([aria-current])) .top-casilla:first-child {
-      flex-grow: 1.75;
-      font-stretch: 108%;
-    }
-    .top-casilla:first-child[aria-current] {
-      flex-grow: 2.1;
+    .top-pieza > .top-nombre {
       font-stretch: 100%;
     }
-    .top-proyecto,
-    .top-casilla:not([aria-current]) .top-apellido {
+  }
+
+  /* Con el nombre entero no caben las tres páginas. */
+  @media (max-width: 439px) {
+    .top-pliegue {
       display: none;
     }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .top-casilla {
-      transition: none;
+    .top-pieza > a {
+      padding-inline: 0.85rem;
     }
   }
 
-  /* En 320 px se salían la cabecera y el «aplicaciones» de /sobre-mi. */
+  /* En 320 px se salía el «aplicaciones» de /sobre-mi. */
   @media (max-width: 359px) {
     .d1 {
       font-size: 2.15rem;
     }
-    .top-casilla {
-      font-size: 0.8125rem;
-    }
-    .top-casilla .top-apellido {
-      display: none;
-    }
-    .top-rotulo {
+    .top-pieza > a {
       padding-inline: 0.5rem;
     }
   }
@@ -3431,7 +3389,7 @@
     display: grid;
     align-content: space-evenly;
     gap: 1.25rem;
-    padding-block: 4.5rem 1.25rem;
+    padding-block: 4.85rem 0.9rem;
   }
 
   :root:has([data-campo-entero]) .pie-tomas {
@@ -3738,7 +3696,7 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       align-content: center;
       gap: clamp(1rem, 3svh, 2.25rem) clamp(1rem, 2vw, 1.75rem);
-      padding-block: calc(3.75rem + 2.5svh) 2.5svh;
+      padding-block: calc(4.25rem + 1.8svh) 1.8svh;
     }
     .hola .d1,
     .hola-texto {

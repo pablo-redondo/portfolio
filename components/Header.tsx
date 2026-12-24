@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const NAV_ITEMS = [
-  { href: "/", label: "Pablo Redondo" },
+const PAGINAS = [
   { href: "/proyectos", label: "Proyectos" },
   { href: "/sobre-mi", label: "Sobre mí" },
   { href: "/contacto", label: "Contacto" },
@@ -12,16 +11,14 @@ const NAV_ITEMS = [
 
 export type HeaderProject = {
   slug: string;
-  label: string;
   color: string;
   ink: string;
 };
 
 /**
- * La cabecera es una tira de cuatro casillas a todo lo ancho. La de la página
- * en la que estás se queda con más sitio y se llena de color según bajas; al
- * señalar otra, crece esa y las demás se estrechan. Es el eje de anchura de
- * Archivo, y todo el movimiento es CSS.
+ * Una pieza de chasis suelta sobre la página. Arriba del todo es ancha; al
+ * bajar se recoge en el centro y el nombre se queda en las iniciales. La página
+ * en la que estás va en color. Todo el movimiento es CSS.
  */
 export function Header({ projects }: { projects: HeaderProject[] }) {
   const pathname = usePathname();
@@ -34,42 +31,25 @@ export function Header({ projects }: { projects: HeaderProject[] }) {
         proyecto && ({ "--c": proyecto.color, "--k": proyecto.ink } as React.CSSProperties)
       }
     >
-      <nav className="top-tira" aria-label="Principal">
-        {NAV_ITEMS.map((item) => {
-          const activa =
-            item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-          const rotulo = (
-            <>
-              <span>
-                {item.href === "/" ? (
-                  <>
-                    Pablo<span className="top-apellido"> Redondo</span>
-                  </>
-                ) : (
-                  item.label
-                )}
-              </span>
-              {item.href === "/proyectos" && proyecto && <span className="top-proyecto">{proyecto.label}</span>}
-            </>
-          );
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="top-casilla"
-              aria-current={activa ? "page" : undefined}
-            >
-              <span className="top-rotulo">{rotulo}</span>
-              {/* La misma casilla en color, recortada por donde va la lectura:
-                  así la letra cambia de tinta justo en el borde. */}
-              {activa && (
-                <span className="top-rotulo top-lleno" aria-hidden>
-                  {rotulo}
-                </span>
-              )}
-            </Link>
-          );
-        })}
+      <nav className="top-pieza" aria-label="Principal">
+        {/* Partido en trozos, un lector de pantalla lo leería a trozos. */}
+        <Link
+          href="/"
+          className="top-nombre"
+          aria-label="Pablo Redondo, inicio"
+          aria-current={pathname === "/" ? "page" : undefined}
+        >
+          P<span className="top-pliegue">{"ablo "}</span>R<span className="top-pliegue">edondo</span>
+        </Link>
+        {PAGINAS.map((p) => (
+          <Link
+            key={p.href}
+            href={p.href}
+            aria-current={pathname.startsWith(p.href) ? "page" : undefined}
+          >
+            {p.label}
+          </Link>
+        ))}
       </nav>
     </header>
   );
