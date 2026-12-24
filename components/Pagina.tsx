@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { ViewTransition } from "react";
+import { ViewTransition, useEffect } from "react";
 import { useMontaje } from "@/hooks/useMontaje";
 
 /**
@@ -12,6 +12,24 @@ import { useMontaje } from "@/hooks/useMontaje";
 export function Pagina({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   useMontaje(pathname);
+
+  // Con el scroll suave puesto, «atrás» recorría la página entera desde arriba hasta donde
+  // estabas, y se montaba todo otra vez por el camino.
+  useEffect(() => {
+    const raiz = document.documentElement;
+    let reloj: ReturnType<typeof setTimeout>;
+    const deGolpe = () => {
+      raiz.style.scrollBehavior = "auto";
+      clearTimeout(reloj);
+      reloj = setTimeout(() => raiz.style.removeProperty("scroll-behavior"), 700);
+    };
+    addEventListener("popstate", deGolpe);
+    return () => {
+      removeEventListener("popstate", deGolpe);
+      clearTimeout(reloj);
+    };
+  }, []);
+
   const nombre = `pagina${pathname.replace(/[^a-z0-9]+/g, "-")}`;
 
   return (
