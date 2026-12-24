@@ -1,23 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-  <style>
-    /* Mismos tonos que --bg/--accent en app/globals.css, para que el
-       icono de la pestaña cambie con el modo claro/oscuro del sistema
-       igual que hace el resto del sitio. */
-    .bg { fill: #f6f7f9; }
-    .fg { stroke: #9a5309; }
-    @media (prefers-color-scheme: dark) {
-      .bg { fill: #0b0f14; }
-      .fg { stroke: #ffb44d; }
-    }
-  </style>
-  <rect class="bg" width="24" height="24" rx="6" />
-  <path
-    class="fg"
-    d="M8 7.5 13 12l-5 4.5"
-    fill="none"
-    stroke-width="2.2"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <line class="fg" x1="14.5" y1="16.5" x2="18" y2="16.5" stroke-width="2.2" stroke-linecap="round" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- PR de Pablo Redondo y de pull request: los pies son commits y la rama vuelve con su flecha -->
+  <clipPath id="m"><rect width="64" height="64" rx="14"/></clipPath>
+  <g clip-path="url(#m)">
+    <path fill="#ffc917" d="M0 0h64v64H0z"/>
+    <g fill="none" stroke="#17191a" stroke-width="6.5"><path d="M11.5 43V13.5H18A8.8 8.8 0 0 1 18 31H11.5"/><path d="M36 55.6V13.5H45A8.8 8.8 0 0 1 45 31"/><path d="M46 31Q53.5 33 53.5 43"/><circle cx="11.5" cy="48.7" r="4.6" stroke-width="4.6"/><circle cx="53.5" cy="48.7" r="4.6" stroke-width="4.6"/></g><path fill="#17191a" d="M48 22.8V39.2L38.5 31Z"/>
+  </g>
 </svg>

@@ -1,24 +1,21 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Container } from "@/components/Container";
-import { StatusBadge } from "@/components/StatusBadge";
-import { StackTable } from "@/components/StackTable";
-import { Timeline } from "@/components/Timeline";
-import { Reveal } from "@/components/Reveal";
-import { LiveDemo } from "@/components/LiveDemo";
-import { DeploymentBadge } from "@/components/DeploymentStatus";
-import { HeroGrid } from "@/components/HeroGrid";
+import { ViewTransition } from "react";
+import { CodeBlock, CodeDiff } from "@/components/Code";
+import { EvalVsWorkerDemo } from "@/components/EvalVsWorkerDemo";
+import { Flecha } from "@/components/Flecha";
+import { FlowRail } from "@/components/FlowRail";
+import { MetricBars } from "@/components/MetricBars";
+import { Plug } from "@/components/Plug";
+import { Shot, esMovil } from "@/components/Shot";
+import { StackPorts } from "@/components/StackPorts";
+import { Swap } from "@/components/Swap";
+import { Titular } from "@/components/Titular";
+import { marca } from "@/content/marcas";
 import { projects } from "@/content/projects";
-import { hasScreenshot } from "@/lib/screenshots";
 
-type Props = {
-  params: Promise<{ slug: string }>;
-};
-
-function findProject(slug: string) {
-  return projects.find((project) => project.slug === slug);
-}
+type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
@@ -26,7 +23,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = findProject(slug);
+  const project = projects.find((p) => p.slug === slug);
   if (!project) return {};
   return {
     title: project.title,
@@ -38,280 +35,280 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/**
- * El primer bloque de contenido tras la cabecera entra dentro del pliegue y
- * suele ser el elemento LCP de la página. <Reveal> lo arrancaría en
- * opacity 0, y Chrome no contabiliza lo que está invisible: la métrica se
- * retrasaría hasta que hidrate y dispare el observer. Ahí va sin animar.
- */
-function MaybeReveal({
-  animate,
+function Seccion({
+  id,
+  title,
   children,
 }: {
-  animate: boolean;
+  id: string;
+  title: string;
   children: React.ReactNode;
 }) {
-  // Un <div> y no un fragmento: sin envoltorio, el encabezado y el párrafo
-  // dejan de ser una sola celda y pasan a ocupar dos de la rejilla de dos
-  // columnas, que es como se partieron Contexto y Reto técnico.
-  return animate ? <Reveal>{children}</Reveal> : <div>{children}</div>;
-}
-
-function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
-    <div className="mb-6">
-      <p className="mb-2 font-mono text-[11px] tracking-wide text-accent uppercase">
-        {eyebrow}
-      </p>
-      <h2 className="font-mono text-2xl font-bold tracking-tight">{title}</h2>
-      <span className="heading-rule mt-3.5" aria-hidden />
-    </div>
+    // Cada sección lleva su línea de tiempo: con ella el índice sabe por dónde vas.
+    <section
+      id={id}
+      className="case-section"
+      style={{ viewTimelineName: `--${id}` } as React.CSSProperties}
+    >
+      <Titular className="d2">{title}</Titular>
+      {children}
+    </section>
   );
 }
 
-export default async function ProjectPage({ params }: Props) {
+export default async function ProyectoPage({ params }: Props) {
   const { slug } = await params;
-  const project = findProject(slug);
+  const indice = projects.findIndex((p) => p.slug === slug);
+  const project = projects[indice];
   if (!project) notFound();
 
-  const { caseStudy } = project;
+  const siguiente = projects[(indice + 1) % projects.length];
+  const { caseStudy, timeline, metric } = project;
+  const moviles = project.images.filter(esMovil);
+  const [principal, ...resto] = project.images;
 
-  // La línea de evolución abre la página cuando existe; si no, lo hace
-  // Contexto. La primera es la que no puede arrancar invisible.
-  const hayTimeline = Boolean(project.timeline && project.timeline.length > 0);
-
-  // La salida al índice se pinta dentro de la última sección que exista, no
-  // en una sección propia. Antes colgaba del bloque de Stack y Carrera
-  // Vóley, que no tiene stack, se quedaba sin salida ninguna; así no
-  // depende de qué secciones traiga cada proyecto.
-  const ultimaSeccion = project.demoUrl
-    ? "demo"
-    : project.stack.length > 0
-      ? "stack"
-      : "resultado";
+  const secciones = [
+    { id: "contexto", label: "De dónde sale" },
+    { id: "recorrido", label: "Por dentro" },
+    ...(project.probar ? [{ id: "probar", label: "Probar la demo" }] : []),
+    { id: "decisiones", label: "Decisiones" },
+    { id: "reto", label: "Lo difícil" },
+    ...(timeline ? [{ id: "fases", label: "Por fases" }] : []),
+    { id: "resultado", label: "Cómo quedó" },
+    { id: "stack", label: "Con qué está hecho" },
+  ];
 
   return (
-    <>
-      {/* --- Cabecera --- */}
-      <section className="hero-glow border-b border-line">
-        <HeroGrid />
-        <Container>
-          <div className="py-16 sm:py-20">
-            {/* El h1 es el LCP de esta página: su entrada mueve solo el
-                transform, nunca la opacidad. */}
-            <div
-              data-enter="lcp"
-              className="flex flex-wrap items-center gap-x-4 gap-y-3"
-            >
-              <h1 className="font-mono text-4xl font-bold tracking-tight sm:text-5xl">
-                {project.title}
-              </h1>
-              <StatusBadge status={project.status} />
+    <article
+      className="case"
+      style={{ "--c": project.cable.color, "--k": project.cable.ink } as React.CSSProperties}
+    >
+      <ViewTransition name={`campo-${project.slug}`} share="campo" default="none">
+        <header
+          className="field case-hero"
+          data-hero-ink={project.cable.ink === "#ffffff" ? "light" : undefined}
+        >
+          <div className="wrap">
+            <Titular as="h1" className="d1">{project.title}</Titular>
+            {/* eslint-disable-next-line @next/next/no-img-element -- es un SVG en línea: no hay nada que optimizar. */}
+            <img src={marca(project.slug)} alt="" width={64} height={64} className="case-marca" />
+            <div className="case-datos">
+              <p className="lead max-w-3xl">{project.tagline}</p>
+              <div className="mt-6 flex flex-wrap gap-3">
+                {project.demoUrl && (
+                  <a
+                    href={project.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn"
+                  >
+                    Abrir la demo
+                  </a>
+                )}
+                {project.repos.map((repo) => (
+                  <a
+                    key={repo.url}
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-line"
+                  >
+                    {project.repos.length === 1 ? "Ver el código" : `Código: ${repo.label}`}
+                  </a>
+                ))}
+              </div>
             </div>
-
-            <p
-              data-enter="3"
-              className="mt-5 max-w-[65ch] text-lg leading-relaxed text-ink-soft"
-            >
-              {project.tagline}
-            </p>
-
-            <div data-enter="4" className="mt-6 flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
-                <span key={tag} className="chip">
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <div data-enter="4" className="mt-8 flex flex-wrap gap-3">
-              {project.repos.map((repo) => (
-                <a key={repo.url} href={repo.url} className="btn btn-secondary">
-                  {repo.label}
-                </a>
-              ))}
-              {project.demoUrl && (
-                <a href={project.demoUrl} className="btn btn-primary">
-                  Abrir demo
-                </a>
+            <div className="case-art llega">
+              {moviles.length > 0 ? (
+                <div className="phones mx-auto max-w-4xl pb-[6%]">
+                  {moviles.map((img) => (
+                    <Shot key={img.base} image={img} sizes="(min-width: 900px) 18rem, 30vw" priority />
+                  ))}
+                </div>
+              ) : (
+                <Shot image={principal} sizes="(min-width: 88rem) 80rem, 92vw" priority />
               )}
             </div>
           </div>
-        </Container>
-      </section>
+        </header>
+      </ViewTransition>
 
-      {/* --- Línea de evolución --- */}
-      {project.timeline && project.timeline.length > 0 && (
-        <section className="border-b border-line py-16">
-          <Container>
-            <SectionHeading eyebrow="cómo llegó hasta aquí" title="Línea de evolución" />
-            <p className="mb-8 max-w-[65ch] text-ink-soft">
-              Seis fases reconstruyendo el proyecto sin dejarlo roto entre
-              pasos. Cada una se despliega con su detalle y su rango de
-              commits.
-            </p>
-            <Timeline phases={project.timeline} />
-          </Container>
-        </section>
-      )}
-
-      {/* --- Contexto y reto ---
-           Encabezado en su propia columna y texto al lado, no uno encima de
-           otro. Apilados, el párrafo se quedaba en la mitad izquierda con el
-           ancho de lectura y dejaba media pantalla vacía a la derecha; a dos
-           columnas de contenido, en cambio, el largo de cada texto lo marca
-           el proyecto y la diferencia llega a más del doble (en Marqués, 328
-           caracteres contra 710), así que una columna quedaba coja.
-
-           Con el encabezado a la izquierda las dos filas ocupan el ancho
-           entero y el largo del texto deja de importar: cada bloque es una
-           fila completa. --- */}
-      <section className="border-b border-line py-16">
-        <Container>
-          <div className="flex flex-col gap-14">
-            {[
-              {
-                eyebrow: "por qué existe",
-                title: "Contexto",
-                body: caseStudy.problem,
-              },
-              {
-                eyebrow: "lo más difícil",
-                title: "Reto técnico",
-                body: caseStudy.challenge,
-              },
-            ].map((bloque) => (
-              <MaybeReveal key={bloque.title} animate={hayTimeline}>
-                <div className="grid gap-x-12 gap-y-5 lg:grid-cols-[minmax(0,17rem)_minmax(0,1fr)]">
-                  <div>
-                    <p className="mb-2 font-mono text-[11px] tracking-wide text-accent uppercase">
-                      {bloque.eyebrow}
-                    </p>
-                    <h2 className="font-mono text-2xl font-bold tracking-tight">
-                      {bloque.title}
-                    </h2>
-                    <span className="heading-rule mt-3.5" aria-hidden />
-                  </div>
-                  <p className="max-w-[70ch] leading-relaxed text-ink-soft">
-                    {bloque.body}
-                  </p>
-                </div>
-              </MaybeReveal>
+      <div className="case-body">
+        <div className="case-cable" data-movil={moviles.length > 0 || undefined} aria-hidden>
+          <span>
+            <Plug color="var(--c)" />
+          </span>
+        </div>
+        <div
+          className="wrap case-grid"
+          style={
+            { timelineScope: secciones.map((s) => `--${s.id}`).join(", ") } as React.CSSProperties
+          }
+        >
+          <nav className="case-nav" aria-label="Secciones">
+            {secciones.map((s) => (
+              <a key={s.id} href={`#${s.id}`}>
+                <i
+                  className="port-led"
+                  style={{ animationTimeline: `--${s.id}` } as React.CSSProperties}
+                  aria-hidden
+                />
+                {s.label}
+              </a>
             ))}
-          </div>
-        </Container>
-      </section>
+          </nav>
 
-      {/* --- Decisiones --- */}
-      {caseStudy.decisions.length > 0 && (
-        <section className="border-b border-line py-16">
-          <Container>
-            <Reveal>
-              <SectionHeading eyebrow="el porqué, no solo el qué" title="Decisiones técnicas" />
-            </Reveal>
-            <Reveal stagger className="grid gap-4 lg:grid-cols-3">
-              {caseStudy.decisions.map((decision, i) => (
-                <div
-                  key={decision.title}
-                  className="card-scan surface-card group h-full p-6"
-                >
-                  <span className="font-mono text-[11px] text-accent">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-2 font-mono text-base font-semibold text-ink">
-                    {decision.title}
-                  </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-ink-soft">
-                    {decision.detail}
-                  </p>
+          <div className="min-w-0">
+            <Seccion id="contexto" title="De dónde sale">
+              <p className="lead prose">{caseStudy.problem}</p>
+              {caseStudy.audit && (
+                <div className="mt-10 grid gap-8 sm:grid-cols-2">
+                  <div>
+                    <h3 className="d3 sigue mb-3">Me quedé con</h3>
+                    <ul className="rows rows-soft">
+                      {caseStudy.audit.keep.map((t) => (
+                        <li key={t} className="!py-2.5">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 className="d3 sigue mb-3">Tiré</h3>
+                    <ul className="rows rows-soft">
+                      {caseStudy.audit.cut.map((t) => (
+                        <li key={t} className="soft !py-2.5 line-through">
+                          {t}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 </div>
-              ))}
-            </Reveal>
-          </Container>
-        </section>
-      )}
+              )}
+            </Seccion>
 
-      {/* --- Resultado --- */}
-      <section className="border-b border-line py-16">
-        <Container>
-          <Reveal>
-            <SectionHeading eyebrow="dónde está hoy" title="Resultado" />
-            <div className="card-scan surface-featured group p-7 sm:p-9">
-              <p className="max-w-[70ch] leading-relaxed text-ink-soft">
-                {caseStudy.result}
-              </p>
-            </div>
+            <Seccion id="recorrido" title={project.flow.title}>
+              <FlowRail steps={project.flow.steps} />
+            </Seccion>
 
-            {ultimaSeccion === "resultado" && (
-              <Link href="/proyectos" className="btn btn-secondary mt-10">
-                Ver el resto de proyectos
-              </Link>
-            )}
-          </Reveal>
-        </Container>
-      </section>
-
-      {/* --- Stack --- */}
-      {project.stack.length > 0 && (
-        <section className="border-b border-line py-16">
-          <Container>
-            <Reveal>
-              <SectionHeading eyebrow="con qué está construido" title="Stack" />
-            </Reveal>
-            <StackTable stack={project.stack} />
-
-            {ultimaSeccion === "stack" && (
-              <Reveal>
-                <Link href="/proyectos" className="btn btn-secondary mt-10">
-                  Ver el resto de proyectos
-                </Link>
-              </Reveal>
-            )}
-          </Container>
-        </section>
-      )}
-
-      {/* --- Demo en vivo ---
-           Al final a propósito: la página es un caso de estudio y la demo
-           es el premio, no la introducción. Arriba interrumpía el hilo
-           problema → reto → decisiones → resultado, y empujaba todo ese
-           contenido por debajo de un iframe de 500px. Quien solo quiera
-           probarlo tiene el botón "Abrir demo" en la cabecera. --- */}
-      {project.demoUrl && (
-        <section className="border-b border-line py-16">
-          <Container>
-            <Reveal>
-              <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-                <div>
-                  <p className="mb-2 font-mono text-[11px] tracking-wide text-accent uppercase">
-                    pruébalo tú
-                  </p>
-                  <h2 className="font-mono text-2xl font-bold tracking-tight">
-                    Demo en vivo
-                  </h2>
-                  <span className="heading-rule mt-3.5" aria-hidden />
-                </div>
-                <DeploymentBadge slug={project.slug} />
+            {moviles.length === 0 && resto.length > 0 && (
+              <div className="case-section shots">
+                {resto.map((img) => (
+                  <Shot key={img.base} image={img} sizes="(min-width: 1000px) 56rem, 92vw" />
+                ))}
               </div>
-              <LiveDemo
-                slug={project.slug}
-                url={project.demoUrl}
-                title={project.title}
-                note={project.demoNote}
-                hasPoster={hasScreenshot(project.slug)}
-              />
-            </Reveal>
-
-            {ultimaSeccion === "demo" && (
-              <Reveal>
-                <Link href="/proyectos" className="btn btn-secondary mt-10">
-                  Ver el resto de proyectos
-                </Link>
-              </Reveal>
             )}
-          </Container>
-        </section>
-      )}
-    </>
+
+            {project.probar && (
+              <Seccion id="probar" title="Probar la demo">
+                <dl className="taps probar">
+                  {project.probar.map((nota) => (
+                    <div key={nota.title}>
+                      <dt>{nota.title}</dt>
+                      <dd>
+                        <p className="soft">{nota.text}</p>
+                        {nota.cuenta && (
+                          <p className="cuenta">
+                            <span>
+                              Usuario <b>{nota.cuenta.usuario}</b>
+                            </span>
+                            <span>
+                              Contraseña <b>{nota.cuenta.clave}</b>
+                            </span>
+                          </p>
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </Seccion>
+            )}
+
+            <Seccion id="decisiones" title="Decisiones">
+              <div className="rows">
+                {caseStudy.decisions.map((d) => (
+                  <div key={d.title} className="decision">
+                    <h3 className="d3">{d.title}</h3>
+                    <Swap {...d.swap} />
+                    <p className="prose">{d.detail}</p>
+                    {d.code && <CodeDiff change={d.code} />}
+                  </div>
+                ))}
+              </div>
+            </Seccion>
+
+            <Seccion id="reto" title="Lo difícil">
+              <p className="lead prose mb-8">{caseStudy.challenge}</p>
+              {project.slug === "codequest-rpg" && <EvalVsWorkerDemo />}
+              {caseStudy.challengeCode && <CodeBlock {...caseStudy.challengeCode} />}
+            </Seccion>
+
+            {timeline && (
+              <Seccion id="fases" title="Por fases">
+                <ol className="phases">
+                  {timeline.map((f) => (
+                    <li key={f.order}>
+                      <span className="port-led" data-led="up" aria-hidden />
+                      <h3 className="d3">{f.label}</h3>
+                      <div>
+                        <p className="font-semibold">{f.summary}</p>
+                        <p className="soft mt-2">{f.detail}</p>
+                        {f.commitRange && (
+                          <p className="mt-2 font-mono text-[0.8125rem]">{f.commitRange}</p>
+                        )}
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </Seccion>
+            )}
+
+            <Seccion id="resultado" title="Cómo quedó">
+              {metric && (
+                <div className="mb-8 max-w-2xl">
+                  <MetricBars metric={metric} />
+                </div>
+              )}
+              <p className="lead prose">{caseStudy.result}</p>
+            </Seccion>
+
+            <Seccion id="stack" title="Con qué está hecho">
+              <StackPorts stack={project.stack} />
+            </Seccion>
+          </div>
+        </div>
+      </div>
+
+      <ViewTransition name={`campo-${siguiente.slug}`} share="campo" default="none">
+        <Link
+          href={`/proyectos/${siguiente.slug}`}
+          className="field next"
+          transitionTypes={["proyecto"]}
+          style={
+            { "--c": siguiente.cable.color, "--k": siguiente.cable.ink } as React.CSSProperties
+          }
+        >
+          <span className="case-toma" aria-hidden>
+            <span className="port-led" data-led="up" />
+          </span>
+          <span className="wrap next-fila">
+            {/* eslint-disable-next-line @next/next/no-img-element -- es un SVG en línea: no hay nada que optimizar. */}
+            <img src={marca(siguiente.slug)} alt="" width={64} height={64} className="next-marca" />
+            <span className="next-nombre">
+              Siguiente proyecto
+              <Titular as="span" className="d2">
+                {siguiente.title}
+              </Titular>
+            </span>
+            {/* Dos flechas: al señalar, una sale por la derecha y la otra entra por la izquierda. */}
+            <span className="next-ir">
+              <Flecha />
+              <Flecha />
+            </span>
+          </span>
+        </Link>
+      </ViewTransition>
+    </article>
   );
 }

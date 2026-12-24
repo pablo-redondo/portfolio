@@ -2,10 +2,11 @@ import type { Project } from "@/content/types";
 
 export const restaurant: Project = {
   slug: "restaurant",
-  title: "Marqués — Sistema de Reservas",
-  cardTitle: "Sistema de Reservas",
+  title: "Marqués",
+  label: "Marqués",
+  cable: { color: "#19b36b", ink: "#141617" },
   tagline:
-    "Sistema de reservas full-stack para un restaurante: API REST (Node, Express, PostgreSQL) y frontend Next.js desplegados por separado y comunicándose en producción.",
+    "Reservas para un restaurante, con una API REST en Node, Express y PostgreSQL y una web en Next.js que se despliega por separado.",
   status: "live",
   featured: false,
   tags: ["Full-stack"],
@@ -13,80 +14,166 @@ export const restaurant: Project = {
     { label: "API", url: "https://github.com/pablo-redondo/restaurant-api" },
     { label: "Web", url: "https://github.com/pablo-redondo/restaurant-web" },
   ],
-  demoUrl: "https://restaurant-web-lilac.vercel.app",
-  demoNote:
-    "La web es instantánea, pero la API vive en Fly.io y duerme por inactividad: la primera petición tras un rato puede tardar unos segundos mientras arranca la máquina.",
-  images: [],
-  stack: [
+  demoUrl: "https://marques.pablo-redondo.dev",
+  probar: [
     {
-      name: "Next.js 14 (App Router) + React 18",
-      category: "frontend",
-      why: "Encaja con un sitio mayormente de contenido (home, carta) más unas pocas rutas autenticadas (reservas, panel de administración).",
+      title: "El panel de administración",
+      text: "Reservas, mesas y reseñas, desde dentro. Se entra con esta cuenta de prueba.",
+      cuenta: { usuario: "admin@restaurant.com", clave: "password" },
     },
     {
-      name: "TypeScript",
-      category: "tooling",
-      why: "Tipos compartidos (User, Reservation, Table, Review) entre las llamadas a la API y la UI.",
+      title: "La primera carga",
+      text: "La API se duerme cuando nadie la usa y puede tardar unos segundos en arrancar.",
+    },
+    {
+      title: "Los datos",
+      text: "Todo es ficticio y puedes tocar lo que quieras. No dejes datos tuyos: los vería cualquiera que entre.",
+    },
+  ],
+  frase: "Reservas para un restaurante.",
+  ficha: {
+    base: "/proyectos/restaurant-ficha",
+    alt: "Logotipo de Marqués: una M que es una corona, con su perla",
+    widths: [800, 1600],
+    width: 1600,
+    height: 1000,
+  },
+  images: [
+    {
+      base: "/proyectos/restaurant-1",
+      alt: "Portada de la web del restaurante Marqués con la foto de la sala",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+    {
+      base: "/proyectos/restaurant-2",
+      alt: "Reserva de mesa: calendario, horas de comida y cena, comensales y resumen",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+    {
+      base: "/proyectos/restaurant-3",
+      alt: "Carta de Marqués, con los platos agrupados por secciones",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+  ],
+  flow: {
+    title: "Qué pasa al reservar una mesa",
+    steps: [
+      {
+        name: "Web",
+        where: "Next.js, en Cloudflare Workers",
+        detail: "Eliges día, hora y comensales. El token de tu sesión va en la petición.",
+      },
+      {
+        name: "API",
+        where: "Express, en Fly.io",
+        detail: "Comprueba quién eres, cuánta gente cabe en la mesa y si está libre.",
+      },
+      {
+        name: "Base de datos",
+        where: "PostgreSQL",
+        detail: "Guarda la reserva. Si otra se ha adelantado, un índice único la rechaza.",
+      },
+    ],
+  },
+  stack: [
+    {
+      name: "Next.js 16 (App Router) + React 19",
+      category: "frontend",
+      why: "Casi todo el sitio es contenido, con unas pocas rutas que piden iniciar sesión: las reservas y el panel. Empezó en Next.js 14 y lo subí para poder publicarlo en Cloudflare Workers.",
     },
     {
       name: "Tailwind CSS",
       category: "frontend",
-      why: "Estilado rápido para un sitio con bastante superficie (home editorial, carta, panel admin) sin mantener una hoja de estilos propia.",
+      why: "Hay bastante que maquetar entre portada, carta y panel. Lo que se repite (botones, campos, tarjetas) se define una sola vez.",
     },
     {
       name: "Node.js + Express 5",
       category: "backend",
-      why: "API REST clásica; no hace falta un framework full-stack cuando el cliente ya es un proyecto Next.js separado.",
+      why: "Una API REST de las de siempre. La web ya es un proyecto Next.js aparte, así que un framework full-stack sobraba.",
     },
     {
       name: "PostgreSQL",
       category: "backend",
-      why: "Relaciones reales entre reservas, mesas y reseñas (FKs, UNIQUE constraints) que encajan mejor en un modelo relacional que en un documento.",
+      why: "Reservas, mesas y reseñas están relacionadas entre sí. Las claves foráneas y los índices únicos hacen aquí buena parte del trabajo. Las consultas son SQL escrito a mano, sin ORM.",
     },
     {
       name: "JWT + bcryptjs",
       category: "backend",
-      why: "Autenticación stateless entre dos servicios desplegados por separado (Vercel / Fly.io), sin sesión de servidor compartida.",
+      why: "La web y la API viven en sitios distintos. Con un token no necesitan compartir sesión.",
+    },
+    {
+      name: "helmet, rate limiting y express-validator",
+      category: "backend",
+      why: "Cabeceras de seguridad, un límite de peticiones más estricto en el login y validación de todo lo que entra.",
+    },
+    {
+      name: "Cloudflare Workers + OpenNext",
+      category: "infra",
+      why: "Sirve la web. OpenNext adapta la salida de Next.js al runtime de Workers.",
     },
     {
       name: "Fly.io",
       category: "infra",
-      why: "Despliegue del backend con máquinas que se apagan en inactividad: barato para un proyecto de portfolio, a cambio de cold starts.",
+      why: "Apaga la máquina de la API cuando no se usa y sale barato. A cambio, la primera petición es lenta.",
     },
     {
-      name: "Vercel",
+      name: "Docker",
       category: "infra",
-      why: "Despliegue del frontend Next.js con CI/CD nativo desde main.",
+      why: "Fly.io construye la API con su Dockerfile, en dos etapas, para que la imagen final solo lleve lo compilado y las dependencias de producción. Con Docker Compose, la API y su PostgreSQL arrancan en local con un comando.",
+    },
+    {
+      name: "TypeScript",
+      category: "tooling",
+      why: "En la web y en la API. En la web, los mismos tipos (User, Reservation, Table, Review) sirven para las llamadas y para la interfaz.",
+    },
+    {
+      name: "Jest, Supertest y Testing Library",
+      category: "tooling",
+      why: "Supertest prueba la API por sus rutas, con la base de datos simulada y también contra un PostgreSQL real. Testing Library prueba en la web el inicio de sesión y el flujo de reserva.",
+    },
+    {
+      name: "OpenAPI (Swagger)",
+      category: "tooling",
+      why: "La API está documentada en /api-docs, y desde ahí se puede probar cada ruta.",
     },
     {
       name: "GitHub Actions",
       category: "tooling",
-      why: "CI (lint, typecheck, tests) en la API, y un workflow de keepalive que hace ping a /health para mitigar el cold start de Fly.io.",
+      why: "Pasa lint, tipos y tests de la API y de la web en cada push.",
     },
   ],
   caseStudy: {
     problem:
-      "Sistema de reservas real para un restaurante: comprobar disponibilidad de mesa sin dobles reservas, gestionar el ciclo de vida de una reserva (de pendiente a confirmada o cancelada) y permitir reseñas solo a quien realmente tuvo una reserva confirmada — con un backend y un frontend que se despliegan y evolucionan por separado.",
+      "Una reserva parece simple hasta que dos personas piden la misma mesa a la misma hora. El sistema tenía que impedir eso, llevar cada reserva de pendiente a confirmada o cancelada, y dejar que solo opine quien tuvo una reserva confirmada.",
     decisions: [
       {
-        title: "Disponibilidad garantizada a nivel de base de datos, no solo de aplicación",
+        title: "Las dobles reservas las impide la base de datos",
+        swap: { from: "Comprobarlo solo antes", to: "Índice único en PostgreSQL" },
         detail:
-          "La restricción UNIQUE(table_id, date, time) en PostgreSQL evita reservas duplicadas de la misma mesa en el mismo turno a nivel de base de datos, además de la comprobación de disponibilidad en la capa de aplicación — la garantía real vive en la BD, no solo en el código.",
+          "La aplicación comprueba si la mesa está libre antes de reservar, pero entre la comprobación y la escritura se puede colar otra petición. Por eso hay un índice único sobre mesa, fecha y hora en PostgreSQL: un test lanza ocho reservas a la vez y solo entra una. Al principio contaba también las canceladas, y esa mesa ya no se podía volver a reservar. Ahora solo cuenta las activas.",
       },
       {
-        title: "Autorización por rol a nivel de middleware, no de controlador",
+        title: "Los permisos se ven en las rutas",
+        swap: { from: "Roles en cada controlador", to: "Middleware en la ruta" },
         detail:
-          "Las reglas de acceso (customer / admin) quedan explícitas en la definición de las rutas en vez de esparcidas dentro de cada handler, así son visibles de un vistazo.",
+          "Qué pide sesión y qué es solo del administrador se declara con un middleware en la definición de cada ruta, y basta con leer las rutas para saberlo. Lo que depende de los datos, como que un cliente solo pueda cancelar sus propias reservas, se comprueba en el controlador.",
       },
       {
-        title: "El frontend no tiene lógica de negocio propia",
+        title: "La web no decide nada",
+        swap: { from: "Un proxy por medio", to: "fetch directo a la API" },
         detail:
-          "restaurant-web no tiene base de datos ni reglas propias: toda la comunicación con el backend pasa por una única variable de entorno (NEXT_PUBLIC_API_URL) y un cliente fetch propio, sin proxy ni API routes intermedias — separación limpia entre dos despliegues independientes.",
+          "restaurant-web no tiene base de datos: habla con la API con un cliente fetch, sin proxy ni API routes por medio. La dirección de la API sale de una variable de entorno y, si falta, del dominio en el que se está sirviendo la web. Eso último lo añadí después de publicar una versión que buscaba la API en localhost.",
       },
     ],
     challenge:
-      "El manejo de errores está centralizado en un único middleware (errorHandler) que traduce excepciones de negocio (AppError) y códigos nativos de Postgres (23505 duplicado, 23503 FK inválida) a respuestas HTTP consistentes, evitando try/catch repetido en cada controlador (patrón asyncHandler). En producción, el backend en Fly.io \"duerme\" tras un rato de inactividad: la primera petición tras la inactividad puede tardar varios segundos en responder (cold start) mientras la máquina arranca. La mitigación es un workflow de GitHub Actions (keepalive.yml) que hace ping periódico a /health — el mismo endpoint pensado originalmente para probes de un orquestador, reutilizado para mantener la máquina despierta.",
+      "Lo que más se nota desde fuera es que la API se duerme. Fly.io apaga la máquina cuando no hay tráfico y la primera petición después puede tardar varios segundos. Probé a mantenerla despierta con un workflow programado cada cinco minutos, pero GitHub lo ejecutaba unas cinco veces al día y acabó desactivándolo. Ahora la despierta la propia web en cuanto entras, para que esté lista cuando vayas a reservar. Si vas muy rápido, la espera sigue ahí. Por dentro, los errores pasan por un único middleware (errorHandler) que convierte los de negocio (AppError) y los códigos de Postgres (23505 si hay duplicado, 23503 si falla una clave foránea) en respuestas HTTP coherentes. Así ningún controlador repite su try/catch.",
     result:
-      "Ambos servicios están desplegados y comunicándose en producción de forma independiente: la web en Vercel, la API en Fly.io, vía HTTPS y JWT. La API tiene su propia suite de tests (Jest + Supertest, mocks de Postgres, sin dependencias externas) centrada en lógica de negocio — disponibilidad, ownership, reglas de reseñas — no en CRUDs triviales, y CI ejecuta lint, typecheck y tests en cada push y pull request.",
+      "Las dos partes están en producción: la web en Cloudflare Workers y la API en Fly.io. La API tiene tests con Jest y Supertest centrados en lo que puede salir mal: la disponibilidad, quién es dueño de cada reserva y quién puede dejar una reseña. Las reservas simultáneas se prueban contra un PostgreSQL de verdad. La web prueba el inicio de sesión, el flujo de reserva y el horario.",
   },
 };

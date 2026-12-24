@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run contraste
+      # `LayoutProps` y compañía los genera Next: sin este paso, tsc falla
+      # en un checkout limpio porque .next/types todavía no existe.
+      - run: npx next typegen
+      - run: npx tsc --noEmit
+      # El build de OpenNext, no `next build` a secas: ya envuelve al otro, y
+      # es el que despliega Cloudflare. Con el simple, una dependencia que
+      # solo usa OpenNext puede faltar y el CI sale verde igual.
+      - run: npm run build:cloudflare

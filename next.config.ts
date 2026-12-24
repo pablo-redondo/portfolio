@@ -1,17 +1,24 @@
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
 import type { NextConfig } from "next";
 
+/**
+ * Huella de todas las capturas. Va en su dirección (`?v=`) para poder
+ * guardarlas para siempre en el navegador: sin ella hay que preguntar por
+ * cada una en cada visita, y si la copia guardada está dañada el servidor
+ * contesta «no ha cambiado» y se queda rota.
+ *
+ * Se calcula aquí y no en el componente porque el Worker no tiene disco.
+ */
+function huellaDeCapturas() {
+  const dir = "public/proyectos";
+  const hash = createHash("sha256");
+  for (const f of readdirSync(dir).sort()) hash.update(f).update(readFileSync(`${dir}/${f}`));
+  return hash.digest("hex").slice(0, 8);
+}
+
 const nextConfig: NextConfig = {
-  // El dominio principal muestra solo la página «Próximamente»: las rutas
-  // del portfolio antiguo siguen en el código, pero llevan a la portada.
-  // Temporales (307) a propósito: volverán cuando se publique el nuevo.
-  async redirects() {
-    return [
-      { source: "/proyectos/:path*", destination: "/", permanent: false },
-      { source: "/proyectos", destination: "/", permanent: false },
-      { source: "/sobre-mi", destination: "/", permanent: false },
-      { source: "/contacto", destination: "/", permanent: false },
-    ];
-  },
+  env: { VERSION_CAPTURAS: huellaDeCapturas() },
 };
 
 export default nextConfig;

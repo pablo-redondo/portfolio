@@ -1,18 +1,35 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Manrope } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
+import { Header, type HeaderProject } from "@/components/Header";
+import { Footer } from "@/components/Footer";
+import { ImageRetry } from "@/components/ImageRetry";
+import { Pagina } from "@/components/Pagina";
+import { projects } from "@/content/projects";
 import { SITE } from "@/content/site";
 import "./globals.css";
 
+// Variable y con el eje de anchura: es lo que deja que titulares
+// ensanchados y etiquetas estrechas salgan del mismo archivo.
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin"],
+  axes: ["wdth"],
+});
+
+// Solo para bloques de código, que nunca están en la primera pantalla.
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["400"],
+  preload: false,
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-});
+// Lo justo para la cabecera, que es de cliente.
+const PROYECTOS: HeaderProject[] = projects.map((p) => ({
+  slug: p.slug,
+  color: p.cable.color,
+  ink: p.cable.ink,
+}));
 
 const DEFAULT_TITLE = "Pablo Redondo — Desarrollador full-stack";
 const DEFAULT_DESCRIPTION =
@@ -20,6 +37,8 @@ const DEFAULT_DESCRIPTION =
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
+  // La de pruebas sirve lo mismo que producción: así Google sabe cuál es la buena.
+  alternates: { canonical: "./" },
   title: {
     default: DEFAULT_TITLE,
     template: "%s · Pablo Redondo",
@@ -38,13 +57,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="es"
-      className={`${jetbrainsMono.variable} ${manrope.variable} h-full antialiased`}
+      className={`${archivo.variable} ${jetbrainsMono.variable} antialiased`}
+      data-scroll-behavior="smooth"
     >
-      <body className="flex min-h-full flex-col">
-        {/* Progreso de lectura. Es puro CSS guiado por scroll: donde el
-            navegador no lo soporta, la regla entera no aplica y no se
-            pinta una barra muerta a cero. */}
-        {children}
+      <body className="relative flex min-h-svh flex-col">
+        <a href="#contenido" className="skip">
+          Saltar al contenido
+        </a>
+        <Header projects={PROYECTOS} />
+        <Pagina>{children}</Pagina>
+        <Footer />
+        <ImageRetry />
       </body>
     </html>
   );
