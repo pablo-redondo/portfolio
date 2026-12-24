@@ -380,6 +380,7 @@
   }
 
   .field .btn:hover,
+  .next:is(:hover, :focus-visible) .btn,
   .hero[data-tinta] .hero-actions .btn:hover {
     background: transparent;
     color: var(--k);
@@ -3384,7 +3385,7 @@
   @keyframes asoma {
     from {
       opacity: 0;
-      transform: translateX(45%) rotate(7deg);
+      transform: translateY(55%);
     }
     35% {
       opacity: 1;
@@ -3645,46 +3646,64 @@
     }
   }
 
+  /* El siguiente proyecto es el principio de su página: el nombre, el logotipo y la captura
+     donde van a estar al entrar, cortados por el pie. */
   .next {
     display: block;
     position: relative;
     z-index: 1;
-    padding-block: clamp(3rem, 7vw, 6.5rem);
+    padding-top: clamp(3rem, 6vw, 5.5rem);
     overflow: clip;
   }
 
+  .next-portada {
+    display: grid;
+    justify-items: start;
+  }
+
+  .next-portada > .d1 {
+    margin-top: 0.5rem;
+  }
+
+  .next-datos {
+    display: grid;
+    place-content: start;
+    justify-items: start;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
   .next-art {
-    display: none;
+    display: block;
+    width: 100%;
+    /* Lo justo para que se reconozca y se vea que sigue. */
+    height: clamp(7rem, 13vw, 12rem);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+    transition: transform 0.55s var(--ease);
   }
 
-  @media (min-width: 1000px) {
-    .next > .wrap {
-      padding-right: 40vw;
-    }
-    .next-art {
-      display: block;
-      position: absolute;
-      top: 24%;
-      right: calc(var(--gutter) * -0.5);
-      width: min(36vw, 38rem);
-      rotate: -4deg;
-      transition: transform 0.55s var(--ease);
-    }
-    .next-art[data-movil] {
-      top: 16%;
-      right: 9vw;
-      width: 17rem;
-    }
-    .next:hover .next-art,
-    .next:focus-visible .next-art {
-      transform: translate(-3%, -9%) rotate(2.5deg);
-    }
+  .next:is(:hover, :focus-visible) .next-art {
+    transform: translateY(-1.25rem);
   }
 
-  .next:hover .pal > span {
-    text-decoration: underline;
-    text-decoration-thickness: 0.06em;
-    text-underline-offset: 0.12em;
+  @media (min-width: 900px) {
+    .next-portada {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .next-portada > :is(.lead, .d1, .next-art) {
+      grid-column: 1 / -1;
+    }
+
+    .next-portada > .case-marca {
+      grid-area: 3 / 2;
+      margin: 2rem 0 0 3rem;
+    }
+
+    .next-datos {
+      grid-area: 3 / 1;
+      margin-top: 2rem;
+    }
   }
 
   /* --- Proyecto: por dentro --------------------------------------- */
@@ -3991,6 +4010,35 @@
     gap: 0.9rem;
     font-weight: 700;
     line-height: 1.2;
+  }
+
+  .probar > div {
+    padding-block: 1.25rem;
+  }
+
+  .probar dt {
+    align-items: start;
+    font-size: 1.125rem;
+  }
+
+  .cuenta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+  }
+
+  .cuenta > span {
+    padding: 0.6rem 0.9rem;
+    border-radius: 6px;
+    background: var(--chassis);
+    color: #b9c0bb;
+  }
+
+  .cuenta b {
+    margin-left: 0.4rem;
+    color: #fff;
+    user-select: all;
   }
 
   .tap {
