@@ -121,7 +121,9 @@ proyecto. Reglas:
 - Las fichas de `/proyectos` llevan lo mínimo: el logotipo del proyecto a sangre (`ficha`, el dibujo de `content/marcas.ts`
   en webp), el nombre y una línea (`frase`). Son oscuras y el color del proyecto va solo en el
   cuadrado de la flecha. Van en una rejilla de cuatro columnas sin huecos (CodeQuest ocupa dos y las demás una: dos filas
-  llenas) para verlas casi de un vistazo; en el móvil son una lista con el logotipo a la izquierda. Con ocho proyectos la cuenta
+  llenas) para verlas casi de un vistazo; en el móvil son una lista con el logotipo a la izquierda. En escritorio la página cabe entera en la pantalla
+  (`data-de-un-vistazo`): la rejilla se reparte el alto que sobra, con poco alto el logotipo pasa al lado del texto y el pie se queda en una
+  tira. Si se toca algo, comprueba que sigue sin scroll en 1280×600, 1280×720 y 1024×768. Con ocho proyectos la cuenta
   cambia: revisa la rejilla. Han saturado ya de cuatro maneras (ficha teñida, capturas enteras, banda de color con párrafo y
   fichas de media pantalla): no les añadas nada.
 - **La web se monta sola y rebobina**: cada cosa se monta según sube por la pantalla y, al volver a subir, hace lo
