@@ -163,7 +163,7 @@ carencias, en gris y sin nada que tocar: con el mismo fondo parecían una sola s
 regla. Todo es CSS y componentes de servidor; lo decorativo lleva `aria-hidden`.
 
 En la página de proyecto el cable del margen avanza con la lectura: su punta es `sticky` y arrastra
-hacia arriba un tramo larguísimo que tapa la cabecera. `<FlowRail>` cuenta qué pasa por dentro y
+hacia arriba un tramo larguísimo, recortado en el borde de abajo de la captura para que el conector salga de debajo de ella. `<FlowRail>` cuenta qué pasa por dentro y
 cada decisión lleva un `<Swap>` (`swap: { from, to }`), con el cable cambiando de toma. Lo que digan
 tiene que poder comprobarse en el código del proyecto.
 
