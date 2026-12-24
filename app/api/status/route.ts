@@ -92,14 +92,24 @@ function check(slug: string, title: string, url: string): Promise<Check> {
     const finish = (result: Check) => {
       if (settled) return;
       settled = true;
+      clearTimeout(limite);
       resolve(result);
     };
+    const caido = () =>
+      finish({ slug, title, url, state: "down", httpStatus: null, latencyMs: null, phases: null });
+
+    // Con reloj propio y no con el `timeout` de node:http: en Workers, si el
+    // otro lado no contesta o corta, `req` no siempre avisa con un error. La
+    // promesa se quedaba colgada y un proyecto caído tumbaba el panel entero.
+    const limite = setTimeout(() => {
+      caido();
+      req.destroy();
+    }, TIMEOUT_MS);
 
     const req = requestFn(
       target,
       {
         method: "GET",
-        timeout: TIMEOUT_MS,
         // Sin keep-alive: cada comprobación abre una conexión nueva, para
         // que dns/tcp/tls sean la fase real y no un socket reutilizado a 0.
         agent: false,
@@ -107,27 +117,27 @@ function check(slug: string, title: string, url: string): Promise<Check> {
       },
       (res) => {
         const ttfbAt = Date.now();
-        res.resume();
-        res.on("end", () => {
-          const connectDoneAt = tlsAt ?? tcpAt ?? t0;
-          finish({
-            slug,
-            title,
-            url,
-            state: (res.statusCode ?? 0) < 400 ? "up" : "down",
-            httpStatus: res.statusCode ?? null,
-            latencyMs: ttfbAt - t0,
-            phases: {
-              dns: Math.max(0, (dnsAt ?? t0) - t0),
-              tcp: Math.max(0, (tcpAt ?? dnsAt ?? t0) - (dnsAt ?? t0)),
-              tls: Math.max(0, (tlsAt ?? tcpAt ?? t0) - (tcpAt ?? t0)),
-              ttfb: Math.max(0, ttfbAt - connectDoneAt),
-            },
-          });
+        const connectDoneAt = tlsAt ?? tcpAt ?? t0;
+        // Con la cabecera basta. NetPulse contesta enseguida, pero mientras su
+        // API despierta la página tarda más que el timeout en acabar, y
+        // esperarla lo daba por caído.
+        finish({
+          slug,
+          title,
+          url,
+          state: (res.statusCode ?? 0) < 400 ? "up" : "down",
+          httpStatus: res.statusCode ?? null,
+          latencyMs: ttfbAt - t0,
+          phases: {
+            dns: Math.max(0, (dnsAt ?? t0) - t0),
+            tcp: Math.max(0, (tcpAt ?? dnsAt ?? t0) - (dnsAt ?? t0)),
+            tls: Math.max(0, (tlsAt ?? tcpAt ?? t0) - (tcpAt ?? t0)),
+            ttfb: Math.max(0, ttfbAt - connectDoneAt),
+          },
         });
-        res.on("error", () => {
-          finish({ slug, title, url, state: "down", httpStatus: null, latencyMs: null, phases: null });
-        });
+        // Cortar a medias puede avisar con un error que aquí ya no importa.
+        res.on("error", () => {});
+        res.destroy();
       },
     );
 
@@ -143,14 +153,9 @@ function check(slug: string, title: string, url: string): Promise<Check> {
       });
     });
 
-    req.on("timeout", () => {
-      req.destroy(new Error("timeout"));
-    });
-
-    req.on("error", () => {
-      // Timeout, DNS, TLS o red: no llegó a responder.
-      finish({ slug, title, url, state: "down", httpStatus: null, latencyMs: null, phases: null });
-    });
+    // DNS, TLS o red: no llegó a responder.
+    req.on("error", caido);
+    req.on("close", caido);
 
     req.end();
   });
