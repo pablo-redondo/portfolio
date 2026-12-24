@@ -115,7 +115,7 @@ proyecto. Reglas:
   `<ProjectTile>`, en la cabecera del proyecto y en «Siguiente proyecto». El nombre no puede repetirse en la
   misma página.
 - Las fichas de `/proyectos` llevan lo mínimo: una imagen de una sola cosa (`ficha`, sacada de la demo sin menús,
-  botones ni letra pequeña), el nombre y una línea (`frase`). Son oscuras y el color del proyecto va solo en el
+  botones ni letra pequeña; La Sala y NetPulse llevan su símbolo, porque sus capturas no se entendían en pequeño), el nombre y una línea (`frase`). Son oscuras y el color del proyecto va solo en el
   cuadrado de la flecha. Han saturado ya de tres maneras (ficha teñida, capturas enteras, banda de color con párrafo):
   no les añadas nada.
 - **La web se monta sola**, con cuatro gestos («La web se monta sola» en `globals.css`): la letra se abre
