@@ -65,6 +65,21 @@ export function HeroStage({ ports, children }: { ports: PatchPort[]; children: R
   const ultima = olas.at(-1);
   const activa = ultima && !ultima.sale ? ports[ultima.i] : null;
 
+  // La cabecera vive en el layout, fuera de aquí. Con nombres propios y no `--c`: al entrar
+  // en un proyecto, la limpieza de esto le quitaba el color que ya se había puesto ella.
+  const color = activa?.color;
+  const tinta = activa?.ink;
+  useEffect(() => {
+    const cabecera = document.querySelector<HTMLElement>(".top");
+    if (!cabecera || !color || !tinta) return;
+    cabecera.style.setProperty("--portada-c", color);
+    cabecera.style.setProperty("--portada-k", tinta);
+    return () => {
+      cabecera.style.removeProperty("--portada-c");
+      cabecera.style.removeProperty("--portada-k");
+    };
+  }, [color, tinta]);
+
   return (
     <section
       ref={root}

@@ -179,8 +179,9 @@
      Una pieza de chasis suelta. Al ser negra siempre, se lee encima de
      cualquier campo sin tener que cambiar de tinta en cada página. */
   .top {
-    --c: #ffc917;
-    --k: #141617;
+    /* En la portada, el nombre toma el color del cable: se lo pasa <HeroStage>. */
+    --c: var(--portada-c, #ffc917);
+    --k: var(--portada-k, #141617);
     position: fixed;
     inset: 0.75rem 0 auto;
     z-index: 30;
@@ -2763,11 +2764,11 @@
   }
 
   /* --- La web se monta sola ----------------------------------------
-     Cada sección entra en orden y con un solo reloj: el titular se abre, el
-     texto sale de debajo de él y las piezas encajan una tras otra. Los turnos
-     los reparte hooks/useMontaje.ts: `data-espera` mientras algo está por
-     debajo de la pantalla, `data-entra` con su gesto cuando le toca y `--espera`
-     con lo que tarda en tocarle. Solo la sección a sangre (.placa) va con el scroll. */
+     Cada cosa se monta según sube por la pantalla y al volver se recoge, como
+     una moviola: hooks/useMontaje.ts pone `data-espera` mientras está recogida,
+     `data-entra` con su gesto mientras se monta, y le mueve el tiempo a la
+     animación. Las duraciones y los retrasos de aquí son el reparto de ese
+     recorrido, no segundos de verdad. */
   .pal {
     display: inline-grid;
     justify-items: start;
@@ -2821,67 +2822,85 @@
 
     [data-entra="titular"] .pal > span {
       animation:
-        letra-abre 1s cubic-bezier(0.5, 0, 0.1, 1) calc(var(--espera) + var(--i) * 60ms) backwards,
-        letra-sube 0.7s var(--ease) calc(var(--espera) + var(--i) * 60ms) backwards;
+        letra-abre 1s cubic-bezier(0.5, 0, 0.1, 1) calc(var(--i) * 60ms) backwards,
+        letra-sube 0.7s var(--ease) calc(var(--i) * 60ms) backwards;
     }
 
     /* El texto: se despliega hacia abajo, como si saliera del titular. */
     [data-entra="texto"] {
-      animation: texto-sale 0.85s var(--ease) var(--espera) backwards;
+      animation: texto-sale 0.85s var(--ease) backwards;
     }
 
     /* Las filas: se tienden de lado a lado, con su línea, y lo de dentro llega detrás. */
     [data-entra="fila"] {
-      animation: fila-tiende 0.8s cubic-bezier(0.6, 0, 0.1, 1) var(--espera) backwards;
+      animation: fila-tiende 0.8s cubic-bezier(0.6, 0, 0.1, 1) backwards;
     }
 
     [data-entra="fila"] > * {
-      animation: fila-corre 0.9s cubic-bezier(0.3, 0.2, 0.1, 1) var(--espera) backwards;
+      animation: fila-corre 0.9s cubic-bezier(0.3, 0.2, 0.1, 1) backwards;
     }
 
     /* Las piezas: bisagra por arriba y a su sitio. */
     [data-entra="pieza"] {
       --desde: rotateX(-34deg);
       transform-origin: 50% 0;
-      animation: monta 0.95s cubic-bezier(0.2, 0.75, 0.2, 1) var(--espera) backwards;
+      animation: monta 0.95s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
     }
 
     /* Un equipo entra en el armario por sus raíles. */
     [data-entra="unidad"] {
-      animation: unidad-entra 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) var(--espera) backwards;
+      animation: unidad-entra 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
     }
 
     [data-entra="asoma"] {
-      animation: asoma 1s cubic-bezier(0.2, 0.75, 0.2, 1) var(--espera) backwards;
+      animation: asoma 1s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
     }
 
     /* Lo que se mueve dentro de lo que entra, un poco después que ello. */
     [data-entra="barras"] .bar i {
-      animation: bar-crece 0.9s var(--ease) var(--espera) backwards;
+      animation: bar-crece 0.9s var(--ease) backwards;
     }
 
     [data-entra="barras"] .bar + .bar i {
-      animation-delay: calc(var(--espera) + 0.45s);
+      animation-delay: 0.45s;
     }
 
     [data-entra="fila"] .tap > span {
-      animation: tap-entra 0.55s var(--ease) calc(var(--espera) + 0.45s) backwards;
+      animation: tap-entra 0.55s var(--ease) 0.45s backwards;
     }
 
     /* El muro: cada palabra se abre hasta su anchura, de la más usada a la menos. */
     [data-entra="muro"] .muro-letra > span {
       animation: letra-abre 0.9s cubic-bezier(0.5, 0, 0.1, 1)
-        calc(var(--espera) + var(--i) * 45ms) backwards;
+        calc(var(--i) * 45ms) backwards;
+    }
+
+    /* El pie: suben las cinco casillas, de izquierda a derecha. */
+    [data-entra="pie"] li :is(.pie-boca, .d3, .pie-detalle) {
+      animation: pie-sube 0.7s var(--ease) calc(var(--orden, 0) * 110ms) backwards;
+    }
+
+    .pie-tomas li:nth-child(2) {
+      --orden: 1;
+    }
+    .pie-tomas li:nth-child(3) {
+      --orden: 2;
+    }
+    .pie-tomas li:nth-child(4) {
+      --orden: 3;
+    }
+    .pie-tomas li:nth-child(5) {
+      --orden: 4;
     }
 
     [data-entra] .escudos-pieza svg {
-      animation: escudo-sella 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--espera) + 0.45s)
+      animation: escudo-sella 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.45s
         backwards;
     }
 
     /* La tapa de la ficha se recoge detrás de su flecha. */
     .tile[data-entra]::after {
-      animation: tapa-recoge 0.85s cubic-bezier(0.7, 0, 0.15, 1) calc(var(--espera) + 0.3s)
+      animation: tapa-recoge 0.85s cubic-bezier(0.7, 0, 0.15, 1) 0.3s
         backwards;
     }
 
@@ -2969,7 +2988,7 @@
       }
       [data-entra="titular"] .pal > span {
         animation-duration: 0.65s, 0.55s;
-        animation-delay: calc(var(--espera) + var(--i) * 40ms);
+        animation-delay: calc(var(--i) * 40ms);
       }
       /* La fila entera y ya: mover además cada celda lo notaba el scroll. */
       [data-entra="fila"] > * {
@@ -3002,6 +3021,13 @@
         animation-timeline: view();
         animation-range: entry 0% entry 75svh;
       }
+    }
+  }
+
+  @keyframes pie-sube {
+    from {
+      opacity: 0;
+      translate: 0 4rem;
     }
   }
 

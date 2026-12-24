@@ -124,12 +124,13 @@ proyecto. Reglas:
   llenas) para verlas casi de un vistazo; en el móvil son una lista con el logotipo a la izquierda. Con ocho proyectos la cuenta
   cambia: revisa la rejilla. Han saturado ya de cuatro maneras (ficha teñida, capturas enteras, banda de color con párrafo y
   fichas de media pantalla): no les añadas nada.
-- **La web se monta sola**: cada sección entra en orden, el titular se abre (`<Titular>`, úsalo en todo `.d1` y `.d2`),
-  el texto sale de debajo de él y las piezas van detrás, una a una. El reparto está en `hooks/useMontaje.ts`: la lista
-  `GUION` dice qué gesto hace cada selector y cuánto deja pasar antes del siguiente, y los gestos están en «La web se monta sola» de
-  `globals.css`. Para que algo nuevo entre, mételo en `GUION` o ponle `.monta` (pieza) o `.sigue` (texto). Va por reloj y no
-  con el dedo a propósito: con el scroll, letra y piezas nunca coincidían. Solo la sección a sangre (`.placa`) sigue al
-  scroll. Solo se esconde lo que está por debajo de la pantalla al llegar; lo que se ve al cargar entra con `@starting-style`, sin
+- **La web se monta sola y rebobina**: cada cosa se monta según sube por la pantalla y, al volver a subir, hace lo
+  mismo al revés. El titular se abre (`<Titular>`, úsalo en todo `.d1` y `.d2`), el texto sale de debajo de él y las piezas
+  van detrás. Lo lleva `hooks/useMontaje.ts`: la lista `GUION` dice qué gesto hace cada selector y los gestos son animaciones
+  de CSS («La web se monta sola», en `globals.css`) a las que el hook les mueve el tiempo. Para que algo nuevo entre, mételo en
+  `GUION` o ponle `.monta` (pieza) o `.sigue` (texto); si estrena `@keyframes`, apúntalos en `GESTOS`. No va clavado al dedo:
+  sigue al scroll con un poco de retraso y, al parar, termina lo que estuviera a medias, para que no quede una frase
+  cortada. El bucle se para solo en reposo. Lo que se ve sin haber bajado no se esconde nunca y entra con `@starting-style`, sin
   tocar la opacidad. No les pongas otra `animation` a esos elementos: se pisan. Al cambiar de página, `<Pagina>` hace subir la nueva
   como una bandeja; los enlaces a un proyecto llevan `transitionTypes={["proyecto"]}` para que crezca su ficha en vez
   de eso. En las transiciones de página el nombre va en el mismo `animation`: suelto, el compilador de CSS lo quita.
@@ -174,7 +175,8 @@ Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `Li
 y la tabla.
 
 `HeroStage` es la portada: toma el color del puerto en el que te paras (130 ms, para que cruzar el
-panel no sea una ráfaga de colores) y enseña su captura. El titular le llega como `children`, así
+panel no sea una ráfaga de colores) y enseña su captura. El nombre de la cabecera se tiñe con él
+(`--portada-c` y `--portada-k`, que le pone a `.top`). El titular le llega como `children`, así
 que se sigue pintando en el servidor.
 
 `PatchPanel` es el panel de la portada. Los puertos son enlaces normales (teclado, móvil, sin
