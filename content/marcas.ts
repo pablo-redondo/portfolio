@@ -1,0 +1,26 @@
+/**
+ * El logotipo de cada proyecto, el mismo que lleva su web en la pestaña. Va aquí,
+ * y no en `public/`, porque también lo pintan las OG, que en el Worker no tienen
+ * disco. Las fichas de /proyectos son este dibujo a sangre, en webp.
+ * Si cambia uno, cambia también en el repo de su proyecto.
+ */
+const MARCAS: Record<string, string> = {
+  // Un cubo al que le han arrancado una pieza; las dos forman la Q.
+  "codequest-rpg": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><clipPath id="m"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#m)"><path fill="#231552" d="M0 0h64v64H0z"/><path fill="#c9b8ff" d="M7.35 17L29 4.5L50.65 17L38.53 24L29 18.5L19.47 24Z"/><path fill="#7a5cf0" d="M7.35 17L7.35 42L29 54.5L29 40.5L19.47 35L19.47 24Z"/><path fill="#ffffff" d="M50.65 17L50.65 42L29 54.5L29 40.5L38.53 35L38.53 24Z"/><path fill="#231552" d="M49.5 31.4L62.14 38.7L62.14 53.3L49.5 60.6L36.86 53.3L36.86 38.7Z"/><path fill="#ffe99a" d="M39.45 40.2L49.5 34.4L59.55 40.2L49.5 46Z"/><path fill="#d9741a" d="M39.45 40.2L39.45 51.8L49.5 57.6L49.5 46Z"/><path fill="#ffc22e" d="M59.55 40.2L59.55 51.8L49.5 57.6L49.5 46Z"/></g></svg>`,
+  // La M es una corona, con la perla en el centro.
+  restaurant: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><clipPath id="m"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#m)"><path fill="#172E22" d="M0 0h64v64H0z"/><path fill="#f7f5ec" d="M8 45V12L32 32.5 56 12V45H45V34L32 45 19 34V45Z"/><path fill="#f7f5ec" d="M8 50H56V56H8Z"/><circle cx="32" cy="14.5" r="7" fill="#C8DC2E"/></g></svg>`,
+  // El día en tres turnos de ocho horas, con el de trabajo en grueso.
+  "mi-plan": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><clipPath id="m"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#m)"><path fill="#e8ff47" d="M0 0h64v64H0z"/><g fill="none" stroke="#0d0f0b"><path stroke-width="5" d="M49.34 45.54A22 22 0 0 1 14.66 45.54"/><path stroke-width="5" d="M11.6 40.24A22 22 0 0 1 28.94 10.21"/><path stroke-width="12" d="M34.92 11.2A21 21 0 0 1 51.47 39.87"/><path stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round" d="M32 21V32.5L24 38.5"/></g></g></svg>`,
+  // La pantalla curva y las filas de butacas, que también son una señal.
+  "la-sala": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><clipPath id="m"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#m)"><path fill="#2b0a08" d="M0 0h64v64H0z"/><path fill="#ffa598" d="M6 8Q32 16 58 8V33Q32 26 6 33Z"/><g fill="none" stroke="#ffa598" stroke-width="5"><path opacity=".8" d="M15 41.5Q32 37 49 41.5"/><path opacity=".5" d="M10.5 50Q32 44.3 53.5 50"/><path opacity=".25" d="M6 58.5Q32 51.6 58 58.5"/></g></g></svg>`,
+  // Un puerto de red partido por el pulso que lo atraviesa.
+  netpulse: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><clipPath id="m"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#m)"><path fill="#0f3b45" d="M0 0h64v64H0z"/><path fill="#f1f7f6" stroke="#f1f7f6" stroke-width="3" stroke-linejoin="round" d="M9.5 10.5H54.5V42.5H44.5V53.5H19.5V42.5H9.5Z"/><g fill="none" stroke-linejoin="round"><path stroke="#0f3b45" stroke-width="12" d="M0 27H20L27 15 36 40 43 27H64"/><path stroke="#45d694" stroke-width="5" d="M0 27H20L27 15 36 40 43 27H64"/></g></g></svg>`,
+  // Un balón con forma de escudo de club.
+  "carrera-volei": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><clipPath id="m"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#m)"><path fill="#0c1117" d="M0 0h64v64H0z"/><defs><clipPath id="v"><path d="M32 4 57 11.5V31C57 46 47 55 32 61 17 55 7 46 7 31V11.5Z"/></clipPath></defs><g clip-path="url(#v)"><g transform="translate(32 31)"><path fill="#ff7a1f" d="M0 0C6 -8 8 -20 2 -40L15.63 -88.63L77.94 -45L83.45 33.71L33.64 21.73C13.32 16.93 3.93 9.2 0 0Z"/><path fill="#fbf6ec" d="M0 0C3.93 9.2 13.32 16.93 33.64 21.73L68.94 57.85L0 90L-70.92 55.41L-35.64 18.27C-21.32 3.07 -9.93 -1.2 0 0Z"/><path fill="#ffc23d" d="M0 0C-9.93 -1.2 -21.32 3.07 -35.64 18.27L-84.57 30.78L-77.94 -45L-12.53 -89.12L2 -40C8 -20 6 -8 0 0Z"/><g fill="none" stroke="#0c1117" stroke-width="3.6"><g transform="rotate(0)"><path d="M0 0C6-8 8-20 2-40"/><path d="M10.7 12.5C19 4 24-12 21-36"/></g><g transform="rotate(120)"><path d="M0 0C6-8 8-20 2-40"/><path d="M10.7 12.5C19 4 24-12 21-36"/></g><g transform="rotate(240)"><path d="M0 0C6-8 8-20 2-40"/><path d="M10.7 12.5C19 4 24-12 21-36"/></g></g></g></g></g></svg>`,
+  // PR de Pablo Redondo y de pull request: los pies son commits y la rama vuelve.
+  "pablo-redondo-dev": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><clipPath id="m"><rect width="64" height="64" rx="14"/></clipPath><g clip-path="url(#m)"><path fill="#ffc917" d="M0 0h64v64H0z"/><g fill="none" stroke="#17191a" stroke-width="6.5"><path d="M11.5 43V13.5H18A8.8 8.8 0 0 1 18 31H11.5"/><path d="M36 55.6V13.5H45A8.8 8.8 0 0 1 45 31"/><path d="M46 31Q53.5 33 53.5 43"/><circle cx="11.5" cy="48.7" r="4.6" stroke-width="4.6"/><circle cx="53.5" cy="48.7" r="4.6" stroke-width="4.6"/></g><path fill="#17191a" d="M48 22.8V39.2L38.5 31Z"/></g></svg>`,
+};
+
+/** Como `src` de una imagen. */
+export const marca = (slug: string) =>
+  `data:image/svg+xml,${encodeURIComponent(MARCAS[slug])}`;

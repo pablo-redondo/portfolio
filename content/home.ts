@@ -5,10 +5,9 @@
  * cómo te presentas no debería obligar a tocar JSX.
  */
 export const HOME_HERO = {
-  headline: "Full-stack con base de infraestructura real.",
-  // Qué construyo y cómo, no de dónde vengo. La referencia a producción se
-  // queda porque es lo que sostiene el titular, pero como criterio de hoy y
-  // no como biografía.
+  headline: "Construyo los sistemas que antes sostenía.",
+  // Corta a propósito: el panel de proyectos tiene que caber entero en la
+  // primera pantalla de un portátil.
   intro:
-    "Construyo aplicaciones completas con React, Next.js, Node.js y TypeScript sobre PostgreSQL, con tests, CI y despliegue real — no solo funcionando en local. La diferencia está en lo que viene después del deploy: cuando algo va lento o falla, sé dónde mirar.",
+    "Doy soporte a una red 24×7 y sé por dónde empezar a mirar cuando algo falla. Ahora hago aplicaciones completas con React, Next.js, Node y PostgreSQL.",
 };

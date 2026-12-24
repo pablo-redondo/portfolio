@@ -3,69 +3,134 @@ import type { Project } from "@/content/types";
 export const laSala: Project = {
   slug: "la-sala",
   title: "La Sala",
+  label: "La Sala",
+  cable: { color: "#ff5341", ink: "#141617" },
   tagline:
-    "Explorador de películas y series sobre la API de TMDB, con disponibilidad real por plataforma de streaming en España.",
+    "Un buscador de películas y series que te dice en qué plataforma puedes verlas en España. Usa la API de TMDB.",
   status: "live",
   featured: false,
   tags: ["Herramientas"],
   repos: [{ label: "Repositorio", url: "https://github.com/pablo-redondo/la-sala" }],
-  demoUrl: "https://lasala-premium.vercel.app",
-  images: [],
+  demoUrl: "https://la-sala.pablo-redondo.dev",
+  frase: "Dónde ver películas y series en España.",
+  ficha: {
+    base: "/proyectos/la-sala-ficha",
+    alt: "Logotipo de La Sala: una pantalla de cine curva y sus filas de butacas",
+    widths: [800, 1600],
+    width: 1600,
+    height: 1000,
+  },
+  images: [
+    {
+      base: "/proyectos/la-sala-1",
+      alt: "Portada de La Sala con los estrenos destacados",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+    {
+      base: "/proyectos/la-sala-2",
+      alt: "Buscador de La Sala con filtros por género, año, nota y plataforma",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+    {
+      base: "/proyectos/la-sala-3",
+      alt: "Ficha de una película en La Sala: título a toda pantalla, nota, duración y tráiler",
+      widths: [800, 1600],
+      width: 1600,
+      height: 1000,
+    },
+  ],
+  flow: {
+    title: "Qué pasa al abrir una ficha",
+    steps: [
+      {
+        name: "Tu navegador",
+        where: "La Sala",
+        detail: "Pide la página de una película.",
+      },
+      {
+        name: "Caché",
+        where: "Workers Cache",
+        detail: "Si la ficha tiene menos de un día, sale de aquí y no hace falta seguir.",
+      },
+      {
+        name: "Servidor",
+        where: "Next.js, en Cloudflare Workers",
+        detail: "Si no está guardada, la pinta. La clave de la API no sale de aquí.",
+      },
+      {
+        name: "TMDB",
+        where: "API externa",
+        detail: "Da la ficha, el reparto y las plataformas de España.",
+      },
+    ],
+  },
   stack: [
     {
-      name: "Next.js (App Router) + React 19",
+      name: "Next.js 16 (App Router) + React 19",
       category: "frontend",
-      why: "Server components para llamar a TMDB desde el servidor sin exponer la API key al navegador.",
+      why: "Los server components llaman a TMDB desde el servidor, y la clave de la API no sale de ahí.",
+    },
+    {
+      name: "CSS propio (oklch)",
+      category: "frontend",
+      why: "Toda la paleta sale de dos números, el tono y la intensidad. Al abrir una ficha se cambian por los del póster y la página entera se tiñe con él.",
+    },
+    {
+      name: "localStorage + useSyncExternalStore",
+      category: "frontend",
+      why: "La lista de pendientes se guarda en el navegador y todos los botones se enteran a la vez. No hay cuentas ni backend, así que no hizo falta una librería de estado.",
+    },
+    {
+      name: "TMDB API",
+      category: "backend",
+      why: "Películas, series, personas, temporadas y plataformas (con datos de JustWatch) en un solo proveedor, y con textos en español de España. Las fichas antiguas, que van por código de IMDb, todavía usan OMDb.",
+    },
+    {
+      name: "Cloudflare Workers + OpenNext",
+      category: "infra",
+      why: "OpenNext adapta la web al runtime de Workers. Por delante hay un Worker propio que decide qué páginas se guardan y cuánto tiempo.",
     },
     {
       name: "TypeScript",
       category: "tooling",
-      why: "Tipos propios para las respuestas de TMDB (TmdbMovieResult, TmdbCollection, TmdbTVSeason...) en vez de consumir la API sin tipar.",
+      why: "Las respuestas de TMDB tienen sus propios tipos (TmdbMovieResult, TmdbCollection, TmdbTVSeason...).",
     },
     {
-      name: "TanStack Query",
-      category: "frontend",
-      why: "Para las interacciones de cliente (watchlist, filtros) que sí necesitan estado y revalidación en el navegador, sin duplicar la caché de servidor de Next.",
-    },
-    {
-      name: "Tailwind CSS v4",
-      category: "frontend",
-      why: "Utilidades para el grueso de la maquetación de páginas de catálogo, ficha y descubrimiento.",
-    },
-    {
-      name: "TMDB API",
-      category: "infra",
-      why: "Catálogo de películas, series, personas y temporadas, más disponibilidad por plataforma (datos de JustWatch) en un único proveedor con soporte de es-ES nativo.",
-    },
-    {
-      name: "localStorage",
-      category: "frontend",
-      why: "La watchlist vive en el navegador, sin backend propio ni cuentas de usuario.",
+      name: "node:test + GitHub Actions",
+      category: "tooling",
+      why: "Prueban en cada push cuánto se guarda cada página, el reparto de los títulos y que un identificador raro no cambie la dirección a la que se llama. Es el ejecutor que trae Node, sin instalar nada.",
     },
   ],
   caseStudy: {
     problem:
-      "Encontrar qué ver y, sobre todo, dónde verlo: la mayoría de exploradores de películas se quedan en la ficha técnica y la nota media, sin decir en qué plataforma de streaming está disponible ahora mismo en España, ni distinguir si es una suscripción, un alquiler o una compra.",
+      "Saber si una película es buena es fácil. Lo pesado es averiguar dónde verla. Muchos buscadores se quedan en la ficha y la nota, sin decirte en qué plataforma está ahora en España ni si va incluida en la suscripción o hay que alquilarla o comprarla.",
     decisions: [
       {
-        title: "La API key de TMDB nunca llega al navegador",
+        title: "La clave de TMDB no llega al navegador",
+        swap: { from: "Llamar desde el navegador", to: "Llamar desde el servidor" },
         detail:
-          "Todas las peticiones a TMDB pasan por funciones de servidor (lib/tmdb.ts, services/tmdb.ts) consumidas desde server components; el cliente nunca ve la clave ni hace la petición directamente.",
+          "Todas las peticiones salen de funciones de servidor (lib/tmdb.ts y services/tmdb.ts) que usan los server components. La clave está en una variable de entorno sin el prefijo NEXT_PUBLIC_, así que no acaba en el bundle.",
       },
       {
-        title: "Caché vía fetch + revalidate, no una capa propia",
+        title: "Guardar la página entera, no cada petición",
+        swap: { from: "Caché por petición", to: "Caché de la página" },
         detail:
-          "Cada petición usa next: { revalidate: 3600 }, apoyándose en la caché del App Router de Next en vez de montar una capa de caché manual para datos que cambian poco, como la ficha de una película o el catálogo de géneros.",
+          "Un Worker delante de Next.js guarda la página ya hecha: un día las fichas, que cambian poco, y una hora las listas. Mientras se renueva por detrás sigue sirviendo la copia. Si TMDB ha fallado y la página está a medias, no se guarda: una caída de un minuto no se queda un día en la caché.",
       },
       {
-        title: "Filtros de Discover como estado de URL, no de React",
+        title: "Los filtros van en la URL",
+        swap: { from: "Filtros en el estado", to: "Filtros en la URL" },
         detail:
-          "Tipo, género, orden, nota mínima y año viven en los searchParams, no en un useState: los filtros son enlaces compartibles y funcionan con navegación server-rendered, sin sincronizar un estado de cliente con la URL a mano.",
+          "Tipo, género, orden, nota mínima, año y plataforma son parámetros de la URL. Puedes compartir una búsqueda con un enlace, y no tengo que sincronizar a mano el estado de React con la dirección.",
       },
     ],
     challenge:
-      "La disponibilidad por plataforma viene de los datos de JustWatch que expone la propia API de TMDB, ya segmentados en incluido en suscripción, alquiler y compra para la región de España. Esa consulta —y la de todo el catálogo— pasa por funciones que corren en el servidor, con la clave de API en una variable de entorno sin prefijo NEXT_PUBLIC_, así que nunca llega al bundle del cliente.",
+      "Que cupiera en el plan gratuito de Cloudflare. Da 10 ms de CPU por petición, y pintar una página gasta bastante más. La salida fue que casi nunca haya que pintarla: el Worker de delante sirve la copia guardada y solo se trabaja cuando caduca. El otro quebradero de cabeza fueron los títulos, que llenan el ancho como en un cartel de cine. El servidor calcula con las medidas de cada letra cuánto hay que estirar cada línea, así que la página llega compuesta y nada salta al cargar.",
     result:
-      "Cobertura funcional amplia: descubrimiento con filtros (género, orden, nota mínima, año), fichas de película, serie y temporada, reparto y equipo, tráilers, reseñas, colecciones y fichas de persona, watchlist persistida en localStorage y disponibilidad real por plataforma de streaming. Usa tanto la API de TMDB como la de OMDb según la pantalla.",
+      "Puedes explorar con filtros, ver fichas de películas, series, temporadas, colecciones y personas, con reparto, tráilers y reseñas, y guardar pendientes. Cada ficha dice en qué plataformas está en España y si va con la suscripción, en alquiler o en venta. Si no hay datos de aquí enseña los de Estados Unidos, y lo avisa.",
   },
 };

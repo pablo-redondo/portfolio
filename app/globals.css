@@ -1,2076 +1,4953 @@
 @import "tailwindcss";
 
-/* ============================================================
-   Paleta
-   Tres niveles de superficie (bg, surface, surface-2) para que
-   las cards tengan profundidad real en vez de flotar sobre un
-   único plano. Todos los pares texto/fondo verificados ≥4.5:1.
-   ============================================================ */
+/* ------------------------------------------------------------------
+   Sistema visual: un armario de red.
+
+   Gris claro de rack, chasis casi negro y cables de colores. El color
+   nunca es decoración: cada proyecto tiene el suyo (content/projects,
+   campo `cable`) y tiñe su puerto, su ficha y su página. Fuera de eso,
+   la web es gris y negra. Tema único, sin variante oscura.
+   ------------------------------------------------------------------ */
 
 :root {
-  --bg: #f6f7f9;
-  --surface: #ffffff;
-  --surface-2: #eef1f5;
-  --surface-3: #e4e9f0;
-  --ink: #0e141b;
-  --ink-soft: #47566a;
-  --ink-faint: #5e6c7f;
-  --line: #dee3ea;
-  --line-strong: #ccd4de;
-  --accent: #9a5309;
-  --accent-ink: #ffffff;
-  --accent-soft: rgba(154, 83, 9, 0.09);
-  --accent-line: rgba(154, 83, 9, 0.32);
-  --teal: #0b6e62;
-  --danger: #b42318;
-  --code-bg: #0e141b;
-  --code-ink: #e9eff6;
+  --rack: #dadeda;
+  --rack-deep: #c6ccc6;
+  --paper: #f5f6f3;
+  --ink: #141617;
+  --ink-2: #464c4a;
+  --rule: #aeb5af;
+  --chassis: #17191a;
+  --chassis-2: #26292a;
+  --on-chassis: #f5f6f3;
+  --on-chassis-2: #a3aaa7;
+  --led-on: #3df07d;
+  --led-off: #ff5a48;
+  --led-wait: #ffc917;
 
-  --shadow-sm: 0 1px 2px rgba(14, 20, 27, 0.05);
-  --shadow-md: 0 4px 16px -6px rgba(14, 20, 27, 0.14);
-  --shadow-lg: 0 16px 40px -18px rgba(14, 20, 27, 0.26);
-  --glow: rgba(154, 83, 9, 0.1);
-
-  --radius-lg: 16px;
-  --radius-md: 12px;
-  --radius-sm: 8px;
-
-  --motion-fast: 140ms;
-  --motion-base: 220ms;
-  --motion-slow: 420ms;
-  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0b0f14;
-    --surface: #121821;
-    --surface-2: #1a2130;
-    --surface-3: #212a3a;
-    --ink: #e9eff6;
-    --ink-soft: #a7b6c7;
-    --ink-faint: #7a8a9c;
-    --line: #263041;
-    --line-strong: #334054;
-    --accent: #ffb44d;
-    --accent-ink: #1a1206;
-    --accent-soft: rgba(255, 180, 77, 0.12);
-    --accent-line: rgba(255, 180, 77, 0.38);
-    --teal: #45e0c0;
-    --danger: #ff8a80;
-    --code-bg: #070a0e;
-    --code-ink: #e9eff6;
-
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 4px 18px -6px rgba(0, 0, 0, 0.6);
-    --shadow-lg: 0 18px 44px -20px rgba(0, 0, 0, 0.8);
-    --glow: rgba(255, 180, 77, 0.13);
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #0b0f14;
-  --surface: #121821;
-  --surface-2: #1a2130;
-  --surface-3: #212a3a;
-  --ink: #e9eff6;
-  --ink-soft: #a7b6c7;
-  --ink-faint: #7a8a9c;
-  --line: #263041;
-  --line-strong: #334054;
-  --accent: #ffb44d;
-  --accent-ink: #1a1206;
-  --accent-soft: rgba(255, 180, 77, 0.12);
-  --accent-line: rgba(255, 180, 77, 0.38);
-  --teal: #45e0c0;
-  --danger: #ff8a80;
-  --code-bg: #070a0e;
-  --code-ink: #e9eff6;
-
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 18px -6px rgba(0, 0, 0, 0.6);
-  --shadow-lg: 0 18px 44px -20px rgba(0, 0, 0, 0.8);
-  --glow: rgba(255, 180, 77, 0.13);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --gutter: clamp(1.25rem, 4.2vw, 4rem);
+  --max: 88rem;
 }
 
 @theme inline {
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-surface-3: var(--surface-3);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-ink-faint: var(--ink-faint);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-accent-soft: var(--accent-soft);
-  --color-teal: var(--teal);
-  --color-danger: var(--danger);
-  --color-code-bg: var(--code-bg);
-
-  --font-mono: var(--font-jetbrains-mono);
-  --font-sans: var(--font-manrope);
-
-  --radius-card: var(--radius-lg);
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-html {
-  color-scheme: light dark;
+/* 0 con la cabecera ancha y 1 recogida. Registrada para que herede como número. */
+@property --recogida {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
 }
 
-body {
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-  font-synthesis-weight: none;
-}
+@layer base {
+  html {
+    background: var(--rack);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
 
-::selection {
-  background: var(--accent-soft);
-  color: var(--ink);
-}
+  body {
+    font-family: var(--font-archivo), system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    overflow-x: clip;
+  }
 
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
+  ::selection {
+    background: var(--ink);
+    color: #ffc917;
+  }
 
-/* ============================================================
-   Piezas de superficie
-   ============================================================ */
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
 
-/* Card: superficie elevada + hairline interior. El anillo interior
-   es lo que le da borde definido sin recurrir a un borde duro.
-   `position` para que el anillo de luz de .card-scan pueda anclarse al
-   borde, e `isolation` para que ninguna capa suya se escape de la card. */
-.surface-card {
-  position: relative;
-  isolation: isolate;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-}
-
-/* Barra de acción al pie de una card.
-   Un enlace de texto suelto no se lee como pulsable; una barra con su
-   propia superficie, ancho completo y separador sí. Al pasar por la card
-   entera se rellena de acento, que es la señal inequívoca. */
-.card-action {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.875rem 1rem;
-  border-top: 1px solid var(--line-strong);
-  background: var(--surface-2);
-  color: var(--ink);
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  transition:
-    background-color var(--motion-fast) var(--ease-out),
-    color var(--motion-fast) var(--ease-out),
-    border-color var(--motion-fast) var(--ease-out);
-}
-
-/* El relleno entra barriendo de izquierda a derecha. Va en z-index -1
-   dentro del contexto aislado de la barra, así que se pinta sobre el
-   fondo de la barra y bajo su texto sin envolverlo en un span. */
-.card-action::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--motion-base) var(--ease-out);
-}
-
-.group:hover .card-action::before,
-.group:focus-visible .card-action::before {
-  transform: scaleX(1);
-}
-
-.group:hover .card-action,
-.group:focus-visible .card-action {
-  border-color: var(--accent);
-  color: var(--accent-ink);
-}
-
-.surface-panel {
-  position: relative;
-  isolation: isolate;
-  background: var(--surface-2);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-md);
-}
-
-/* Superficie destacada: tinte de acento y algo más de brillo para el
-   bloque que cierra una sección, como el resultado de un caso de
-   estudio. Las cards de proyecto ya no la usan — en las rejillas los
-   seis van con el mismo peso. */
-.surface-featured {
-  position: relative;
-  isolation: isolate;
-  background:
-    linear-gradient(180deg, var(--accent-soft) 0%, transparent 42%),
-    var(--surface);
-  border: 1px solid var(--accent-line);
-  --card-action-border: var(--accent-line);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-}
-
-/* Resplandor difuso tras el hero: rompe el plano sin ser un patrón
-   de fondo ni partículas. */
-.hero-glow {
-  position: relative;
-  isolation: isolate;
-}
-
-.hero-glow::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  /* Sin sangrado horizontal: el -30% de la derecha sobresalía del documento
-     y provocaba scroll lateral hacia el vacío en toda la web (el desborde
-     medía exactamente el 30% del ancho de la ventana). El degradado ya se
-     desvanece antes de los bordes, así que se ve igual.
-     El desplazamiento vertical es fijo, no porcentual: un porcentaje se
-     resuelve contra el alto de la sección, y al recomponerse el titular al
-     cargar la tipografía el resplandor se movía y contaba como CLS. */
-  inset: -140px 0 auto 0;
-  height: 620px;
-  background: radial-gradient(60% 60% at 20% 30%, var(--glow), transparent 70%);
-  pointer-events: none;
-}
-
-/* ============================================================
-   Retícula del hero
-   Una cuadrícula técnica con pulsos de luz recorriendo sus líneas.
-   Todo CSS: ni un byte de descarga, ni un listener.
-   ============================================================ */
-
-.hero-grid {
-  position: absolute;
-  z-index: -2;
-  inset: 0;
-  /* Recorta los pulsos que se salen por abajo al terminar su recorrido. */
-  overflow: hidden;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--line-strong) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line-strong) 1px, transparent 1px);
-  background-size: 60px 60px;
-  /* La máscara apaga la retícula hacia los bordes para que no choque
-     contra el borde de la sección, y de paso se lleva con ella los
-     pulsos, que son hijos suyos. */
-  mask-image: radial-gradient(
-    ellipse 78% 68% at 50% 32%,
-    #000 8%,
-    transparent 74%
-  );
-}
-
-/* Parallax al hacer scroll: la retícula sube algo menos que la página, lo
-   justo para que se lea profundidad. Guiado por scroll, sin JS ni estado.
-   Es transform, así que no puede provocar ningún salto de layout. */
-@supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    .hero-grid {
-      animation: grid-drift linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0 100vh;
+    html {
+      scroll-behavior: smooth;
     }
   }
 }
 
-@keyframes grid-drift {
-  to {
-    transform: translateY(-48px);
-  }
-}
-
-/* --- Pulsos que recorren las líneas ------------------------
-   Cada pulso ocupa TODO el alto (o el ancho) de la retícula y lo que se
-   mueve es su degradado, no el elemento. Así el recorrido se mide contra
-   la altura real de cada hero: el de la home ocupa la pantalla entera y
-   los de las páginas interiores son mucho más bajos, y con un recorrido
-   en `vh` los pulsos se habrían pasado de largo casi todo el ciclo.
-
-   `background-position` solo repinta, no invalida el layout, y son
-   elementos de 1px: el coste es despreciable frente a tener que ajustar
-   números a mano en cada página.
-
-   El halo es un drop-shadow y no un clon desenfocado: drop-shadow sigue
-   el canal alfa de lo que se pinta, así que se ciñe al degradado y se
-   desvanece con él por los extremos. Un box-shadow seguiría a la caja
-   rectangular. */
-
-.grid-beam {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background-image: linear-gradient(
-    180deg,
-    transparent,
-    var(--accent) 45%,
-    var(--accent) 55%,
-    transparent
-  );
-  background-size: 100% 180px;
-  background-repeat: no-repeat;
-  background-position: 0 -180px;
-  filter: drop-shadow(0 0 6px var(--accent));
-  opacity: 0;
-}
-
-/* Los horizontales cruzan a lo ancho y llevan el otro color de la paleta,
-   para que las dos direcciones se distingan de un vistazo. */
-.grid-beam-h {
-  top: auto;
-  bottom: auto;
-  left: 0;
-  right: 0;
-  width: auto;
-  height: 1px;
-  background-image: linear-gradient(
-    90deg,
-    transparent,
-    var(--teal) 45%,
-    var(--teal) 55%,
-    transparent
-  );
-  background-size: 180px 100%;
-  background-position: -180px 0;
-  filter: drop-shadow(0 0 6px var(--teal));
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .grid-beam {
-    animation: beam-fall 9s linear infinite;
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
   }
 
-  .grid-beam-h {
-    animation-name: beam-cross;
+  /* --- Letra ------------------------------------------------------
+     Una sola familia, Archivo, y el contraste sale de su eje de anchura:
+     ensanchada para titulares, estrecha para etiquetas. */
+  .d1,
+  .d2,
+  .d3 {
+    font-stretch: 125%;
+    font-weight: 800;
+    text-wrap: balance;
   }
 
-  /* Los verticales, sobre una línea real de la retícula (múltiplos de
-     60px medidos desde la izquierda, que es donde arranca el patrón). Los
-     horizontales van en porcentaje para caer dentro del hero mida lo que
-     mida. Ritmos todos distintos: con duraciones parecidas los seis se
-     leerían como una sola cosa parpadeando. */
-  .grid-beam:nth-child(1) {
-    left: 180px;
-    animation-duration: 7.5s;
-    animation-delay: -1s;
-  }
-  .grid-beam:nth-child(2) {
-    left: 480px;
-    animation-duration: 11s;
-    animation-delay: -5s;
-  }
-  .grid-beam:nth-child(3) {
-    left: 840px;
-    animation-duration: 9s;
-    animation-delay: -3.5s;
-  }
-  .grid-beam:nth-child(4) {
-    left: 1260px;
-    animation-duration: 13s;
-    animation-delay: -8s;
-  }
-  .grid-beam:nth-child(5) {
-    top: 32%;
-    animation-duration: 12s;
-    animation-delay: -2s;
-  }
-  .grid-beam:nth-child(6) {
-    top: 68%;
-    animation-duration: 15s;
-    animation-delay: -9s;
-  }
-}
-
-/* Los delays son negativos a propósito: arrancan a mitad de recorrido, así
-   al cargar la página ya hay pulsos en marcha en vez de una retícula
-   muerta esperando al primero. */
-
-@keyframes beam-fall {
-  0% {
-    background-position: 0 -180px;
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.85;
-  }
-  78% {
-    opacity: 0.85;
-  }
-  100% {
-    /* (alto − 180) + 180 = el alto exacto: justo fuera por abajo. */
-    background-position: 0 calc(100% + 180px);
-    opacity: 0;
-  }
-}
-
-@keyframes beam-cross {
-  0% {
-    background-position: -180px 0;
-    opacity: 0;
-  }
-  12% {
-    opacity: 0.7;
-  }
-  78% {
-    opacity: 0.7;
-  }
-  100% {
-    background-position: calc(100% + 180px) 0;
-    opacity: 0;
-  }
-}
-
-.divider {
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    var(--line-strong) 0%,
-    var(--line) 45%,
-    transparent 100%
-  );
-}
-
-/* Chip de stack */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  border: 1px solid var(--line);
-  background: var(--surface-2);
-  color: var(--ink-soft);
-  border-radius: 999px;
-  padding: 0.25rem 0.625rem;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  line-height: 1.5;
-  white-space: nowrap;
-}
-
-.chip-quiet {
-  background: transparent;
-}
-
-/* Recorte de líneas para que las cards de una fila queden parejas
-   en vez de dejar huecos de aire de distinto tamaño. */
-.clamp-2 {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  overflow: hidden;
-}
-
-.clamp-3 {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  overflow: hidden;
-}
-
-/* ============================================================
-   Capa de movimiento
-   Todo se apaga con prefers-reduced-motion, y ningún estado
-   inicial puede dejar contenido invisible si falla el JS.
-   ============================================================ */
-
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  [data-reveal] {
-    transition:
-      opacity var(--motion-slow) var(--ease-out),
-      transform var(--motion-slow) var(--ease-out);
+  .d1 {
+    font-size: clamp(2.6rem, 8.3vw, 8.25rem);
+    line-height: 0.92;
+    letter-spacing: -0.045em;
   }
 
-  [data-reveal="out"] {
-    opacity: 0;
-    transform: translateY(12px) scale(0.985);
-  }
-}
-
-/* --- Entrada del hero al cargar ----------------------------
-   Secuencia escalonada en CSS puro: cero JS y cero espera a la
-   hidratación. El h1 entra solo con transform, sin tocar opacidad,
-   porque es el elemento LCP y arrancarlo invisible retrasaría la
-   métrica (Chrome no cuenta un elemento con opacity 0). */
-
-@media (prefers-reduced-motion: no-preference) {
-  [data-enter] {
-    animation: enter-up 620ms var(--ease-out) both;
+  .d2 {
+    font-size: clamp(2rem, 4.9vw, 4.75rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
   }
 
-  [data-enter="lcp"] {
-    animation-name: enter-lcp;
-    animation-duration: 700ms;
+  .d3 {
+    font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    font-stretch: 115%;
+    font-weight: 750;
   }
 
-  [data-enter="2"] {
-    animation-delay: 120ms;
-  }
-  [data-enter="3"] {
-    animation-delay: 220ms;
-  }
-  [data-enter="4"] {
-    animation-delay: 320ms;
-  }
-}
-
-@keyframes enter-up {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Solo desplazamiento: la opacidad se queda a 1 para no tocar el LCP. */
-@keyframes enter-lcp {
-  from {
-    transform: translateY(12px);
-  }
-  to {
-    transform: none;
-  }
-}
-
-/* --- Trazo de luz por el borde de la card ------------------
-   Un filo de acento recorre el perímetro una sola vez al pasar por
-   encima. Una vuelta y se apaga, no en bucle: un brillo que no para
-   distrae de lo que hay alrededor — el mismo criterio que el barrido del
-   botón principal.
-
-   El ángulo va en una custom property registrada con @property: sin
-   registrar, el navegador no sabe que es un <angle> y no puede
-   interpolarlo, así que el trazo daría un salto en vez de girar. */
-
-@property --scan-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
-.card-scan {
-  position: relative;
-}
-
-/* El anillo se recorta a 1px con dos máscaras que se restan: una cubre la
-   caja de contenido y la otra la caja entera, así solo sobrevive el
-   reborde. Hereda el radio de la card para seguir sus esquinas. */
-.card-scan::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-  /* 2px y no 1: a un píxel el trazo casi no se ve en pantallas normales. */
-  padding: 2px;
-  background: conic-gradient(
-    from var(--scan-angle),
-    transparent 0deg,
-    var(--accent) 20deg,
-    var(--teal) 44deg,
-    transparent 70deg
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  mask-composite: exclude;
-  opacity: 0;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .card-scan:hover::after,
-  .card-scan:focus-visible::after,
-  .card-scan:focus-within::after {
-    animation: card-scan 1s var(--ease-out);
-  }
-}
-
-/* La opacidad la lleva la propia animación: al terminar vuelve al 0 de
-   base, así no se queda un arco fijo mientras el puntero siga encima. */
-@keyframes card-scan {
-  0% {
-    --scan-angle: 0deg;
-    opacity: 0;
-  }
-  12% {
-    opacity: 1;
-  }
-  82% {
-    opacity: 1;
-  }
-  100% {
-    --scan-angle: 360deg;
-    opacity: 0;
-  }
-}
-
-/* --- Barra de progreso de lectura --------------------------
-   Animación guiada por scroll, sin JS. Solo donde el navegador la
-   soporta: si no, no se pinta nada en vez de dejar una barra muerta. */
-
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .scroll-progress {
-      position: fixed;
-      inset: 0 0 auto 0;
-      z-index: 60;
-      height: 2px;
-      transform-origin: 0 50%;
-      background: linear-gradient(90deg, var(--accent), var(--teal));
-      animation: progress-grow linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
-}
-
-@keyframes progress-grow {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-/* --- Subrayado de los encabezados de sección --------------- */
-
-.heading-rule {
-  display: block;
-  height: 2px;
-  width: 2.5rem;
-  border-radius: 999px;
-  background: var(--accent);
-  transform-origin: left center;
-}
-
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  [data-reveal="out"] .heading-rule {
-    transform: scaleX(0);
+  .lead {
+    font-size: clamp(1.15rem, 1.55vw, 1.45rem);
+    line-height: 1.42;
+    text-wrap: pretty;
   }
 
-  .heading-rule {
-    transition: transform var(--motion-slow) var(--ease-out) 120ms;
-  }
-}
-
-/* --- Hero: el prompt que arranca --------------------------- */
-
-.type-in {
-  display: inline-block;
-  white-space: nowrap;
-}
-
-.type-cursor {
-  display: inline-block;
-  width: 0.5em;
-  height: 1em;
-  margin-left: 0.2em;
-  transform: translateY(0.15em);
-  background: var(--accent);
-  opacity: 0;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .type-in {
-    animation: type-in 620ms steps(var(--type-steps, 14), end) both;
+  .soft {
+    color: var(--ink-2);
   }
 
-  .type-cursor {
-    animation:
-      cursor-travel 620ms steps(var(--type-steps, 14), end) both,
-      cursor-blink 380ms steps(1, end) 620ms 4 both;
-  }
-}
-
-@keyframes type-in {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-@keyframes cursor-travel {
-  from {
-    transform: translateX(calc(var(--type-steps, 14) * -1ch)) translateY(0.15em);
-  }
-  to {
-    transform: translateX(0) translateY(0.15em);
-  }
-}
-
-/* Una etiqueta dentro de un bloque con reveal espera a que el bloque
-   entre en pantalla para teclearse: si arrancase al cargar, para cuando
-   el usuario baja hasta ella ya habría terminado. Al pasar `data-reveal`
-   a "in" estas reglas dejan de aplicar y la animación empieza.
-
-   Va detrás de `scripting: enabled` a propósito: sin JS el atributo se
-   queda en "out" para siempre y el texto quedaría recortado a cero. */
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  [data-reveal="out"] .type-in {
-    animation: none;
-    clip-path: inset(0 100% 0 0);
-  }
-
-  [data-reveal="out"] .type-cursor {
-    animation: none;
-  }
-}
-
-@keyframes cursor-blink {
-  0%,
-  49% {
-    opacity: 1;
-  }
-  50%,
-  100% {
-    opacity: 0;
-  }
-}
-
-/* --- Pista de scroll al pie del hero -----------------------
-   Un trazo fino que recorre hacia abajo dentro de su carril. Sin texto
-   ni flecha, y `aria-hidden` en el marcado: no aporta nada a quien
-   navega con lector de pantalla. */
-
-.scroll-hint {
-  position: absolute;
-  bottom: 1.75rem;
-  left: 50%;
-  width: 1px;
-  height: 2.5rem;
-  overflow: hidden;
-  background: var(--line-strong);
-  transform: translateX(-50%);
-}
-
-.scroll-hint::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 45%;
-  background: var(--accent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .scroll-hint::after {
-    animation: scroll-hint 2.4s var(--ease-out) infinite;
-  }
-}
-
-@keyframes scroll-hint {
-  0% {
-    transform: translateY(-100%);
-  }
-  55%,
-  100% {
-    transform: translateY(222%);
-  }
-}
-
-/* --- Card de proyecto --------------------------------------
-   Tres capas de información y no cinco. Antes cada card llevaba, además
-   del título y la entradilla, una fila de chips de texto que saltaba a dos
-   alturas y una barra de acción a ancho completo con su propio separador y
-   su propio fondo: junto al borde de la card, tres marcos anidados. Lo que
-   queda ahora se apoya en el hover para lo que no hace falta ver siempre. */
-
-/* Separador que se dibuja al activar la card, en vez de partirla en dos de
-   forma permanente. Mismo lenguaje que el subrayado de los encabezados de
-   sección, a menor escala. */
-.card-rule {
-  display: block;
-  height: 1px;
-  width: 100%;
-  background: linear-gradient(
-    90deg,
-    var(--accent) 0%,
-    var(--accent) 18%,
-    var(--line) 18%,
-    var(--line) 100%
-  );
-  transform: scaleX(1);
-  transform-origin: left center;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .card-rule {
-    transform: scaleX(0.14);
-    transition: transform var(--motion-slow) var(--ease-out);
-  }
-
-  .project-card:hover .card-rule,
-  .project-card:focus-visible .card-rule {
-    transform: scaleX(1);
-  }
-}
-
-/* Tira de logos del stack. Monocroma y del color más tenue del texto: es
-   textura, no contenido — el nombre de cada tecnología está en el caso de
-   estudio y en el `sr-only` de la card. */
-.logo-strip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.625rem;
-  min-width: 0;
-  color: var(--ink-faint);
-}
-
-.logo-count {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  color: var(--ink-faint);
-  white-space: nowrap;
-  transition: color var(--motion-fast) var(--ease-out);
-}
-
-/* Al pasar por la card los logos se encienden de izquierda a derecha. El
-   escalonado es lo que separa esto de un simple cambio de color: la tira
-   se lee como una secuencia, que es justo lo que es un stack. */
-@media (prefers-reduced-motion: no-preference) {
-  .logo-strip > * {
-    transition: color var(--motion-base) var(--ease-out);
-  }
-
-  .logo-strip > :nth-child(2) {
-    transition-delay: 45ms;
-  }
-  .logo-strip > :nth-child(3) {
-    transition-delay: 90ms;
-  }
-  .logo-strip > :nth-child(4) {
-    transition-delay: 135ms;
-  }
-  .logo-strip > :nth-child(5) {
-    transition-delay: 180ms;
-  }
-  .logo-strip > :nth-child(6) {
-    transition-delay: 225ms;
-  }
-}
-
-.project-card:hover .logo-strip,
-.project-card:focus-visible .logo-strip {
-  color: var(--accent);
-}
-
-/* Llamada del pie: una flecha y nada más. Ni barra ni rótulo — la card
-   entera es el enlace y el título ya le da nombre, así que un "caso de
-   estudio" repetido seis veces en la rejilla solo añadía texto. La flecha
-   marca la dirección; el movimiento lo hace ella. */
-.card-cta {
-  display: inline-flex;
-  flex-shrink: 0;
-  align-items: center;
-  font-family: var(--font-mono), monospace;
-  font-size: 15px;
-  line-height: 1;
-  color: var(--ink-faint);
-  transition: color var(--motion-fast) var(--ease-out);
-}
-
-.project-card:hover .card-cta,
-.project-card:focus-visible .card-cta {
-  color: var(--accent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .card-cta-arrow {
-    transition: transform var(--motion-base) var(--ease-out);
-  }
-
-  .project-card:hover .card-cta-arrow,
-  .project-card:focus-visible .card-cta-arrow {
-    transform: translateX(3px);
-  }
-}
-
-/* --- /contacto: la página es la terminal --------------------
-   Cuatro intentos de tarjetas (rejilla 2x2, lista con hairlines, una
-   destacada y tres pequeñas) fallaron por la misma razón: eran cajas
-   pegadas debajo de una terminal, y la terminal era lo único que tenía
-   carácter. Así que la terminal deja de ser un bloque dentro de la página
-   y pasa a ser la página entera. Los canales no son tarjetas: son la
-   salida del `ls` que hay justo encima, con cada línea enlazando a donde
-   toca. */
-
-.terminal {
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  box-shadow: var(--shadow-lg);
-}
-
-.terminal-bar {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  border-bottom: 1px solid var(--line);
-  background: var(--surface-2);
-  padding: 0.7rem 1rem;
-}
-
-.terminal-dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 999px;
-  background: var(--line-strong);
-}
-
-.terminal-dot:first-child {
-  background: var(--accent);
-}
-
-.terminal-dot:nth-child(2) {
-  background: var(--teal);
-}
-
-.terminal-title {
-  margin-left: 0.5rem;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  color: var(--ink-faint);
-}
-
-.terminal-body {
-  padding: 1.75rem 1.25rem 2rem;
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-@media (min-width: 48rem) {
-  .terminal-body {
-    padding: 2.25rem 2rem 2.5rem;
-    font-size: 14px;
-  }
-}
-
-.terminal-block + .terminal-block {
-  margin-top: 1.5rem;
-}
-
-.terminal-cmd {
-  color: var(--ink-soft);
-}
-
-.terminal-prompt {
-  color: var(--accent);
-}
-
-.terminal-out {
-  margin-top: 0.35rem;
-  /* Alineada bajo el comando, no bajo el prompt: la sangría es la del
-     "$ ", que en monoespaciada mide exactamente dos caracteres. */
-  margin-left: 2ch;
-  color: var(--ink);
-}
-
-.terminal-muted {
-  color: var(--ink-faint);
-}
-
-/* El titular vive dentro de la salida de `cat contacto.md`. Es la página,
-   así que va a tamaño de titular aunque el resto de la sesión sea de 14px:
-   la terminal es el marco, no una excusa para encoger el contenido. */
-.terminal-h1 {
-  font-family: var(--font-mono), monospace;
-  font-size: clamp(2rem, 6vw, 3rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-  color: var(--ink);
-}
-
-.terminal-parrafo {
-  margin-top: 1rem;
-  max-width: 58ch;
-  font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 1.0625rem;
-  line-height: 1.65;
-  color: var(--ink-soft);
-}
-
-/* --- Salida del `ls`: los canales --------------------------- */
-
-.ls {
-  margin-top: 0.25rem;
-}
-
-.ls-row {
-  position: relative;
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 0.5rem 0.75rem;
-  /* El negativo saca el fondo del hover fuera de la sangría, para que la
-     fila resaltada llegue al borde del contenido y no parezca recortada. */
-  margin: 0 -0.75rem;
-  padding: 0.55rem 0.75rem;
-  border-radius: var(--radius-md);
-  transition: background-color var(--motion-fast) var(--ease-out);
-}
-
-@media (min-width: 56rem) {
-  .ls-row {
-    grid-template-columns: auto 7rem minmax(0, 1fr) auto auto;
-    align-items: center;
+  /* Título, texto y, si lo hay, botón: siempre en ese orden y por la izquierda. */
+  .cabeza {
+    display: grid;
     gap: 1.25rem;
+    margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
   }
-}
 
-a.ls-row:hover,
-a.ls-row:focus-visible {
-  background: var(--surface-2);
-}
-
-/* El filo de acento marca la línea activa igual que el cursor marca la
-   línea actual en un editor. */
-.ls-row::before {
-  content: "";
-  position: absolute;
-  top: 0.25rem;
-  bottom: 0.25rem;
-  left: 0;
-  width: 2px;
-  border-radius: 999px;
-  background: var(--accent);
-  transform: scaleY(0);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .ls-row::before {
-    transition: transform var(--motion-base) var(--ease-out);
+  .cabeza .lead {
+    max-width: 54rem;
+    text-wrap: balance;
   }
-}
 
-a.ls-row:hover::before,
-a.ls-row:focus-visible::before {
-  transform: scaleY(1);
-}
-
-.ls-id {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-@media (min-width: 56rem) {
-  .ls-id {
-    display: contents;
-  }
-}
-
-.ls-glyph {
-  width: 1.05rem;
-  height: 1.05rem;
-  color: var(--ink-faint);
-  transition:
-    color var(--motion-base) var(--ease-out),
-    transform var(--motion-base) var(--ease-out);
-}
-
-a.ls-row:hover .ls-glyph,
-a.ls-row:focus-visible .ls-glyph {
-  color: var(--accent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  a.ls-row:hover .ls-glyph,
-  a.ls-row:focus-visible .ls-glyph {
-    transform: scale(1.15) rotate(-6deg);
-  }
-}
-
-/* En `ls --color` los nombres van coloreados por tipo. Aquí el color hace
-   el mismo trabajo: distingue el nombre de la entrada de su valor. */
-.ls-name {
-  font-family: var(--font-mono), monospace;
-  color: var(--teal);
-}
-
-.ls-value {
-  min-width: 0;
-  font-family: var(--font-mono), monospace;
-  overflow-wrap: anywhere;
-  color: var(--ink);
-  transition: color var(--motion-fast) var(--ease-out);
-}
-
-a.ls-row:hover .ls-value,
-a.ls-row:focus-visible .ls-value {
-  color: var(--accent);
-}
-
-/* Contexto, no dato: por debajo de `lg` compite con el valor por el mismo
-   ancho y se cae. */
-.ls-note {
-  display: none;
-  font-family: var(--font-sans), system-ui, sans-serif;
-  font-size: 13px;
-  text-align: right;
-  color: var(--ink-soft);
-}
-
-@media (min-width: 56rem) {
-  .ls-note {
-    display: block;
-  }
-}
-
-.ls-arrow {
-  color: var(--ink-faint);
-  transition: color var(--motion-fast) var(--ease-out);
-}
-
-a.ls-row:hover .ls-arrow,
-a.ls-row:focus-visible .ls-arrow {
-  color: var(--accent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .ls-arrow {
+  /* --- Botones ---------------------------------------------------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.25rem;
+    padding: 0.6rem 1.5rem;
+    border-radius: 6px;
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 700;
+    font-stretch: 108%;
+    white-space: nowrap;
+    cursor: pointer;
     transition:
-      color var(--motion-fast) var(--ease-out),
-      transform var(--motion-base) var(--ease-out);
+      background 0.18s var(--ease),
+      color 0.18s var(--ease),
+      transform 0.18s var(--ease);
   }
 
-  a.ls-row:hover .ls-arrow,
-  a.ls-row:focus-visible .ls-arrow {
-    transform: translateX(3px);
-  }
-}
-
-/* --- El prompt que acepta comandos -------------------------- */
-
-/* El prompt se monta en el cliente, así que su altura no está en el HTML
-   inicial y al aparecer empujaba el pie de la terminal. Reservarla evita
-   ese salto. Detrás de `scripting: enabled` porque sin JavaScript no hay
-   prompt que colocar y el hueco sobraría. */
-@media (scripting: enabled) {
-  .terminal-hueco {
-    min-height: 3.6rem;
-  }
-}
-
-/* Los bloques que va imprimiendo el prompt cuelgan de otro padre que los
-   de la sesión escrita, así que la regla de hermanos de arriba no los
-   alcanza y salían pegados al anterior. */
-.shell .terminal-block {
-  margin-top: 1.5rem;
-}
-
-/* El relleno y el margen negativo están siempre puestos, no solo al
-   enfocar: si aparecieran con el foco, la línea daría un salto justo al
-   pinchar en ella. */
-.shell-line {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5ch;
-  margin: 1.5rem -0.75rem 0;
-  padding: 0.35rem 0.75rem;
-  border-radius: var(--radius-md);
-  background: transparent;
-  transition: background-color var(--motion-fast) var(--ease-out);
-}
-
-.shell-input {
-  flex: 1;
-  min-width: 0;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  color: var(--ink);
-  caret-color: var(--accent);
-  outline: none;
-}
-
-.shell-input::placeholder {
-  color: var(--ink-faint);
-  opacity: 0.7;
-}
-
-/* El foco se ve en el cursor y en el resalte de la línea, no en un anillo
-   alrededor de un campo que no tiene forma de campo. */
-.shell-line:focus-within {
-  background: var(--surface-2);
-}
-
-.shell-help {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 0.15rem 1.5rem;
-}
-
-/* Los <div> agrupan cada par para que el marcado siga siendo una lista de
-   definiciones válida; `display: contents` los saca de la rejilla para que
-   quien se coloque en ella sean el <dt> y el <dd>, no la caja de en medio
-   —que era lo que apilaba los pares en vez de alinearlos en dos columnas—. */
-.shell-help > div {
-  display: contents;
-}
-
-.shell-help dt {
-  color: var(--teal);
-}
-
-.shell-help dd {
-  color: var(--ink-soft);
-}
-
-.shell-error {
-  color: var(--accent);
-}
-
-/* El tecleo de la terminal usa duración y retardo propios de cada línea,
-   porque no todas miden lo mismo: con la cadencia fija de las etiquetas de
-   sección unas se escribirían encima de otras. */
-@media (prefers-reduced-motion: no-preference) {
-  .type-timed {
-    animation-duration: var(--type-dur, 620ms);
-    animation-delay: var(--type-delay, 0ms);
+  .btn:active {
+    transform: translateY(2px);
   }
 
-  /* Solo las respuestas que "salen" al ejecutarse el comando. La del
-     primer bloque va marcada como ya impresa y no anima: contiene el <h1>,
-     y Chrome no cuenta como LCP un elemento que empieza invisible. */
-  .terminal-out-anim {
-    animation: subir-corto 320ms var(--ease-out) var(--type-delay, 0ms) both;
-  }
-}
-
-@keyframes subir-corto {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* --- Cards: elevación, no distorsión ----------------------- */
-
-.card-lift {
-  transition:
-    border-color var(--motion-fast) var(--ease-out),
-    background-color var(--motion-fast) var(--ease-out),
-    box-shadow var(--motion-fast) var(--ease-out),
-    transform var(--motion-fast) var(--ease-out);
-}
-
-.card-lift:hover,
-.card-lift:focus-visible {
-  border-color: var(--accent-line);
-  box-shadow: var(--shadow-lg);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .card-lift:hover,
-  .card-lift:focus-visible {
-    transform: translateY(-3px);
-  }
-}
-
-/* --- Botones y enlaces --------------------------------------
-   Un solo sistema: misma altura, mismo radio, mismos iconos.
-   Los iconos son SVG dimensionados en em, no caracteres de texto. */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: var(--radius-sm);
-  padding: 0.6875rem 1.125rem;
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 1.15;
-  white-space: nowrap;
-  border: 1px solid transparent;
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: var(--accent-ink);
-  border-color: var(--accent);
-  box-shadow: var(--shadow-sm);
-  transition:
-    filter var(--motion-fast) var(--ease-out),
-    box-shadow var(--motion-fast) var(--ease-out),
-    transform 90ms var(--ease-out);
-}
-
-.btn-primary:hover {
-  filter: brightness(0.94);
-  box-shadow: var(--shadow-md);
-}
-
-.btn-secondary {
-  background: var(--surface);
-  color: var(--ink);
-  border-color: var(--line-strong);
-  transition:
-    border-color var(--motion-fast) var(--ease-out),
-    color var(--motion-fast) var(--ease-out),
-    background-color var(--motion-fast) var(--ease-out),
-    transform 90ms var(--ease-out);
-}
-
-.btn-secondary:hover,
-.btn-secondary:focus-visible {
-  border-color: var(--accent-line);
-  color: var(--accent);
-  background: var(--surface-2);
-}
-
-/* Enlace de texto dentro del contenido. Se subraya, que es lo que
-   distingue un enlace de una etiqueta sin recurrir a un icono. */
-.link-quiet {
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  font-weight: 500;
-  color: var(--teal);
-  text-decoration: underline;
-  text-decoration-color: color-mix(in srgb, var(--teal) 35%, transparent);
-  text-underline-offset: 4px;
-  text-decoration-thickness: 1px;
-  transition:
-    color var(--motion-fast) var(--ease-out),
-    text-decoration-color var(--motion-fast) var(--ease-out);
-}
-
-.link-quiet:hover,
-.link-quiet:focus-visible {
-  color: var(--accent);
-  text-decoration-color: currentColor;
-}
-
-/* --- Pulsación de los botones ------------------------------- */
-
-@media (prefers-reduced-motion: no-preference) {
-  .btn-primary:active,
-  .btn-secondary:active {
-    transform: translateY(1px);
-  }
-}
-
-/* --- Nav ---------------------------------------------------- */
-
-.nav-link {
-  position: relative;
-  transition: color var(--motion-fast) var(--ease-out);
-}
-
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0.5rem;
-  right: 0.5rem;
-  bottom: 0.25rem;
-  height: 1px;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform var(--motion-fast) var(--ease-out);
-}
-
-.nav-link:hover::after,
-.nav-link:focus-visible::after {
-  transform: scaleX(1);
-}
-
-/* --- Filtros ------------------------------------------------ */
-
-.filter-pill {
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  color: var(--ink-soft);
-  padding: 0.375rem 0.875rem;
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  white-space: nowrap;
-  transition:
-    border-color var(--motion-fast) var(--ease-out),
-    color var(--motion-fast) var(--ease-out),
-    background-color var(--motion-fast) var(--ease-out);
-}
-
-.filter-pill:hover {
-  color: var(--ink);
-  border-color: var(--line-strong);
-}
-
-.filter-pill[data-active="true"],
-.filter-pill:has(input:checked) {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--accent-ink);
-}
-
-/* El radio va oculto dentro de la etiqueta, así que el anillo de foco lo
-   tiene que llevar la pastilla o se navega a ciegas con el teclado. */
-.filter-pill:has(input:focus-visible) {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-/* --- Timeline: raíl vertical -------------------------------
-   Seis fases en seis columnas partían el texto palabra por
-   palabra. En vertical cada fase dispone del ancho completo. */
-
-.rail {
-  position: relative;
-  /* Los dos trazos del raíl (el estático y el que se rellena al hacer
-     scroll) van en z-index -1 para quedar SIEMPRE por detrás de los
-     números, hagan lo que hagan las fases: mientras entran escalonadas
-     tienen opacidad < 1, y eso les crea contexto de apilamiento propio,
-     así que subir el z-index del número no bastaría.
-     `isolation` mantiene esa capa negativa dentro del raíl en vez de
-     dejarla caer por detrás del fondo de la sección. */
-  isolation: isolate;
-  padding-left: 2.75rem;
-}
-
-/* El raíl se dibuja en cada fase, no en el contenedor: cada una traza el
-   segmento que va del centro de SU círculo al centro del siguiente, y la
-   última no traza nada.
-
-   Anclado al alto del contenedor, como estaba antes, la línea sobresalía
-   3 px por encima del primer círculo y hasta 150 px por debajo del último
-   —el sobrante crecía al desplegarse las fases—, porque la altura de la
-   última fase no se puede restar desde CSS. Por segmentos la geometría es
-   exacta y no depende de cuánto mida ninguna. */
-
-.rail-node::before,
-.rail-node::after {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  /* Centro horizontal del círculo: su sangrado (2.75rem) menos su radio. */
-  left: -1.6875rem;
-  width: 2px;
-  /* Centro vertical del círculo: 1px de borde de la card + 0.625rem de
-     desplazamiento + el radio del círculo. */
-  top: 1.75rem;
-  /* Hasta el centro del círculo siguiente: el hueco de la columna
-     (0.75rem) más ese mismo 1.75rem. */
-  bottom: -2.5rem;
-}
-
-.rail-node:last-child::before,
-.rail-node:last-child::after {
-  content: none;
-}
-
-.rail-node::before {
-  background: var(--line);
-}
-
-/* Cada fase es UNA card, no un resumen suelto con una segunda caja
-   flotando debajo: cerrada es una fila, abierta crece hacia abajo y el
-   detalle queda dentro, separado por una línea. */
-.rail-node {
-  position: relative;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  transition:
-    border-color var(--motion-fast) var(--ease-out),
-    box-shadow var(--motion-fast) var(--ease-out);
-}
-
-.rail-node:hover {
-  border-color: var(--line-strong);
-}
-
-.rail-node[open] {
-  border-color: var(--accent-line);
-  box-shadow: var(--shadow-md);
-}
-
-.phase-summary {
-  display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1rem 1.125rem;
-  border-radius: inherit;
-  cursor: pointer;
-  list-style: none;
-}
-
-/* El triángulo por defecto de <summary>: fuera en los dos motores. */
-.phase-summary::-webkit-details-marker {
-  display: none;
-}
-
-/* Indicador de estado. Sin flecha: dos trazos que forman un "+" y se
-   funden en un "−" cuando la fase se abre. */
-.phase-toggle {
-  position: relative;
-  flex-shrink: 0;
-  width: 1.5rem;
-  height: 1.5rem;
-  margin-top: 0.0625rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--line-strong);
-  background: var(--surface-2);
-  color: var(--ink-faint);
-  transition:
-    color var(--motion-fast) var(--ease-out),
-    border-color var(--motion-fast) var(--ease-out),
-    background-color var(--motion-fast) var(--ease-out);
-}
-
-.phase-summary:hover .phase-toggle {
-  color: var(--ink);
-  border-color: var(--accent-line);
-}
-
-.rail-node[open] .phase-toggle {
-  color: var(--accent-ink);
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-.phase-toggle::before,
-.phase-toggle::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 28%;
-  right: 28%;
-  height: 1.5px;
-  border-radius: 1px;
-  background: currentColor;
-  transform: translateY(-50%);
-  transition: transform var(--motion-base) var(--ease-out);
-}
-
-/* El trazo vertical rota hasta solaparse con el horizontal: "+" → "−". */
-.phase-toggle::after {
-  transform: translateY(-50%) rotate(90deg);
-}
-
-.rail-node[open] .phase-toggle::after {
-  transform: translateY(-50%) rotate(0deg);
-}
-
-/* El detalle vive dentro de la card, con su propia superficie y una
-   hairline que lo separa del resumen. */
-.phase-detail {
-  border-top: 1px solid var(--line);
-  background: var(--surface-2);
-  padding: 1rem 1.125rem;
-  /* -1px: por dentro del borde de la card, si no asoma una esquina. */
-  border-bottom-left-radius: calc(var(--radius-lg) - 1px);
-  border-bottom-right-radius: calc(var(--radius-lg) - 1px);
-}
-
-/* El rango de commits, con etiqueta: solo el hash no dice qué es. */
-.phase-commits {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-top: 0.875rem;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  padding: 0.25rem 0.5rem;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  line-height: 1.6;
-}
-
-.rail-dot {
-  position: absolute;
-  left: -2.75rem;
-  top: 0.625rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.125rem;
-  height: 2.125rem;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  background: var(--surface);
-  color: var(--ink-faint);
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  font-weight: 700;
-  box-shadow: var(--shadow-sm);
-  transition:
-    color var(--motion-fast) var(--ease-out),
-    border-color var(--motion-fast) var(--ease-out),
-    background-color var(--motion-fast) var(--ease-out);
-}
-
-.rail-node[open] .rail-dot,
-.rail-node:hover .rail-dot {
-  color: var(--accent-ink);
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
-/* --- Timeline: entrada del detalle ------------------------- */
-
-@media (prefers-reduced-motion: no-preference) {
-  details[open] > .detail-in {
-    animation: detail-in var(--motion-base) var(--ease-out) both;
-  }
-}
-
-@keyframes detail-in {
-  from {
-    opacity: 0;
-    transform: translateY(-3px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* --- Entrada escalonada dentro de un contenedor -------------
-   Alternativa a envolver cada hijo en su propio <Reveal>: un único
-   observador para toda la rejilla y el retardo lo reparte el CSS con
-   nth-child. El contenedor no se anima a sí mismo (si no, las
-   opacidades se multiplicarían y la entrada se vería turbia). */
-
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  [data-stagger][data-reveal="out"] {
-    opacity: 1;
-    transform: none;
+  .btn:hover {
+    background: var(--paper);
+    color: var(--ink);
   }
 
-  [data-stagger] > * {
-    transition:
-      opacity var(--motion-slow) var(--ease-out),
-      transform var(--motion-slow) var(--ease-out);
+  .btn-line {
+    background: transparent;
+    color: inherit;
+    border-color: currentColor;
   }
 
-  [data-stagger][data-reveal="out"] > * {
-    opacity: 0;
-    transform: translateY(10px);
+  .btn-line:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--paper);
   }
 
-  [data-stagger] > *:nth-child(2) {
-    transition-delay: 50ms;
-  }
-  [data-stagger] > *:nth-child(3) {
-    transition-delay: 100ms;
-  }
-  [data-stagger] > *:nth-child(4) {
-    transition-delay: 150ms;
-  }
-  [data-stagger] > *:nth-child(5) {
-    transition-delay: 200ms;
-  }
-  [data-stagger] > *:nth-child(6) {
-    transition-delay: 250ms;
-  }
-  [data-stagger] > *:nth-child(7) {
-    transition-delay: 300ms;
-  }
-  [data-stagger] > *:nth-child(8) {
-    transition-delay: 350ms;
-  }
-  /* A partir del noveno el escalonado ya no se percibe y alargarlo solo
-     retrasa contenido: todos entran juntos. */
-  [data-stagger] > *:nth-child(n + 9) {
-    transition-delay: 400ms;
-  }
-}
-
-/* --- Chips: reaccionan a la card que los contiene ----------- */
-
-.chip {
-  transition:
-    border-color var(--motion-fast) var(--ease-out),
-    color var(--motion-fast) var(--ease-out),
-    background-color var(--motion-fast) var(--ease-out);
-}
-
-.group:hover .chip {
-  border-color: var(--line-strong);
-  color: var(--ink);
-}
-
-/* --- Barrido de luz sobre el botón principal ----------------
-   Se dispara una vez por hover, no en bucle: un brillo que no para
-   distrae de lo que hay alrededor. */
-
-.btn-primary {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-
-.btn-primary::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    115deg,
-    transparent 35%,
-    rgba(255, 255, 255, 0.26) 50%,
-    transparent 65%
-  );
-  transform: translateX(-130%);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .btn-primary:hover::after,
-  .btn-primary:focus-visible::after {
-    animation: sheen 720ms var(--ease-out);
-  }
-}
-
-@keyframes sheen {
-  to {
-    transform: translateX(130%);
-  }
-}
-
-/* --- Cabecera: se despega al hacer scroll ------------------
-   Animación guiada por scroll, sin listener ni estado en React.
-   Solo el primer tramo de recorrido: pasados 80px ya está en su
-   estado final. */
-
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .header-shell {
-      animation: header-lift linear both;
-      animation-timeline: scroll(root block);
-      animation-range: 0 80px;
-    }
-  }
-}
-
-@keyframes header-lift {
-  from {
-    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
-    border-bottom-color: transparent;
-  }
-  to {
-    box-shadow: var(--shadow-md);
-    border-bottom-color: var(--line-strong);
-  }
-}
-
-/* --- Raíl del timeline: se rellena al pasar por delante -----
-   view() mide el elemento contra el viewport, así que el acento va
-   dibujando el raíl a medida que la sección lo cruza. */
-
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .rail-node::after {
-      background: linear-gradient(180deg, var(--accent), var(--teal));
-      transform: scaleY(0);
-      transform-origin: top center;
-      animation: rail-fill linear both;
-      /* Cada segmento se rellena mientras su fase cruza la franja central
-         del viewport. Un rango estrecho: con uno amplio el relleno de un
-         segmento de 40 px tardaría cientos de píxeles de scroll y se
-         quedaría muy por detrás del dedo. */
-      animation-timeline: view(block);
-      animation-range: cover 42% cover 58%;
-    }
-  }
-}
-
-@keyframes rail-fill {
-  to {
-    transform: scaleY(1);
-  }
-}
-
-/* --- Punto del raíl: late al abrirse la fase ---------------- */
-
-@media (prefers-reduced-motion: no-preference) {
-  .rail-node[open] > summary .rail-dot {
-    animation: dot-pop var(--motion-base) var(--ease-out);
-  }
-}
-
-@keyframes dot-pop {
-  50% {
-    transform: scale(1.14);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-/* --- Filtros: la pastilla activa se marca al entrar --------- */
-
-@media (prefers-reduced-motion: no-preference) {
-  .filter-pill[data-active="true"],
-  .filter-pill:has(input:checked) {
-    animation: pill-in var(--motion-base) var(--ease-out);
-  }
-
-  .filter-pill:active {
-    transform: translateY(1px);
-  }
-}
-
-@keyframes pill-in {
-  from {
-    transform: scale(0.94);
-  }
-  to {
-    transform: scale(1);
-  }
-}
-
-/* --- Numeral de las tarjetas de método ---------------------
-   Un número grande y muy tenue de fondo, que se tiñe de acento al pasar
-   por encima. Da jerarquía a la tarjeta sin meter otra caja dentro. */
-
-.trait-index {
-  position: absolute;
-  top: 0.25rem;
-  right: 1rem;
-  font-family: var(--font-mono), monospace;
-  font-size: 3.25rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--ink);
-  opacity: 0.06;
-  pointer-events: none;
-  transition:
-    color var(--motion-base) var(--ease-out),
-    opacity var(--motion-base) var(--ease-out);
-}
-
-.group:hover .trait-index,
-.group:focus-within .trait-index {
-  color: var(--accent);
-  opacity: 0.16;
-}
-
-/* --- Ficha del hero: una fila por dato --------------------- */
-
-.fact-row {
-  display: grid;
-  grid-template-columns: minmax(0, 7rem) minmax(0, 1fr);
-  gap: 0.25rem 1rem;
-  padding: 0.75rem 1rem;
-}
-
-@media (max-width: 26rem) {
-  .fact-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-/* --- Filtro del stack, sin una línea de JavaScript ---------
-   Un grupo de radios ocultos dentro de las pastillas y `:has()` para
-   ocultar lo que no toca. Se elige así en vez de con estado de React
-   porque funciona igual con el JavaScript desactivado, que es el listón
-   del resto de la web.
-
-   Si el navegador no soporta `:has()` no se pinta el filtro y se ven las
-   dieciséis: mejor eso que unas pastillas que no hacen nada. */
-
-.stack-filter {
-  display: none;
-}
-
-@supports selector(:has(*)) {
-  .stack-filter {
+  /* --- Cabecera ---------------------------------------------------
+     Una pieza de chasis suelta. Al ser negra siempre, se lee encima de
+     cualquier campo sin tener que cambiar de tinta en cada página. */
+  .top {
+    /* En la portada, el nombre toma el color del cable: se lo pasa <HeroStage>. */
+    --c: var(--portada-c, #ffc917);
+    --k: var(--portada-k, #141617);
+    position: fixed;
+    inset: 0.75rem 0 auto;
+    z-index: 30;
     display: flex;
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    pointer-events: none;
   }
 
-  .stack-scope:has(input[value="frontend"]:checked)
-    [data-capa]:not([data-capa="frontend"]),
-  .stack-scope:has(input[value="backend"]:checked)
-    [data-capa]:not([data-capa="backend"]),
-  .stack-scope:has(input[value="infra"]:checked)
-    [data-capa]:not([data-capa="infra"]),
-  .stack-scope:has(input[value="tooling"]:checked)
-    [data-capa]:not([data-capa="tooling"]) {
+  /* Los dos lados crecen por igual y la pieza se queda en el centro. */
+  .top::before,
+  .top::after {
+    content: "";
+    flex: calc(var(--recogida) / 2) 1 0;
+    transition: flex-grow 0.5s var(--ease);
+  }
+
+  .top-pieza {
+    display: flex;
+    gap: 0.25rem;
+    flex: calc(1 - var(--recogida)) 0 auto;
+    padding: 0.4rem;
+    transition: flex-grow 0.5s var(--ease);
+    height: 3.5rem;
+    border-radius: 12px;
+    background: var(--chassis);
+    color: var(--on-chassis);
+    /* Sobre otra pieza negra no se distinguía dónde acababa. */
+    box-shadow: 0 0 0 2px rgb(255 255 255 / 0.16);
+    font-size: 1.125rem;
+    font-weight: 700;
+    font-stretch: 92%;
+    white-space: nowrap;
+    pointer-events: auto;
+  }
+
+  .top-pieza > a {
+    display: flex;
+    align-items: center;
+    padding-inline: 1.15rem;
+    border-radius: 7px;
+    outline-offset: -5px;
+    transition:
+      background 0.18s,
+      color 0.18s;
+  }
+
+  .top-pieza > .top-nombre {
+    margin-right: auto;
+    font-weight: 800;
+    font-stretch: 122%;
+    letter-spacing: -0.02em;
+  }
+
+  .top-pieza > a:is(:hover, :focus-visible) {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .top-pieza > a[aria-current] {
+    background: var(--c);
+    color: var(--k);
+  }
+
+  /* Al bajar se pliega el nombre y queda el logotipo. El tope va muy justo: con más, al
+     plegarse tardaba en arrancar. El hueco entre los dos va dentro, para que se pliegue también. */
+  .top-pliegue {
+    display: block;
+    max-width: calc((1 - var(--recogida)) * 9.8em);
+    padding-left: calc((1 - var(--recogida)) * 0.65em);
+    overflow: clip;
+    opacity: calc(1 - var(--recogida));
+    transition:
+      max-width 0.5s var(--ease),
+      padding-left 0.5s var(--ease),
+      opacity 0.2s;
+  }
+
+  /* --- El logotipo ------------------------------------------------ */
+  .logo {
+    flex: none;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 6.5;
+  }
+
+  .logo circle {
+    stroke-width: 4.6;
+  }
+
+  .logo polygon {
+    fill: currentColor;
+    stroke: none;
+  }
+
+  /* En la cabecera se traza una vez, al llegar, en el orden de una rama: commit, línea,
+     commit y flecha. */
+  .top-logo {
+    width: 2.1rem;
+    height: auto;
+  }
+
+  .top-logo path {
+    stroke-dasharray: 1.02;
+    transition: stroke-dashoffset 0.45s var(--ease) calc(0.15s + var(--t) * 0.1s);
+  }
+
+  .top-logo :is(circle, polygon) {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.15s + var(--t) * 0.1s);
+  }
+
+  .top-logo > * {
+    --t: 0;
+  }
+  .top-logo > :nth-child(2) {
+    --t: 0.5;
+  }
+  .top-logo > :nth-child(3) {
+    --t: 1.5;
+  }
+  .top-logo > :nth-child(4) {
+    --t: 3.5;
+  }
+  .top-logo > :nth-child(5) {
+    --t: 5;
+  }
+  .top-logo > :nth-child(6) {
+    --t: 6;
+  }
+
+  /* El scroll solo cambia el número, de golpe, y de lo demás se encarga la
+     transición: siguiendo al dedo, el nombre se quedaba a medias («Pa Rec»).
+     Donde no exista, o si se pide menos movimiento, se queda ancha. */
+  @supports (animation-timeline: scroll()) and (animation-range: 0% 100%) {
+    @media (prefers-reduced-motion: no-preference) {
+      .top {
+        animation: top-recoge steps(1, end) both;
+        animation-timeline: scroll(root);
+        animation-range: 0 5rem;
+      }
+    }
+  }
+
+  @keyframes top-recoge {
+    to {
+      --recogida: 1;
+    }
+  }
+
+  @media (max-width: 699px) {
+    .top {
+      padding-inline: 0.75rem;
+    }
+    .top-pieza {
+      height: 3.25rem;
+      font-size: 1rem;
+      font-stretch: 80%;
+    }
+    .top-pieza > a {
+      padding-inline: 0.7rem;
+    }
+    .top-pieza > .top-nombre {
+      font-stretch: 100%;
+    }
+  }
+
+  /* Con el logotipo y el nombre no caben las tres páginas: se queda el logotipo. */
+  @media (max-width: 479px) {
+    .top-pliegue {
+      display: none;
+    }
+    .top-pieza > a {
+      padding-inline: 0.7rem;
+    }
+  }
+
+  /* En 320 px se salía el «aplicaciones» de /sobre-mi. */
+  @media (max-width: 359px) {
+    .d1 {
+      font-size: 2.15rem;
+    }
+    .top-pieza > a {
+      padding-inline: 0.4rem;
+    }
+  }
+
+  .field .btn,
+  .hero[data-tinta] .hero-actions .btn {
+    border-color: var(--k);
+    background: var(--k);
+    color: var(--c);
+  }
+
+  .field .btn:hover,
+  .hero[data-tinta] .hero-actions .btn:hover {
+    background: transparent;
+    color: var(--k);
+  }
+
+  .field .btn-line,
+  .hero[data-tinta] .hero-actions .btn-line {
+    background: transparent;
+    color: var(--k);
+  }
+
+  .field .btn-line:hover,
+  .hero[data-tinta] .hero-actions .btn-line:hover {
+    background: var(--k);
+    color: var(--c);
+  }
+
+  .field .rows > * {
+    border-color: var(--k);
+  }
+
+  .skip {
+    position: absolute;
+    left: 1rem;
+    top: -5rem;
+    z-index: 60;
+    padding: 0.75rem 1.25rem;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .skip:focus {
+    top: 1rem;
+  }
+
+  /* --- El panel de parcheo ---------------------------------------- */
+  .hero {
+    position: relative;
+    padding-top: 6rem;
+    overflow: clip;
+  }
+
+  .hero h1 {
+    position: relative;
+    z-index: 3;
+    max-width: 11.5em;
+  }
+
+  /* El color del proyecto elegido. Acaba a media altura del panel para que el
+     chasis quede montado entre el campo y el gris, no apoyado en un corte. */
+  .hero-olas {
+    position: absolute;
+    inset: 0 0 5.5rem;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .hero-olas i {
+    position: absolute;
+    inset: 0;
+    background: var(--ola);
+    clip-path: circle(var(--r) at var(--x) var(--y));
+    transition: clip-path 0.75s cubic-bezier(0.3, 0.6, 0.2, 1);
+  }
+
+  .hero-olas i[data-sale] {
+    clip-path: circle(0px at var(--x) var(--y));
+    transition-duration: 0.5s;
+  }
+
+  @starting-style {
+    .hero-olas i {
+      clip-path: circle(0px at var(--x) var(--y));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-olas i,
+    .hero .hero-shot {
+      transition: none;
+    }
+  }
+
+  .hero {
+    transition: color 0.15s;
+  }
+
+  .hero[data-tinta] {
+    color: var(--k);
+  }
+
+  /* El texto blanco espera a que el color llegue arriba: tinta sobre violeta
+     se lee un instante, blanco sobre gris no. */
+  .hero[data-hero-ink="light"] {
+    transition-delay: 0.28s;
+  }
+
+  .hero[data-tinta] .chassis {
+    color: var(--on-chassis);
+  }
+
+  .hero-shots {
     display: none;
   }
 
-  /* Las columnas se ajustan al número de tarjetas que deja ver cada filtro:
-     dos si es par, tres si es impar. La cuenta llega desde el componente en
-     una custom property, así que no hay números de contenido escritos aquí.
+  /* El hueco que deja el titular a su derecha: las dos primeras líneas son
+     más cortas que la tercera, y la captura entra por ahí. Todo va en `em` del propio titular. */
+  @media (min-width: 900px) {
+    .hero-shots {
+      display: block;
+      position: absolute;
+      inset: 0;
+      font-size: clamp(3.5rem, min(7.9vw, 12.3vh), 8.25rem);
+      pointer-events: none;
+    }
 
-     Solo a partir de `lg`: por debajo mandan las clases de utilidad, que ya
-     bajan a dos columnas y a una. */
-  @media (min-width: 64rem) {
-    .stack-scope:has(input[value="todo"]:checked) .stack-grid {
-      grid-template-columns: repeat(var(--cols-todo), minmax(0, 1fr));
+    .hero-shot {
+      position: absolute;
+      top: 1.35em;
+      left: calc(max(0px, (100% - var(--max)) / 2) + var(--gutter) + 9.4em);
+      width: 4.6em;
+      opacity: 0;
+      transform: translateX(45%) rotate(9deg);
+      transition:
+        transform 0.3s var(--ease),
+        opacity 0.2s;
     }
-    .stack-scope:has(input[value="frontend"]:checked) .stack-grid {
-      grid-template-columns: repeat(var(--cols-frontend), minmax(0, 1fr));
+
+    .hero-shot[data-movil] {
+      display: flex;
+      gap: 0.14em;
     }
-    .stack-scope:has(input[value="backend"]:checked) .stack-grid {
-      grid-template-columns: repeat(var(--cols-backend), minmax(0, 1fr));
+
+    .hero-shot[data-movil] .shot {
+      min-width: 0;
+      flex: 1;
     }
-    .stack-scope:has(input[value="infra"]:checked) .stack-grid {
-      grid-template-columns: repeat(var(--cols-infra), minmax(0, 1fr));
+
+    .hero-shot[data-on] {
+      opacity: 1;
+      transform: rotate(-4deg);
+      transition-duration: 0.7s, 0.15s;
+      transition-delay: 0.12s;
     }
-    .stack-scope:has(input[value="tooling"]:checked) .stack-grid {
-      grid-template-columns: repeat(var(--cols-tooling), minmax(0, 1fr));
+  }
+
+  /* También según el alto: en un portátil bajo el panel no puede quedarse
+     fuera de la primera pantalla. */
+  @media (min-width: 900px) {
+    .hero h1 {
+      font-size: clamp(3.5rem, min(7.9vw, 12.3vh), 8.25rem);
+    }
+  }
+
+  .hero-intro {
+    position: relative;
+    z-index: 3;
+    max-width: 29rem;
+    margin-top: 1.5rem;
+  }
+
+  /* Aquí el primer cable baja más a la izquierda y cruzaba el texto. */
+  @media (min-width: 900px) and (max-width: 1100px) {
+    .hero-intro {
+      max-width: 24rem;
+    }
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .patch {
+    position: relative;
+    padding-top: 9.5rem;
+  }
+
+  .patch-svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    z-index: 2;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .cable-draw path[data-c] {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: cable-in 1s var(--ease) forwards;
+    animation-delay: calc(var(--i) * 70ms);
+  }
+
+  /* La luz que va y vuelve por el cable. El guion mide `--luz` y se mueve
+     con el desplazamiento: así sigue la curva aunque el cable vibre. */
+  .patch-svg path[data-luz] {
+    --luz: calc(var(--g) * 1.7);
+    stroke-width: calc(var(--g) * 0.56);
+    stroke-dasharray: var(--luz) 9999px;
+    opacity: 0;
+  }
+
+  .patch-svg path[data-luz="borde"] {
+    stroke-width: calc(var(--g) * 0.94);
+  }
+
+  .patch-svg [data-suelto] path[data-luz] {
+    visibility: hidden;
+  }
+
+  .cable-draw .plug {
+    opacity: 0;
+    animation: plug-in 0.32s var(--ease) forwards;
+    animation-delay: calc(var(--i) * 70ms + 780ms);
+  }
+
+  @keyframes cable-in {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes plug-in {
+    from {
+      opacity: 0;
+      translate: 0 -14px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  .chassis {
+    position: relative;
+    display: grid;
+    gap: 1.5rem;
+    padding: 1.4rem var(--lado) 0;
+    --lado: 0.6rem;
+    overflow: clip;
+    border-radius: 12px;
+    background: var(--chassis);
+    color: var(--on-chassis);
+    box-shadow: 0 18px 30px -18px rgb(20 22 23 / 0.55);
+  }
+
+  .ports {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    list-style: none;
+  }
+
+  .port {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    padding-bottom: 0.25rem;
+    outline-offset: 2px;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .port-hole {
+    position: relative;
+    width: min(2.4rem, 88%);
+    aspect-ratio: 1 / 0.92;
+    border-radius: 3px;
+    background: #050606;
+    box-shadow:
+      inset 0 0 0 2px #3a3e3f,
+      inset 0 6px 8px rgb(0 0 0 / 0.8);
+  }
+
+  .port-led {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 2px;
+    background: #3a3e3f;
+  }
+
+  .port-led[data-led="loading"] {
+    background: var(--led-wait);
+    animation: led-blink 0.7s steps(2, jump-none) infinite;
+  }
+
+  .port-led[data-led="up"] {
+    background: var(--led-on);
+    box-shadow: 0 0 10px 1px rgb(61 240 125 / 0.6);
+  }
+
+  .port-led[data-led="down"] {
+    background: var(--led-off);
+  }
+
+  @keyframes led-blink {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.25;
+    }
+  }
+
+  /* Cinta de rotuladora: la etiqueta de cada puerto. */
+  .tape {
+    max-width: 100%;
+    padding: 0.1rem 0.3rem;
+    border-radius: 2px;
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.8125rem;
+    font-stretch: 78%;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    transition:
+      background 0.15s,
+      color 0.15s;
+  }
+
+  .port[data-on="true"] .tape {
+    background: var(--c);
+    color: var(--k);
+  }
+
+  .hint {
+    display: none;
+  }
+
+  @media (hover: hover) and (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .hint {
+      display: block;
+      margin-top: auto;
+      padding-top: 0.7rem;
+      text-align: center;
+      text-wrap: balance;
+      font-size: 0.9375rem;
+      color: var(--on-chassis-2);
+    }
+  }
+
+  .saltos {
+    /* La portada entera lleva el color del proyecto señalado: sin esto lo heredaban los dos. */
+    --c: var(--chassis-2);
+    --k: var(--on-chassis);
+    grid-column: 1 / -1;
+    display: grid;
+    margin-inline: calc(var(--lado) * -1);
+  }
+
+  .salto {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 3.75rem;
+    padding: 0.6rem 1.25rem;
+    background: var(--c);
+    color: var(--k);
+    font-size: 1.125rem;
+    line-height: 1.15;
+    font-weight: 700;
+    font-stretch: 108%;
+    outline-offset: -5px;
+    transition:
+      background 0.18s,
+      color 0.18s;
+  }
+
+  .salto:is(:hover, :focus-visible) {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .salto svg {
+    flex: none;
+    width: 1.35rem;
+    transition: transform 0.32s var(--ease);
+  }
+
+  .salto:is(:hover, :focus-visible) svg {
+    transform: translateX(0.3rem);
+  }
+
+  .panel-side {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .readout {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding-inline: 0.65rem;
+  }
+
+  .readout img {
+    flex: none;
+    width: clamp(4.5rem, 8vw, 7.5rem);
+    height: auto;
+    transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @starting-style {
+      .readout img {
+        transform: scale(0.8) rotate(-6deg);
+      }
+    }
+  }
+
+  .readout-name {
+    font-size: clamp(1.5rem, 2.5vw, 2.3rem);
+    line-height: 1.02;
+    font-weight: 800;
+    font-stretch: 122%;
+    letter-spacing: -0.03em;
+  }
+
+  @media (max-width: 420px) {
+    .tape {
+      font-size: 0.6875rem;
+      font-stretch: 66%;
+      padding-inline: 0.2rem;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .patch {
+      margin-top: -13.5rem;
+      padding-top: 15.5rem;
+      pointer-events: none;
+    }
+
+    .patch .chassis {
+      pointer-events: auto;
+    }
+
+    .chassis {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 1rem 2rem;
+      padding: 1.35rem var(--lado) 0;
+      --lado: 1.4rem;
+      align-items: stretch;
+    }
+
+    /* La primera acaba donde el texto de arriba. */
+    .saltos {
+      grid-template-columns: calc((100% - 2 * var(--lado) - 2rem) * 5 / 12 + var(--lado)) minmax(0, 1fr);
+    }
+    .saltos .salto {
+      padding-inline: 1.8rem;
+    }
+
+    .readout {
+      order: -1;
+      gap: 1.75rem;
+      padding-inline: 0.4rem 0;
+    }
+
+    .port-hole {
+      width: 3.6rem;
+    }
+
+    .port {
+      cursor: grab;
+      gap: 0.6rem;
+    }
+
+    .port:active {
+      cursor: grabbing;
+    }
+
+    .tape {
+      font-size: 0.9375rem;
+      padding: 0.15rem 0.45rem;
+    }
+  }
+
+  @media (min-width: 900px) and (max-width: 1180px) {
+    .tape {
+      font-size: 0.8125rem;
+      padding-inline: 0.25rem;
+    }
+  }
+
+  /* --- Tomas: todo lo que lleva a otro sitio -----------------------
+     La clavija espera a medio meter y entra al señalarla. Van siempre pegadas
+     a una pieza, nunca sueltas en la página. */
+  .tira {
+    display: grid;
+    gap: 2px;
+    background: #3a3e3f;
+  }
+
+  .toma {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0 0.8rem;
+    min-width: 0;
+    min-height: 3.75rem;
+    padding-left: 1.25rem;
+    overflow: hidden;
+    background: var(--chassis);
+    color: var(--on-chassis);
+    line-height: 1.2;
+    outline-offset: -5px;
+    transition:
+      background 0.18s,
+      color 0.18s;
+  }
+
+  .toma .port-led {
+    flex: none;
+  }
+
+  .toma-letra {
+    flex: 1;
+    min-width: 0;
+    padding-block: 0.6rem;
+  }
+
+  .toma-texto {
+    flex: none;
+    max-width: 100%;
+    font-size: 1.125rem;
+    font-weight: 750;
+    font-stretch: 100%;
+    letter-spacing: -0.01em;
+    transition: font-stretch 0.35s var(--ease);
+  }
+
+  /* En el flujo, para que la recorte su tira aunque ella no esté posicionada. */
+  .toma-boca {
+    flex: none;
+    align-self: stretch;
+    position: relative;
+    width: 5.6rem;
+  }
+
+  .toma-boca .port-hole {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 2.4rem;
+    translate: 0 -50%;
+  }
+
+  .toma-cable {
+    position: absolute;
+    top: calc(50% - 6px);
+    left: 4.3rem;
+    width: 14rem;
+    height: 12px;
+    background: var(--cable, #8b938e);
+    transition: transform 0.32s var(--ease);
+  }
+
+  .toma-cable .rj45 {
+    position: absolute;
+    top: 50%;
+    left: -0.4rem;
+    width: 1.75rem;
+    max-width: none;
+    translate: -50% -50%;
+    rotate: -90deg;
+  }
+
+  .toma:is(:hover, :focus-visible) {
+    background: var(--paper);
+    color: var(--ink);
+
+    .toma-texto {
+      font-stretch: 112%;
+    }
+    .toma-cable {
+      transform: translateX(-1.9rem);
+    }
+    .port-led:not([data-led]) {
+      background: #19b36b;
+    }
+  }
+
+  .toma:active .toma-cable {
+    transform: translateX(-2.3rem);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .toma-texto,
+    .toma-cable {
+      transition: none;
+    }
+  }
+
+  /* Con alto contraste no hay fondos: sin borde no se vería que se pulsa. */
+  @media (forced-colors: active) {
+    .toma {
+      border: 1px solid LinkText;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .toma {
+      padding-left: 1.1rem;
+    }
+    .toma-texto {
+      font-size: 1.0625rem;
+    }
+  }
+
+  /* --- Capturas --------------------------------------------------- */
+  .shot {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    background: var(--chassis);
+    box-shadow: 0 24px 44px -22px rgb(20 22 23 / 0.65);
+  }
+
+  .phones {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.6rem, 1.6vw, 1.5rem);
+  }
+
+  .phones .shot {
+    border-radius: clamp(12px, 1.6vw, 22px);
+  }
+
+  .phones .shot:nth-child(2) {
+    translate: 0 9%;
+  }
+
+  /* --- Fichas de proyecto -----------------------------------------
+     Siete fichas en una rejilla sin huecos: la primera ocupa dos y las demás una.
+     En el móvil son una lista, con el logotipo del tamaño del icono de una aplicación. */
+  .tiles {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .tile {
+    --aire: 1.1rem;
+    --ir: 2.75rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    overflow: clip;
+    border-radius: 12px;
+    background: var(--chassis);
+    color: var(--on-chassis);
+  }
+
+  .tile-art {
+    overflow: clip;
+    min-height: 6.5rem;
+    background: var(--chassis-2);
+  }
+
+  .tile-art > .shot {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 0;
+    box-shadow: none;
+    transition: transform 0.6s var(--ease);
+  }
+
+  .tile:is(:hover, :focus-visible) .shot {
+    transform: scale(1.05);
+  }
+
+  .tile-text {
+    align-self: center;
+    padding: 0.9rem 0.75rem 0.9rem var(--aire);
+  }
+
+  .tile-text .d2 {
+    font-size: 1.125rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .tile-frase {
+    margin-top: 0.3rem;
+    /* Solo ella esquiva la flecha: el nombre va por encima y necesita el ancho. */
+    padding-right: calc(var(--ir) - 0.25rem);
+    font-size: 1rem;
+    line-height: 1.35;
+    color: var(--on-chassis-2);
+    text-wrap: pretty;
+  }
+
+  /* Lo único de color: un cuadrado en la esquina. */
+  .tile-ir {
+    position: absolute;
+    z-index: 1;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    place-items: center;
+    width: var(--ir);
+    aspect-ratio: 1;
+    border-top-left-radius: 10px;
+    background: var(--c);
+    color: var(--k);
+    transition:
+      background 0.18s,
+      color 0.18s;
+  }
+
+  .tile-ir svg {
+    width: 1.2rem;
+    transition: transform 0.32s var(--ease);
+  }
+
+  .tile:is(:hover, :focus-visible) .tile-ir {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .tile:is(:hover, :focus-visible) .tile-ir svg {
+    transform: translateX(0.2rem);
+  }
+
+  .tile:focus-visible {
+    outline-color: var(--ink);
+  }
+
+  @media (min-width: 700px) {
+    .tiles {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(0.75rem, 1.25vw, 1.25rem);
+    }
+
+    .tile {
+      --aire: clamp(1rem, 1.5vw, 1.4rem);
+      --ir: 3rem;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+    }
+
+    .tile-art {
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+
+    .tile-text {
+      align-self: start;
+      /* Dos renglones de frase caben siempre: así la fila no baila según lo que diga cada una. */
+      min-height: 6.9rem;
+      padding-block: var(--aire);
+    }
+
+    .tile-text .d2 {
+      font-size: clamp(1.1rem, 1.55vw, 1.45rem);
+    }
+
+    .tile[data-destacada] {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-rows: auto;
+    }
+
+    .tile[data-destacada] .tile-art {
+      grid-area: 1 / 2;
+    }
+
+    .tile[data-destacada] .tile-text {
+      grid-area: 1 / 1;
+      align-self: end;
+    }
+
+    /* Su flecha está encima de la imagen. */
+    .tile[data-destacada] .tile-frase {
+      padding-right: 0;
+    }
+
+    .tile[data-destacada] .d2 {
+      font-size: 2.1rem;
+      line-height: 1;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    /* En un renglón, tan ancho como la rejilla de debajo: en dos la empujaba fuera de la pantalla. */
+    .cabeza-proyectos .d1 {
+      max-width: none;
+      font-size: min(4.6vw, 4.05rem);
+      white-space: nowrap;
+    }
+
+    .tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .tile[data-destacada] {
+      grid-column: span 2;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tile[data-destacada] .tile-art {
+      aspect-ratio: auto;
+    }
+
+    .tile[data-destacada] .d2 {
+      font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+    }
+  }
+
+  [data-de-un-vistazo] {
+    padding-block: 8rem 5rem;
+  }
+
+  @media (min-width: 768px) {
+    [data-de-un-vistazo] {
+      padding-block: 9rem 7rem;
+    }
+  }
+
+  /* Los siete en una pantalla, sin scroll: la rejilla se queda con el alto que dejan el titular y
+     el pie. En una ventana más baja que esto las fichas no se leerían, y vuelve a haber scroll. */
+  @media (min-width: 1200px) and (min-height: 560px), (min-width: 1000px) and (min-height: 740px) {
+    main:has(> [data-de-un-vistazo]) {
+      display: grid;
+    }
+
+    [data-de-un-vistazo] {
+      display: grid;
+      grid-template-rows: auto 1fr;
+      /* El tope es para los monitores muy altos: más allá la ficha es casi todo fondo. */
+      height: 100%;
+      max-height: 62rem;
+      align-self: center;
+      gap: clamp(1rem, 3.2svh, 2.25rem);
+      padding-block: clamp(5.4rem, 12svh, 8rem) clamp(1rem, 2.6svh, 2rem);
+    }
+
+    [data-de-un-vistazo] .cabeza {
+      gap: clamp(0.4rem, 1.7svh, 1.1rem);
+      margin: 0;
+    }
+
+    [data-de-un-vistazo] .d1 {
+      font-size: min(4.6vw, 4.05rem, 8.4svh);
+    }
+
+    [data-de-un-vistazo] .lead {
+      max-width: none;
+      font-size: clamp(1rem, 1.2vw, 1.125rem);
+    }
+
+    [data-de-un-vistazo] .tiles {
+      grid-template-rows: repeat(2, minmax(8.75rem, 1fr));
+      gap: clamp(0.75rem, 1.8svh, 1.25rem);
+    }
+
+    [data-de-un-vistazo] .tile {
+      grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    [data-de-un-vistazo] .tile[data-destacada] {
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    /* Suelta: si contara su alto, sería ella la que estirase la fila. */
+    [data-de-un-vistazo] .tile-art {
+      position: relative;
+      aspect-ratio: auto;
+    }
+
+    [data-de-un-vistazo] .tile-art > .shot {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Se ajusta con la ventana: lo que suelta el texto es para que el logotipo no salga cortado. */
+    [data-de-un-vistazo] .tile-text {
+      min-height: clamp(5.5rem, 12svh, 6.9rem);
+      padding-block: clamp(0.8rem, 2svh, var(--aire));
+    }
+
+    /* El pie, en una tira: con sus tomas enteras se llevaba el sitio de media fila de fichas. */
+    :root:has([data-de-un-vistazo]) .pie-boca,
+    :root:has([data-de-un-vistazo]) .pie-cable {
+      display: none;
+    }
+
+    :root:has([data-de-un-vistazo]) .pie-tomas a {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 3rem;
+      padding-block: 0.4rem;
+    }
+
+    :root:has([data-de-un-vistazo]) .pie-tomas .d3 {
+      font-size: 1rem;
+    }
+
+    :root:has([data-de-un-vistazo]) .pie-detalle {
+      margin-top: 0;
+    }
+  }
+
+  /* Aquí la firma no cabe al lado de «Privacidad». */
+  @media (min-width: 1000px) and (max-width: 1199px) and (min-height: 740px) {
+    :root:has([data-de-un-vistazo]) .pie-detalle {
+      display: none;
+    }
+  }
+
+  /* Con poco alto, el logotipo encima del texto quedaba en una rendija: va al lado, como en la primera. */
+  @media (min-width: 1200px) and (min-height: 560px) and (max-height: 700px) {
+    [data-de-un-vistazo] .tile {
+      --aire: 1rem;
+      --ir: 2.6rem;
+      grid-template-columns: minmax(0, 11fr) minmax(0, 9fr);
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    [data-de-un-vistazo] .tile .tile-art {
+      grid-area: 1 / 2;
+    }
+
+    [data-de-un-vistazo] .tile .tile-text {
+      grid-area: 1 / 1;
+      align-self: end;
+      min-height: 0;
+      padding-right: 0.35rem;
+    }
+
+    /* Aquí la flecha cae sobre el logotipo, y en esta web o en Mi Plan son del mismo color. */
+    [data-de-un-vistazo] .tile-ir {
+      background: var(--chassis);
+      color: var(--on-chassis);
+    }
+
+    /* La palabra más larga, «redondo.dev», tiene que caber en media ficha. */
+    [data-de-un-vistazo] .tile:not([data-destacada]) .d2 {
+      font-size: clamp(1rem, 1.3vw, 1.15rem);
+    }
+
+    [data-de-un-vistazo] .tile-frase {
+      padding-right: 0;
+      font-size: 0.9375rem;
+    }
+  }
+
+  /* --- Antes y después -------------------------------------------- */
+  .bars {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .bar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 750;
+    font-stretch: 112%;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bar i {
+    display: block;
+    height: 0.9rem;
+    border-radius: 3px;
+    background: currentColor;
+    width: var(--w);
+  }
+
+  .bar[data-old] i {
+    opacity: 0.4;
+  }
+
+  /* --- Banda de estado -------------------------------------------- */
+  .live {
+    background: var(--chassis);
+    color: var(--on-chassis);
+  }
+
+  .live-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.6rem 1.75rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid #34393a;
+  }
+
+  .live-ms {
+    grid-area: 1 / 2;
+    text-align: right;
+    font-weight: 700;
+  }
+
+  .live-spark,
+  .live-up {
+    display: none;
+  }
+
+  .ping {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+  }
+
+  .ping-via {
+    container-type: inline-size;
+    position: relative;
+    flex: 1;
+    height: 1.1rem;
+  }
+
+  .ping-via::before {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 4px) 0 auto;
+    height: 8px;
+    border-radius: 4px 0 0 4px;
+    background: var(--c);
+  }
+
+  /* Sin respuesta, el cable está cortado y el paquete se queda en el corte. */
+  .ping[data-estado="down"] .ping-via::before {
+    mask: linear-gradient(90deg, #000 58%, transparent 0 64%, #000 0);
+  }
+
+  .ping .port-led {
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0.4rem solid #050606;
+    border-radius: 4px;
+    outline: 2px solid #3a3e3f;
+    background-clip: padding-box;
+    box-shadow: none;
+  }
+
+  .ping-via i {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1.7rem;
+    height: 1.1rem;
+    border: 3px solid var(--chassis);
+    border-radius: 5px;
+    background: var(--paper);
+    animation: ping-va linear infinite;
+  }
+
+  .ping[data-estado="down"] i {
+    animation-name: ping-cae;
+  }
+
+  @keyframes ping-va {
+    50% {
+      transform: translateX(calc(100cqi - 1.7rem));
+    }
+  }
+
+  @keyframes ping-cae {
+    55% {
+      transform: translateX(calc(58cqi - 1.7rem));
+      opacity: 1;
+    }
+    75%,
+    100% {
+      transform: translate(58cqi, 1.6rem) rotate(50deg);
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .live-row {
+      grid-template-columns: 12rem minmax(0, 1fr) 9.5rem 6.5rem;
+      padding-block: 1.25rem;
+    }
+    .live-row > a {
+      font-size: 1.125rem;
+    }
+    .ping {
+      grid-column: auto;
+    }
+    .live-ms {
+      grid-area: auto;
+    }
+    .live-up {
+      display: block;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .live-row {
+      grid-template-columns: 12rem minmax(0, 1fr) 7rem 9.5rem 6.5rem;
+    }
+    .live-spark {
+      display: block;
+    }
+  }
+
+  /* --- Costumbres ---------------------------------------------------
+     Tres paneles de chasis y uno abierto, del color de su proyecto. Cerrado, el nombre va
+     de canto y estrecho; al abrirse, la letra se ensancha con él. */
+  .costumbres {
+    container-type: inline-size;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .costumbre {
+    --c: var(--paper);
+    --k: var(--ink);
+    position: relative;
+    overflow: clip;
+    border-radius: 12px;
+    background: var(--chassis);
+    color: var(--on-chassis);
+    transition:
+      background 0.35s,
+      color 0.2s;
+  }
+
+  .costumbre[data-on] {
+    background: var(--c);
+    color: var(--k);
+  }
+
+  .costumbre button {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 1.15rem 1.25rem;
+    text-align: left;
+    cursor: pointer;
+    outline-offset: -6px;
+  }
+
+  .costumbre[data-on] button {
+    cursor: default;
+  }
+
+  .costumbre-titulo {
+    font-size: 1.5rem;
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    word-spacing: 0.06em;
+    font-stretch: 75%;
+    transition: font-stretch 0.5s var(--ease);
+  }
+
+  .costumbre[data-on] .costumbre-titulo {
+    font-stretch: 112%;
+  }
+
+  .costumbre-lomo {
+    display: none;
+  }
+
+  .costumbre-cuerpo {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.5s var(--ease);
+  }
+
+  .costumbre[data-on] .costumbre-cuerpo {
+    grid-template-rows: 1fr;
+  }
+
+  .costumbre-cuerpo > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    min-height: 0;
+    overflow: hidden;
+    padding-inline: 1.25rem;
+  }
+
+  .costumbre-texto {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    align-content: space-between;
+    gap: 1.25rem;
+    text-wrap: pretty;
+  }
+
+  .costumbre .btn {
+    gap: 0.7rem;
+    max-width: 100%;
+    padding-inline: clamp(0.8rem, 4vw, 1.5rem);
+    white-space: normal;
+    border-color: var(--k);
+    background: var(--k);
+    color: var(--c);
+  }
+
+  .costumbre .btn svg {
+    width: 1.15em;
+    transition: translate 0.25s var(--ease);
+  }
+
+  .costumbre .btn:is(:hover, :focus-visible) svg {
+    translate: 0.25rem;
+  }
+
+  .escena {
+    min-height: 9rem;
+    margin-bottom: 1.25rem;
+    font-weight: 800;
+  }
+
+  @media (min-width: 900px) {
+    .costumbres {
+      --alto: clamp(30rem, 48rem - 22vw, 36rem);
+      --canto: clamp(5.25rem, 8.5vw, 7.5rem);
+      --abierto: calc(100cqi - 2 * var(--canto) - 1.2rem);
+      --margen: clamp(1.75rem, 2.6vw, 2.5rem);
+      display: flex;
+      height: var(--alto);
+    }
+
+    .costumbre {
+      flex: 0 0 var(--canto);
+      transition:
+        flex-basis 0.6s cubic-bezier(0.6, 0, 0.1, 1),
+        background 0.35s,
+        color 0.2s;
+    }
+
+    .costumbre[data-on] {
+      flex-basis: var(--abierto);
+    }
+
+    /* Cerrado, se pulsa el panel entero. Abierto mide lo mismo, con el cuerpo por encima: si
+       encogía, el nombre de canto, que cuelga de él, daba un salto al irse. */
+    .costumbre button {
+      position: absolute;
+      inset: 0;
+      align-items: start;
+      padding: 0;
+    }
+
+    .costumbre-lomo {
+      position: absolute;
+      bottom: 1.5rem;
+      left: calc(var(--canto) / 2);
+      display: block;
+      translate: -50% 0;
+      rotate: 180deg;
+      writing-mode: vertical-rl;
+      font-size: clamp(2.5rem, 4vw, 3.4rem);
+      line-height: 1;
+      font-weight: 800;
+      font-stretch: 62%;
+      letter-spacing: -0.01em;
+      /* A esta anchura el espacio de la fuente casi no se ve: se leía «Porfases». */
+      word-spacing: 0.14em;
+      white-space: nowrap;
+      transition:
+        opacity 0.2s 0.25s,
+        font-stretch 0.35s var(--ease);
+    }
+
+    .costumbre:not([data-on]):hover .costumbre-lomo {
+      font-stretch: 78%;
+    }
+
+    .costumbre[data-on] .costumbre-lomo {
+      opacity: 0;
+      transition-delay: 0s;
+    }
+
+    .costumbre-titulo {
+      position: absolute;
+      top: calc(var(--margen) - 0.2rem);
+      left: var(--margen);
+      font-size: min(calc((var(--abierto) - 2 * var(--margen)) / 15.6), 3.9rem);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-stretch: 62%;
+      white-space: nowrap;
+      opacity: 0;
+      transition:
+        font-stretch 0.2s,
+        opacity 0.12s;
+    }
+
+    .costumbre-titulo > span {
+      display: block;
+    }
+
+    .costumbre[data-on] .costumbre-titulo {
+      font-stretch: 125%;
+      opacity: 1;
+      transition:
+        font-stretch 0.8s cubic-bezier(0.5, 0, 0.1, 1) 0.1s,
+        opacity 0.2s 0.15s;
+    }
+
+    .costumbre-cuerpo {
+      position: absolute;
+      z-index: 1;
+      inset: auto auto 0 0;
+      display: block;
+      width: var(--abierto);
+      height: calc(var(--alto) - 12rem);
+      opacity: 0;
+      transition: opacity 0.12s;
+    }
+
+    .costumbre[data-on] .costumbre-cuerpo {
+      opacity: 1;
+      transition: opacity 0.3s 0.3s;
+    }
+
+    .costumbre-cuerpo > div {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(2rem, 4vw, 4rem);
+      height: 100%;
+      padding: 0 var(--margen) var(--margen);
+    }
+
+    .escena {
+      height: 100%;
+      margin: 0;
+    }
+  }
+
+  .escena[data-escena="causa"] {
+    display: grid;
+    align-content: end;
+    justify-items: start;
+    gap: 0.5rem;
+    font-size: clamp(2rem, 3.75vw, 3.4rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .escena[data-escena="causa"] span {
+    position: relative;
+    padding: 0.18em 0.32em;
+    margin-left: -0.32em;
+    font-stretch: 62%;
+    opacity: 0.55;
+  }
+
+  .escena[data-escena="causa"] span::after {
+    content: "";
+    position: absolute;
+    inset: calc(50% - 0.02em) 0.2em auto;
+    height: 0.1em;
+    background: currentColor;
+    transform-origin: 0;
+  }
+
+  .escena[data-escena="causa"] b {
+    padding: 0.28em 0.4em 0.32em;
+    border-radius: 6px;
+    background: var(--k);
+    color: var(--c);
+    font-stretch: 125%;
+  }
+
+  .escena[data-escena="fases"] {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    gap: 0.9rem;
+  }
+
+  .fases-red {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-auto-rows: minmax(3.1rem, 1fr);
+    gap: 0.45rem;
+  }
+
+  .fases-red > span,
+  .fases-red i {
+    display: grid;
+    place-items: center;
+    border-radius: 6px;
+    font-style: normal;
+    font-stretch: 90%;
+  }
+
+  .fases-red > span {
+    position: relative;
+    background: color-mix(in oklab, var(--c), black 22%);
+  }
+
+  .fases-red i {
+    position: absolute;
+    inset: 0;
+    background: var(--k);
+    color: color-mix(in oklab, var(--c), black 15%);
+  }
+
+  .escena[data-escena="fases"] b {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.15rem;
+    font-stretch: 115%;
+  }
+
+  .escena[data-escena="fases"] b::before {
+    content: "";
+    width: 0.85rem;
+    height: 0.85rem;
+    border-radius: 3px;
+    background: var(--led-on);
+  }
+
+  .escena[data-escena="leer"] {
+    display: grid;
+    min-height: 12rem;
+    align-content: space-between;
+  }
+
+  .escena[data-escena="leer"] span {
+    height: 0.95rem;
+    border-radius: 3px;
+    background: color-mix(in oklab, var(--k), var(--c) 62%);
+  }
+
+  .escena[data-escena="leer"] span[data-cambia] {
+    background: var(--k);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .costumbre[data-on] {
+      .escena[data-escena="causa"] span {
+        animation: causa-descarta 0.5s var(--ease) 0.95s backwards;
+      }
+      .escena[data-escena="causa"] span::after {
+        animation: causa-tacha 0.4s var(--ease) 0.75s backwards;
+      }
+      .escena[data-escena="causa"] span + span {
+        animation-delay: 1.55s;
+      }
+      .escena[data-escena="causa"] span + span::after {
+        animation-delay: 1.35s;
+      }
+      .escena[data-escena="causa"] b {
+        animation: causa-queda 0.7s cubic-bezier(0.5, 0, 0.1, 1) 1.95s backwards;
+      }
+      .fases-red i {
+        animation: fases-pasa 0.4s var(--ease) calc(0.7s + var(--n) * 0.16s) backwards;
+      }
+      .escena[data-escena="leer"] span {
+        animation: leer-pasa 0.4s calc(0.7s + var(--n) * 0.2s) backwards;
+      }
+      .escena[data-escena="leer"] span[data-cambia] {
+        animation:
+          leer-pasa 0.4s 1.5s backwards,
+          leer-cambia 0.6s cubic-bezier(0.5, 0, 0.1, 1) 2.7s backwards;
+        transform-origin: 0;
+      }
+    }
+  }
+
+  @keyframes causa-descarta {
+    from {
+      font-stretch: 100%;
+      opacity: 1;
+    }
+  }
+
+  @keyframes causa-tacha {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  @keyframes causa-queda {
+    from {
+      font-stretch: 100%;
+      background: transparent;
+      color: var(--k);
+    }
+  }
+
+  @keyframes fases-pasa {
+    from {
+      clip-path: inset(0 100% 0 0 round 6px);
+    }
+  }
+
+  @keyframes leer-pasa {
+    from {
+      opacity: 0.35;
+    }
+  }
+
+  @keyframes leer-cambia {
+    from {
+      background: color-mix(in oklab, var(--k), var(--c) 62%);
+      transform: scaleX(0.55);
+    }
+  }
+
+  /* --- Cierre: el último cable sí se enchufa ----------------------- */
+  .final {
+    --g: clamp(1rem, 1.9vw, 1.75rem);
+    --clavija: clamp(3.4rem, 6.4vw, 6rem);
+    --toma: clamp(14.5rem, 42vw, 46rem);
+    position: relative;
+    height: calc(var(--clavija) * 2);
+    margin-top: clamp(3rem, 6vw, 5.5rem);
+  }
+
+  .final-toma {
+    position: absolute;
+    inset: 0 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    width: var(--toma);
+    padding-left: clamp(1.25rem, 3vw, 3rem);
+    border-radius: 14px 0 0 14px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: clamp(1.5rem, 4vw, 3.9rem);
+    line-height: 1;
+    font-weight: 800;
+    font-stretch: 120%;
+    letter-spacing: -0.03em;
+    outline-offset: -9px;
+    transition:
+      background 0.18s,
+      color 0.18s;
+  }
+
+  .final-toma:is(:hover, :focus-visible) {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .final-toma small {
+    display: block;
+    margin-top: 0.5rem;
+    font-size: clamp(0.875rem, 1.35vw, 1.25rem);
+    line-height: 1.25;
+    font-weight: 500;
+    font-stretch: 100%;
+    letter-spacing: 0;
+    text-wrap: balance;
+    opacity: 0.8;
+  }
+
+  .final-toma .port-led {
+    flex: none;
+    width: clamp(0.8rem, 1.5vw, 1.35rem);
+    height: clamp(0.8rem, 1.5vw, 1.35rem);
+    border-radius: 3px;
+  }
+
+  .final-cable {
+    position: absolute;
+    top: calc(50% - var(--g) / 2);
+    left: -30vw;
+    right: calc(var(--toma) + var(--clavija) * 0.72);
+    height: var(--g);
+    background: linear-gradient(
+      var(--ink) 22%,
+      color-mix(in oklab, var(--ink), white 34%) 22% 34%,
+      var(--ink) 34%
+    );
+  }
+
+  .final-cable .rj45 {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + var(--clavija) * 0.44);
+    width: var(--clavija);
+    translate: -50% -50%;
+    rotate: 90deg;
+  }
+
+  /* Todo lo que depende del scroll en la portada. El recorrido del cierre acaba
+     pronto a propósito: debajo solo queda el pie, y con más no llegaría. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .final {
+        view-timeline: --final block;
+      }
+      .final-cable {
+        animation: final-entra linear both;
+        animation-timeline: --final;
+        animation-range: entry 0% entry 145%;
+      }
+      .final-toma .port-led {
+        animation: final-luz linear both;
+        animation-timeline: --final;
+        animation-range: entry 0% entry 145%;
+      }
+    }
+  }
+
+  @keyframes final-entra {
+    from {
+      transform: translateX(-24vw);
+    }
+  }
+
+  @keyframes final-luz {
+    0%,
+    96% {
+      background: var(--led-wait);
+      box-shadow: none;
+    }
+  }
+
+  @keyframes bar-crece {
+    from {
+      transform: scaleX(0);
+      transform-origin: 0;
+    }
+    to {
+      transform-origin: 0;
+    }
+  }
+
+  /* --- Tablas y listas -------------------------------------------- */
+  .rows > * {
+    border-top: 2px solid var(--ink);
+    padding-block: 1.35rem 1.75rem;
+  }
+
+  .rows-soft > * {
+    border-top-width: 1px;
+    border-top-color: var(--rule);
+  }
+
+  /* --- Sobre mí: del equipo a las aplicaciones --------------------- */
+  .uplink {
+    container-type: inline-size;
+  }
+
+  .uplink-box {
+    position: relative;
+    z-index: 1;
+    padding: clamp(1.25rem, 2.4vw, 2rem);
+    border-radius: 12px;
+    background: var(--chassis);
+    color: var(--on-chassis);
+  }
+
+  .uplink-box dl {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 1.1rem 2rem;
+  }
+
+  .uplink-box dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--on-chassis-2);
+  }
+
+  .uplink-box dd {
+    font-size: 1.1875rem;
+    line-height: 1.3;
+    font-weight: 700;
+    font-stretch: 108%;
+  }
+
+  .uplink-ports,
+  .uplink-fan {
+    display: none;
+  }
+
+  /* En el móvil el abanico no cabe: los cables bajan en fila por la izquierda
+     y cada uno gira al llegar a su aplicación. El primero en girar va por
+     dentro, para que ninguno se cruce. */
+  .uplink-apps {
+    --carril: 0.95rem;
+    --fila: 4.75rem;
+    padding-left: 1.4rem;
+  }
+
+  .uplink-apps li {
+    position: relative;
+    height: var(--fila);
+    padding: 1rem 0 0 calc(7 * var(--carril) + 0.9rem);
+  }
+
+  /* Aquí el cable es un codo hecho con dos bordes: el filo, el color y el brillo. */
+  .cabo {
+    --g: 10px;
+    --r: 1.4rem;
+    left: calc((6 - var(--i)) * var(--carril));
+    right: calc(100% - 7 * var(--carril) - 1rem);
+    bottom: calc((var(--fila) - 1rem) / 2 - var(--g) / 2);
+    height: calc(var(--i) * var(--fila) + (var(--fila) + 1rem) / 2 + var(--g) / 2);
+    border-color: color-mix(in oklab, var(--c), black 26%);
+    border-width: 0 0 var(--g) var(--g);
+    border-bottom-left-radius: var(--r);
+    pointer-events: none;
+  }
+
+  .cabo,
+  .cabo::before,
+  .cabo::after {
+    position: absolute;
+    border-style: solid;
+  }
+
+  .cabo::before {
+    content: "";
+    inset: 0 0 calc(1.5px - var(--g)) calc(1.5px - var(--g));
+    border-color: var(--c);
+    border-width: 0 0 calc(var(--g) - 3px) calc(var(--g) - 3px);
+    border-bottom-left-radius: calc(var(--r) - 1.5px);
+  }
+
+  .cabo::after {
+    content: "";
+    inset: 0 0 calc(5.5px - var(--g)) calc(3px - var(--g));
+    border-color: rgb(255 255 255 / 0.45);
+    border-width: 0 0 1.5px 1.5px;
+    border-bottom-left-radius: calc(var(--r) - 3px) calc(var(--r) - 5.5px);
+  }
+
+  .app {
+    display: grid;
+    grid-template: minmax(0, 1fr) / 5.5rem minmax(0, 1fr);
+    align-items: center;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 7px;
+    background: var(--c);
+    color: var(--k);
+    font-weight: 700;
+    font-stretch: 105%;
+  }
+
+  .app-bar {
+    order: 2;
+    padding-inline: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .app .shot {
+    width: calc(100% - 4px);
+    height: calc(100% - 8px);
+    margin: 4px 0 4px 4px;
+    border-radius: 4px;
+    object-fit: cover;
+    box-shadow: none;
+  }
+
+  @media (max-width: 359px) {
+    .uplink-apps {
+      --carril: 0.8rem;
+      padding-left: 0.8rem;
+    }
+    .app {
+      grid-template-columns: 4rem minmax(0, 1fr);
+      font-size: 0.9375rem;
+      font-stretch: 88%;
+    }
+    .app-bar {
+      padding-inline: 0.6rem 0;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .uplink-box {
+      padding-bottom: 5.5rem;
+    }
+
+    .uplink-ports {
+      display: block;
+    }
+
+    .uplink-ports > span {
+      position: absolute;
+      left: var(--x);
+      bottom: 0;
+      width: 2.3rem;
+      translate: -50%;
+    }
+
+    .uplink-ports .port-hole {
+      display: block;
+      width: 100%;
+    }
+
+    /* A la medida del cable, que crece con el ancho. */
+    .uplink-ports .rj45 {
+      position: relative;
+      width: 2.06cqw;
+      margin: -1.1rem auto -0.5rem;
+    }
+
+    .uplink-fan {
+      display: block;
+      width: 100%;
+      overflow: visible;
+    }
+
+    .uplink-apps {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      padding: 0;
+    }
+
+    .uplink-apps li {
+      height: auto;
+      padding: var(--baja) 0.4rem 0;
+    }
+
+    .cabo {
+      display: none;
+    }
+
+    .app {
+      position: relative;
+      display: block;
+      overflow: visible;
+      height: auto;
+      padding: 0 5px 5px;
+      border-radius: 9px;
+      box-shadow: 0 14px 28px -14px rgb(0 0 0 / 0.45);
+      transition: transform 0.35s var(--ease);
+    }
+
+    /* El pasacables por el que entra en la ventana. */
+    .app::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: calc(100% - 1px);
+      width: 2.2cqw;
+      height: 0.55rem;
+      translate: -50%;
+      border: 1.5px solid color-mix(in oklab, var(--c), black 26%);
+      border-bottom: 0;
+      border-radius: 4px 4px 0 0;
+      background: var(--c);
+    }
+
+    .app-bar {
+      display: block;
+      padding: 0.35rem 0.3rem;
+      font-size: 0.9375rem;
+    }
+
+    .app .shot {
+      width: 100%;
+      height: auto;
+      margin: 0;
+      aspect-ratio: 4 / 3;
+      border-radius: 5px;
+    }
+
+    .app:hover,
+    .app:focus-visible {
+      transform: translateY(6px) scale(1.06);
+      z-index: 2;
+    }
+  }
+
+  /* --- Trabajos: equipos en el armario ----------------------------- */
+  .rack {
+    --rail: 1.1rem;
+    display: grid;
+    gap: 0.6rem;
+    padding: 0.6rem 0;
+    /* Los raíles, con sus agujeros, asoman entre equipo y equipo. */
+    background:
+      radial-gradient(circle at 50% 50%, #050606 0 3px, transparent 3.5px) 0 0 / var(--rail) 1.25rem
+        repeat-y,
+      radial-gradient(circle at 50% 50%, #050606 0 3px, transparent 3.5px) 100% 0 / var(--rail)
+        1.25rem repeat-y,
+      linear-gradient(#3a3f40, #3a3f40) 0 0 / var(--rail) 100% no-repeat,
+      linear-gradient(#3a3f40, #3a3f40) 100% 0 / var(--rail) 100% no-repeat;
+  }
+
+  .unit {
+    position: relative;
+    --tornillo: radial-gradient(circle, var(--ink-2) 0 2px, #8f9691 2.5px 5px, transparent 5.5px);
+    display: grid;
+    gap: 0.9rem 2.5rem;
+    padding: 1.4rem 1.9rem;
+    border-radius: 4px;
+    color: var(--ink);
+    background:
+      var(--tornillo) 0.2rem 0.35rem / 0.8rem 0.8rem no-repeat,
+      var(--tornillo) calc(100% - 0.2rem) 0.35rem / 0.8rem 0.8rem no-repeat,
+      var(--tornillo) 0.2rem calc(100% - 0.35rem) / 0.8rem 0.8rem no-repeat,
+      var(--tornillo) calc(100% - 0.2rem) calc(100% - 0.35rem) / 0.8rem 0.8rem no-repeat,
+      linear-gradient(#e6e9e5, var(--rack-deep));
+    box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.7);
+    transition: transform 0.35s var(--ease);
+  }
+
+  .unit-tag {
+    margin-top: 0.45rem;
+    color: var(--ink-2);
+  }
+
+  .unit-tag b {
+    display: inline-block;
+    margin-right: 0.35rem;
+    padding: 0.05rem 0.45rem;
+    border-radius: 3px;
+    background: var(--ink);
+    color: var(--paper);
+    font-stretch: 88%;
+  }
+
+  .unit-ports {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 0.4rem;
+    align-self: center;
+    padding: 0.8rem 0.6rem 0.65rem;
+    border-radius: 6px;
+    background: var(--chassis);
+    color: var(--on-chassis);
+  }
+
+  .unit-ports li {
+    display: grid;
+    justify-items: center;
+    gap: 0.35rem;
+    flex: 1 1 3.1rem;
+    font-size: 0.8125rem;
+    line-height: 1.2;
+    font-weight: 650;
+    font-stretch: 76%;
+  }
+
+  .unit-ports .port-hole {
+    width: 1.9rem;
+  }
+
+  /* El cable baja por delante del equipo y se mete por detrás del siguiente. */
+  .unit[data-current] .unit-ports li {
+    position: relative;
+  }
+
+  .unit-ports .rj45 {
+    position: relative;
+    z-index: 1;
+    width: 1.35rem;
+    margin: -1.35rem 0 -1.9rem;
+  }
+
+  .unit[data-current] .unit-ports li::after {
+    content: "";
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    width: 7px;
+    height: 5rem;
+    translate: -50%;
+    background: #aab1ac;
+    box-shadow: 3px 0 0 rgb(0 0 0 / 0.14);
+  }
+
+  /* En una sola fila siempre: si salta, el cable de arriba pisa al de abajo. */
+  .unit[data-current] .unit-ports {
+    flex-wrap: nowrap;
+    column-gap: 0;
+    margin-bottom: 1.4rem;
+  }
+
+  .unit[data-current] .unit-ports li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .unit-ports .port-led {
+    width: 1.1rem;
+    height: 0.28rem;
+  }
+
+  .unit-ports .port-led[data-led="up"] {
+    animation: unit-trafico 1.3s steps(2, jump-none) infinite;
+  }
+
+  .unit-ports li:nth-child(2n) .port-led {
+    animation-duration: 0.9s;
+  }
+
+  .unit-ports li:nth-child(3n) .port-led {
+    animation-duration: 1.7s;
+  }
+
+  @keyframes unit-trafico {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0.35;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .unit {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(13rem, 4fr);
+      column-gap: clamp(1.25rem, 2.8vw, 2.5rem);
+      align-items: center;
+      padding: 1.6rem 2.2rem;
+    }
+  }
+
+  @media (hover: hover) and (min-width: 900px) {
+    .unit:hover {
+      transform: translateX(-1.1rem);
+    }
+  }
+
+  /* --- La IA: tres controles antes de main ------------------------- */
+  .gate {
+    --via: 8.5rem;
+    --dur: 4.8s;
+    --paso: 100cqb;
+    position: relative;
+    margin-top: 3rem;
+  }
+
+  .gate-end {
+    position: relative;
+    z-index: 2;
+    display: inline-block;
+    padding: 0.35rem 0.8rem;
+    border-radius: 5px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 750;
+    font-stretch: 108%;
+  }
+
+  .gate li {
+    position: relative;
+    padding: 1.6rem 0 2.6rem 4.4rem;
+  }
+
+  .gate li p {
+    margin-top: 0.5rem;
+    max-width: 26rem;
+    text-wrap: pretty;
+  }
+
+  /* El control: una barra que corta el cable. */
+  .gate li::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    top: 1.85rem;
+    left: 0;
+    width: 3.4rem;
+    height: 0.85rem;
+    border-radius: 3px;
+    background: var(--ink);
+  }
+
+  .tramo {
+    container-type: size;
+    position: absolute;
+    top: 2.2rem;
+    bottom: -2.2rem;
+    left: 0;
+    width: 3.4rem;
+  }
+
+  .gate li:last-child .tramo {
+    bottom: 0;
+  }
+
+  .gate-from {
+    position: relative;
+    height: 6.5rem;
+  }
+
+  .gate-from .tramo {
+    top: 1.5rem;
+  }
+
+  .tramo::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 50%;
+    width: 4px;
+    translate: -50%;
+    background: var(--ink);
+  }
+
+  .tramo i {
+    --x: 0px;
+    --y: 0px;
+    position: absolute;
+    top: -0.55rem;
+    left: calc(50% - 0.8rem);
+    width: 1.6rem;
+    height: 1.1rem;
+    border: 3px solid var(--ink);
+    border-radius: 3px;
+    background: linear-gradient(var(--ink), var(--ink)) 0 0 / calc(var(--nivel) * 33.4%) 100%
+      no-repeat var(--c);
+    animation: paquete var(--dur) linear infinite;
+  }
+
+  .tramo i:nth-child(2) {
+    animation-delay: calc(var(--dur) / -3);
+  }
+
+  .tramo i:nth-child(3) {
+    animation-delay: calc(var(--dur) / -1.5);
+  }
+
+  .tramo i[data-cae] {
+    animation: paquete-cae calc(var(--dur) * 2) calc(var(--dur) / -6) linear infinite;
+  }
+
+  .gate li:nth-child(1) i[data-cae] {
+    animation-delay: calc(var(--dur) * -0.834);
+  }
+
+  .gate li:nth-child(2) i[data-cae] {
+    animation-delay: calc(var(--dur) * -1.5);
+  }
+
+  @keyframes paquete {
+    from {
+      transform: none;
+    }
+    to {
+      transform: translateY(100cqb);
+    }
+  }
+
+  @keyframes paquete-cae {
+    0% {
+      transform: none;
+      opacity: 1;
+    }
+    44% {
+      transform: translateY(calc(100cqb - 1.4rem));
+      opacity: 1;
+      animation-timing-function: ease-in;
+    }
+    56%,
+    100% {
+      transform: translate(-4.5rem, calc(100cqb + 0.5rem)) rotate(-80deg);
+      opacity: 0;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .gate {
+      display: grid;
+      grid-template-columns: 14rem minmax(0, 1fr);
+      margin-top: 4rem;
+    }
+    .gate ol {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .gate li {
+      padding: calc(var(--via) + 1.5rem) 2.5rem 0 0;
+    }
+    .gate li::before {
+      top: 0;
+      left: 0;
+      width: 1rem;
+      height: var(--via);
+    }
+    .tramo,
+    .gate-from .tramo {
+      inset: 0 auto auto 0.5rem;
+      width: 100%;
+      height: var(--via);
+    }
+    .gate-from {
+      height: var(--via);
+    }
+    .gate-from .tramo {
+      left: 2rem;
+      width: calc(100% - 1.5rem);
+    }
+    .gate li:last-child .tramo {
+      width: calc(100% - 3rem);
+    }
+    .gate-from .gate-end,
+    .gate-to .gate-end {
+      position: absolute;
+      top: calc(var(--via) / 2);
+      translate: 0 -50%;
+    }
+    .gate-to .gate-end {
+      right: 0;
+    }
+    .tramo::before {
+      inset: 50% 0 auto;
+      width: auto;
+      height: 5px;
+      translate: 0 -50%;
+    }
+    .tramo i {
+      top: calc(50% - 0.8rem);
+      left: -1.1rem;
+      width: 2.2rem;
+      height: 1.6rem;
+      border-radius: 4px;
+      animation-name: paquete-lado;
+    }
+    .tramo i[data-cae] {
+      animation-name: paquete-cae-lado;
+    }
+  }
+
+  @keyframes paquete-lado {
+    from {
+      transform: none;
+    }
+    to {
+      transform: translateX(100cqi);
+    }
+  }
+
+  @keyframes paquete-cae-lado {
+    0% {
+      transform: none;
+      opacity: 1;
+    }
+    44% {
+      transform: translateX(calc(100cqi - 1.6rem));
+      opacity: 1;
+      animation-timing-function: ease-in;
+    }
+    54%,
+    100% {
+      transform: translate(calc(100cqi - 4rem), 5.5rem) rotate(-110deg);
+      opacity: 0;
+    }
+  }
+
+  /* --- Lo que falta ------------------------------------------------ */
+  /* Sin cables a propósito: debajo está el pie, que ya son cuatro, y juntos cansaban. */
+  .faltas {
+    container-type: inline-size;
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .faltas li {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .faltas h3 {
+    font-size: clamp(1.5rem, 7.4cqi, 2.9rem);
+    line-height: 1.05;
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: -0.03em;
+  }
+
+  @media (min-width: 1000px) {
+    .faltas {
+      gap: clamp(2.25rem, 3.6vw, 3.5rem);
+    }
+    .faltas li {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+      gap: 3rem;
+      align-items: center;
+    }
+    .faltas h3 {
+      /* Lo que deja libre el texto, entre lo que mide «Contenedores a escala». */
+      font-size: min(calc((100cqi - 27rem) / 14.4), 4.25rem);
+      white-space: nowrap;
+    }
+  }
+
+  /* La palabra hueca es el contorno del ::before. Encima va la de verdad, rellena, que se
+     vacía al entrar: recortada del todo, el lector de pantalla la sigue leyendo. */
+  .hueca {
+    display: inline-grid;
+    /* Más sueltas que las rellenas: el trazo engorda la letra y se tocaban. */
+    letter-spacing: 0.005em;
+  }
+
+  .hueca::before,
+  .hueca > span {
+    grid-area: 1 / 1;
+  }
+
+  .hueca::before {
+    content: attr(data-t) / "";
+    /* El relleno, del color del fondo y por encima del trazo: Archivo es variable y sus
+       letras se montan por dentro, y sin esto se veían los cruces. */
+    color: var(--rack);
+    -webkit-text-stroke: 0.075em var(--ink);
+    paint-order: stroke fill;
+  }
+
+  .hueca > span {
+    /* El mismo trazo: sin él se veía la costura entre el relleno y el contorno. */
+    -webkit-text-stroke: 0.075em currentColor;
+    clip-path: inset(110% -0.1em -0.3em);
+  }
+
+  /* --- El stack, un muro de letras ---------------------------------
+     La anchura, el peso y el cuerpo de cada palabra salen de `--n`, en cuántos
+     proyectos está. No hay más leyenda que esa. */
+  .muro-marco {
+    display: grid;
+    gap: 2.25rem;
+  }
+
+  .muro {
+    container-type: inline-size;
+    isolation: isolate;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1.1rem;
+    min-width: 0;
+    border: 0;
+    padding: 0;
+  }
+
+  .muro-letra {
+    /* De 0, en uno solo, a 1, en los siete. */
+    --peso: calc((var(--n) - 1) / 6);
+    position: relative;
+    display: inline-grid;
+    justify-items: start;
+    /* La más ancha llena el muro de lado a lado, mida lo que mida. */
+    --cuerpo: clamp(1.4rem, 4.1cqi, 1.95rem);
+    font-size: calc(var(--cuerpo) + var(--peso) * (8.3cqi - var(--cuerpo)));
+    line-height: 1.12;
+    font-weight: calc(560 + var(--peso) * 290);
+    font-stretch: calc(62% + var(--peso) * 63%);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    cursor: pointer;
+    /* El color, de golpe: al irse el fondo del proyecto, la tinta oscura no se leía sobre el negro. */
+    transition: opacity 0.2s;
+  }
+
+  /* Guarda el sitio de la palabra ya abierta: al entrar se ensancha sin mover a las demás. */
+  .muro-letra::before {
+    content: attr(data-t);
+    visibility: hidden;
+  }
+
+  .muro-letra::before,
+  .muro-letra > span:not(.sr-only) {
+    grid-area: 1 / 1;
+  }
+
+  /* Debajo de la elegida, una barra. Y del color del proyecto, detrás de las suyas. */
+  .muro-letra::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 -0.12em;
+    height: 0.13em;
+    border-radius: 2px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: 0;
+    transition: transform 0.35s var(--ease);
+  }
+
+  .muro:not([data-proyecto]) .muro-letra:has(:checked)::after {
+    transform: none;
+  }
+
+  .muro-letra:has(:focus-visible) {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+    border-radius: 3px;
+  }
+
+  .muro[data-proyecto] .muro-letra {
+    opacity: 0.3;
+  }
+
+  .muro[data-proyecto] .muro-letra[data-suya] {
+    color: var(--k);
+    opacity: 1;
+  }
+
+  .muro-letra[data-suya]::after {
+    inset: 0.01em -0.22em -0.03em;
+    height: auto;
+    border-radius: 5px;
+    background: var(--c);
+    transform: none;
+  }
+
+  .muro-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.75rem;
+    padding: clamp(1.4rem, 2.2vw, 2rem);
+    border-radius: 12px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .muro-textos {
+    display: grid;
+  }
+
+  .muro-textos > div {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    text-wrap: pretty;
+  }
+
+  .muro-textos > [data-on] {
+    visibility: visible;
+  }
+
+  .muro-cuenta {
+    margin-block: 0.3rem 0.9rem;
+    color: var(--ink-2);
+  }
+
+  .muro-logos {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: clamp(0.4rem, 0.8vw, 0.75rem);
+  }
+
+  .muro-logos a {
+    display: block;
+    border-radius: 22%;
+    outline-offset: 3px;
+    filter: grayscale(1);
+    opacity: 0.28;
+    scale: 0.86;
+    transition:
+      filter 0.25s,
+      opacity 0.25s,
+      scale 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  .muro-logos a[data-on] {
+    filter: none;
+    opacity: 1;
+    scale: 1;
+  }
+
+  .muro-logos img {
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 900px) {
+    .muro-marco {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: clamp(2.5rem, 4vw, 4rem);
+    }
+
+    .muro {
+      align-content: space-between;
+      gap: 0.6rem 1.6rem;
+    }
+  }
+
+  /* --- Portada: los escudos ------------------------------------------
+     Dos campos lisos, como una bandera, con los colores del club que escribas. */
+  .escudos {
+    display: grid;
+    overflow: clip;
+    border-radius: 12px;
+  }
+
+  .escudos-texto {
+    display: grid;
+    align-content: center;
+    gap: 1.5rem;
+    padding: 2rem 1.5rem;
+    background: var(--base);
+    color: #fff;
+    transition: background 0.4s;
+  }
+
+  .escudos-texto p {
+    max-width: 34rem;
+    text-wrap: pretty;
+  }
+
+  .escudos-campo {
+    container-type: inline-size;
+  }
+
+  /* Encoge según las letras que lleva (`--n`), para que el nombre se vea entero. */
+  .escudos-campo input {
+    width: 100%;
+    padding-bottom: 0.35rem;
+    border-bottom: 5px solid var(--acento);
+    background: none;
+    color: inherit;
+    caret-color: var(--acento);
+    font-size: clamp(1.125rem, calc(100cqi / (var(--n) * 0.68)), 4.5rem);
+    line-height: 1.15;
+    height: clamp(3.4rem, 21cqi, 6.1rem);
+    font-weight: 800;
+    font-stretch: 122%;
+    letter-spacing: -0.035em;
+    outline: none;
+    transition: border-color 0.4s;
+  }
+
+  .escudos-campo input::placeholder {
+    color: rgb(255 255 255 / 0.72);
+  }
+
+  .escudos-campo input:focus-visible {
+    border-bottom-color: #fff;
+    box-shadow: 0 4px #fff;
+  }
+
+  .escudos-pieza {
+    display: grid;
+    justify-items: center;
+    gap: 1.75rem;
+    padding: 2.25rem 1.5rem 1.75rem;
+    background: var(--acento);
+    color: var(--ink);
+    transition: background 0.4s;
+  }
+
+  .escudos-pieza svg {
+    width: min(68%, 15rem);
+    font-stretch: 100%;
+    filter: drop-shadow(0 10px 0 rgb(20 22 23 / 0.22));
+    animation: escudo-sale 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  @keyframes escudo-sale {
+    from {
+      transform: scale(0.9) rotate(-4deg);
+    }
+  }
+
+  .escudos-pieza dl {
+    justify-self: stretch;
+    line-height: 1.25;
+  }
+
+  .escudos-pieza dl > div {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.55rem 0;
+    border-top: 2px solid rgb(20 22 23 / 0.25);
+  }
+
+  .escudos-pieza dd {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .escudos-enlaces {
+    --c: var(--chassis);
+    --k: var(--on-chassis);
+    display: grid;
+    gap: 2px;
+    /* Con el bloque aún en negro, los enlaces no se separaban de él. */
+    border-top: 2px solid #3a3e3f;
+    background: #3a3e3f;
+  }
+
+  .escudos-enlaces .salto {
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .escudos {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+    .escudos-texto {
+      gap: 2.25rem;
+      padding: clamp(2.5rem, 4.5vw, 4.5rem);
+    }
+    .escudos-pieza {
+      align-content: center;
+      padding: clamp(2.5rem, 4vw, 4rem) 2rem;
+    }
+    .escudos-pieza svg {
+      width: min(72%, 21rem);
+    }
+    /* Con «Cuartelado» o un número de diez cifras no puede moverse lo demás. */
+    .escudos-pieza dl {
+      display: grid;
+      grid-template-columns: 7rem 5rem 6rem;
+      justify-self: center;
+      gap: 1.5rem;
+    }
+    .escudos-pieza dl > div {
+      display: block;
+      padding: 0;
+      border: 0;
+    }
+    .escudos-enlaces {
+      grid-column: 1 / -1;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    }
+    .escudos-enlaces .salto:first-child {
+      padding-left: clamp(2.5rem, 4.5vw, 4.5rem);
+    }
+    .escudos-enlaces .salto:last-child {
+      padding-left: 2rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .escudos-pieza svg {
+      animation: none;
+    }
+  }
+
+  /* --- Cambio de página ---------------------------------------------
+     La ficha (o la banda del siguiente proyecto) crece hasta ser la portada
+     de su página. La cabecera se queda quieta por encima. */
+  .top {
+    view-transition-name: cabecera;
+  }
+
+  /* Con fondo propio: al cambiar de página, la nueva pasa por encima de la vieja. */
+  #contenido {
+    background: var(--rack);
+    /* Una pieza inclinada sobresale por los lados mientras encaja. */
+    overflow-x: clip;
+  }
+
+  .aviso-pagina {
+    position: fixed;
+    top: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+
+  /* --- La web se monta sola ----------------------------------------
+     Cada cosa se monta según sube por la pantalla y al volver se recoge, como
+     una moviola: hooks/useMontaje.ts pone `data-espera` mientras está recogida,
+     `data-entra` con su gesto mientras se monta, y le mueve el tiempo a la
+     animación. Las duraciones y los retrasos de aquí son el reparto de ese
+     recorrido, no segundos de verdad. */
+  .pal {
+    display: inline-grid;
+    justify-items: start;
+    white-space: nowrap;
+  }
+
+  .pal::before {
+    content: attr(data-t);
+    visibility: hidden;
+  }
+
+  .pal::before,
+  .pal > span {
+    grid-area: 1 / 1;
+  }
+
+  /* La tapa de la ficha. Negra: del color de cada proyecto, siete a la vez eran un arcoíris. */
+  .tile::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--chassis);
+    clip-path: inset(calc(100% - var(--ir)) 0 0 calc(100% - var(--ir)) round 10px 0 12px);
+    pointer-events: none;
+  }
+
+  @media screen and (prefers-reduced-motion: no-preference) {
+    [data-espera] {
+      opacity: 0;
+    }
+
+    [data-espera],
+    [data-espera] * {
+      animation: none !important;
+    }
+
+    /* La línea de una decisión no es de ninguna de sus partes: sin esto esperaba sola. */
+    .decision {
+      transition: border-color 0.5s 0.25s;
+    }
+
+    .decision:has(> h3[data-espera]) {
+      border-color: transparent;
+    }
+
+    /* La letra: cada palabra asoma por su marco y se ensancha. */
+    [data-entra="titular"] .pal {
+      /* Con sitio para tildes y rabos. */
+      clip-path: inset(-0.2em -0.12em -0.24em);
+    }
+
+    [data-entra="titular"] .pal > span {
+      animation:
+        letra-abre 1s cubic-bezier(0.5, 0, 0.1, 1) calc(var(--i) * 60ms) backwards,
+        letra-sube 0.7s var(--ease) calc(var(--i) * 60ms) backwards;
+    }
+
+    /* El texto: se despliega hacia abajo, como si saliera del titular. */
+    [data-entra="texto"] {
+      animation: texto-sale 0.85s var(--ease) backwards;
+    }
+
+    /* Las filas: se tienden de lado a lado, con su línea, y lo de dentro llega detrás. */
+    [data-entra="fila"] {
+      animation: fila-tiende 0.8s cubic-bezier(0.6, 0, 0.1, 1) backwards;
+    }
+
+    [data-entra="fila"] > * {
+      animation: fila-corre 0.9s cubic-bezier(0.3, 0.2, 0.1, 1) backwards;
+    }
+
+    /* Las piezas: bisagra por arriba y a su sitio. */
+    [data-entra="pieza"] {
+      --desde: rotateX(-34deg);
+      transform-origin: 50% 0;
+      animation: monta 0.95s cubic-bezier(0.2, 0.75, 0.2, 1) backwards;
+    }
+
+    /* Un equipo entra en el armario por sus raíles. */
+    [data-entra="unidad"] {
+      animation: unidad-entra 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+    }
+
+    /* Lo que se mueve dentro de lo que entra, un poco después que ello. */
+    [data-entra="barras"] .bar i {
+      animation: bar-crece 0.9s var(--ease) backwards;
+    }
+
+    [data-entra="barras"] .bar + .bar i {
+      animation-delay: 0.45s;
+    }
+
+    [data-entra="fila"] .tap > span {
+      animation: tap-entra 0.55s var(--ease) 0.45s backwards;
+    }
+
+    /* El muro: cada palabra se abre hasta su anchura, de la más usada a la menos. */
+    [data-entra="muro"] .muro-letra > span {
+      animation: letra-abre 0.9s cubic-bezier(0.5, 0, 0.1, 1)
+        calc(var(--i) * 45ms) backwards;
+    }
+
+    /* Lo que falta: entra relleno y se vacía de arriba abajo hasta quedar en el contorno. */
+    [data-entra="hueco"] :is(h3, p) {
+      animation: texto-sale 0.7s var(--ease) backwards;
+    }
+
+    [data-entra="hueco"] .hueca > span {
+      animation: se-vacia 0.9s cubic-bezier(0.5, 0, 0.3, 1) 0.45s backwards;
+    }
+
+    /* El pie: suben las cinco casillas, de izquierda a derecha. */
+    [data-entra="pie"] li :is(.pie-boca, .d3, .pie-detalle) {
+      animation: pie-sube 0.7s var(--ease) calc(var(--orden, 0) * 110ms) backwards;
+    }
+
+    .pie-tomas li:nth-child(2) {
+      --orden: 1;
+    }
+    .pie-tomas li:nth-child(3) {
+      --orden: 2;
+    }
+    .pie-tomas li:nth-child(4) {
+      --orden: 3;
+    }
+    .pie-tomas li:nth-child(5) {
+      --orden: 4;
+    }
+
+    [data-entra] .escudos-pieza svg {
+      animation: escudo-sella 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) 0.45s
+        backwards;
+    }
+
+    /* La tapa de la ficha se recoge detrás de su flecha. */
+    .tile[data-entra]::after {
+      animation: tapa-recoge 0.85s cubic-bezier(0.7, 0, 0.15, 1) 0.3s
+        backwards;
+    }
+
+    /* Lo que ya está a la vista al cargar no espera a nadie, ni a JavaScript. Sin
+       tocar la opacidad: lo invisible no cuenta como LCP. */
+    .pal > span {
+      transition: font-stretch 1s cubic-bezier(0.5, 0, 0.1, 1) calc(var(--i) * 60ms);
+    }
+
+    h1.titular ~ :not(.llega, .tiles) {
+      transition: translate 0.9s var(--ease) 0.15s;
+    }
+
+    .vias li {
+      transition:
+        background 0.18s,
+        color 0.18s,
+        translate 0.8s var(--ease) calc(0.25s + var(--orden, 0) * 70ms);
+    }
+
+    .vias li:nth-child(2) {
+      --orden: 1;
+    }
+    .vias li:nth-child(3) {
+      --orden: 2;
+    }
+    .vias li:nth-child(4) {
+      --orden: 3;
+    }
+
+    .llega {
+      transition: transform 0.9s var(--ease) 0.3s;
+    }
+
+    .llega ~ .llega {
+      transition-delay: 0.42s;
+    }
+
+    /* Donde no exista sibling-index() se cae la línea entera y la ficha sale ya destapada. */
+    .tile::after {
+      transition: clip-path 0.85s cubic-bezier(0.7, 0, 0.15, 1)
+        calc(0.2s + (sibling-index() - 1) * 70ms);
+    }
+
+    @starting-style {
+      .pal > span {
+        font-stretch: 62%;
+      }
+      h1.titular ~ :not(.llega, .tiles) {
+        translate: 0 2.5rem;
+      }
+      .vias li {
+        translate: 0 3rem;
+      }
+      .llega {
+        transform: perspective(1200px) translateY(5rem) rotateX(-22deg);
+      }
+      .tile::after {
+        clip-path: inset(0 round 12px);
+      }
+      .top::before,
+      .top::after {
+        flex-grow: 0.5;
+      }
+      .top-pieza {
+        flex-grow: 0;
+      }
+      .top-pliegue {
+        max-width: 0;
+        padding-left: 0;
+      }
+      .top-logo path {
+        stroke-dashoffset: 1.02;
+      }
+      .top-logo :is(circle, polygon) {
+        transform: scale(0);
+      }
+    }
+
+    /* Dibujar la letra en cada anchura le cuesta a un móvil modesto: menos rato. */
+    @media (max-width: 699px) {
+      .pal > span {
+        transition-duration: 0.65s;
+        transition-delay: calc(var(--i) * 40ms);
+      }
+      [data-entra="titular"] .pal > span {
+        animation-duration: 0.65s, 0.55s;
+        animation-delay: calc(var(--i) * 40ms);
+      }
+      /* La fila entera y ya: mover además cada celda lo notaba el scroll. */
+      [data-entra="fila"] > * {
+        animation: none;
+      }
+    }
+
+    /* Ahí las piezas son muy altas, y con la misma inclinación se aplastaban. */
+    @media (max-width: 899px) {
+      [data-entra="pieza"] {
+        --desde: rotateX(-15deg);
+      }
+    }
+
+    /* Las tres de una fila cierran como un tríptico. */
+    @media (min-width: 900px) {
+      .costumbre[data-entra]:nth-child(1) {
+        --desde: rotateY(42deg);
+        transform-origin: 100% 50%;
+      }
+      .costumbre[data-entra]:nth-child(3) {
+        --desde: rotateY(-42deg);
+        transform-origin: 0 50%;
+      }
+    }
+
+    @supports (animation-timeline: view()) and (animation-range: entry) {
+      .placa {
+        animation: placa cubic-bezier(0.3, 0.5, 0.4, 1) backwards;
+        animation-timeline: view();
+        animation-range: entry 0% entry 75svh;
+      }
+    }
+  }
+
+  @keyframes se-vacia {
+    from {
+      clip-path: inset(-0.1em -0.1em -0.3em);
+    }
+  }
+
+  @keyframes pie-sube {
+    from {
+      opacity: 0;
+      translate: 0 4rem;
+    }
+  }
+
+  @keyframes letra-abre {
+    from {
+      font-stretch: 62%;
+    }
+  }
+
+  @keyframes letra-sube {
+    from {
+      translate: 0 1.2em;
+    }
+  }
+
+  @keyframes texto-sale {
+    from {
+      /* Se tapa por arriba justo lo que sube: si no, pisaba el titular. */
+      clip-path: inset(1.75rem -1rem calc(100% - 1.75rem));
+      translate: 0 -1.75rem;
+    }
+    to {
+      /* Hasta donde llega el cable de cada control de la IA, que se sale por abajo. */
+      clip-path: inset(0 -1rem -2.5rem);
+    }
+  }
+
+  @keyframes fila-tiende {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0 -1rem 0 0);
+    }
+  }
+
+  @keyframes fila-corre {
+    from {
+      translate: -2.5rem 0;
+    }
+  }
+
+  @keyframes monta {
+    from {
+      opacity: 0;
+      transform: perspective(1200px) translateY(6rem) var(--desde) scale(0.9);
+    }
+    35% {
+      opacity: 1;
+    }
+    to {
+      transform: perspective(1200px) translateY(0) rotate(0) scale(1);
+    }
+  }
+
+  @keyframes unidad-entra {
+    from {
+      opacity: 0;
+      transform: translateX(38%);
+    }
+    30% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes escudo-sella {
+    from {
+      opacity: 0;
+      transform: scale(1.5) rotate(-10deg);
+    }
+  }
+
+  @keyframes tapa-recoge {
+    from {
+      clip-path: inset(0 round 12px);
+    }
+  }
+
+  @keyframes placa {
+    from {
+      clip-path: inset(0 8vw round 3.5rem);
+    }
+    to {
+      clip-path: inset(0 0 round 0rem);
+    }
+  }
+
+  /* --- Privacidad --------------------------------------------------- */
+  .privacidad > div {
+    display: grid;
+    gap: 0.75rem 4rem;
+    padding: 1.75rem 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  .privacidad > div:last-child {
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .privacidad dd {
+    display: grid;
+    gap: 0.9rem;
+    max-width: 42rem;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 900px) {
+    .privacidad > div {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+      padding: 2.25rem 0;
+    }
+  }
+
+  /* --- Página de proyecto ----------------------------------------- */
+  .field {
+    background: var(--c);
+    color: var(--k);
+  }
+
+  .case {
+    /* Lo que la captura cuelga por debajo de la cabecera. */
+    --vuelo: clamp(3rem, 9vw, 11rem);
+    /* Dónde va el carril del cable. Metido hacia dentro: el conector es más ancho que él y,
+       pegado al borde, asomaba cortado por un lado de la captura. */
+    --carril: calc(var(--gutter) + 1.5rem);
+  }
+
+  @media (min-width: 88rem) {
+    .case {
+      --carril: calc((100% - var(--max)) / 2 + var(--gutter) + 1.5rem);
+    }
+  }
+
+  /* flow-root: sin él, el margen negativo de la captura colapsa hacia fuera
+     y sube el cuerpo entero en vez de dejarla a caballo entre los dos. */
+  .case-hero {
+    display: flow-root;
+    position: relative;
+    z-index: 1;
+    padding-top: 7.5rem;
+  }
+
+  .case-datos {
+    margin-block: 1.5rem 3rem;
+  }
+
+  /* El logotipo: en el móvil, entre el nombre y el texto; con sitio, a la derecha. */
+  .case-marca {
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-top: 1.75rem;
+  }
+
+  @media (min-width: 900px) {
+    .case-datos {
+      margin-block: 2rem 3.5rem;
+    }
+
+    .case-marca {
+      float: right;
+      width: 10.5rem;
+      height: 10.5rem;
+      margin: 2.25rem 0 2.75rem 3rem;
+    }
+
+    .case-art {
+      clear: both;
+    }
+  }
+
+  .case-art {
+    position: relative;
+    margin-bottom: calc(-1 * var(--vuelo));
+  }
+
+  .case-body {
+    position: relative;
+    padding-top: clamp(5.5rem, 14vw, 16rem);
+  }
+
+  /* El cable del proyecto baja por el margen a la vez que lees y acaba
+     enchufado en el siguiente. En móvil no hay margen que darle, así que no está. */
+  .case-cable {
+    display: none;
+  }
+
+  .case-section {
+    /* Lo que ocupa la cabecera, más aire. */
+    scroll-margin-top: 6rem;
+    padding-bottom: clamp(3.5rem, 7vw, 6.5rem);
+  }
+
+  .case-section > h2 {
+    margin-bottom: 2rem;
+  }
+
+  .case-nav {
+    display: none;
+  }
+
+  .prose {
+    max-width: 44rem;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 1000px) {
+    .case-grid {
+      display: grid;
+      grid-template-columns: 13.5rem minmax(0, 1fr);
+      gap: 4.5rem;
+    }
+
+    /* El hueco por donde pasará el cable. Nace en el borde de abajo de la captura y lo de
+       más arriba se recorta: el conector sale entero de debajo de ella. */
+    .case-cable {
+      display: block;
+      position: absolute;
+      top: var(--vuelo);
+      bottom: 0;
+      left: var(--carril);
+      clip-path: inset(0 -2rem -2rem);
+      width: 15px;
+      z-index: 0;
+      background: color-mix(in oklab, var(--rack), black 7%);
+    }
+
+    /* Los móviles van centrados y no llegan al margen: ahí sale de la cabecera. */
+    .case-cable[data-movil] {
+      top: 0;
+    }
+
+    /* La punta es sticky y arrastra un tramo larguísimo hacia arriba: así avanza con la
+       lectura sin medir nada. El margen es lo que cuelga el conector, para que de primeras
+       no se le vean las puntas. */
+    .case-cable > span {
+      position: sticky;
+      top: 62vh;
+      display: block;
+      margin-top: -1.1rem;
+      height: 0;
+    }
+
+    .case-cable > span::before {
+      content: "";
+      position: absolute;
+      bottom: 3.4rem;
+      left: 0;
+      width: 15px;
+      height: 999rem;
+      background: linear-gradient(
+        90deg,
+        color-mix(in oklab, var(--c), black 22%) 0 2px,
+        color-mix(in oklab, var(--c), white 45%) 4px 6px,
+        var(--c) 7px 12px,
+        color-mix(in oklab, var(--c), black 22%) 13px
+      );
+    }
+
+    .case-cable .rj45 {
+      position: absolute;
+      bottom: -1.1rem;
+      left: calc(7.5px - 1.35rem);
+      width: 2.7rem;
+      rotate: 180deg;
+    }
+
+    .case-nav {
+      display: block;
+      position: sticky;
+      top: 6rem;
+      align-self: start;
+      padding-left: 4rem;
+    }
+
+    .case-nav a {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      padding-block: 0.4rem;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+
+    .case-nav .port-led {
+      flex: none;
+      background: var(--rule);
+    }
+
+    .case-nav a:hover {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 0.25em;
+    }
+  }
+
+  .case-toma {
+    display: none;
+  }
+
+  @media (min-width: 1000px) {
+    .case-toma {
+      position: absolute;
+      top: 0;
+      left: calc(var(--carril) + 7.5px - 2.1rem);
+      display: grid;
+      place-items: end center;
+      width: 4.2rem;
+      height: 2.6rem;
+      padding-bottom: 0.7rem;
+      border-radius: 0 0 6px 6px;
+      background: #050606;
+    }
+    .case-toma .port-led {
+      width: 1.4rem;
+      height: 0.5rem;
+    }
+  }
+
+  /* El siguiente proyecto, en una línea: logotipo, nombre y flecha. Con la captura detrás
+     ocupaba una pantalla entera y pesaba más que el final de lo que se acababa de leer. */
+  .next {
+    display: block;
+    position: relative;
+    z-index: 1;
+    padding-block: 2rem;
+    overflow: clip;
+  }
+
+  .next-fila {
+    --lado: 3.25rem;
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.5vw, 2.25rem);
+  }
+
+  .next-marca,
+  .next-ir {
+    flex: none;
+    width: var(--lado);
+    height: var(--lado);
+  }
+
+  .next-nombre {
+    flex: 1;
+    min-width: 0;
+    font-weight: 600;
+  }
+
+  .next-nombre .d2 {
+    display: block;
+    margin-top: 0.15em;
+    font-size: clamp(1.25rem, 6.2vw, 3.75rem);
+  }
+
+  .next-ir {
+    display: grid;
+    place-items: center;
+    overflow: clip;
+    border-radius: 22%;
+    background: var(--k);
+    color: var(--c);
+  }
+
+  .next-ir svg {
+    grid-area: 1 / 1;
+    width: 44%;
+    transition: transform 0.45s var(--ease);
+  }
+
+  .next-ir svg + svg {
+    transform: translateX(-240%);
+  }
+
+  .next:is(:hover, :focus-visible) .next-ir svg {
+    transform: translateX(240%);
+  }
+
+  .next:is(:hover, :focus-visible) .next-ir svg + svg {
+    transform: none;
+  }
+
+  @media (min-width: 700px) {
+    .next {
+      /* Arriba, además, la toma en la que se enchufa el cable del margen. */
+      padding-block: 4.5rem 3.5rem;
+    }
+
+    .next-fila {
+      --lado: 6rem;
+    }
+  }
+
+  /* --- Proyecto: por dentro --------------------------------------- */
+  .flow {
+    --dur: calc(var(--n) * 1.6s);
+    --lado: 3.4rem;
+    position: relative;
+    padding: clamp(1.4rem, 2.6vw, 2.25rem);
+    border-radius: 12px;
+    background: var(--chassis);
+    color: var(--on-chassis);
+  }
+
+  .flow ol {
+    display: grid;
+    gap: 1.9rem;
+  }
+
+  .flow li {
+    position: relative;
+    padding-left: calc(var(--lado) + 1.25rem);
+  }
+
+  .flow li > p {
+    color: var(--on-chassis-2);
+    text-wrap: pretty;
+  }
+
+  .flow .flow-where {
+    margin-block: 0.25rem 0.5rem;
+    color: var(--on-chassis);
+    font-stretch: 84%;
+    font-weight: 600;
+  }
+
+  .flow-toma {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: var(--lado);
+    height: 2.8rem;
+    border: 2px solid #4b5152;
+    border-radius: 7px;
+    background: var(--chassis-2);
+  }
+
+  .flow-toma .port-led {
+    width: 1.5rem;
+    height: 0.6rem;
+    animation: flow-luz var(--dur) calc(var(--dur) * 0.86 * var(--i) / (var(--n) - 1)) linear
+      infinite backwards;
+  }
+
+  /* En vertical el último texto puede ser largo: tapa lo que sobra de cable. */
+  .flow li:last-child {
+    background: var(--chassis);
+  }
+
+  .flow-via {
+    container-type: size;
+    position: absolute;
+    top: 3rem;
+    bottom: 5rem;
+    left: calc(clamp(1.4rem, 2.6vw, 2.25rem) + var(--lado) / 2 - 5px);
+    width: 10px;
+    background: var(--c);
+  }
+
+  .flow-via i {
+    position: absolute;
+    top: -0.85rem;
+    left: -0.4rem;
+    width: 1.15rem;
+    height: 1.7rem;
+    border: 3px solid var(--chassis);
+    border-radius: 5px;
+    background: var(--paper);
+    transform: translateY(100cqh);
+    animation: flow-baja var(--dur) linear infinite;
+  }
+
+  @keyframes flow-baja {
+    0% {
+      transform: none;
+    }
+    86%,
+    100% {
+      transform: translateY(100cqh);
+    }
+  }
+
+  @keyframes flow-luz {
+    0%,
+    34% {
+      background: var(--led-on);
+      box-shadow: 0 0 10px 1px rgb(61 240 125 / 0.6);
+    }
+    44%,
+    100% {
+      background: #4b5152;
+      box-shadow: none;
+    }
+  }
+
+  @media (min-width: 760px) {
+    .flow ol {
+      grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+    .flow li {
+      padding: calc(2.8rem + 1.4rem) 0 0;
+    }
+    .flow-via {
+      --pad: clamp(1.4rem, 2.6vw, 2.25rem);
+      top: calc(var(--pad) + 1.4rem - 5px);
+      bottom: auto;
+      left: calc(var(--pad) + var(--lado) / 2);
+      /* Hasta el centro de la última toma, que está pegada a la izquierda de su columna. */
+      width: calc((100% - 2 * var(--pad) + 1.5rem) / var(--n) * (var(--n) - 1));
+      height: 10px;
+    }
+    .flow-via i {
+      top: -0.35rem;
+      left: -0.85rem;
+      width: 1.7rem;
+      height: 1.15rem;
+      transform: translateX(100cqw);
+      animation-name: flow-cruza;
+    }
+  }
+
+  @keyframes flow-cruza {
+    0% {
+      transform: none;
+    }
+    86%,
+    100% {
+      transform: translateX(100cqw);
+    }
+  }
+
+  /* --- Proyecto: capturas en escalera ------------------------------ */
+  .shots {
+    display: grid;
+  }
+
+  .shots .shot:not(:only-child) {
+    width: 86%;
+  }
+
+  .shots .shot:nth-child(2n):not(:only-child) {
+    justify-self: end;
+  }
+
+  .shots .shot + .shot {
+    margin-top: -9%;
+  }
+
+  /* --- Proyecto: decisiones --------------------------------------- */
+  .decision {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .decision > * {
+    min-width: 0;
+  }
+
+  .swap {
+    --alto: 3.6rem;
+    --boca: 2.7rem;
+    position: relative;
+    align-self: start;
+    width: 100%;
+    max-width: 24rem;
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--chassis);
+    color: var(--on-chassis);
+    font-weight: 700;
+    font-stretch: 90%;
+  }
+
+  .swap p {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: var(--alto);
+    padding: 0 5.6rem 0 1rem;
+    line-height: 1.15;
+  }
+
+  .swap p + p {
+    border-top: 2px solid #34393a;
+  }
+
+  .swap [data-toma="antes"] {
+    color: var(--on-chassis-2);
+    font-weight: 500;
+  }
+
+  .swap .port-led {
+    flex: none;
+    width: 0.65rem;
+    height: 0.65rem;
+  }
+
+  .swap .port-hole {
+    position: absolute;
+    right: 2.9rem;
+    width: 2.3rem;
+  }
+
+  /* El cable entra por la derecha y va recto: al cambiar de toma se mueve entero. */
+  .swap-cable {
+    position: absolute;
+    top: calc(var(--alto) * 1.5 + 2px - 6px);
+    right: -3rem;
+    width: 4.2rem;
+    height: 12px;
+    background: var(--c);
+  }
+
+  .swap-cable .rj45 {
+    position: absolute;
+    top: 50%;
+    left: -0.4rem;
+    width: 1.75rem;
+    translate: -50% -50%;
+    rotate: -90deg;
+  }
+
+  @media (min-width: 1200px) {
+    .decision {
+      grid-template-columns: minmax(0, 1fr) 21rem;
+      column-gap: 3rem;
+    }
+    .decision > h3 {
+      grid-column: 1;
+    }
+    .decision > .swap {
+      grid-area: 1 / 2 / span 2;
+    }
+    .decision > .code {
+      grid-column: 1 / -1;
+    }
+    .decision > .prose {
+      grid-column: 1;
+    }
+  }
+
+  /* --- Proyecto: fases y stack ------------------------------------- */
+  .phases > li {
+    position: relative;
+    padding: 0 0 2.25rem 2.4rem;
+  }
+
+  .phases > li::before {
+    content: "";
+    position: absolute;
+    top: 0.6rem;
+    bottom: -0.6rem;
+    left: 0.4rem;
+    width: 6px;
+    background: var(--c);
+  }
+
+  .phases > li:last-child::before {
+    display: none;
+  }
+
+  .phases .port-led {
+    position: absolute;
+    top: 0.15rem;
+    left: 0;
+    width: calc(0.8rem + 6px);
+    height: calc(0.8rem + 6px);
+    border: 5px solid var(--chassis);
+    border-radius: 5px;
+    background-clip: padding-box;
+    box-shadow: none;
+  }
+
+  @media (min-width: 800px) {
+    .phases > li {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: 0 2.5rem;
+    }
+  }
+
+  .taps > div {
+    display: grid;
+    gap: 0.4rem 2.5rem;
+    padding-block: 0.95rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  .taps dt {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .probar > div {
+    padding-block: 1.25rem;
+  }
+
+  .probar dt {
+    align-items: start;
+    font-size: 1.125rem;
+  }
+
+  .cuenta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.9rem;
+  }
+
+  .cuenta > span {
+    padding: 0.6rem 0.9rem;
+    border-radius: 6px;
+    background: var(--chassis);
+    color: #b9c0bb;
+  }
+
+  .cuenta b {
+    margin-left: 0.4rem;
+    color: #fff;
+    user-select: all;
+  }
+
+  .tap {
+    position: relative;
+    flex: none;
+    display: flex;
+    justify-content: flex-end;
+    width: 4.4rem;
+    overflow: hidden;
+  }
+
+  .tap .port-hole {
+    width: 2.1rem;
+  }
+
+  .tap > span {
+    position: absolute;
+    top: calc(50% - 4px);
+    left: 0;
+    z-index: 1;
+    width: 1.5rem;
+    height: 8px;
+    background: var(--c);
+  }
+
+  .tap .rj45 {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 0.55rem);
+    width: 1.3rem;
+    translate: -50% -50%;
+    rotate: 90deg;
+  }
+
+  @media (min-width: 800px) {
+    .taps > div {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      align-items: center;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .swap {
+        view-timeline: --swap block;
+      }
+      .swap-cable,
+      .swap .port-led {
+        animation: swap-cambia linear both;
+        animation-timeline: --swap;
+        animation-range: cover 24% cover 48%;
+      }
+      .swap [data-toma="antes"] .port-led {
+        animation-name: swap-apaga;
+      }
+      .swap [data-toma="ahora"] .port-led {
+        animation-name: swap-enciende;
+      }
+      .phases .port-led {
+        animation: fase-luz linear both;
+        animation-timeline: view();
+        animation-range: cover 20% cover 38%;
+      }
+      .case-toma .port-led {
+        animation: fase-luz linear both;
+        animation-timeline: view();
+        animation-range: cover 30% cover 38%;
+      }
+      /* La sección está activa mientras cruza la altura de la punta del cable. */
+      .case-nav .port-led {
+        animation: nav-luz linear both;
+        animation-range: cover 38vh cover calc(100% - 62vh);
+      }
+    }
+  }
+
+  @keyframes swap-cambia {
+    0%,
+    15% {
+      transform: translateY(calc(-1 * var(--alto) - 2px));
+    }
+    40% {
+      transform: translate(2.2rem, calc(-1 * var(--alto) - 2px));
+    }
+    70% {
+      transform: translateX(2.2rem);
+    }
+    100% {
+      transform: none;
+    }
+  }
+
+  @keyframes swap-apaga {
+    0%,
+    30% {
+      background: var(--led-on);
+    }
+    31% {
+      background: #3a3e3f;
+    }
+  }
+
+  @keyframes swap-enciende {
+    0%,
+    96% {
+      background: #3a3e3f;
+      box-shadow: none;
+    }
+  }
+
+  @keyframes tap-entra {
+    from {
+      transform: translateX(-2.6rem);
+    }
+  }
+
+  @keyframes fase-luz {
+    0%,
+    98% {
+      background-color: var(--led-wait);
+      box-shadow: none;
+    }
+  }
+
+  @keyframes nav-luz {
+    0%,
+    100% {
+      background: var(--rule);
+    }
+    0.1%,
+    99.9% {
+      background: var(--c);
+      box-shadow: 0 0 0 3px var(--ink);
+    }
+  }
+
+  /* --- Código ----------------------------------------------------- */
+  .code {
+    border-radius: 8px;
+    background: var(--chassis);
+    color: var(--on-chassis);
+    overflow: hidden;
+  }
+
+  .code figcaption {
+    padding: 0.7rem 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    color: var(--on-chassis-2);
+    border-bottom: 1px solid #34393a;
+  }
+
+  .code pre {
+    overflow-x: auto;
+    padding: 1rem 1.1rem;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.65;
+  }
+
+  .code pre[data-side="before"] {
+    color: #ff9d90;
+    border-bottom: 1px solid #34393a;
+  }
+
+  .code pre[data-side="after"] {
+    color: #8df5b2;
+  }
+
+  /* --- Contacto --------------------------------------------------- */
+  /* Todo en una pantalla: las medidas de alto van en `svh` y el pie se queda en la
+     firma, que sus otras cuatro tomas ya son las filas de esta página. */
+  main:has(> [data-campo-entero]) {
+    display: grid;
+  }
+
+  .hola,
+  .hola > .wrap {
+    height: 100%;
+  }
+
+  .hola > .wrap {
+    display: grid;
+    align-content: space-evenly;
+    gap: 1.25rem;
+    padding-block: 4.85rem 0.9rem;
+  }
+
+  :root:has([data-campo-entero]) .pie-tomas {
+    grid-template-columns: 1fr;
+  }
+
+  :root:has([data-campo-entero]) .pie-tomas li:not(.pie-firma),
+  :root:has([data-campo-entero]) .pie-boca {
+    display: none;
+  }
+
+  :root:has([data-campo-entero]) .pie-firma a {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3rem;
+    padding: 0.4rem calc(max(0px, (100vw - var(--max)) / 2) + var(--gutter));
+  }
+
+  :root:has([data-campo-entero]) .pie-firma .d3 {
+    font-size: 1rem;
+  }
+
+  :root:has([data-campo-entero]) .pie-firma .pie-detalle {
+    margin-top: 0;
+  }
+
+  .vias {
+    margin-top: 1rem;
+    border-bottom: 2px solid var(--k);
+  }
+
+  .vias li {
+    display: flex;
+    align-items: center;
+    border-top: 2px solid var(--k);
+    transition:
+      background 0.18s,
+      color 0.18s;
+  }
+
+  .vias li:is(:hover, :focus-within) {
+    background: var(--k);
+    color: var(--c);
+  }
+
+  .vias a:not(.btn) {
+    flex: 1;
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+    padding: 0.45rem 0;
+    outline-offset: -4px;
+    transition: transform 0.32s var(--ease);
+  }
+
+  /* Con `transform` y no con relleno: el relleno partía el correo en dos líneas. */
+  .vias li:is(:hover, :focus-within) a:not(.btn) {
+    transform: translateX(0.75rem);
+  }
+
+  .vias strong {
+    /* En el móvil el correo tiene que caber en una línea junto a su botón. */
+    font-size: clamp(0.7rem, 3.75vw, 1.5rem);
+    line-height: 1.2;
+    font-weight: 700;
+    font-stretch: 86%;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+
+  .vias .btn {
+    flex: none;
+    justify-content: center;
+    min-width: 6.75rem;
+    min-height: 2.4rem;
+    padding: 0.35rem 0.75rem;
+    margin-inline: 0.75rem 0;
+    transition: margin 0.32s var(--ease);
+  }
+
+  .vias li:is(:hover, :focus-within) .btn {
+    margin-right: 0.75rem;
+    border-color: var(--c);
+    background: var(--c);
+    color: var(--k);
+  }
+
+  /* El hueco se guarda para «No se pudo», que es lo más largo que dice. */
+  .copiar {
+    justify-content: center;
+    min-width: 6.75rem;
+  }
+
+  .aparato {
+    --tecla: #2a2d2e;
+    /* Lo que tarda en marcar cada cifra. */
+    --paso: 0.26s;
+    width: 100%;
+    max-width: 25rem;
+    margin-inline: auto;
+    padding: clamp(0.8rem, 2svh, 1.1rem);
+    border-radius: 24px;
+    background: var(--chassis);
+    color: var(--on-chassis);
+    box-shadow: 0 30px 50px -24px rgb(20 22 23 / 0.65);
+  }
+
+  .fono-pantalla {
+    padding: clamp(0.5rem, 1.6svh, 0.9rem) 1.1rem;
+    container-type: inline-size;
+    border-radius: 12px;
+    background: #050606;
+    color: var(--on-chassis-2);
+  }
+
+  .fono-pantalla p {
+    font-size: clamp(1.4rem, 12.5cqi, 2.35rem);
+    line-height: 1.15;
+    font-stretch: 100%;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    color: var(--paper);
+  }
+
+  .fono-pantalla b {
+    animation: fono-cifra 0.12s calc(0.7s + var(--n) * var(--paso)) backwards;
+  }
+
+  .fono-teclas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+    margin-block: 0.75rem;
+  }
+
+  .fono-teclas button {
+    position: relative;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    height: clamp(2.4rem, 6.2svh, 3.6rem);
+    border-radius: 10px;
+    background: var(--tecla);
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    transition: transform 0.1s;
+  }
+
+  .fono-teclas button:hover {
+    background: #3a3e3f;
+  }
+
+  .fono-teclas button:active {
+    transform: translateY(2px) scale(0.97);
+    background: var(--c);
+    color: var(--k);
+  }
+
+  .fono-teclas span,
+  .fono-teclas small {
+    position: relative;
+  }
+
+  .fono-teclas span {
+    font-size: 1.4rem;
+    font-weight: 700;
+    font-stretch: 112%;
+  }
+
+  .fono-teclas small {
+    min-height: 0.75rem;
+    margin-top: 0.2rem;
+    font-size: 0.6875rem;
+    font-stretch: 88%;
+    letter-spacing: 0.08em;
+  }
+
+  .fono-teclas i {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: color-mix(in oklab, var(--c), black 42%);
+    opacity: 0;
+    animation: fono-luz 0.34s calc(0.7s + var(--n) * var(--paso));
+  }
+
+  .aparato-pie {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+  }
+
+  .aparato-pie .btn {
+    justify-content: center;
+    border-color: var(--c);
+    background: var(--c);
+    color: var(--k);
+  }
+
+  .aparato-pie .btn:hover {
+    border-color: var(--paper);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .aparato-pie :is(.copiar, .btn-line) {
+    border-color: #4a4f50;
+    background: transparent;
+    color: var(--on-chassis);
+  }
+
+  @keyframes fono-cifra {
+    from {
+      opacity: 0.16;
+    }
+  }
+
+  @keyframes fono-luz {
+    0%,
+    60% {
+      opacity: 1;
+    }
+  }
+
+  .aparato-cv {
+    display: none;
+  }
+
+  /* Enseña la hoja desde arriba y, al pasar, baja hasta el final. */
+  .hoja {
+    position: relative;
+    flex: 1;
+    overflow: hidden;
+    border-radius: 12px;
+  }
+
+  .hoja img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    transition: object-position 1.4s var(--ease);
+  }
+
+  .hoja:hover img {
+    object-position: bottom;
+  }
+
+  /* En un móvil el teclado sobra: ya se tiene en la mano, y sin él cabe todo. */
+  @media (max-width: 699px) {
+    .hola > .wrap {
+      gap: 0.75rem;
+      padding-block: 4rem 0.7rem;
+    }
+    .hola .lead {
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
+    .vias span:not(.sr-only) {
+      font-size: 0.8125rem;
+      line-height: 1.15;
+    }
+    .aparato {
+      max-width: none;
+      border-radius: 18px;
+    }
+    .fono-pantalla {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      column-gap: 1rem;
+    }
+    .fono-pantalla p {
+      font-size: clamp(1.4rem, 7vw, 2.1rem);
+    }
+    .fono-teclas {
+      display: none;
+    }
+    .aparato-pie {
+      margin-top: 0.6rem;
+    }
+    .aparato-pie .btn {
+      min-height: 2.75rem;
+    }
+    .vias .btn {
+      min-width: 6.1rem;
+      padding-inline: 0.5rem;
+      margin-left: 0.5rem;
+      font-size: 0.9375rem;
+    }
+  }
+
+  /* El CV y el teléfono son dos piezas gemelas: mismo ancho, mismo alto y los
+     botones a la misma altura. El alto lo pone el teléfono. */
+  @media (min-width: 700px) {
+    .hola > .wrap {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-content: center;
+      gap: clamp(1rem, 3svh, 2.25rem) clamp(1rem, 2vw, 1.75rem);
+      padding-block: calc(4.25rem + 1.8svh) 1.8svh;
+    }
+    .hola .d1,
+    .hola-texto {
+      grid-column: 1 / -1;
+    }
+    .hola .d1 {
+      font-size: min(10vw, 8.5rem, 15svh);
+    }
+    .vias .vias-cv {
+      display: none;
+    }
+    .vias strong {
+      font-size: 1.0625rem;
+    }
+    .aparato {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      max-width: none;
+    }
+    .fono-teclas {
+      flex: 1;
+      grid-auto-rows: minmax(clamp(2.3rem, 5.4svh, 3.6rem), 1fr);
+      margin-block: 0;
+    }
+    .fono-teclas button {
+      height: auto;
+    }
+    .aparato-pie .btn {
+      padding-inline: 0.5rem;
+    }
+    .aparato-pie :is(.copiar, .btn-line) {
+      min-width: 6.1rem;
+    }
+  }
+
+  /* Tableta en vertical: la lista encima y las dos piezas debajo. */
+  @media (min-width: 700px) and (max-width: 879px) {
+    .hola > .wrap {
+      row-gap: 1.6svh;
+    }
+    .fono-teclas {
+      grid-auto-rows: minmax(4.3svh, 1fr);
+    }
+  }
+
+  @media (min-width: 880px) and (max-width: 999px) {
+    .vias .btn,
+    .aparato-pie .btn,
+    .aparato-pie :is(.copiar, .btn-line) {
+      min-width: 5.4rem;
+      padding-inline: 0.35rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (min-width: 880px) {
+    .hola > .wrap {
+      grid-template-columns: minmax(0, 1fr) repeat(2, clamp(14rem, 26vw, 21rem));
+    }
+    .hola-texto {
+      grid-column: auto;
+      display: flex;
+      flex-direction: column;
+      padding-right: clamp(0rem, 2vw, 2rem);
+    }
+    .hola .lead {
+      font-size: clamp(1rem, 1.45vw, 1.3rem);
+    }
+    .vias strong {
+      font-size: clamp(0.8rem, 1.45vw, 1.4rem);
+    }
+    .vias {
+      flex: 1;
+      display: grid;
+      grid-auto-rows: 1fr;
+      margin-top: clamp(0.9rem, 3svh, 1.75rem);
+    }
+  }
+
+  /* --- Pie -------------------------------------------------------- */
+  .pie-tomas {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+    background: #3a3e3f;
+  }
+
+  .pie-tomas li {
+    min-width: 0;
+  }
+
+  .pie-tomas a {
+    --boca: 2.9rem;
+    --lado: 1.1rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    height: 100%;
+    min-height: 8.75rem;
+    padding: 1.1rem var(--lado);
+    overflow: hidden;
+    background: var(--chassis);
+    outline-offset: -5px;
+    transition:
+      background 0.18s,
+      color 0.18s;
+  }
+
+  .pie-tomas a:is(:hover, :focus-visible) {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .pie-tomas .d3 {
+    font-size: clamp(1.15rem, 1.9vw, 1.75rem);
+    white-space: nowrap;
+  }
+
+  /* Con menos ancho no cabe junto a la clavija, y el enlace ya dice adónde va. */
+  .pie-detalle {
+    display: none;
+    margin-top: 0.35rem;
+    font-size: 0.9375rem;
+    line-height: 1.3;
+    font-stretch: 75%;
+    white-space: nowrap;
+    color: var(--on-chassis-2);
+  }
+
+  .pie-tomas a:is(:hover, :focus-visible) .pie-detalle {
+    color: var(--ink-2);
+  }
+
+  .pie-boca {
+    position: absolute;
+    top: 1.1rem;
+    right: var(--lado);
+    display: grid;
+    justify-items: center;
+    gap: 0.5rem;
+    width: var(--boca);
+  }
+
+  .pie-boca .port-hole {
+    width: 100%;
+  }
+
+  /* La tapa lleva el logotipo: se levanta al pasar y deja ver la toma vacía. */
+  .pie-tapa {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1 / 0.92;
+    border-radius: 6px;
+    background: #ffc917;
+    color: #141617;
+    transform-origin: top;
+    transition: transform 0.32s var(--ease);
+  }
+
+  .pie-tapa .logo {
+    width: 72%;
+  }
+
+  .pie-firma a:is(:hover, :focus-visible) .pie-tapa {
+    transform: perspective(12rem) rotateX(74deg);
+  }
+
+  .pie-firma {
+    grid-column: 1 / -1;
+  }
+
+  .pie-firma a {
+    min-height: 6.25rem;
+  }
+
+  .pie-firma .pie-detalle {
+    display: block;
+  }
+
+  .pie-boca .port-led {
+    width: 1.4rem;
+    height: 0.4rem;
+    transition: background 0.1s 0.16s;
+  }
+
+  .pie-tomas a:is(:hover, :focus-visible) .port-led {
+    background: #19b36b;
+  }
+
+  .pie-cable {
+    position: absolute;
+    right: calc(var(--lado) + var(--boca) / 2 - 6px);
+    top: 7.2rem;
+    bottom: -4rem;
+    width: 12px;
+    background: linear-gradient(
+      90deg,
+      #6b736f 0 2px,
+      #b9c0bb 3px 5px,
+      #8b938e 6px 10px,
+      #6b736f 11px
+    );
+    transition: transform 0.32s var(--ease);
+  }
+
+  .pie-cable .rj45 {
+    position: absolute;
+    bottom: calc(100% - 0.6rem);
+    left: 50%;
+    width: 2.1rem;
+    max-width: none;
+    translate: -50% 0;
+  }
+
+  .pie-tomas a:is(:hover, :focus-visible) .pie-cable {
+    transform: translateY(-1.65rem);
+  }
+
+  @media (max-width: 359px) {
+    .pie-tomas a {
+      --boca: 2.2rem;
+    }
+    .pie-tomas .d3 {
+      font-size: 1rem;
+    }
+    .pie-cable .rj45 {
+      width: 1.6rem;
+    }
+    .pie-cable {
+      top: 6.4rem;
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .pie-tomas {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+    }
+    .pie-firma {
+      grid-column: auto;
+    }
+    .pie-tomas a {
+      min-height: 12.5rem;
+      padding-block: 1.4rem;
+    }
+    /* Aún no caben los detalles, pero su renglón se guarda: si no, los nombres quedan más bajos
+       que el de la firma, que sí enseña el suyo. */
+    .pie-detalle {
+      display: block;
+    }
+    .pie-tomas li:not(.pie-firma) .pie-detalle {
+      width: 0;
+      visibility: hidden;
+    }
+    .pie-boca {
+      top: 1.4rem;
+    }
+    .pie-cable {
+      top: 7.6rem;
+    }
+  }
+
+  /* Desde aquí cabe el correo entero en un quinto del ancho. */
+  @media (min-width: 1360px) {
+    .pie-tomas a {
+      --lado: clamp(1.1rem, 1.6vw, 2rem);
+    }
+    .pie-tomas li:not(.pie-firma) .pie-detalle {
+      width: auto;
+      visibility: visible;
+    }
+  }
+
+  .stripes {
+    display: grid;
+    gap: 8px;
+  }
+
+  .stripes i {
+    display: block;
+    height: 12px;
+    background: var(--c);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fono-pantalla b,
+    .unit-ports .port-led,
+    .cable-draw path[data-c],
+    .cable-draw .plug,
+    .port-led[data-led="loading"] {
+      animation: none;
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    /* Aparte de las de arriba: su estado final es apagada, no encendida. */
+    .fono-teclas i {
+      animation: none;
+    }
+    .tile-art > .shot,
+    .tile-ir svg,
+    .next-ir svg,
+    .vias a,
+    .vias .btn,
+    .salto svg,
+    .hoja img,
+    .pie-cable,
+    .costumbre,
+    .costumbre :is(.costumbre-lomo, .costumbre-titulo, .costumbre-cuerpo) {
+      transition: none !important;
+    }
+    .ping-via i {
+      display: none;
+    }
+    /* !important: varias piezas eligen su animación con :nth-of-type y ganan. */
+    .flow * {
+      animation: none !important;
+    }
+    /* Parados, pero repartidos: los retardos negativos ya los colocan. */
+    .tramo i {
+      animation-play-state: paused;
     }
   }
 }
 
-/* Card de tecnología. Usa la superficie intermedia y un radio menor que
-   las tarjetas de método, para que dieciséis piezas pequeñas no se lean
-   como otra rejilla de las de arriba. */
-
-.tech-card {
-  position: relative;
-  isolation: isolate;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  background: var(--surface-2);
-  padding: 1.125rem;
-  transition:
-    border-color var(--motion-fast) var(--ease-out),
-    background-color var(--motion-fast) var(--ease-out),
-    transform var(--motion-fast) var(--ease-out);
+/* La página nueva sube como una bandeja y tapa a la de antes. Ir a un proyecto no
+   pasa por aquí: ahí es su ficha la que crece (`proyecto`). */
+::view-transition-old(.pagina) {
+  display: none;
 }
 
-.tech-card:hover {
-  border-color: var(--accent-line);
-  background: var(--surface);
+::view-transition-new(.pagina) {
+  animation: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .tech-card:hover {
-    transform: translateY(-2px);
+  :root:active-view-transition:not(:active-view-transition-type(proyecto)) {
+    /* El nombre, en la misma línea: suelto, el compilador dejaba `animation: none`. */
+    &::view-transition-old(.pagina) {
+      display: block;
+      animation: pagina-atras 0.65s cubic-bezier(0.6, 0, 0.1, 1) both;
+    }
+    &::view-transition-new(.pagina) {
+      animation: pagina-sube 0.65s cubic-bezier(0.6, 0, 0.1, 1) both;
+    }
   }
 }
 
-/* --- Entrada de las cards del stack ------------------------
-   Una animación, no una transición, porque las animaciones vuelven a
-   arrancar cuando un elemento pasa de `display: none` a visible. Es lo que
-   hace que al cambiar de filtro las que aparecen entren en cascada en vez
-   de aparecer de golpe, sin una línea de JavaScript.
-
-   `backwards` y no `both`: con `both` el fotograma final dejaría fijado
-   `transform: none` y se cargaría el desplazamiento del hover, porque una
-   animación pisa a las declaraciones normales. */
-
-@media (prefers-reduced-motion: no-preference) {
-  .tech-card {
-    animation: tech-in 380ms var(--ease-out) backwards;
-    /* Índice dentro de lo que enseña el filtro activo: por defecto el de la
-       lista completa, y la regla de abajo lo cambia al de la capa cuando hay
-       una marcada. Los dos los pone el componente en cada tarjeta. El tope
-       corta la cascada donde deja de leerse como cascada y empieza a ser
-       espera. */
-    --n: var(--i);
-    animation-delay: calc(min(var(--n, 0), 7) * 32ms);
-  }
-
-  /* `nth-child` cuenta hijos del DOM, no tarjetas visibles: con el filtro
-     en infra (las tarjetas 9, 10 y 11 de la lista) las tres caían en el
-     mismo escalón y entraban de golpe tras una pausa muerta, mientras que
-     frontend (1 a 4) sí escalonaba. De ahí que cada filtro se moviera
-     distinto. Con "todo" manda el índice global; con una capa, el índice
-     dentro de esa capa, que es justo el orden en que se ven. */
-  .stack-scope:has(input[value="frontend"]:checked) .tech-card,
-  .stack-scope:has(input[value="backend"]:checked) .tech-card,
-  .stack-scope:has(input[value="infra"]:checked) .tech-card,
-  .stack-scope:has(input[value="tooling"]:checked) .tech-card {
-    --n: var(--j);
-    /* Mismos fotogramas que `tech-in`, otro nombre a propósito. Una
-       animación solo vuelve a arrancar si cambia de nombre o si el elemento
-       pasa por `display: none`. Entre dos capas distintas no se salvaba
-       ninguna tarjeta, así que reentraban solas; pero entre "todo" y una
-       capa las de esa capa nunca se ocultan, y se quedaban quietas
-       saltando a su nueva posición mientras el resto sí animaba. Con el
-       nombre distinto la rejilla se recompone entera, venga de donde
-       venga. */
-    animation-name: tech-in-capa;
+@keyframes pagina-atras {
+  to {
+    transform: translateY(-14svh);
+    filter: brightness(0.45);
   }
 }
 
-/* Dentro de un bloque con reveal la cascada espera a que el bloque entre en
-   pantalla; si arrancase al cargar, habría terminado antes de que el
-   usuario baje hasta ella. Detrás de `scripting: enabled` porque sin JS el
-   atributo se queda en "out" para siempre. */
-@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
-  [data-reveal="out"] .tech-card {
-    animation: none;
-    opacity: 0;
-  }
-}
-
-@keyframes tech-in {
+@keyframes pagina-sube {
   from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.98);
+    transform: translateY(45svh);
+    clip-path: inset(55svh 5vw 0 round 3.5rem);
   }
   to {
-    opacity: 1;
     transform: none;
+    clip-path: inset(0 0 0 round 0rem);
   }
 }
 
-/* Copia deliberada de `tech-in`: lo que importa aquí es el nombre, no los
-   fotogramas (ver el bloque de arriba). */
-@keyframes tech-in-capa {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+::view-transition-group(cabecera) {
+  z-index: 100;
+  animation: none;
 }
 
-/* --- Red de seguridad -------------------------------------- */
+::view-transition-old(cabecera) {
+  display: none;
+}
 
-/* Apaga movimiento, no feedback: los cambios de color y borde de
-   hover/focus sobreviven porque son la señal de "esto es
-   interactivo". */
+::view-transition-new(cabecera) {
+  animation: none;
+}
+
+::view-transition-group(.campo) {
+  /* Por delante de la página, que se captura la última. */
+  z-index: 10;
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+
+/* Cada foto conserva su proporción: estiradas, las letras se deforman. */
+::view-transition-image-pair(.campo) {
+  overflow: clip;
+}
+
+::view-transition-old(.campo),
+::view-transition-new(.campo) {
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+}
+
+/* La vieja se va enseguida: si no, se leen dos textos a la vez. */
+::view-transition-old(.campo) {
+  animation-duration: 0.14s;
+}
+
+::view-transition-new(.campo) {
+  animation-duration: 0.22s;
+}
+
+/* La portada se levanta de la página y dejaría a la vista el cable que tapa. */
+:root:active-view-transition .case-cable {
+  visibility: hidden;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

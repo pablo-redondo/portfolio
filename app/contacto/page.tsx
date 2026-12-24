@@ -1,16 +1,11 @@
-import { Fragment } from "react";
 import type { Metadata } from "next";
-import { Container } from "@/components/Container";
-import { HeroGrid } from "@/components/HeroGrid";
-import { ChannelIcon, type ChannelIconName } from "@/components/ChannelIcon";
-import { ContactShell } from "@/components/ContactShell";
-import { LocalTime } from "@/components/LocalTime";
-import { Terminal, type TerminalLine } from "@/components/Terminal";
+import { Copiar } from "@/components/Copiar";
+import { Telefono } from "@/components/Telefono";
+import { Titular } from "@/components/Titular";
 import { SITE } from "@/content/site";
 
 const TITLE = "Contacto";
-const DESCRIPTION =
-  "Contacta con Pablo Redondo — email, GitHub, LinkedIn y CV.";
+const DESCRIPTION = "Contacta con Pablo Redondo: móvil, correo, LinkedIn, GitHub y CV.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -18,163 +13,94 @@ export const metadata: Metadata = {
   openGraph: { title: `${TITLE} · Pablo Redondo`, description: DESCRIPTION },
 };
 
-/**
- * Puntos por donde puede partirse un valor largo en pantallas estrechas.
- *
- * Sin esto, `overflow-wrap: anywhere` corta por donde le toca —el email
- * acababa partido en "…@gma / il.com"—. Marcando `@` y `/` como
- * oportunidades de corte, el navegador parte por la costura natural y solo
- * recurre a cortar a mitad de palabra si ni así cabe.
- */
-function conCortes(value: string) {
-  const trozos = value.split(/(?<=[@/])/);
-  return trozos.map((trozo, i) => (
-    <Fragment key={i}>
-      {trozo}
-      {i < trozos.length - 1 && <wbr />}
-    </Fragment>
-  ));
-}
-
-type Canal = {
-  icon: ChannelIconName;
-  /** Como aparecería en un `ls`: el nombre de la "entrada". */
-  nombre: string;
-  valor: string;
-  href?: string;
-  nota: string;
-};
-
-/**
- * Los canales, como salida de un `ls`. No son tarjetas ni pastillas: son
- * las líneas que imprime el comando de encima, cada una con su enlace.
- */
-function Listado({ canales }: { canales: Canal[] }) {
-  return (
-    <ul className="ls">
-      {canales.map((canal) => {
-        const cuerpo = (
-          <>
-            <ChannelIcon name={canal.icon} className="ls-glyph" />
-            {/* Nombre y valor van juntos en un envoltorio para poder
-                apilarlos en pantalla estrecha; a partir de `56rem` el
-                envoltorio se desvanece con `display: contents` y los dos
-                vuelven a ser columnas de la rejilla. */}
-            <span className="ls-id">
-              <span className="ls-name">{canal.nombre}</span>
-              <span className="ls-value">{conCortes(canal.valor)}</span>
-            </span>
-            <span className="ls-note">{canal.nota}</span>
-            <span aria-hidden className="ls-arrow">
-              →
-            </span>
-          </>
-        );
-
-        return (
-          <li key={canal.nombre}>
-            {canal.href ? (
-              <a href={canal.href} className="ls-row">
-                {cuerpo}
-              </a>
-            ) : (
-              <span className="ls-row opacity-60">{cuerpo}</span>
-            )}
-          </li>
-        );
-      })}
-    </ul>
-  );
-}
+const usuario = (url: string) => url.replace(/\/$/, "").split("/").pop();
 
 export default function ContactoPage() {
-  const canales: Canal[] = [
-    {
-      icon: "email",
-      nombre: "email",
-      valor: SITE.email,
-      href: `mailto:${SITE.email}`,
-      nota: "la vía directa",
-    },
-    {
-      icon: "github",
-      nombre: "github",
-      valor: SITE.github.replace(/^https:\/\/github\.com\//, ""),
-      href: SITE.github,
-      nota: "el código de todo esto",
-    },
-    {
-      icon: "linkedin",
-      nombre: "linkedin",
-      valor: SITE.linkedin
-        ? SITE.linkedin
-            .replace(/^https:\/\/www\.linkedin\.com\/in\//, "")
-            .replace(/\/$/, "")
-        : "próximamente",
-      href: SITE.linkedin,
-      nota: "para conectar",
-    },
-    {
-      icon: "cv",
-      nombre: "cv",
-      valor: SITE.cvUrl ? SITE.cvUrl.replace(/^\//, "") : "próximamente",
-      href: SITE.cvUrl,
-      nota: "un folio, sin florituras",
-    },
-  ];
-
-  // El primer bloque va `instant`: contiene el <h1>, y una animación que
-  // arranca en opacidad cero deja fuera al elemento del LCP. Además cuadra
-  // con la ficción — se llega a una sesión que ya tiene algo impreso.
-  const sesion: TerminalLine[] = [
-    {
-      command: "cat contacto.md",
-      instant: true,
-      output: (
-        <>
-          <h1 className="terminal-h1">Hablemos</h1>
-          <p className="terminal-parrafo">
-            Busco mi primera posición como desarrollador full-stack. Sin
-            formulario ni backend de por medio: un email directo funciona
-            mejor.
-          </p>
-        </>
-      ),
-    },
-    {
-      command: "ls -l canales/",
-      output: <Listado canales={canales} />,
-    },
-    { command: "whoami", output: "pablo-redondo · desarrollador full-stack" },
-    {
-      command: "pwd",
-      output: (
-        <>
-          Galicia, España{" "}
-          <span className="terminal-muted">
-            — son las <LocalTime /> aquí
-          </span>
-        </>
-      ),
-    },
-    { command: "cat idiomas.txt", output: "español · gallego · inglés" },
-  ];
-
   return (
-    <section className="hero-glow">
-      <HeroGrid />
-      <Container>
-        <div className="py-12 sm:py-16">
-          <Terminal title="pablo@galicia — ~/contacto" lines={sesion}>
-            <ContactShell
-              email={SITE.email}
-              github={SITE.github}
-              linkedin={SITE.linkedin}
-              cv={SITE.cvUrl}
-            />
-          </Terminal>
+    <div
+      className="field"
+      data-campo-entero
+      style={{ "--c": "#ffc917", "--k": "#141617" } as React.CSSProperties}
+    >
+      <section className="hola">
+        <div className="wrap">
+          <Titular as="h1" className="d1">Hablemos</Titular>
+          <div className="hola-texto">
+            <p className="lead max-w-2xl">
+              Busco mi primer puesto como desarrollador full-stack. Si crees que encajo, o quieres
+              preguntarme algo de un proyecto, llámame o escríbeme. Al correo contesto en menos de
+              24 horas.
+            </p>
+            <ul className="vias">
+              <li>
+                <a href={`mailto:${SITE.email}`}>
+                  <span>Correo</span>
+                  <strong>{SITE.email}</strong>
+                </a>
+                <Copiar value={SITE.email} que="el correo" />
+              </li>
+              {SITE.linkedin && (
+                <li>
+                  <a href={SITE.linkedin} target="_blank" rel="noopener noreferrer">
+                    <span>LinkedIn</span>
+                    <strong>{usuario(SITE.linkedin)}</strong>
+                  </a>
+                </li>
+              )}
+              <li>
+                <a href={SITE.github} target="_blank" rel="noopener noreferrer">
+                  <span>GitHub</span>
+                  <strong>{usuario(SITE.github)}</strong>
+                </a>
+              </li>
+              {/* En el móvil no hay sitio para la pieza del CV, y va aquí. */}
+              {SITE.cvUrl && (
+                <li className="vias-cv">
+                  <a href={SITE.cvUrl} target="_blank" rel="noopener noreferrer">
+                    <span>CV</span>
+                    <strong>En una hoja, PDF</strong>
+                  </a>
+                  <a href={SITE.cvUrl} download className="btn">
+                    Descargar<span className="sr-only"> el CV</span>
+                  </a>
+                </li>
+              )}
+            </ul>
+          </div>
+          {SITE.cvUrl && (
+            <div className="aparato aparato-cv llega">
+              {/* El botón «Abrir» lleva al mismo sitio: esto es solo para quien va con el ratón. */}
+              <a
+                href={SITE.cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hoja"
+                tabIndex={-1}
+                aria-hidden
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/cv-pablo-redondo.webp"
+                  alt=""
+                  width={1000}
+                  height={1415}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <div className="aparato-pie">
+                <a href={SITE.cvUrl} download className="btn">
+                  Descargar<span className="sr-only"> el CV</span>
+                </a>
+                <a href={SITE.cvUrl} target="_blank" rel="noopener noreferrer" className="btn btn-line">
+                  Abrir<span className="sr-only"> el CV</span>
+                </a>
+              </div>
+            </div>
+          )}
+          <Telefono {...SITE.telefono} />
         </div>
-      </Container>
-    </section>
+      </section>
+    </div>
   );
 }

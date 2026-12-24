@@ -1,23 +1,20 @@
 // Configuración del adaptador de OpenNext para Cloudflare Workers.
 import { defineCloudflareConfig } from "@opennextjs/cloudflare";
-// import r2IncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/r2-incremental-cache";
+import staticAssetsIncrementalCache from "@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache";
 
 const config = {
 	...defineCloudflareConfig({
-		// Para ISR/on-demand revalidation de verdad hace falta un bucket R2 como
-		// caché incremental — sin él cae al fallback en memoria, que no
-		// persiste entre invocaciones. No hay ninguna ruta con `revalidate` en
-		// este sitio (todo es estático o `force-dynamic`), así que no bloquea
-		// el deploy.
+		// Sin esto el Worker volvía a montar cada página en cada visita, aunque
+		// ya saliera hecha del build: se pasaba del límite de CPU de Cloudflare y
+		// una de cada diez visitas acababa en un 500 o un 503. Es de solo lectura;
+		// si algún día hay una ruta con `revalidate`, hace falta la de R2.
 		// ver https://opennext.js.org/cloudflare/caching
-		// incrementalCache: r2IncrementalCache,
+		incrementalCache: staticAssetsIncrementalCache,
+		// `enableCacheInterception` no: contesta mal a las precargas por segmentos
+		// de Next 16 y el navegador las repite sin parar.
 	}),
-	// Sin esto, `opennextjs-cloudflare build` construye el Next.js interno
-	// con `npm run build` por defecto — y `npm run build` ES
-	// `opennextjs-cloudflare build`, porque es el comando que corre
-	// Cloudflare como paso de build. Eso se llama a sí mismo sin fin: cada
-	// invocación lanza otra copia entera de sí misma, sin tope. Apuntando al
-	// script que hace un `next build` normal se rompe el bucle.
+	// En esta rama `npm run build` es OpenNext, que es lo que lanza Cloudflare.
+	// Si apuntara ahí, se llamaría a sí mismo sin fin.
 	buildCommand: "npm run build:next",
 };
 

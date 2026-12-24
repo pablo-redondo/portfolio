@@ -1,39 +1,62 @@
 import Link from "next/link";
-import { Container } from "@/components/Container";
+import { Logo } from "@/components/Logo";
+import { Plug } from "@/components/Plug";
 import { SITE } from "@/content/site";
 
+const sinProtocolo = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+const TOMAS = [
+  { label: "Email", detalle: SITE.email, href: `mailto:${SITE.email}` },
+  { label: "GitHub", detalle: sinProtocolo(SITE.github).replace("github.com/", ""), href: SITE.github, fuera: true },
+  ...(SITE.linkedin
+    ? [{ label: "LinkedIn", detalle: sinProtocolo(SITE.linkedin).replace("linkedin.com/", ""), href: SITE.linkedin, fuera: true }]
+    : []),
+  ...(SITE.cvUrl
+    ? [{ label: "CV", detalle: "PDF, una hoja", href: SITE.cvUrl, descarga: true }]
+    : []),
+] as { label: string; detalle: string; href: string; fuera?: boolean; descarga?: boolean }[];
+
+/**
+ * Cinco casillas iguales a todo lo ancho. La primera lleva puesta la tapa, con el logotipo: ahí no se conecta
+ * nada, es la firma y el enlace a la privacidad. Las otras cuatro son las tomas de contacto.
+ */
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-line bg-surface">
-      <Container>
-        <div className="flex flex-col gap-4 py-10 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="font-mono text-sm font-bold text-ink">pablo-redondo.dev</p>
-            <p className="mt-1 text-sm text-ink-faint">
-              Desarrollador full-stack · React, TypeScript y Node.js
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs">
-            <Link href="/proyectos" className="text-ink-soft hover:text-accent">
-              Proyectos
-            </Link>
-            <Link href="/sobre-mi" className="text-ink-soft hover:text-accent">
-              Sobre mí
-            </Link>
-            <a href={SITE.github} className="text-ink-soft hover:text-accent">
-              GitHub
+    <footer className="live">
+      <ul className="pie-tomas">
+        <li className="pie-firma">
+          <Link href="/privacidad">
+            <span className="pie-boca" aria-hidden>
+              <i className="port-led" />
+              <i className="port-hole" />
+              <span className="pie-tapa">
+                <Logo />
+              </span>
+            </span>
+            <span className="d3">Privacidad</span>
+            <span className="pie-detalle">© {new Date().getFullYear()} Pablo Redondo</span>
+          </Link>
+        </li>
+        {TOMAS.map((t) => (
+          <li key={t.label}>
+            <a
+              href={t.href}
+              download={t.descarga}
+              {...(t.fuera && { target: "_blank", rel: "noopener noreferrer" })}
+            >
+              <span className="pie-boca" aria-hidden>
+                <i className="port-led" />
+                <i className="port-hole" />
+              </span>
+              <span className="pie-cable" aria-hidden>
+                <Plug color="#8b938e" />
+              </span>
+              <span className="d3">{t.label}</span>
+              <span className="pie-detalle">{t.detalle}</span>
             </a>
-            {SITE.linkedin && (
-              <a href={SITE.linkedin} className="text-ink-soft hover:text-accent">
-                LinkedIn
-              </a>
-            )}
-            <a href={`mailto:${SITE.email}`} className="text-ink-soft hover:text-accent">
-              Email
-            </a>
-          </div>
-        </div>
-      </Container>
+          </li>
+        ))}
+      </ul>
     </footer>
   );
 }
