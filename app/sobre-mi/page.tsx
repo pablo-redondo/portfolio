@@ -66,24 +66,35 @@ export default function SobreMiPage() {
         </div>
       </section>
 
-      <section className="wrap pt-24 md:pt-32">
-        <div className="cabeza">
-          <Titular className="d2">Con qué trabajo y por qué</Titular>
-          <p className="lead soft">
-            Cuanto más ancha la letra, en más proyectos la uso. Elige una y te digo por qué.
-          </p>
+      <section className="placa live overflow-x-clip">
+        <div className="wrap py-20 md:py-28">
+          <div className="cabeza">
+            <Titular className="d2">Con qué trabajo y por qué</Titular>
+            <p className="lead">
+              Cuanto más ancha la letra, en más proyectos la uso. Elige una y te digo por qué.
+            </p>
+          </div>
+          <StackMuro />
         </div>
-        <StackMuro />
       </section>
 
       <section className="wrap py-24 md:py-32">
-        <Titular className="d2">Lo que todavía no sé hacer</Titular>
-        <p className="lead mt-5 mb-12 max-w-xl">Prefiero decirlo yo antes de la entrevista.</p>
+        <div className="cabeza">
+          <Titular className="d2">Lo que todavía no sé hacer</Titular>
+          <p className="lead soft">
+            Lo relleno ya lo hago; lo hueco, todavía no. Prefiero decirlo yo antes de la entrevista.
+          </p>
+        </div>
         <ul className="faltas">
           {GAPS.map((g) => (
-            <li key={g.title} className="monta">
-              <h3 className="d3">{g.title}</h3>
-              <p className="soft mt-3">{g.body}</p>
+            <li key={g.falta}>
+              <h3>
+                {g.tengo && `${g.tengo} `}
+                <span className="hueca" data-t={g.falta}>
+                  <span>{g.falta}</span>
+                </span>
+              </h3>
+              <p className="soft">{g.body}</p>
             </li>
           ))}
         </ul>

@@ -2407,20 +2407,66 @@
   /* --- Lo que falta ------------------------------------------------ */
   /* Sin cables a propósito: debajo está el pie, que ya son cuatro, y juntos cansaban. */
   .faltas {
+    container-type: inline-size;
     display: grid;
     gap: 2.5rem;
   }
 
-  @media (min-width: 760px) {
+  .faltas li {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .faltas h3 {
+    font-size: clamp(1.5rem, 7.4cqi, 2.9rem);
+    line-height: 1.05;
+    font-weight: 800;
+    font-stretch: 125%;
+    letter-spacing: -0.03em;
+  }
+
+  @media (min-width: 1000px) {
     .faltas {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      column-gap: clamp(1.5rem, 3vw, 2.5rem);
+      gap: clamp(2.25rem, 3.6vw, 3.5rem);
+    }
+    .faltas li {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+      gap: 3rem;
+      align-items: center;
+    }
+    .faltas h3 {
+      /* Lo que deja libre el texto, entre lo que mide «Contenedores a escala». */
+      font-size: min(calc((100cqi - 27rem) / 14.4), 4.25rem);
+      white-space: nowrap;
     }
   }
 
-  .faltas li {
-    border-top: 2px solid var(--ink);
-    padding-top: 1.35rem;
+  /* La palabra hueca es el contorno del ::before. Encima va la de verdad, rellena, que se
+     vacía al entrar: recortada del todo, el lector de pantalla la sigue leyendo. */
+  .hueca {
+    display: inline-grid;
+    /* Más sueltas que las rellenas: el trazo engorda la letra y se tocaban. */
+    letter-spacing: 0.005em;
+  }
+
+  .hueca::before,
+  .hueca > span {
+    grid-area: 1 / 1;
+  }
+
+  .hueca::before {
+    content: attr(data-t) / "";
+    /* El relleno, del color del fondo y por encima del trazo: Archivo es variable y sus
+       letras se montan por dentro, y sin esto se veían los cruces. */
+    color: var(--rack);
+    -webkit-text-stroke: 0.075em var(--ink);
+    paint-order: stroke fill;
+  }
+
+  .hueca > span {
+    /* El mismo trazo: sin él se veía la costura entre el relleno y el contorno. */
+    -webkit-text-stroke: 0.075em currentColor;
+    clip-path: inset(110% -0.1em -0.3em);
   }
 
   /* --- El stack, un muro de letras ---------------------------------
@@ -2457,11 +2503,9 @@
     font-stretch: calc(62% + var(--peso) * 63%);
     letter-spacing: -0.02em;
     white-space: nowrap;
-    color: var(--ink);
     cursor: pointer;
-    transition:
-      color 0.2s,
-      opacity 0.2s;
+    /* El color, de golpe: al irse el fondo del proyecto, la tinta oscura no se leía sobre el negro. */
+    transition: opacity 0.2s;
   }
 
   /* Guarda el sitio de la palabra ya abierta: al entrar se ensancha sin mover a las demás. */
@@ -2483,7 +2527,7 @@
     inset: auto 0 -0.12em;
     height: 0.13em;
     border-radius: 2px;
-    background: var(--ink);
+    background: currentColor;
     transform: scaleX(0);
     transform-origin: 0;
     transition: transform 0.35s var(--ease);
@@ -2494,7 +2538,7 @@
   }
 
   .muro-letra:has(:focus-visible) {
-    outline: 3px solid var(--ink);
+    outline: 3px solid currentColor;
     outline-offset: 4px;
     border-radius: 3px;
   }
@@ -2523,8 +2567,8 @@
     gap: 1.75rem;
     padding: clamp(1.4rem, 2.2vw, 2rem);
     border-radius: 12px;
-    background: var(--chassis);
-    color: var(--on-chassis);
+    background: var(--paper);
+    color: var(--ink);
   }
 
   .muro-textos {
@@ -2543,7 +2587,7 @@
 
   .muro-cuenta {
     margin-block: 0.3rem 0.9rem;
-    color: var(--on-chassis-2);
+    color: var(--ink-2);
   }
 
   .muro-logos {
@@ -2875,6 +2919,15 @@
         calc(var(--i) * 45ms) backwards;
     }
 
+    /* Lo que falta: entra relleno y se vacía de arriba abajo hasta quedar en el contorno. */
+    [data-entra="hueco"] :is(h3, p) {
+      animation: texto-sale 0.7s var(--ease) backwards;
+    }
+
+    [data-entra="hueco"] .hueca > span {
+      animation: se-vacia 0.9s cubic-bezier(0.5, 0, 0.3, 1) 0.45s backwards;
+    }
+
     /* El pie: suben las cinco casillas, de izquierda a derecha. */
     [data-entra="pie"] li :is(.pie-boca, .d3, .pie-detalle) {
       animation: pie-sube 0.7s var(--ease) calc(var(--orden, 0) * 110ms) backwards;
@@ -3021,6 +3074,12 @@
         animation-timeline: view();
         animation-range: entry 0% entry 75svh;
       }
+    }
+  }
+
+  @keyframes se-vacia {
+    from {
+      clip-path: inset(-0.1em -0.1em -0.3em);
     }
   }
 

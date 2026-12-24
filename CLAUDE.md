@@ -154,7 +154,9 @@ escriben con el último fotograma como estado base, para que sin animación se e
 aplicaciones), `<JobRack>` (trabajos como equipos), `<AiGate>` (los controles antes de `main`)
 y `<StackMuro>`, un muro de letras donde la anchura de cada tecnología es en cuántos proyectos está (`--n`): antes era una
 tabla de cables que ocupaba un tercio de la página. Al elegir una, el panel dice por qué y enciende sus proyectos; al
-señalar un proyecto se marcan las suyas con su color. Las carencias del final van sin cables, solo texto: pegadas al pie repetían el recurso. Los cables que no son de un proyecto van en gris, por la primera
+señalar un proyecto se marcan las suyas con su color. Va en negro (`.placa.live`) y con el panel claro; las
+carencias, en gris y sin nada que tocar: con el mismo fondo parecían una sola sección. En `GAPS`, lo que ya hace va en letra rellena
+(`tengo`) y lo que no, hueca (`falta`), que se vacía al bajar: tiene que ser verdad palabra por palabra. Los cables que no son de un proyecto van en gris, por la primera
 regla. Todo es CSS y componentes de servidor; lo decorativo lleva `aria-hidden`.
 
 En la página de proyecto el cable del margen avanza con la lectura: su punta es `sticky` y arrastra
