@@ -26,7 +26,6 @@ const jetbrainsMono = JetBrains_Mono({
 // Lo justo para la cabecera, que es de cliente.
 const PROYECTOS: HeaderProject[] = projects.map((p) => ({
   slug: p.slug,
-  label: p.label,
   color: p.cable.color,
   ink: p.cable.ink,
 }));
