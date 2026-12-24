@@ -36,17 +36,20 @@ export const HABITS: {
 ];
 
 /** Carencias de verdad frente a lo que pide un primer puesto, no virtudes disfrazadas. */
-export const GAPS = [
+/** `tengo` va en letra rellena y `falta` en hueca: tiene que ser verdad palabra por palabra. */
+export const GAPS: { tengo?: string; falta: string; body: string }[] = [
   {
-    title: "Equipo de producto",
+    tengo: "Equipo",
+    falta: "de producto",
     body: "Todavía no he trabajado en un equipo de producto grande, con prioridades que marcan otros. Es lo que busco ahora.",
   },
   {
-    title: "Contenedores a escala",
+    tengo: "Contenedores",
+    falta: "a escala",
     body: "Uso Docker y varios PaaS para desplegar lo mío, pero no he operado contenedores a escala ni he montado métricas, trazas y alertas en serio.",
   },
   {
-    title: "NoSQL y colas",
+    falta: "NoSQL y colas",
     body: "Con datos, lo mío es lo relacional. De NoSQL solo he usado Cloudflare KV, para el historial de esta web. Sobre colas y procesamiento asíncrono he leído, pero no he puesto nada en producción.",
   },
 ];
