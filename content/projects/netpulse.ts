@@ -12,8 +12,16 @@ export const netpulse: Project = {
   tags: ["Redes/Infra", "Full-stack"],
   repos: [{ label: "Repositorio", url: "https://github.com/pablo-redondo/netpulse" }],
   demoUrl: "https://netpulse.pablo-redondo.dev",
-  demoNote:
-    "La API está en el plan gratuito de Render y se duerme tras 15 minutos sin tráfico. La primera carga puede tardar mientras arranca, y el histórico tiene huecos de esos ratos.",
+  probar: [
+    {
+      title: "La primera carga",
+      text: "La API se duerme tras 15 minutos sin tráfico y puede tardar en arrancar.",
+    },
+    {
+      title: "Los huecos del histórico",
+      text: "Son los ratos en los que estuvo dormida y no comprobó nada.",
+    },
+  ],
   frase: "Vigila 21 servicios públicos.",
   ficha: {
     base: "/proyectos/netpulse-ficha",

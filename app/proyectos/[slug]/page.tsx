@@ -63,6 +63,7 @@ export default async function ProyectoPage({ params }: Props) {
   if (!project) notFound();
 
   const siguiente = projects[(indice + 1) % projects.length];
+  const siguientesMoviles = siguiente.images.filter(esMovil);
   const { caseStudy, timeline, metric } = project;
   const moviles = project.images.filter(esMovil);
   const [principal, ...resto] = project.images;
@@ -70,6 +71,7 @@ export default async function ProyectoPage({ params }: Props) {
   const secciones = [
     { id: "contexto", label: "De dónde sale" },
     { id: "recorrido", label: "Por dentro" },
+    ...(project.probar ? [{ id: "probar", label: "Probar la demo" }] : []),
     { id: "decisiones", label: "Decisiones" },
     { id: "reto", label: "Lo difícil" },
     ...(timeline ? [{ id: "fases", label: "Por fases" }] : []),
@@ -93,7 +95,6 @@ export default async function ProyectoPage({ params }: Props) {
             <img src={marca(project.slug)} alt="" width={64} height={64} className="case-marca" />
             <div className="case-datos">
               <p className="lead max-w-3xl">{project.tagline}</p>
-              {project.demoNote && <p className="mt-4 max-w-2xl">{project.demoNote}</p>}
               <div className="mt-6 flex flex-wrap gap-3">
                 {project.demoUrl && (
                   <a
@@ -199,6 +200,31 @@ export default async function ProyectoPage({ params }: Props) {
               </div>
             )}
 
+            {project.probar && (
+              <Seccion id="probar" title="Probar la demo">
+                <dl className="taps probar">
+                  {project.probar.map((nota) => (
+                    <div key={nota.title}>
+                      <dt>{nota.title}</dt>
+                      <dd>
+                        <p className="soft">{nota.text}</p>
+                        {nota.cuenta && (
+                          <p className="cuenta">
+                            <span>
+                              Usuario <b>{nota.cuenta.usuario}</b>
+                            </span>
+                            <span>
+                              Contraseña <b>{nota.cuenta.clave}</b>
+                            </span>
+                          </p>
+                        )}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </Seccion>
+            )}
+
             <Seccion id="decisiones" title="Decisiones">
               <div className="rows">
                 {caseStudy.decisions.map((d) => (
@@ -266,14 +292,28 @@ export default async function ProyectoPage({ params }: Props) {
           <span className="case-toma" aria-hidden>
             <span className="port-led" data-led="up" />
           </span>
-          <span className="wrap block">
+          <span className="wrap next-portada">
             <span className="lead">Siguiente proyecto</span>
-            <Titular as="span" className="d1 mt-2 block">
+            <Titular as="span" className="d1">
               {siguiente.title}
             </Titular>
-          </span>
-          <span className="next-art" data-movil={esMovil(siguiente.images[0]) || undefined}>
-            <Shot image={siguiente.images[0]} sizes="(min-width: 1000px) 34rem, 1px" decorative />
+            {/* eslint-disable-next-line @next/next/no-img-element -- es un SVG en línea: no hay nada que optimizar. */}
+            <img src={marca(siguiente.slug)} alt="" width={64} height={64} className="case-marca" />
+            <span className="next-datos">
+              <span className="lead">{siguiente.frase}</span>
+              <span className="btn">Ver el proyecto</span>
+            </span>
+            <span className="next-art">
+              {siguientesMoviles.length > 0 ? (
+                <span className="phones mx-auto max-w-4xl">
+                  {siguientesMoviles.map((img) => (
+                    <Shot key={img.base} image={img} sizes="(min-width: 900px) 18rem, 30vw" decorative />
+                  ))}
+                </span>
+              ) : (
+                <Shot image={siguiente.images[0]} sizes="(min-width: 88rem) 80rem, 92vw" decorative />
+              )}
+            </span>
           </span>
         </Link>
       </ViewTransition>

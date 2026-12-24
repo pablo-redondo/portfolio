@@ -42,7 +42,7 @@ el panel de parcheo, las OG, el sitemap y el endpoint de estado.
 
 - `content/types.ts` — el tipo `Project` (`label` corto para su puerto, `cable` con color y
   tinta, `images` con las capturas, `ficha` y `frase` para `/proyectos`, stack con el *porqué* de cada tecnología,
-  `flow` con lo que pasa por dentro, `caseStudy` con `audit`/`decisions`/`challengeCode`, `timeline`, `metric`
+  `probar` con lo que hay que saber antes de abrir la demo, `flow` con lo que pasa por dentro, `caseStudy` con `audit`/`decisions`/`challengeCode`, `timeline`, `metric`
   antes/después). Cambiarlo repercute en todo.
 - `content/projects/*.ts` + `index.ts` — un archivo por proyecto; el orden del array de
   `index.ts` es el orden de la rejilla. `featured: true` solo en `codequest-rpg`. Incluye
@@ -119,7 +119,8 @@ proyecto. Reglas:
   panel) va `.salto`, banda lisa del color del proyecto con una flecha, y en las fichas de `/proyectos`, solo la flecha. Nada de enlaces subrayados sueltos ni botones flotando a la
   derecha de un título. Los títulos de sección van en `.cabeza`: título y texto apilados, a todo lo ancho.
 - Al entrar en un proyecto, su ficha crece hasta ser la portada: `<ViewTransition name="campo-<slug>">` en
-  `<ProjectTile>`, en la cabecera del proyecto y en «Siguiente proyecto». El nombre no puede repetirse en la
+  `<ProjectTile>`, en la cabecera del proyecto y en «Siguiente proyecto», que es el principio de esa página (nombre,
+  logotipo y captura en su sitio) cortado por el pie; con la captura inclinada tapaba el nombre. El nombre no puede repetirse en la
   misma página.
 - Las fichas de `/proyectos` llevan lo mínimo: el logotipo del proyecto a sangre (`ficha`, el dibujo de `content/marcas.ts`
   en webp), el nombre y una línea (`frase`). Son oscuras y el color del proyecto va solo en el
@@ -167,6 +168,7 @@ carencias, en gris y sin nada que tocar: con el mismo fondo parecían una sola s
 (`tengo`) y lo que no, hueca (`falta`), que se vacía al bajar: tiene que ser verdad palabra por palabra. Los cables que no son de un proyecto van en gris, por la primera
 regla. Todo es CSS y componentes de servidor; lo decorativo lleva `aria-hidden`.
 
+La cabecera del proyecto lleva una sola frase y los botones; los avisos de la demo van en su sección, «Probar la demo».
 En la página de proyecto el cable del margen avanza con la lectura: su punta es `sticky` y arrastra
 hacia arriba un tramo larguísimo, recortado en el borde de abajo de la captura para que el conector salga de debajo de ella. `<FlowRail>` cuenta qué pasa por dentro y
 cada decisión lleva un `<Swap>` (`swap: { from, to }`), con el cable cambiando de toma. Lo que digan

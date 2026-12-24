@@ -15,8 +15,21 @@ export const restaurant: Project = {
     { label: "Web", url: "https://github.com/pablo-redondo/restaurant-web" },
   ],
   demoUrl: "https://marques.pablo-redondo.dev",
-  demoNote:
-    "La API está en Fly.io y se duerme cuando nadie la usa. La primera petición puede tardar unos segundos mientras arranca la máquina. Para ver el panel de administración, inicia sesión con admin@restaurant.com y la contraseña «password». Todo es ficticio y puedes tocar lo que quieras, pero no dejes datos tuyos: los vería cualquiera que entre.",
+  probar: [
+    {
+      title: "El panel de administración",
+      text: "Reservas, mesas y reseñas, desde dentro. Se entra con esta cuenta de prueba.",
+      cuenta: { usuario: "admin@restaurant.com", clave: "password" },
+    },
+    {
+      title: "La primera carga",
+      text: "La API se duerme cuando nadie la usa y puede tardar unos segundos en arrancar.",
+    },
+    {
+      title: "Los datos",
+      text: "Todo es ficticio y puedes tocar lo que quieras. No dejes datos tuyos: los vería cualquiera que entre.",
+    },
+  ],
   frase: "Reservas para un restaurante.",
   ficha: {
     base: "/proyectos/restaurant-ficha",
@@ -159,7 +172,7 @@ export const restaurant: Project = {
       },
     ],
     challenge:
-      "Lo que más se nota desde fuera es que la API se duerme. Fly.io apaga la máquina cuando no hay tráfico y la primera petición después puede tardar varios segundos. Probé a mantenerla despierta con un workflow programado cada cinco minutos, pero GitHub lo ejecutaba unas cinco veces al día y acabó desactivándolo. Ahora la despierta la propia web en cuanto entras, para que esté lista cuando vayas a reservar. Si vas muy rápido, la espera sigue ahí, y lo aviso junto a la demo. Por dentro, los errores pasan por un único middleware (errorHandler) que convierte los de negocio (AppError) y los códigos de Postgres (23505 si hay duplicado, 23503 si falla una clave foránea) en respuestas HTTP coherentes. Así ningún controlador repite su try/catch.",
+      "Lo que más se nota desde fuera es que la API se duerme. Fly.io apaga la máquina cuando no hay tráfico y la primera petición después puede tardar varios segundos. Probé a mantenerla despierta con un workflow programado cada cinco minutos, pero GitHub lo ejecutaba unas cinco veces al día y acabó desactivándolo. Ahora la despierta la propia web en cuanto entras, para que esté lista cuando vayas a reservar. Si vas muy rápido, la espera sigue ahí. Por dentro, los errores pasan por un único middleware (errorHandler) que convierte los de negocio (AppError) y los códigos de Postgres (23505 si hay duplicado, 23503 si falla una clave foránea) en respuestas HTTP coherentes. Así ningún controlador repite su try/catch.",
     result:
       "Las dos partes están en producción: la web en Cloudflare Workers y la API en Fly.io. La API tiene tests con Jest y Supertest centrados en lo que puede salir mal: la disponibilidad, quién es dueño de cada reserva y quién puede dejar una reseña. Las reservas simultáneas se prueban contra un PostgreSQL de verdad. La web prueba el inicio de sesión, el flujo de reserva y el horario.",
   },

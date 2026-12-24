@@ -103,6 +103,13 @@ export interface ProjectRepo {
   url: string;
 }
 
+export interface DemoNote {
+  title: string;
+  text: string;
+  /** La cuenta de prueba, si hace falta una. */
+  cuenta?: { usuario: string; clave: string };
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -118,10 +125,10 @@ export interface Project {
   repos: ProjectRepo[];
   demoUrl?: string;
   /**
-   * Aviso honesto sobre la demo antes de cargarla: por ejemplo, que el
-   * backend duerme por inactividad y la primera petición tarda.
+   * Lo que conviene saber antes de abrir la demo: que la API se duerme, con qué
+   * cuenta se entra. Va en su sección y no en la portada, que era un párrafo de letra pequeña.
    */
-  demoNote?: string;
+  probar?: DemoNote[];
   images: ProjectImage[];
   /**
    * Imagen de la ficha de /proyectos y de las miniaturas de /sobre-mi: su
