@@ -118,6 +118,13 @@ proyecto. Reglas:
   botones ni letra pequeña), el nombre y una línea (`frase`). Son oscuras y el color del proyecto va solo en el
   cuadrado de la flecha. Han saturado ya de tres maneras (ficha teñida, capturas enteras, banda de color con párrafo):
   no les añadas nada.
+- **La web se monta sola**, con cuatro gestos («La web se monta sola» en `globals.css`): la letra se abre
+  (`<Titular>`, úsalo en todo `.d1` y `.d2`), la pieza encaja (`.monta` con el scroll, `.llega` al cargar), la sección a
+  sangre se acopla a lo ancho (`.placa`) y el color de una ficha se recoge en su flecha. Las piezas siguen al scroll;
+  en la letra y el color solo da la salida cambiando `--visto`. Al cambiar de página, `<Pagina>` hace subir la nueva
+  como una bandeja; los enlaces a un proyecto llevan `transitionTypes={["proyecto"]}` para que crezca su ficha en vez
+  de eso. No le pongas otra `animation` a un elemento con esas clases: se pisan. Y en las transiciones de página el
+  nombre va en el mismo `animation`: suelto, el compilador de CSS lo quita.
 - La portada solo enseña los proyectos en el panel del Hero y en la tabla de estado; las fichas grandes
   (`<ProjectTile>`) están en `/proyectos`. No vuelvas a poner una lista: salían repetidos tres veces.
 - `<AiGate>` (`/sobre-mi`) cuenta los controles de la IA. En la portada, debajo de «La IA escribe, yo decido», va
@@ -151,7 +158,7 @@ tomas ya son las filas de la página). Si se le añade algo, comprueba que sigue
 
 ### Client components
 
-Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Copiar`, `Telefono`, `Escudos`,
+Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Copiar`, `Telefono`, `Escudos`, `Pagina`,
 `EvalVsWorkerDemo` e `ImageRetry`, que vuelve a pedir las imágenes que fallan. `useDeploymentStatus` comparte la petición a `/api/status` entre los LEDs
 y la tabla.
 

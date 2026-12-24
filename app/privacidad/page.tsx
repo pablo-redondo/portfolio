@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SITE } from "@/content/site";
+import { Titular } from "@/components/Titular";
 
 const TITLE = "Privacidad";
 const DESCRIPTION = "Qué datos pasan por pablo-redondo.dev, para qué y cómo pedir que se borren.";
@@ -64,7 +65,7 @@ const PUNTOS = [
 export default function PrivacidadPage() {
   return (
     <div className="wrap pt-32 pb-24 md:pt-44 md:pb-36">
-      <h1 className="d1">Privacidad</h1>
+      <Titular as="h1" className="d1">Privacidad</Titular>
       <p className="lead soft mt-8 max-w-2xl">
         Aquí no hay anuncios, formularios ni cuentas. Esto es lo poco que queda registrado y para
         qué sirve.

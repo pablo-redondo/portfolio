@@ -3,6 +3,7 @@ import { Archivo, JetBrains_Mono } from "next/font/google";
 import { Header, type HeaderProject } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { ImageRetry } from "@/components/ImageRetry";
+import { Pagina } from "@/components/Pagina";
 import { projects } from "@/content/projects";
 import { SITE } from "@/content/site";
 import "./globals.css";
@@ -62,9 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Saltar al contenido
         </a>
         <Header projects={PROYECTOS} />
-        <main id="contenido" className="flex-1">
-          {children}
-        </main>
+        <Pagina>{children}</Pagina>
         <Footer />
         <ImageRetry />
       </body>
