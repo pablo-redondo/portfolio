@@ -69,7 +69,8 @@ Todo es estático salvo `app/api/status/route.ts`, que es `force-dynamic`. Ese e
 - Comprueba en servidor los despliegues con `demoUrl` (desde el navegador la respuesta
   cross-origin sería opaca), con `http`/`https` de bajo nivel — no `fetch` — para poder
   leer los eventos de socket (`lookup`/`connect`/`secureConnect`) y sacar un desglose real
-  por fase (dns/tcp/tls/ttfb), no un único RTT total.
+  por fase (dns/tcp/tls/ttfb), no un único RTT total. Cuenta como en marcha en cuanto llega la cabecera, sin
+  esperar a la página entera, y corta a los 8 s con un reloj propio: en Workers `node:http` no siempre avisa.
 - Comprueba como mucho cada 5 min: la última ronda vale para todas las copias del Worker porque se lee de KV,
   y cada una la guarda además en memoria.
 - Persiste cada comprobación en el KV binding `STATUS_HISTORY` (declarado en
@@ -119,9 +120,10 @@ proyecto. Reglas:
   no les añadas nada.
 - La portada solo enseña los proyectos en el panel del Hero y en la tabla de estado; las fichas grandes
   (`<ProjectTile>`) están en `/proyectos`. No vuelvas a poner una lista: salían repetidos tres veces.
-- `<AiDeal>` (portada) cuenta el reparto con la IA y `<AiGate>` (`/sobre-mi`) los controles. El ejemplo de
-  la portada, `AI_CASE`, es la lista de la compra de Mi Plan; sus cifras salen de su código.
-  Va en negro, con el lima solo en los detalles: justo debajo está el cierre amarillo y los dos campos chillaban.
+- `<AiGate>` (`/sobre-mi`) cuenta los controles de la IA. En la portada, debajo de «La IA escribe, yo decido», va
+  `<Escudos>`: los escudos de Carrera de Voleibol, para probarlos escribiendo un nombre. Las cuentas están en
+  `content/escudo.ts` y son las mismas que las de `js/graficos.js` del juego: un club tiene que llevar el mismo
+  escudo en los dos sitios. Es la excepción a la regla del color: ahí los colores son los del club. Sin cables.
 - El pie (`<Footer>`) son cinco casillas iguales a todo lo ancho: la primera, con la tapa puesta, es el año
   y `/privacidad`, y las otras cuatro son las tomas de contacto. No crecen al pasar por encima. Esa página describe lo que hay configurado de verdad en Cloudflare (registros del Worker,
   medición sin la UE, cookie de bots): si cambia, o si se añade algo que guarde datos, hay que cambiarla.
@@ -149,7 +151,7 @@ tomas ya son las filas de la página). Si se le añade algo, comprueba que sigue
 
 ### Client components
 
-Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Copiar`, `Telefono`,
+Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Copiar`, `Telefono`, `Escudos`,
 `EvalVsWorkerDemo` e `ImageRetry`, que vuelve a pedir las imágenes que fallan. `useDeploymentStatus` comparte la petición a `/api/status` entre los LEDs
 y la tabla.
 
