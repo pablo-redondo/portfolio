@@ -10,6 +10,9 @@ type Ola = { id: number; i: number; x: number; y: number; r: number; sale: boole
  * Cuánto hay que quedarse en un puerto para que tiña la portada. Sin esta
  * espera, cruzar el panel con el ratón encadena siete colores a pantalla
  * completa en menos de un segundo, y eso es un destello.
+ *
+ * Salir del puerto no la cancela: el panel ya enseña ese proyecto, y con un roce
+ * rápido se quedaba él en uno y el fondo en el anterior. Solo la cancela el siguiente.
  */
 const ESPERA_MS = 130;
 
@@ -90,8 +93,10 @@ export function HeroStage({ ports, children }: { ports: PatchPort[]; children: R
       onPointerEnter={(e) => e.pointerType !== "touch" && setCerca(true)}
       onPointerLeave={(e) => e.pointerType !== "touch" && destenir()}
       onBlur={(e) => {
-        // Un toque fuera también quita el foco, y ahí el color sí debe irse.
-        if (!e.currentTarget.contains(e.relatedTarget)) destenir();
+        // Un toque fuera también quita el foco, y ahí el color sí debe irse. Con el ratón
+        // encima no: un clic en cualquier sitio de la portada la dejaba en gris.
+        const raton = matchMedia("(hover: hover)").matches && e.currentTarget.matches(":hover");
+        if (!raton && !e.currentTarget.contains(e.relatedTarget)) destenir();
       }}
     >
       <div className="hero-olas" aria-hidden>
@@ -133,7 +138,7 @@ export function HeroStage({ ports, children }: { ports: PatchPort[]; children: R
       </div>
       <div className="wrap">
         {children}
-        <PatchPanel ports={ports} onElegir={tenir} onPasar={() => window.clearTimeout(espera.current)} />
+        <PatchPanel ports={ports} onElegir={tenir} />
       </div>
     </section>
   );

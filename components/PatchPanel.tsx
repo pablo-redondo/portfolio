@@ -76,19 +76,16 @@ function aTrazo(p: Punto[]): string {
 export function PatchPanel({
   ports,
   onElegir,
-  onPasar,
 }: {
   ports: PatchPort[];
   onElegir?: (i: number, puerto: HTMLElement) => void;
-  /** El ratón se ha ido del puerto, quizá sin llegar a pararse. */
-  onPasar?: () => void;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const holes = useRef<(HTMLSpanElement | null)[]>([]);
   const groups = useRef<(SVGGElement | null)[]>([]);
   const pulsar = useRef<(i: number) => void>(() => {});
-  /** Selección en el momento de tocar: el foco la cambia antes que el click. */
+  /** Selección en el momento de tocar: con un teclado a mano, el foco puede cambiarla antes que el click. */
   const antesDelToque = useRef(0);
   const [sel, setSel] = useState(0);
   const [suelto, setSuelto] = useState<number | null>(null);
@@ -461,8 +458,9 @@ export function PatchPanel({
                   antesDelToque.current = sel;
                 }}
                 onPointerEnter={(e) => e.pointerType !== "touch" && elegir(i)}
-                onPointerLeave={(e) => e.pointerType !== "touch" && onPasar?.()}
-                onFocus={() => elegir(i)}
+                // Solo con el teclado: al volver a la pestaña, el navegador devuelve el foco al
+                // último puerto pulsado y se elegía solo, con el ratón en otro.
+                onFocus={(e) => e.currentTarget.matches(":focus-visible") && elegir(i)}
                 onClick={(e) => {
                   // Sin ratón no hay hover: el primer toque enseña el
                   // proyecto en la pantalla y el segundo lo abre.
