@@ -51,7 +51,8 @@ el panel de parcheo, las OG, el sitemap y el endpoint de estado.
 - `content/site.ts`, `home.ts`, `about.ts`, `experience.ts`, `stack.ts` — datos del sitio,
   hero, costumbres/carencias/reglas de IA, experiencia y stack de `/sobre-mi`.
 - `content/marcas.ts` — el logotipo de cada proyecto en SVG, el mismo que lleva su web en la pestaña. Lo pintan la
-  cabecera del proyecto y su OG. El de esta web (`app/icon.svg`) es «PR» dibujado como una pull request. Cada uno es
+  cabecera del proyecto y su OG. El de esta web (`app/icon.svg`) es «PR» dibujado como una pull request; sin su cuadrado y con la tinta de donde se
+  ponga es `<Logo>`: la cabecera al bajar y la tapa del pie. Cada uno es
   una sola idea en formas planas, y se tiene que entender a 16 px.
 - `content/stack-usage.ts` — deriva de `content/projects` qué proyectos usan cada tecnología;
   lo pinta `<StackBay>` en `/sobre-mi`, con un cable por proyecto. A mano solo va `ADEMAS`.
@@ -106,7 +107,7 @@ proyecto. Reglas:
 - Nada arranca en `opacity: 0` por encima del pliegue salvo las clavijas del panel: Chrome no
   contabiliza como LCP lo que está invisible.
 - La cabecera es fija y vive en el layout: una pieza de chasis suelta, negra en todas las páginas. Arriba del todo
-  es tan ancha como el contenido; al bajar se recoge en el centro y «Pablo Redondo» se pliega en «PR». El scroll
+  es tan ancha como el contenido; al bajar se recoge en el centro y «Pablo Redondo» deja su sitio al logotipo, que se traza. El scroll
   solo cambia `--recogida` de 0 a 1 y lo demás son transiciones: siguiendo al dedo, el nombre se quedaba a medias.
   La página actual va en amarillo, o del color del proyecto en la suya. Sin desplegable: ya se probó y se quitó.
   Lo que sea `sticky` o se enlace con un ancla necesita 6rem por arriba para no quedar debajo.
@@ -134,7 +135,7 @@ proyecto. Reglas:
   `<Escudos>`: los escudos de Carrera de Voleibol, para probarlos escribiendo un nombre. Empieza vacío y en negro y amarillo. Las cuentas están en
   `content/escudo.ts` y son las mismas que las de `js/graficos.js` del juego: un club tiene que llevar el mismo
   escudo en los dos sitios. Es la excepción a la regla del color: ahí los colores son los del club. Sin cables.
-- El pie (`<Footer>`) son cinco casillas iguales a todo lo ancho: la primera, con la tapa puesta, es el año
+- El pie (`<Footer>`) son cinco casillas iguales a todo lo ancho: la primera, con el logotipo de tapa, es el año
   y `/privacidad`, y las otras cuatro son las tomas de contacto. No crecen al pasar por encima. Esa página describe lo que hay configurado de verdad en Cloudflare (registros del Worker,
   medición sin la UE, cookie de bots): si cambia, o si se añade algo que guarde datos, hay que cambiarla.
 
