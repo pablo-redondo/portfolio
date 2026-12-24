@@ -1805,7 +1805,6 @@
     margin: 4px 0 4px 4px;
     border-radius: 4px;
     object-fit: cover;
-    object-position: top;
     box-shadow: none;
   }
 
@@ -1911,7 +1910,6 @@
       height: auto;
       margin: 0;
       aspect-ratio: 4 / 3;
-      object-position: 22% 0;
       border-radius: 5px;
     }
 
@@ -2887,6 +2885,34 @@
     position: relative;
     z-index: 1;
     padding-top: 7.5rem;
+  }
+
+  .case-datos {
+    margin-block: 1.5rem 3rem;
+  }
+
+  /* El logotipo: en el móvil, entre el nombre y el texto; con sitio, a la derecha. */
+  .case-marca {
+    width: 4.5rem;
+    height: 4.5rem;
+    margin-top: 1.75rem;
+  }
+
+  @media (min-width: 900px) {
+    .case-datos {
+      margin-block: 2rem 3.5rem;
+    }
+
+    .case-marca {
+      float: right;
+      width: 10.5rem;
+      height: 10.5rem;
+      margin: 2.25rem 0 2.75rem 3rem;
+    }
+
+    .case-art {
+      clear: both;
+    }
   }
 
   .case-art {

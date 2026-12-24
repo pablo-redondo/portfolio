@@ -15,7 +15,7 @@ export const codequestRpg: Project = {
   frase: "Un RPG en el que se combate programando.",
   ficha: {
     base: "/proyectos/codequest-rpg-ficha",
-    alt: "Rótulo de CodeQuest hecho de bloques sobre las franjas de sus mundos",
+    alt: "Logotipo de CodeQuest: un cubo con una pieza arrancada, que forman una Q",
     widths: [800, 1600],
     width: 1600,
     height: 1000,

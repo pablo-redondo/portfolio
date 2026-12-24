@@ -11,6 +11,7 @@ import { Shot, esMovil } from "@/components/Shot";
 import { StackPorts } from "@/components/StackPorts";
 import { Swap } from "@/components/Swap";
 import { Titular } from "@/components/Titular";
+import { marca } from "@/content/marcas";
 import { projects } from "@/content/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -87,7 +88,9 @@ export default async function ProyectoPage({ params }: Props) {
         >
           <div className="wrap">
             <Titular as="h1" className="d1">{project.title}</Titular>
-            <div className="mt-6 mb-12 md:mt-8 md:mb-14">
+            {/* eslint-disable-next-line @next/next/no-img-element -- es un SVG en línea: no hay nada que optimizar. */}
+            <img src={marca(project.slug)} alt="" width={64} height={64} className="case-marca" />
+            <div className="case-datos">
               <p className="lead max-w-3xl">{project.tagline}</p>
               {project.demoNote && <p className="mt-4 max-w-2xl">{project.demoNote}</p>}
               <div className="mt-6 flex flex-wrap gap-3">

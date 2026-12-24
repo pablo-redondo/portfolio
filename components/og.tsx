@@ -18,11 +18,14 @@ export function ogImage({
   text,
   background,
   ink,
+  logo,
 }: {
   title: string;
   text: string;
   background: string;
   ink: string;
+  /** El logotipo del proyecto, como `src`. */
+  logo?: string;
 }) {
   return new ImageResponse(
     (
@@ -50,10 +53,14 @@ export function ogImage({
           >
             {title}
           </div>
-          <div style={{ display: "flex", fontSize: 30, lineHeight: 1.3, marginTop: 32, maxWidth: 940 }}>
+          <div style={{ display: "flex", fontSize: logo ? 27 : 30, lineHeight: 1.3, marginTop: 32, maxWidth: logo ? 820 : 940 }}>
             {text}
           </div>
         </div>
+        {logo && (
+          // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- esto no es HTML: lo pinta Satori.
+          <img src={logo} width={200} height={200} style={{ position: "absolute", right: 72, bottom: 172 }} />
+        )}
         <div style={{ display: "flex", flexDirection: "column" }}>
           {projects.map((p) => (
             <div

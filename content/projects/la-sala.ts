@@ -15,7 +15,7 @@ export const laSala: Project = {
   frase: "Dónde ver películas y series en España.",
   ficha: {
     base: "/proyectos/la-sala-ficha",
-    alt: "Símbolo de La Sala: una pantalla de cine que ilumina el suelo",
+    alt: "Logotipo de La Sala: una pantalla de cine curva y sus filas de butacas",
     widths: [800, 1600],
     width: 1600,
     height: 1000,

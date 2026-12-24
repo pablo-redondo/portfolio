@@ -134,7 +134,7 @@ export function Uplink({
             <Link href={`/proyectos/${p.slug}`} className="app">
               <span className="app-bar">{p.label}</span>
               <Shot
-                image={p.images[0]}
+                image={p.ficha}
                 sizes="(min-width: 900px) 13vw, 6rem"
                 decorative
               />

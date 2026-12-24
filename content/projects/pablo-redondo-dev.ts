@@ -15,7 +15,7 @@ export const pabloRedondoDev: Project = {
   frase: "Esta misma web.",
   ficha: {
     base: "/proyectos/pablo-redondo-dev-ficha",
-    alt: "Titular de la portada: «Construyo los sistemas que antes sostenía»",
+    alt: "Logotipo de Pablo Redondo: las letras PR dibujadas como una pull request",
     widths: [800, 1600],
     width: 1600,
     height: 1000,

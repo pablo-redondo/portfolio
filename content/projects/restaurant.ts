@@ -20,7 +20,7 @@ export const restaurant: Project = {
   frase: "Reservas para un restaurante.",
   ficha: {
     base: "/proyectos/restaurant-ficha",
-    alt: "Comedor del restaurante Marqués, con sus lámparas",
+    alt: "Logotipo de Marqués: una M que es una corona, con su perla",
     widths: [800, 1600],
     width: 1600,
     height: 1000,

@@ -124,8 +124,8 @@ export interface Project {
   demoNote?: string;
   images: ProjectImage[];
   /**
-   * Imagen de la ficha de /proyectos: un primer plano de una sola cosa. A ese
-   * tamaño una pantalla entera es ruido, y con siete seguidas no se ve ninguna.
+   * Imagen de la ficha de /proyectos y de las miniaturas de /sobre-mi: su
+   * logotipo a sangre (el de content/marcas.ts). A ese tamaño una captura es ruido.
    */
   ficha: ProjectImage;
   /** Qué es, en una línea corta. Lo demás ya lo cuenta su página. */

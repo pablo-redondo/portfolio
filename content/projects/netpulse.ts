@@ -17,7 +17,7 @@ export const netpulse: Project = {
   frase: "Vigila 21 servicios públicos.",
   ficha: {
     base: "/proyectos/netpulse-ficha",
-    alt: "Símbolo de NetPulse: un puerto de red con un pulso dentro",
+    alt: "Logotipo de NetPulse: un puerto de red partido por un pulso",
     widths: [800, 1600],
     width: 1600,
     height: 1000,
