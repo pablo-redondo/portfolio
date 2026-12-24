@@ -6,6 +6,7 @@ import { LiveStatus } from "@/components/LiveStatus";
 import type { PatchPort } from "@/components/PatchPanel";
 import { Plug } from "@/components/Plug";
 import { esMovil } from "@/components/Shot";
+import { Titular } from "@/components/Titular";
 import { Toma } from "@/components/Toma";
 import { HABITS } from "@/content/about";
 import { HOME_HERO } from "@/content/home";
@@ -33,7 +34,7 @@ export default function HomePage() {
   return (
     <>
       <HeroStage ports={PORTS}>
-        <h1 className="d1">{HOME_HERO.headline}</h1>
+        <Titular as="h1" className="d1">{HOME_HERO.headline}</Titular>
         <div className="hero-intro">
           <p className="lead">{HOME_HERO.intro}</p>
           <div className="hero-actions">
@@ -52,7 +53,7 @@ export default function HomePage() {
       <section className="pt-20 pb-24 md:pt-28 md:pb-36">
         <div className="wrap">
           <div className="cabeza">
-            <h2 className="d2">Lo que me traigo de la red</h2>
+            <Titular className="d2">Lo que me traigo de la red</Titular>
             <p className="lead soft">
               Trabajo dando soporte a una red corporativa. Eso se nota en cómo programo.
             </p>
@@ -63,7 +64,7 @@ export default function HomePage() {
               return (
                 <article
                   key={h.title}
-                  className="habit"
+                  className="habit monta"
                   style={cable && ({ "--c": cable.color, "--k": cable.ink } as React.CSSProperties)}
                 >
                   <HabitScene id={h.scene} />
@@ -79,10 +80,10 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="live py-20 md:py-28">
+      <section className="placa live py-20 md:py-28">
         <div className="wrap">
           <div className="cabeza">
-            <h2 className="d2">Si algo se cae, se ve aquí</h2>
+            <Titular className="d2">Si algo se cae, se ve aquí</Titular>
             <p className="lead text-[var(--on-chassis-2)]">
               El servidor de esta web pide cada proyecto y enseña lo que contesta, también cuando
               falla. Cada paquete va y vuelve al ritmo real de esa respuesta, veinte veces más
@@ -96,7 +97,7 @@ export default function HomePage() {
       <section className="overflow-x-clip py-24 md:py-36">
         <div className="wrap">
           <div className="cabeza">
-            <h2 className="d2">La IA escribe, yo decido</h2>
+            <Titular className="d2">La IA escribe, yo decido</Titular>
             <p className="lead soft">
               Claude propone y escribe el código. Yo decido la arquitectura y los datos, digo qué se
               queda fuera y reviso cada diff. Nada llega a main sin que lo entienda.
@@ -115,11 +116,11 @@ export default function HomePage() {
 function Cierre() {
   return (
     <section
-      className="field overflow-x-clip pt-20 pb-16 md:pt-32 md:pb-24"
+      className="placa field overflow-x-clip pt-20 pb-16 md:pt-32 md:pb-24"
       style={{ "--c": "#ffc917", "--k": "#141617" } as React.CSSProperties}
     >
       <div className="wrap">
-        <h2 className="d1">Busco mi primer puesto como desarrollador.</h2>
+        <Titular className="d1">Busco mi primer puesto como desarrollador.</Titular>
       </div>
       <div className="final">
         <span className="final-cable" aria-hidden>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Copiar } from "@/components/Copiar";
 import { Telefono } from "@/components/Telefono";
+import { Titular } from "@/components/Titular";
 import { SITE } from "@/content/site";
 
 const TITLE = "Contacto";
@@ -23,7 +24,7 @@ export default function ContactoPage() {
     >
       <section className="hola">
         <div className="wrap">
-          <h1 className="d1">Hablemos</h1>
+          <Titular as="h1" className="d1">Hablemos</Titular>
           <div className="hola-texto">
             <p className="lead max-w-2xl">
               Busco mi primer puesto como desarrollador full-stack. Si crees que encajo, o quieres
@@ -67,7 +68,7 @@ export default function ContactoPage() {
             </ul>
           </div>
           {SITE.cvUrl && (
-            <div className="aparato aparato-cv">
+            <div className="aparato aparato-cv llega">
               {/* El botón «Abrir» lleva al mismo sitio: esto es solo para quien va con el ratón. */}
               <a
                 href={SITE.cvUrl}

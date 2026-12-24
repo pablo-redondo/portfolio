@@ -43,7 +43,7 @@ export function Telefono({ numero, prefijo }: { numero: string; prefijo: string 
   const puestos = [...numero].map((_, i) => numero.slice(0, i).replace(/\s/g, "").length);
 
   return (
-    <div className="aparato">
+    <div className="aparato llega">
       <div className="fono-pantalla">
         <span>Mi móvil</span>
         <span className="sr-only">{numero}</span>

@@ -29,7 +29,7 @@ export function Escudos() {
 
   return (
     <div
-      className="escudos"
+      className="escudos monta"
       style={{ "--base": fondo.base, "--acento": fondo.acento } as React.CSSProperties}
     >
       <div className="escudos-texto">

@@ -22,7 +22,8 @@ export function ProjectTile({
     <ViewTransition name={`campo-${project.slug}`} share="campo" default="none">
       <Link
         href={`/proyectos/${project.slug}`}
-        className="tile"
+        className="tile monta"
+        transitionTypes={["proyecto"]}
         data-destacada={destacada || undefined}
         style={{ "--c": project.cable.color, "--k": project.cable.ink } as React.CSSProperties}
       >

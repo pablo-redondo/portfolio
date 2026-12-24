@@ -10,6 +10,7 @@ import { Plug } from "@/components/Plug";
 import { Shot, esMovil } from "@/components/Shot";
 import { StackPorts } from "@/components/StackPorts";
 import { Swap } from "@/components/Swap";
+import { Titular } from "@/components/Titular";
 import { projects } from "@/content/projects";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -48,7 +49,7 @@ function Seccion({
       className="case-section"
       style={{ viewTimelineName: `--${id}` } as React.CSSProperties}
     >
-      <h2 className="d2">{title}</h2>
+      <Titular className="d2">{title}</Titular>
       {children}
     </section>
   );
@@ -85,7 +86,7 @@ export default async function ProyectoPage({ params }: Props) {
           data-hero-ink={project.cable.ink === "#ffffff" ? "light" : undefined}
         >
           <div className="wrap">
-            <h1 className="d1">{project.title}</h1>
+            <Titular as="h1" className="d1">{project.title}</Titular>
             <div className="mt-6 mb-12 md:mt-8 md:mb-14">
               <p className="lead max-w-3xl">{project.tagline}</p>
               {project.demoNote && <p className="mt-4 max-w-2xl">{project.demoNote}</p>}
@@ -113,7 +114,7 @@ export default async function ProyectoPage({ params }: Props) {
                 ))}
               </div>
             </div>
-            <div className="case-art">
+            <div className="case-art llega">
               {moviles.length > 0 ? (
                 <div className="phones mx-auto max-w-4xl pb-[6%]">
                   {moviles.map((img) => (
@@ -253,6 +254,7 @@ export default async function ProyectoPage({ params }: Props) {
         <Link
           href={`/proyectos/${siguiente.slug}`}
           className="field next"
+          transitionTypes={["proyecto"]}
           style={
             { "--c": siguiente.cable.color, "--k": siguiente.cable.ink } as React.CSSProperties
           }
@@ -262,7 +264,9 @@ export default async function ProyectoPage({ params }: Props) {
           </span>
           <span className="wrap block">
             <span className="lead">Siguiente proyecto</span>
-            <span className="d1 mt-2 block">{siguiente.title}</span>
+            <Titular as="span" className="d1 mt-2 block">
+              {siguiente.title}
+            </Titular>
           </span>
           <span className="next-art" data-movil={esMovil(siguiente.images[0]) || undefined}>
             <Shot image={siguiente.images[0]} sizes="(min-width: 1000px) 34rem, 1px" decorative />

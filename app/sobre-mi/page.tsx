@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { AiGate } from "@/components/AiGate";
 import { JobRack } from "@/components/JobRack";
 import { StackBay } from "@/components/StackBay";
+import { Titular } from "@/components/Titular";
 import { Uplink } from "@/components/Uplink";
 import { GAPS } from "@/content/about";
 import { SITE } from "@/content/site";
@@ -27,7 +28,7 @@ export default function SobreMiPage() {
   return (
     <>
       <section className="wrap pt-32 pb-24 md:pt-44 md:pb-32">
-        <h1 className="d1">De mantener redes a construir aplicaciones</h1>
+        <Titular as="h1" className="d1">De mantener redes a construir aplicaciones</Titular>
         <div className="mt-8 mb-12 md:mt-10 md:mb-16">
           <p className="lead max-w-2xl">
             Trabajo en soporte de redes y me formé como desarrollador web. Hago proyectos
@@ -43,20 +44,20 @@ export default function SobreMiPage() {
         <Uplink facts={FICHA} />
       </section>
 
-      <section id="experiencia" className="live overflow-x-clip">
+      <section id="experiencia" className="placa live overflow-x-clip">
         <div className="wrap py-24 md:py-32">
-          <h2 className="d2 mb-12">Dónde he trabajado</h2>
+          <Titular className="d2 mb-12">Dónde he trabajado</Titular>
           <JobRack />
         </div>
       </section>
 
       <section
         id="workflow-ia"
-        className="field overflow-x-clip"
+        className="placa field overflow-x-clip"
         style={{ "--c": "#ffc917", "--k": "#141617" } as React.CSSProperties}
       >
         <div className="wrap py-24 md:py-32">
-          <h2 className="d2">Cómo uso la IA</h2>
+          <Titular className="d2">Cómo uso la IA</Titular>
           <p className="lead mt-5 max-w-2xl">
             Estos proyectos los he escrito dirigiendo a Claude. Voy bastante más rápido, y a cambio
             tengo que revisar mucho. Nada llega a main sin pasar por aquí.
@@ -65,9 +66,9 @@ export default function SobreMiPage() {
         </div>
       </section>
 
-      <section className="live">
+      <section className="placa live">
         <div className="wrap py-24 md:py-32">
-          <h2 className="d2">Con qué trabajo y por qué</h2>
+          <Titular className="d2">Con qué trabajo y por qué</Titular>
           <p className="lead mt-5 mb-12 max-w-xl">
             Cada cable es un proyecto y está enchufado en lo que usa.
           </p>
@@ -76,11 +77,11 @@ export default function SobreMiPage() {
       </section>
 
       <section className="wrap py-24 md:py-32">
-        <h2 className="d2">Lo que todavía no sé hacer</h2>
+        <Titular className="d2">Lo que todavía no sé hacer</Titular>
         <p className="lead mt-5 mb-12 max-w-xl">Prefiero decirlo yo antes de la entrevista.</p>
         <ul className="faltas">
           {GAPS.map((g) => (
-            <li key={g.title}>
+            <li key={g.title} className="monta">
               <h3 className="d3">{g.title}</h3>
               <p className="soft mt-3">{g.body}</p>
             </li>
