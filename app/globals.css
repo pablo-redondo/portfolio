@@ -247,14 +247,17 @@
     color: var(--k);
   }
 
-  /* El tope va muy justo al nombre: con más, al plegarse tardaba en arrancar. */
+  /* Al bajar se pliega el nombre y queda el logotipo. El tope va muy justo: con más, al
+     plegarse tardaba en arrancar. El hueco entre los dos va dentro, para que se pliegue también. */
   .top-pliegue {
     display: block;
-    max-width: calc((1 - var(--recogida)) * 9.2em);
+    max-width: calc((1 - var(--recogida)) * 9.8em);
+    padding-left: calc((1 - var(--recogida)) * 0.65em);
     overflow: clip;
     opacity: calc(1 - var(--recogida));
     transition:
       max-width 0.5s var(--ease),
+      padding-left 0.5s var(--ease),
       opacity 0.2s;
   }
 
@@ -275,27 +278,22 @@
     stroke: none;
   }
 
-  /* En la cabecera ocupa el sitio del nombre y se traza en el orden de una rama: commit,
-     línea, commit y flecha. El turno no puede salir de --recogida: Chrome tira la transición
-     entera si depende de algo que anima el scroll. */
+  /* En la cabecera se traza una vez, al llegar, en el orden de una rama: commit, línea,
+     commit y flecha. */
   .top-logo {
-    width: calc(var(--recogida) * 2.35rem);
-    height: 1.95rem;
-    overflow: hidden;
-    transition: width 0.5s var(--ease);
+    width: 2.1rem;
+    height: auto;
   }
 
   .top-logo path {
     stroke-dasharray: 1.02;
-    stroke-dashoffset: calc((1 - var(--recogida)) * 1.02);
-    transition: stroke-dashoffset 0.45s var(--ease) calc(var(--t) * 0.1s);
+    transition: stroke-dashoffset 0.45s var(--ease) calc(0.15s + var(--t) * 0.1s);
   }
 
   .top-logo :is(circle, polygon) {
-    transform: scale(var(--recogida));
     transform-box: fill-box;
     transform-origin: center;
-    transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--t) * 0.1s);
+    transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.5, 1) calc(0.15s + var(--t) * 0.1s);
   }
 
   .top-logo > * {
@@ -353,14 +351,10 @@
     }
   }
 
-  /* Con el nombre entero no caben las tres páginas. */
-  @media (max-width: 439px) {
+  /* Con el logotipo y el nombre no caben las tres páginas: se queda el logotipo. */
+  @media (max-width: 479px) {
     .top-pliegue {
       display: none;
-    }
-    .top-logo {
-      --recogida: 1;
-      width: 2.1rem;
     }
     .top-pieza > a {
       padding-inline: 0.7rem;
@@ -373,7 +367,7 @@
       font-size: 2.15rem;
     }
     .top-pieza > a {
-      padding-inline: 0.5rem;
+      padding-inline: 0.4rem;
     }
   }
 
@@ -779,10 +773,25 @@
   }
 
   .readout {
-    padding-inline: 0.65rem;
-    min-height: 8.5rem;
     display: flex;
-    flex-direction: column;
+    align-items: center;
+    gap: 1.1rem;
+    padding-inline: 0.65rem;
+  }
+
+  .readout img {
+    flex: none;
+    width: clamp(4.5rem, 8vw, 7.5rem);
+    height: auto;
+    transition: transform 0.4s cubic-bezier(0.3, 1.5, 0.5, 1);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @starting-style {
+      .readout img {
+        transform: scale(0.8) rotate(-6deg);
+      }
+    }
   }
 
   .readout-name {
@@ -830,8 +839,8 @@
 
     .readout {
       order: -1;
-      min-height: 0;
-      padding-inline: 0.4rem 1.5rem;
+      gap: 1.75rem;
+      padding-inline: 0.4rem 0;
     }
 
     .port-hole {
@@ -1013,12 +1022,6 @@
   /* --- Fichas de proyecto -----------------------------------------
      Siete fichas en una rejilla sin huecos: la primera ocupa dos y las demás una.
      En el móvil son una lista, con el logotipo del tamaño del icono de una aplicación. */
-  .proyectos-cabeza {
-    display: grid;
-    gap: 1.75rem;
-    margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
-  }
-
   .tiles {
     display: grid;
     gap: 0.75rem;
@@ -1168,15 +1171,11 @@
   }
 
   @media (min-width: 1000px) {
-    .proyectos-cabeza {
-      grid-template-columns: minmax(0, 1fr) 21rem;
-      align-items: end;
-      gap: 3rem;
-    }
-
-    /* Con el texto al lado, a su tamaño de siempre partía en cuatro renglones. */
-    .proyectos-cabeza .d1 {
-      font-size: clamp(2.75rem, 4.6vw, 4.75rem);
+    /* En un renglón, tan ancho como la rejilla de debajo: en dos la empujaba fuera de la pantalla. */
+    .cabeza-proyectos .d1 {
+      max-width: none;
+      font-size: min(4.6vw, 4.05rem);
+      white-space: nowrap;
     }
 
     .tiles {
@@ -2955,15 +2954,13 @@
       }
       .top-pliegue {
         max-width: 0;
-      }
-      .top-logo {
-        width: 2.35rem;
+        padding-left: 0;
       }
       .top-logo path {
-        stroke-dashoffset: 0;
+        stroke-dashoffset: 1.02;
       }
       .top-logo :is(circle, polygon) {
-        transform: none;
+        transform: scale(0);
       }
     }
 

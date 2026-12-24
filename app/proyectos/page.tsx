@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function ProyectosPage() {
   return (
     <div className="wrap pt-32 pb-20 md:pt-36 md:pb-28">
-      <div className="proyectos-cabeza">
+      <div className="cabeza cabeza-proyectos">
         <Titular as="h1" className="d1">Siete proyectos, todos en marcha</Titular>
         <p className="lead soft">
           Cada uno cuenta qué decidí, qué se me complicó y cómo quedó. El código lo escribo

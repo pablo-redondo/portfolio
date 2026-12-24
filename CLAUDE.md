@@ -52,7 +52,7 @@ el panel de parcheo, las OG, el sitemap y el endpoint de estado.
   hero, costumbres/carencias/reglas de IA, experiencia y stack de `/sobre-mi`.
 - `content/marcas.ts` — el logotipo de cada proyecto en SVG, el mismo que lleva su web en la pestaña. Lo pintan la
   cabecera del proyecto y su OG. El de esta web (`app/icon.svg`) es «PR» dibujado como una pull request; sin su cuadrado y con la tinta de donde se
-  ponga es `<Logo>`: la cabecera al bajar y la tapa del pie. Cada uno es
+  ponga es `<Logo>`: la cabecera, junto al nombre, y la tapa del pie. Cada uno es
   una sola idea en formas planas, y se tiene que entender a 16 px.
 - `content/stack-usage.ts` — deriva de `content/projects` qué proyectos usan cada tecnología;
   lo pinta `<StackBay>` en `/sobre-mi`, con un cable por proyecto. A mano solo va `ADEMAS`.
@@ -107,7 +107,7 @@ proyecto. Reglas:
 - Nada arranca en `opacity: 0` por encima del pliegue salvo las clavijas del panel: Chrome no
   contabiliza como LCP lo que está invisible.
 - La cabecera es fija y vive en el layout: una pieza de chasis suelta, negra en todas las páginas. Arriba del todo
-  es tan ancha como el contenido; al bajar se recoge en el centro y «Pablo Redondo» deja su sitio al logotipo, que se traza. El scroll
+  es tan ancha como el contenido; al bajar se recoge en el centro y «Pablo Redondo» se pliega y queda su logotipo. El scroll
   solo cambia `--recogida` de 0 a 1 y lo demás son transiciones: siguiendo al dedo, el nombre se quedaba a medias.
   La página actual va en amarillo, o del color del proyecto en la suya. Sin desplegable: ya se probó y se quitó.
   Lo que sea `sticky` o se enlace con un ancla necesita 6rem por arriba para no quedar debajo.
@@ -133,6 +133,7 @@ proyecto. Reglas:
   tocar la opacidad. No les pongas otra `animation` a esos elementos: se pisan. Al cambiar de página, `<Pagina>` hace subir la nueva
   como una bandeja; los enlaces a un proyecto llevan `transitionTypes={["proyecto"]}` para que crezca su ficha en vez
   de eso. En las transiciones de página el nombre va en el mismo `animation`: suelto, el compilador de CSS lo quita.
+- Al señalar un cable, el panel dice solo el logotipo y el nombre del proyecto. La explicación ya estuvo y saturaba.
 - La portada solo enseña los proyectos en el panel del Hero y en la tabla de estado; las fichas grandes
   (`<ProjectTile>`) están en `/proyectos`. No vuelvas a poner una lista: salían repetidos tres veces.
 - `<AiGate>` (`/sobre-mi`) cuenta los controles de la IA. En la portada, debajo de «La IA escribe, yo decido», va
