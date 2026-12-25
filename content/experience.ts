@@ -42,4 +42,11 @@ export const EXPERIENCE: Job[] = [
       "Webs de clientes en PrestaShop y WordPress. También llevaba el hosting, los dominios y los servidores.",
     ports: ["PrestaShop", "WordPress", "Hosting", "Dominios", "Servidores"],
   },
+  {
+    role: "Técnico de redes y sistemas, en prácticas",
+    company: "Tecnologías Plexus",
+    dates: "Abr. a dic. 2018",
+    detail: "Redes con equipos MikroTik (RouterOS y WinBox) y sistemas Linux y Windows.",
+    ports: ["MikroTik", "Linux", "Windows"],
+  },
 ];
