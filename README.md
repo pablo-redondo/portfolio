@@ -24,6 +24,19 @@ puertos de la portada llevan a cada uno.
 Next.js 16 (App Router), React 19, TypeScript y Tailwind CSS v4, en Cloudflare Workers con
 OpenNext. GitHub Actions pasa lint, contraste, tipos y build.
 
+## Cómo lo hice
+
+Dirigiendo a una IA, Claude, que por eso figura como coautor en los commits.
+
+- **Lo que decidí yo.** Tirar el diseño anterior, que parecía una terminal, y sacar el nuevo
+  de mi trabajo: un armario de red. También que cada proyecto tuviera su color, que la web
+  funcionara sin los cables y sin JavaScript, y que el panel de estado enseñara lo que
+  responde cada demo, aunque sea un error.
+- **Lo que hizo la IA.** Proponer soluciones y escribir la mayor parte del código.
+- **Cómo lo comprobé.** Reviso cada cambio: si no entiendo por qué está una línea, no se sube.
+  En cada push, GitHub Actions pasa lint, contraste, tipos y build, y los cambios se ven en
+  la versión en pruebas antes de publicarse. No hay tests automáticos.
+
 ## En local
 
 ```bash
