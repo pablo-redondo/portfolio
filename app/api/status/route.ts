@@ -43,7 +43,8 @@ export type ServiceStatus = {
   slug: string;
   title: string;
   url: string;
-  state: "up" | "down" | "unknown";
+  /** "asleep": su hosting la apaga sin visitas y todavía está arrancando. */
+  state: "up" | "down" | "unknown" | "asleep";
   httpStatus: number | null;
   latencyMs: number | null;
   /** Desglose real por fase de esta comprobación. Null si no llegó a responder. */
@@ -72,7 +73,7 @@ let cache: { at: number; payload: Payload } | null = null;
 
 type Check = Omit<ServiceStatus, "history" | "uptimePct">;
 
-function check(slug: string, title: string, url: string): Promise<Check> {
+function check(slug: string, title: string, url: string, seDuerme = false): Promise<Check> {
   return new Promise((resolve) => {
     let target: URL;
     try {
@@ -102,7 +103,11 @@ function check(slug: string, title: string, url: string): Promise<Check> {
     // otro lado no contesta o corta, `req` no siempre avisa con un error. La
     // promesa se quedaba colgada y un proyecto caído tumbaba el panel entero.
     const limite = setTimeout(() => {
-      caido();
+      // La que se duerme no contesta hasta que arranca, y esta misma petición la despierta.
+      // Un error de verdad (DNS, TLS, un 500) sigue contando como caída.
+      if (seDuerme) {
+        finish({ slug, title, url, state: "asleep", httpStatus: null, latencyMs: null, phases: null });
+      } else caido();
       req.destroy();
     }, TIMEOUT_MS);
 
@@ -162,8 +167,8 @@ function check(slug: string, title: string, url: string): Promise<Check> {
 }
 
 /**
- * Todo en una sola clave. Con una por proyecto cada ronda costaba siete
- * escrituras, y el plan gratuito de KV corta a las mil al día.
+ * Todo en una sola clave. Con una por proyecto cada ronda costaba
+ * una escritura por cada uno, y el plan gratuito de KV corta a las mil al día.
  */
 const KV_KEY = "estado";
 
@@ -184,9 +189,9 @@ function trimHistory(points: HistoryPoint[], now: number): HistoryPoint[] {
 }
 
 function uptimePct(points: HistoryPoint[]): number | null {
-  // "unknown" no cuenta ni a favor ni en contra: no es una comprobación
-  // real de si el servicio respondió.
-  const medibles = points.filter((p) => p.state !== "unknown");
+  // "unknown" y "asleep" no cuentan ni a favor ni en contra: no dicen si el
+  // servicio funciona.
+  const medibles = points.filter((p) => p.state === "up" || p.state === "down");
   if (medibles.length === 0) return null;
   const arriba = medibles.filter((p) => p.state === "up").length;
   return (arriba / medibles.length) * 100;
@@ -234,7 +239,7 @@ export async function GET() {
 
   // En paralelo: el timeout de uno no puede arrastrar a los demás.
   const checked = await Promise.all(
-    targets.map((p) => check(p.slug, p.title, p.demoUrl as string)),
+    targets.map((p) => check(p.slug, p.title, p.demoUrl as string, p.seDuerme)),
   );
   const checkedAt = new Date().toISOString();
   const now = Date.now();

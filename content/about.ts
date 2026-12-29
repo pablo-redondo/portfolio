@@ -55,8 +55,8 @@ export const GAPS: { tengo?: string; falta: string; body: string }[] = [
     body: "Uso Docker y varios PaaS para desplegar lo mío, pero no he operado contenedores a escala ni he montado métricas, trazas y alertas en serio.",
   },
   {
-    falta: "NoSQL y colas",
-    body: "Con datos, lo mío es lo relacional. De NoSQL solo he usado Cloudflare KV, para el historial de esta web. Sobre colas y procesamiento asíncrono he leído, pero no he puesto nada en producción.",
+    falta: "NoSQL y brokers",
+    body: "Con datos, lo mío es lo relacional. De NoSQL solo he usado Cloudflare KV, para el historial de esta web. La única cola que tengo funcionando, la de Monitor de precios, va sobre PostgreSQL: un broker como RabbitMQ o Kafka no lo he puesto en producción.",
   },
 ];
 

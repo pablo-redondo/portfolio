@@ -7,16 +7,13 @@ import { Shot } from "@/components/Shot";
 /**
  * Ficha de /proyectos: una imagen, el nombre y una línea. El color del proyecto
  * va solo en la flecha. Con un párrafo, un botón que repetía el nombre y una
- * banda entera de color, siete seguidas saturaban la página.
+ * banda entera de color, todas seguidas saturaban la página.
  */
 export function ProjectTile({
   project,
-  destacada = false,
   aLaVista = false,
 }: {
   project: Project;
-  /** La primera: ocupa dos huecos de la rejilla. */
-  destacada?: boolean;
   /** Asoma al abrir la página: su imagen no espera al scroll. */
   aLaVista?: boolean;
 }) {
@@ -27,14 +24,13 @@ export function ProjectTile({
         href={`/proyectos/${project.slug}`}
         className="tile monta"
         transitionTypes={["proyecto"]}
-        data-destacada={destacada || undefined}
         style={{ "--c": project.cable.color, "--k": project.cable.ink } as React.CSSProperties}
       >
         <div className="tile-art">
           <Shot
             image={project.ficha}
             // La imagen es apaisada y se recorta: pide el ancho entero, no el del hueco.
-            sizes="(min-width: 1000px) 34rem, (min-width: 700px) 40vw, 11rem"
+            sizes="(min-width: 1000px) 34rem, (min-width: 700px) 50vw, 11rem"
             priority={aLaVista}
             decorative
           />

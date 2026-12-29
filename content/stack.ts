@@ -37,6 +37,11 @@ export const aboutStack: TechChoice[] = [
     why: "Sus módulos y servicios ordenan bien un backend con piezas intercambiables, como un tipo de check por clase, y trae scheduler.",
   },
   {
+    name: "Python + FastAPI",
+    category: "backend",
+    why: "Cuando lo importante es analizar datos y no la interfaz. Los mismos tipos validan lo que entra y documentan la API.",
+  },
+  {
     name: "PostgreSQL",
     category: "backend",
     why: "Mis datos suelen estar relacionados. Las claves foráneas, las restricciones UNIQUE y los índices compuestos evitan muchos errores antes de llegar al código.",

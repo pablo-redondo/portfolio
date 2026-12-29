@@ -70,7 +70,7 @@ function aTrazo(p: Punto[]): string {
  *
  * Los puertos son enlaces normales y funcionan sin JavaScript; los cables
  * son un adorno encima (`pointer-events: none`) que se mide y se dibuja al
- * montar. La física escribe directamente en los atributos del SVG: pasar 7
+ * montar. La física escribe directamente en los atributos del SVG: pasar 8
  * trazados por React en cada fotograma sería tirar trabajo.
  */
 export function PatchPanel({
@@ -303,7 +303,7 @@ export function PatchPanel({
     const enPuerto = "calc(var(--luz) - var(--largo))";
     const vivas = ports.flatMap((p, i) => {
       const s = services.find((x) => x.slug === p.slug);
-      if (!s || s.state === "unknown") return [];
+      if (!s || s.state === "unknown" || s.state === "asleep") return [];
       const cae = s.state === "down" || s.latencyMs === null;
       const viaje = (cae ? 150 : s.latencyMs!) * CAMARA_LENTA;
       const total = viaje + PAUSA_MS;
@@ -494,7 +494,7 @@ export function PatchPanel({
           <p className="readout-name">{actual.title}</p>
         </div>
 
-        {/* Sin cables: ya hay siete encima. El primero va del color del que estás mirando. */}
+        {/* Sin cables: ya hay ocho encima. El primero va del color del que estás mirando. */}
         <div className="saltos">
           <Link
             href={`/proyectos/${actual.slug}`}

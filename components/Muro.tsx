@@ -36,7 +36,11 @@ export function Muro({
         className="muro"
         data-proyecto={proyecto ? "" : undefined}
         style={
-          proyecto && ({ "--c": proyecto.color, "--k": proyecto.ink } as React.CSSProperties)
+          {
+            // La primera es la que más uso: con ella se miden las demás.
+            "--tope": tecnologias[0].en.length,
+            ...(proyecto && { "--c": proyecto.color, "--k": proyecto.ink }),
+          } as React.CSSProperties
         }
       >
         <legend className="sr-only">Elige una tecnología</legend>

@@ -4,7 +4,7 @@ import { useDeploymentStatus } from "@/hooks/useDeploymentStatus";
 import type { ServiceStatus } from "@/app/api/status/route";
 import { CAMARA_LENTA } from "@/content/camara-lenta";
 
-const TEXTO = { up: "En línea", down: "No responde", unknown: "Sin datos" } as const;
+const TEXTO = { up: "En línea", down: "No responde", unknown: "Sin datos", asleep: "Despertando" } as const;
 
 /** Latencia de las últimas comprobaciones. Con menos de dos no hay línea. */
 function Traza({ history }: { history: ServiceStatus["history"] }) {

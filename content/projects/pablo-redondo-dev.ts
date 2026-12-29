@@ -30,7 +30,7 @@ export const pabloRedondoDev: Project = {
     },
     {
       base: "/proyectos/pablo-redondo-dev-2",
-      alt: "Página Sobre mí: del frontal de un equipo de red salen siete cables, uno a cada aplicación",
+      alt: "Página Sobre mí: del frontal de un equipo de red salen ocho cables, uno a cada aplicación",
       widths: [800, 1600],
       width: 1600,
       height: 1000,
@@ -51,7 +51,7 @@ export const pabloRedondoDev: Project = {
       },
       {
         name: "Los proyectos",
-        where: "Siete despliegues",
+        where: "Ocho despliegues",
         detail: "Contestan, o no. Las dos cosas se enseñan.",
       },
       {

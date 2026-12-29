@@ -28,6 +28,13 @@ esta documentación. Mantenlo. Los comentarios explican **por qué** se tomó un
 (casi siempre una trampa concreta que se pisó, o una regla del sistema de diseño), no qué
 hace el código — escribe en ese registro o no escribas comentario.
 
+## Commits
+
+El autor (y quien confirma) es siempre Pablo Redondo; Claude va solo como coautor, en el `Co-Authored-By` del final.
+Las sesiones en la nube traen Git configurado como «Claude»: antes del primer commit, copia el nombre y el correo del último
+commit de `main` en `git config --local user.name` y `user.email`, y compruébalo con `git log -1 --format='%an | %cn'`.
+Vale para todos los repos.
+
 ## Arquitectura
 
 Portfolio personal (Next.js 16 App Router + React 19 + Tailwind v4), desplegado en
@@ -78,6 +85,8 @@ Todo es estático salvo `app/api/status/route.ts`, que es `force-dynamic`. Ese e
   leer los eventos de socket (`lookup`/`connect`/`secureConnect`) y sacar un desglose real
   por fase (dns/tcp/tls/ttfb), no un único RTT total. Cuenta como en marcha en cuanto llega la cabecera, sin
   esperar a la página entera, y corta a los 8 s con un reloj propio: en Workers `node:http` no siempre avisa.
+- Si el proyecto lleva `seDuerme` (su web entera está en un hosting que la apaga sin visitas) y se acaba ese tiempo, el estado
+  es `asleep`, «Despertando», y no cuenta para el uptime. Un error de verdad sigue saliendo como caída.
 - Comprueba como mucho cada 5 min: la última ronda vale para todas las copias del Worker porque se lee de KV,
   y cada una la guarda además en memoria.
 - Persiste cada comprobación en el KV binding `STATUS_HISTORY` (declarado en
@@ -124,10 +133,10 @@ proyecto. Reglas:
   misma página.
 - Las fichas de `/proyectos` llevan lo mínimo: el logotipo del proyecto a sangre (`ficha`, el dibujo de `content/marcas.ts`
   en webp), el nombre y una línea (`frase`). Son oscuras y el color del proyecto va solo en el
-  cuadrado de la flecha. Van en una rejilla de cuatro columnas sin huecos (CodeQuest ocupa dos y las demás una: dos filas
-  llenas) para verlas casi de un vistazo; en el móvil son una lista con el logotipo a la izquierda. En escritorio la página cabe entera en la pantalla
+  cuadrado de la flecha. Van en una rejilla de cuatro columnas sin huecos (ocho iguales: dos filas llenas) para verlas
+  de un vistazo; en tabletas van de dos en dos y en el móvil son una lista con el logotipo a la izquierda. En escritorio la página cabe entera en la pantalla
   (`data-de-un-vistazo`): la rejilla se reparte el alto que sobra, con poco alto el logotipo pasa al lado del texto y el pie se queda en una
-  tira. Si se toca algo, comprueba que sigue sin scroll en 1280×600, 1280×720 y 1024×768. Con ocho proyectos la cuenta
+  tira. Si se toca algo, comprueba que sigue sin scroll en 1280×600, 1280×720 y 1024×768. Con nueve la cuenta
   cambia: revisa la rejilla. Han saturado ya de cuatro maneras (ficha teñida, capturas enteras, banda de color con párrafo y
   fichas de media pantalla): no les añadas nada.
 - **La web se monta sola y rebobina**: cada cosa se monta según sube por la pantalla y, al volver a subir, hace lo
@@ -153,13 +162,13 @@ proyecto. Reglas:
 
 En la portada, el paquete de cada fila de `<LiveStatus>` y la luz de cada cable de `<PatchPanel>`
 van y vuelven en `latencyMs` × 20 (`content/camara-lenta.ts`): es un dato, no un adorno, y el
-texto de la tabla cita esa cifra. Los dos enlaces de abajo del panel van sin toma: con siete cables encima sobraban. «Lo que me traigo
+texto de la tabla cita esa cifra. Los dos enlaces de abajo del panel van sin toma: con ocho cables encima sobraban. «Lo que me traigo
 de la red» es `<Costumbres>`: tres paneles negros y solo uno abierto, del color de su proyecto (el de Indra, en claro). Eran tres
 tarjetas con el mismo peso y no se leía ninguna. Se abre al señalarlo o pulsarlo, con el nombre pasando de estrecho a ancho, y su
 escena corre una vez, no en bucle. Las escenas se escriben con el último fotograma como estado base, para que sin animación se
 entiendan igual.
 
-`/sobre-mi` es una sola instalación contada por tramos: `<Uplink>` (del equipo a las siete
+`/sobre-mi` es una sola instalación contada por tramos: `<Uplink>` (del equipo a las ocho
 aplicaciones), `<JobRack>` (trabajos como equipos), `<AiGate>` (los controles antes de `main`)
 y `<StackMuro>`, un muro de letras donde la anchura de cada tecnología es en cuántos proyectos está (`--n`): antes era una
 tabla de cables que ocupaba un tercio de la página. Al elegir una, el panel dice por qué y enciende sus proyectos; al

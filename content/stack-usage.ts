@@ -16,6 +16,7 @@ const MATCHERS: Record<string, string[]> = {
   Zustand: ["zustand"],
   "Node.js + Express": ["express"],
   NestJS: ["nestjs"],
+  "Python + FastAPI": ["fastapi"],
   PostgreSQL: ["postgresql", "postgres"],
   Prisma: ["prisma"],
   Docker: ["docker"],
