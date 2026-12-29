@@ -108,7 +108,12 @@ export const monitorPrecios: Project = {
     {
       name: "Render",
       category: "infra",
-      why: "Sirve la web desde un contenedor en su plan gratuito. A cambio, se apaga cuando no hay visitas: mientras vuelve, un Worker de Cloudflare enseña una copia de la portada.",
+      why: "Sirve la web desde un contenedor en su plan gratuito. A cambio, se apaga cuando no hay visitas.",
+    },
+    {
+      name: "Cloudflare Workers",
+      category: "infra",
+      why: "Va delante de Render: mientras la web despierta, enseña una copia de la portada y, en el resto de páginas, una espera que continúa sola.",
     },
     {
       name: "Neon",
