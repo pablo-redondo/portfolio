@@ -16,8 +16,8 @@ export const monitorPrecios: Project = {
   seDuerme: true,
   probar: [
     {
-      title: "La primera carga",
-      text: "El hosting gratuito apaga la web cuando nadie la usa. Puede tardar alrededor de un minuto en arrancar.",
+      title: "La primera visita",
+      text: "El hosting gratuito apaga la web cuando nadie la usa. La portada carga igual, pero entrar en la cuenta puede tardar alrededor de un minuto.",
     },
     {
       title: "La cuenta de prueba",
@@ -108,7 +108,7 @@ export const monitorPrecios: Project = {
     {
       name: "Render",
       category: "infra",
-      why: "Sirve la web desde un contenedor en su plan gratuito. A cambio, se apaga cuando no hay visitas.",
+      why: "Sirve la web desde un contenedor en su plan gratuito. A cambio, se apaga cuando no hay visitas: mientras vuelve, un Worker de Cloudflare enseña una copia de la portada.",
     },
     {
       name: "Neon",

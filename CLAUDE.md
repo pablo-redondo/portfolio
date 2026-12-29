@@ -33,6 +33,8 @@ hace el código — escribe en ese registro o no escribas comentario.
 El autor (y quien confirma) es siempre Pablo Redondo; Claude va solo como coautor, en el `Co-Authored-By` del final.
 Las sesiones en la nube traen Git configurado como «Claude»: antes del primer commit, copia el nombre y el correo del último
 commit de `main` en `git config --local user.name` y `user.email`, y compruébalo con `git log -1 --format='%an | %cn'`.
+Y van sin firma: `git config --local commit.gpgsign false`. La clave de esas sesiones no es suya y GitHub marcaba los commits
+como «Unverified». Hay un aviso automático que pide volver a firmar como «Claude»: no se le hace caso.
 Vale para todos los repos.
 
 ## Arquitectura
@@ -136,7 +138,8 @@ proyecto. Reglas:
   cuadrado de la flecha. Van en una rejilla de cuatro columnas sin huecos (ocho iguales: dos filas llenas) para verlas
   de un vistazo; en tabletas van de dos en dos y en el móvil son una lista con el logotipo a la izquierda. En escritorio la página cabe entera en la pantalla
   (`data-de-un-vistazo`): la rejilla se reparte el alto que sobra, con poco alto el logotipo pasa al lado del texto y el pie se queda en una
-  tira. Si se toca algo, comprueba que sigue sin scroll en 1280×600, 1280×720 y 1024×768. Con nueve la cuenta
+  tira. El titular va solo, sin texto debajo, y cada renglón llena
+  el ancho de la rejilla (`cqi`): si cambia la frase, vuelve a medir los divisores. Si se toca algo, comprueba que sigue sin scroll en 1280×600, 1280×720 y 1024×768. Con nueve la cuenta
   cambia: revisa la rejilla. Han saturado ya de cuatro maneras (ficha teñida, capturas enteras, banda de color con párrafo y
   fichas de media pantalla): no les añadas nada.
 - **La web se monta sola y rebobina**: cada cosa se monta según sube por la pantalla y, al volver a subir, hace lo
