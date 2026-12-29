@@ -124,6 +124,8 @@ export interface Project {
   stack: TechChoice[];
   repos: ProjectRepo[];
   demoUrl?: string;
+  /** Su hosting apaga la web entera sin visitas: si no contesta a tiempo, está arrancando, no caída. */
+  seDuerme?: boolean;
   /**
    * Lo que conviene saber antes de abrir la demo: que la API se duerme, con qué
    * cuenta se entra. Va en su sección y no en la portada, que era un párrafo de letra pequeña.

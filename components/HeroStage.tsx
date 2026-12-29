@@ -8,7 +8,7 @@ type Ola = { id: number; i: number; x: number; y: number; r: number; sale: boole
 
 /**
  * Cuánto hay que quedarse en un puerto para que tiña la portada. Sin esta
- * espera, cruzar el panel con el ratón encadena siete colores a pantalla
+ * espera, cruzar el panel con el ratón encadena todos los colores a pantalla
  * completa en menos de un segundo, y eso es un destello.
  *
  * Salir del puerto no la cancela: el panel ya enseña ese proyecto, y con un roce

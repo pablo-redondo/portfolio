@@ -8,7 +8,7 @@ const FUENTE = Uint8Array.from(atob(ARCHIVO_OG), (c) => c.charCodeAt(0)).buffer;
 
 /**
  * Lienzo común de las imágenes para compartir: fondo plano, titular
- * ensanchado y los siete cables al pie.
+ * ensanchado y los cables de los proyectos al pie.
  *
  * La fuente no puede salir de `next/font`: `ImageResponse` necesita el TTF
  * en crudo y no entiende fuentes variables (ver assets/archivo-og.ts).

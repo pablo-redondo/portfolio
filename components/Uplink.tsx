@@ -10,6 +10,8 @@ const puerto = (i: number) => 500 + (i - (N - 1) / 2) * 62;
 const ventana = (i: number) => ((i + 0.5) * 1000) / N;
 // Lo que cuelga cada ventana por debajo de la fila, en las mismas milésimas.
 const BAJA = [0, 44, 19];
+// Contado desde el borde más cercano: las dos mitades son un espejo.
+const baja = (i: number) => BAJA[Math.min(i, N - 1 - i) % 3];
 const ALTO = 150;
 const RADIO = 39;
 
@@ -20,8 +22,10 @@ const RADIO = 39;
  */
 function trazo(i: number) {
   const [x, a] = [puerto(i), ventana(i)];
-  const fin = ALTO + BAJA[i % 3];
+  const fin = ALTO + baja(i);
   if (x === a) return `M${x} 0V${fin}`;
+  // Los del centro casi no se apartan: no caben dos cuartos de círculo y el cable hacía un nudo.
+  if (Math.abs(a - x) < RADIO * 2) return `M${x} 0V26C${x} 92 ${a} 58 ${a} 124V${fin}`;
   const s = Math.sign(a - x);
   const y = 45 + Math.min(i, N - 1 - i) * 22;
   const arco = (giro: number) => `A${RADIO} ${RADIO} 0 0 ${giro} `;
@@ -117,7 +121,11 @@ export function Uplink({
         })}
       </svg>
 
-      <ul className="uplink-apps" aria-label="Proyectos">
+      <ul
+        className="uplink-apps"
+        aria-label="Proyectos"
+        style={{ "--n": N } as React.CSSProperties}
+      >
         {projects.map((p, i) => (
           <li
             key={p.slug}
@@ -126,7 +134,7 @@ export function Uplink({
                 "--c": p.cable.color,
                 "--k": p.cable.ink,
                 "--i": i,
-                "--baja": `${BAJA[i % 3] / 10}cqw`,
+                "--baja": `${baja(i) / 10}cqw`,
               } as React.CSSProperties
             }
           >

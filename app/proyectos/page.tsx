@@ -16,7 +16,7 @@ export default function ProyectosPage() {
   return (
     <div className="wrap" data-de-un-vistazo>
       <div className="cabeza cabeza-proyectos">
-        <Titular as="h1" className="d1">Siete proyectos, todos en marcha</Titular>
+        <Titular as="h1" className="d1">Ocho proyectos, todos en marcha</Titular>
         <p className="lead soft">
           Cada uno cuenta qué decidí, qué se me complicó y cómo quedó. El código lo escribo
           dirigiendo a una IA (Claude); la arquitectura y las decisiones son mías.
@@ -24,7 +24,7 @@ export default function ProyectosPage() {
       </div>
       <div className="tiles">
         {projects.map((p, i) => (
-          <ProjectTile key={p.slug} project={p} destacada={i === 0} aLaVista={i < 3} />
+          <ProjectTile key={p.slug} project={p} aLaVista={i < 4} />
         ))}
       </div>
     </div>
