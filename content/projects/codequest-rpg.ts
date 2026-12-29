@@ -221,7 +221,7 @@ const timer = setTimeout(() => {
       summary: "Estado en Zustand, guardado de partida y paso a TypeScript.",
       detail:
         "El estado estaba repartido entre componentes y lo junté en un único store por dominios, con persist(partialize). A la vez fui pasando JavaScript a TypeScript, archivo por archivo y con el juego funcionando en cada paso.",
-      commitRange: "2d810d8",
+      commitRange: "10e86df",
     },
     {
       order: 3,
@@ -229,7 +229,7 @@ const timer = setTimeout(() => {
       summary: "El trivial deja paso a retos de código que se ejecutan en un Web Worker.",
       detail:
         "Entra CodeMirror como editor y el código se ejecuta en un Worker con el timeout controlado desde el hilo principal. Encima va un sistema de maestría y hechizos que cambia de verdad cómo se juega.",
-      commitRange: "01b8f2d–76d6603",
+      commitRange: "d9ce1ff–764c5a4",
     },
     {
       order: 4,
@@ -237,7 +237,7 @@ const timer = setTimeout(() => {
       summary: "De 4 a 15 retos, hasta cubrir las 6 zonas.",
       detail:
         "Lo amplié en dos tandas: primero 7 retos en 3 zonas y luego 4 más. Así los 6 conceptos tienen retos propios y se pueden conseguir los hechizos sin repetir zona.",
-      commitRange: "17fb41b, 99c2ecb",
+      commitRange: "f74fb78, 205b1b3",
     },
     {
       order: 5,
@@ -245,7 +245,7 @@ const timer = setTimeout(() => {
       summary: "Typecheck, lint, Vitest y Playwright en cada push, y despliegue documentado.",
       detail:
         "GitHub Actions pasa la suite completa en cada push. El despliegue empezó dentro de ese mismo pipeline; hoy lo hace Cloudflare, que publica cada push a main.",
-      commitRange: "9ef5487–f2d5c9e",
+      commitRange: "053f340–d5f82b6",
     },
     {
       order: 6,
@@ -253,7 +253,7 @@ const timer = setTimeout(() => {
       summary: "Primer rediseño: estética retro, en 5 pasos.",
       detail:
         "Primero la paleta y la tipografía, después la vida por segmentos, las animaciones con steps(), el sonido con Web Audio API y el efecto CRT. Al final de cada paso el juego se podía jugar entero.",
-      commitRange: "7998db1–95fb652",
+      commitRange: "9a8c500–bb746cf",
     },
     {
       order: 7,
@@ -261,7 +261,7 @@ const timer = setTimeout(() => {
       summary: "Segundo rediseño: un día en seis franjas, del amanecer a la noche.",
       detail:
         "Fuera el pixel-art y el efecto CRT. Cada zona es una hora del día con su propio escenario, el mapa cabe entero en cualquier pantalla y los enemigos se rompen a trozos. El e2e comprueba en 7 tamaños de pantalla que las 6 zonas se ven sin hacer scroll.",
-      commitRange: "4223924",
+      commitRange: "985b3ee",
     },
     {
       order: 8,
@@ -269,7 +269,7 @@ const timer = setTimeout(() => {
       summary: "Los enemigos contestan, y vencerlos ya no es el final.",
       detail:
         "Cada enemigo replica según lo que devuelve tu código, y eso ya es una pista. Una vez vencido se puede repetir contra una copia con un bug escondido. También entran las rachas, las pistas de pago y un bestiario.",
-      commitRange: "3a47fbd",
+      commitRange: "bcc4e02",
     },
   ],
 };
