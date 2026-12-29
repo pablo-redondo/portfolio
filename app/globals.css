@@ -1158,11 +1158,26 @@
     }
   }
 
-  @media (min-width: 1000px) {
-    /* En un renglón, tan ancho como la rejilla de debajo: en dos la empujaba fuera de la pantalla. */
+  /* El titular va solo, así que cada renglón llena el ancho de las fichas: cuatro en el móvil, dos en
+     tabletas y uno en escritorio. El divisor es lo que mide el renglón más largo, en `em`: si cambia
+     la frase, hay que volver a medirlo. */
+  .cabeza-proyectos {
+    container-type: inline-size;
+  }
+
+  .cabeza-proyectos .d1 {
+    font-size: calc(100cqi / 6.25);
+  }
+
+  @media (min-width: 520px) {
     .cabeza-proyectos .d1 {
-      max-width: none;
-      font-size: min(4.6vw, 4.05rem);
+      font-size: calc(100cqi / 9.8);
+    }
+  }
+
+  @media (min-width: 1000px) {
+    .cabeza-proyectos .d1 {
+      font-size: calc(100cqi / 19.6);
       white-space: nowrap;
     }
 
@@ -1204,17 +1219,7 @@
     }
 
     [data-de-un-vistazo] .cabeza {
-      gap: clamp(0.4rem, 1.7svh, 1.1rem);
       margin: 0;
-    }
-
-    [data-de-un-vistazo] .d1 {
-      font-size: min(4.6vw, 4.05rem, 8.4svh);
-    }
-
-    [data-de-un-vistazo] .lead {
-      max-width: none;
-      font-size: clamp(1rem, 1.2vw, 1.125rem);
     }
 
     [data-de-un-vistazo] .tiles {

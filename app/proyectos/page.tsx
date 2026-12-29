@@ -17,10 +17,6 @@ export default function ProyectosPage() {
     <div className="wrap" data-de-un-vistazo>
       <div className="cabeza cabeza-proyectos">
         <Titular as="h1" className="d1">Ocho proyectos, todos en marcha</Titular>
-        <p className="lead soft">
-          Cada uno cuenta qué decidí, qué se me complicó y cómo quedó. El código lo escribo
-          dirigiendo a una IA (Claude); la arquitectura y las decisiones son mías.
-        </p>
       </div>
       <div className="tiles">
         {projects.map((p, i) => (
