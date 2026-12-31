@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import { Acreditaciones } from "@/components/Acreditaciones";
 import { AiGate } from "@/components/AiGate";
-import { Escalera } from "@/components/Escalera";
-import { StackMuro } from "@/components/StackMuro";
+import { StackTeclado } from "@/components/StackTeclado";
 import { Titular } from "@/components/Titular";
 import { GAPS } from "@/content/about";
 import { EXPERIENCE } from "@/content/experience";
@@ -56,8 +56,11 @@ export default function SobreMiPage() {
 
       <section id="experiencia" className="placa live overflow-x-clip">
         <div className="wrap py-24 md:py-32">
-          <Titular className="d2">Dónde he trabajado</Titular>
-          <Escalera trabajos={EXPERIENCE} />
+          <div className="cabeza">
+            <Titular className="d2">Dónde he trabajado</Titular>
+            <p className="lead">Dale la vuelta a cada acreditación y te cuento qué hacía.</p>
+          </div>
+          <Acreditaciones trabajos={EXPERIENCE} />
         </div>
       </section>
 
@@ -81,10 +84,10 @@ export default function SobreMiPage() {
           <div className="cabeza">
             <Titular className="d2">Con qué trabajo y por qué</Titular>
             <p className="lead">
-              Cuanto más ancha la letra, en más proyectos la uso. Elige una y te digo por qué.
+              Cuanto más ancha la tecla, en más proyectos la uso. Pulsa una y te digo por qué.
             </p>
           </div>
-          <StackMuro />
+          <StackTeclado />
         </div>
       </section>
 

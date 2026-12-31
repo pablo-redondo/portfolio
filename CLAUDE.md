@@ -63,7 +63,7 @@ el panel de parcheo, las OG, el sitemap y el endpoint de estado.
   ponga es `<Logo>`: la cabecera, junto al nombre, y la tapa del pie. Cada uno es
   una sola idea en formas planas, y se tiene que entender a 16 px.
 - `content/stack-usage.ts` — deriva de `content/projects` qué proyectos usan cada tecnología;
-  lo pinta `<StackMuro>` en `/sobre-mi`. A mano solo va `ADEMAS`.
+  lo pinta `<StackTeclado>` en `/sobre-mi`. A mano solo va `ADEMAS`.
 - `assets/cv/cv.html` — fuente del CV. `public/cv-pablo-redondo.pdf` es esa página impresa desde
   Chrome en A4, sin márgenes y con gráficos de fondo, y `.webp` su vista previa en `/contacto`.
   Si cambia un proyecto, un trabajo o una tecnología, cambia también ahí. Cabe en una hoja. Cuenta la carrera como un historial de
@@ -109,7 +109,7 @@ proyecto. Reglas:
 
 - **El color significa proyecto.** Sale de `cable` en `content/projects` y se pasa por las
   variables `--c` (color) y `--k` (tinta) en `style`. Fuera de eso, gris y negro; el amarillo
-  de esta web se usa además en el cierre de la portada, en `#workflow-ia`, en el peldaño elegido de `#experiencia` y en `/contacto`. Nada de colores
+  de esta web se usa además en el cierre de la portada, en `#workflow-ia`, en la acreditación actual de `#experiencia`, en la tecla pulsada del stack y en `/contacto`. Nada de colores
   sueltos en los componentes.
 - **Una sola familia, Archivo variable**, y el contraste sale de su eje de anchura: `.d1`,
   `.d2` y `.d3` ensanchadas, `.tape` estrecha. JetBrains Mono solo en bloques de código.
@@ -171,10 +171,10 @@ mismo de alto y de ancho: lo que cambia es su anchura (`anchos`, en `content/abo
 En el móvil las teclas van entre la letra y la explicación, que no ocupa sitio hasta que eliges: guardándoselo quedaba media pantalla en negro.
 
 `/sobre-mi` va por tramos: los cuatro datos en una fila (`.datos`; ahí hubo un equipo con ocho cables a las ocho
-aplicaciones, y los proyectos ya están en la portada y en `/proyectos`), `<Escalera>` (los trabajos como peldaños en la isométrica de `<Capas>`, del primero al actual, y el último vacío: «Tu equipo», que lleva a contacto; fueron equipos de un armario, barras a escala y un nombre a todo lo ancho, y no convencieron), `<AiGate>` (los controles antes de `main`)
-y `<StackMuro>`, un muro de letras donde la anchura de cada tecnología es en cuántos proyectos está (`--n`): antes era una
-tabla de cables que ocupaba un tercio de la página. Al elegir una, el panel dice por qué y enciende sus proyectos; al
-señalar un proyecto se marcan las suyas con su color. Va en negro (`.placa.live`) y con el panel claro. Las
+aplicaciones, y los proyectos ya están en la portada y en `/proyectos`), `<Acreditaciones>` (los trabajos como las tarjetas que llevas colgadas en cada uno: se balancean al empujarlas, se les da la vuelta y la última, sin foto, es «Tu equipo» y lleva a contacto; fueron equipos de un armario, barras a escala, un nombre a todo lo ancho y una escalera en 3D, y no convencieron), `<AiGate>` (los controles antes de `main`)
+y `<StackTeclado>`, un teclado donde cada tecla ocupa tantas columnas como proyectos la usan (`--n`). Las cuatro filas suman 14 justas: si un
+proyecto cambia de stack, hay que recolocar `TECLAS`; en el móvil llevan otro orden y otros anchos. Antes fueron una tabla de cables y un muro de letras. Al pulsar
+una, la pantalla dice por qué y enciende sus proyectos; al señalar un proyecto se iluminan las suyas con su color. Va en negro (`.placa.live`). Las
 carencias van en gris y sin nada que tocar: en el titular (`.aun`), «todavía» se abre paso y las demás palabras se aprietan, y sus tres
 partes llenan el renglón justo (si cambia la frase, vuelve a medir los divisores). Debajo, en `GAPS`, lo que tengo y lo que me falta: tiene que ser verdad palabra por palabra. Los cables que no son de un proyecto van en gris, por la primera
 regla. Todo es CSS y componentes de servidor; lo decorativo lleva `aria-hidden`.
@@ -198,7 +198,7 @@ casillas ya son las filas de la página). Si se le añade algo, comprueba que si
 
 ### Client components
 
-Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Averia`, `Muro`, `Copiar`, `Telefono`, `Escudos`, `Pagina`, `Laminas`, `Escalera`, `Capas`,
+Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Averia`, `Teclado`, `Copiar`, `Telefono`, `Escudos`, `Pagina`, `Laminas`, `Acreditaciones`, `Capas`,
 `EvalVsWorkerDemo` e `ImageRetry`, que vuelve a pedir las imágenes que fallan. `useDeploymentStatus` comparte la petición a `/api/status` entre los LEDs
 y la tabla.
 

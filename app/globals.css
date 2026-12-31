@@ -1727,185 +1727,315 @@
     text-wrap: balance;
   }
 
-  /* --- Trabajos: la escalera ----------------------------------------
-     La misma isométrica que las capas del stack. --l es el ancho del peldaño, --fondo lo que se
-     pisa y --sube lo que levanta cada uno, los dos en partes de --l. Los peldaños van hacia el
-     fondo por la derecha: así se sube de izquierda a derecha. */
-  #experiencia .wrap {
-    container-type: inline-size;
-  }
-
-  .escalera {
-    --l: min(47cqi, 20rem);
-    --fondo: 0.33;
-    --sube: 0.2;
-    --largo: calc(var(--fondo) * var(--peldanos));
+  /* --- Trabajos: las acreditaciones ---------------------------------- */
+  .acreditaciones {
+    --hueco: 1rem;
+    --cinta: 3.5rem;
     display: grid;
-    gap: 2.5rem;
-    margin-top: 2.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem var(--hueco);
   }
 
-  .escalera fieldset {
+  .acredita {
+    --tarjeta: var(--paper);
+    --tinta: var(--ink);
+    --tela: #4d5455;
+    --tela-2: #373d3e;
     position: relative;
-    min-width: 0;
-    height: calc(var(--l) * ((1 + var(--largo)) * 0.3536 + 0.866 * var(--sube) * var(--peldanos)));
+    display: grid;
+    /* Por arriba no se ve nada: al entrar bajan desde detrás de la barra. */
+    clip-path: inset(0 -100vw -100vw);
   }
 
-  .escalera-base {
-    position: absolute;
-    /* Centrada en su sombra, que en pantalla mide (1 + largo) · 0,707 de ancho y la mitad de alto. */
-    left: calc(50% - var(--l) * 0.55);
-    bottom: calc(var(--l) * ((1 + var(--largo)) * 0.1768 - var(--largo) / 2));
-    width: var(--l);
-    height: calc(var(--l) * var(--largo));
-    transform: rotateX(60deg) rotateZ(45deg);
-    transform-style: preserve-3d;
+  .acredita[data-actual] {
+    --tarjeta: #ffc917;
+    --tinta: #141617;
+    --tela: #ffc917;
+    --tela-2: #c99b00;
   }
 
-  .peldano {
-    --tapa: #474d4e;
-    --izq: #303536;
-    --der: #222627;
-    --letra: #fff;
-    --sale: 0;
-    --alto: calc(var(--l) * var(--sube) * (var(--i) + 1));
+  /* La barra de la que cuelgan, seguida de una a otra. */
+  .acredita::before {
+    content: "";
     position: absolute;
+    z-index: 1;
+    /* Se mete bajo la de al lado: al balancearse, una tarjeta tapaba la junta. */
+    inset: 0 calc(var(--hueco) / -2) auto calc(var(--hueco) * -2);
+    height: 0.5rem;
+    background: #5b6364;
+  }
+
+  .acredita:first-child::before {
     left: 0;
-    bottom: calc(var(--l) * var(--fondo) * var(--i));
+  }
+
+  .acredita:last-child::before {
+    right: 0;
+  }
+
+  .acredita-cuelga,
+  .acredita-mece {
+    display: grid;
+    transform-origin: 50% 0;
+  }
+
+  .acredita-mece {
+    grid-template-rows: auto auto 1fr;
+    justify-items: center;
+    perspective: 60rem;
+  }
+
+  .acredita-cinta {
+    width: 3.25rem;
+    height: var(--cinta);
+    fill: var(--tela);
+  }
+
+  .cinta-detras {
+    fill: var(--tela-2);
+  }
+
+  /* La pinza muerde la cinta y entra en la ranura de la tarjeta. */
+  .acredita-pinza {
+    position: relative;
+    z-index: 2;
+    width: 1.35rem;
+    height: 1.9rem;
+    margin-block: -0.3rem -0.95rem;
+    border-radius: 5px;
+    background: linear-gradient(#c3c8c5 58%, #8d9493 58%);
+  }
+
+  .acredita-tarjeta {
+    position: relative;
     width: 100%;
-    height: calc(var(--l) * var(--fondo));
-    color: var(--letra);
-    transform: translateX(calc(var(--sale) * var(--l)));
+    display: grid;
+    border-radius: 12px;
     transform-style: preserve-3d;
-    transition: transform 0.55s var(--ease);
+    transition: transform 0.7s cubic-bezier(0.3, 1.25, 0.5, 1);
+  }
+
+  .acredita-tarjeta[data-vuelta] {
+    transform: rotateY(180deg);
+  }
+
+  .acredita-cara {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    padding: 1.9rem 0.85rem 1rem;
+    border-radius: 12px;
+    background:
+      radial-gradient(1.4rem 0.4rem at 50% 1rem, var(--chassis) 96%, transparent) no-repeat,
+      var(--tarjeta);
+    color: var(--tinta);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    backface-visibility: hidden;
+    text-wrap: pretty;
+  }
+
+  .acredita-dorso {
+    justify-content: center;
+    gap: 0.5rem;
+    transform: rotateY(180deg);
+  }
+
+  .acredita-dorso b {
+    font-weight: 800;
+    font-stretch: 110%;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+  }
+
+  .acredita-tarjeta button {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    /* Por delante de las dos caras, esté como esté. */
+    transform: translateZ(1px);
     cursor: pointer;
     touch-action: manipulation;
   }
 
-  .peldano:has(:checked) {
-    --tapa: #ffd84f;
-    --izq: #ffc917;
-    --der: #dba900;
-    --letra: #141617;
-    --sale: 0.16;
+  .acredita-tarjeta[data-vuelta] button {
+    transform: translateZ(-1px) rotateY(180deg);
+  }
+
+  .acredita-tarjeta button:focus-visible,
+  a.acredita-tarjeta:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 4px;
+  }
+
+  .acredita-foto {
+    width: 100%;
+    margin-bottom: 0.9rem;
+    border-radius: 7px;
+    background: #303536;
+    fill: #f5f6f3;
+  }
+
+  .acredita[data-actual] .acredita-foto {
+    background: #141617;
+    fill: #ffc917;
+  }
+
+  .foto-0 {
+    fill: #303536;
+  }
+
+  .foto-2 {
+    fill: #9aa19f;
+  }
+
+  .acredita[data-actual] .foto-2 {
+    fill: #fff;
+  }
+
+  .foto-raya {
+    fill: none;
+    stroke: #303536;
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .foto-raya-1 {
+    stroke: #ffc917;
+  }
+
+  .acredita h3 {
+    font-size: 1.0625rem;
+    font-weight: 800;
+    font-stretch: 110%;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+
+  .acredita h3 + p {
+    margin-block: 0.35rem 0.75rem;
+  }
+
+  .acredita-fechas {
+    margin-top: auto;
+    font-size: 0.8125rem;
+    font-weight: 650;
+  }
+
+  /* La que falta: el sitio, sin nadie dentro. */
+  .acredita[data-libre] .acredita-cara {
+    grid-area: auto;
+    border: 2px dashed #ffc917;
+    background: var(--chassis);
+    color: #fff;
+    transition: background 0.2s;
+  }
+
+  .acredita[data-libre] .acredita-foto {
+    background: #2a2a20;
+  }
+
+  .foto-hueca {
+    stroke: #ffc917;
+    stroke-width: 3;
+    stroke-dasharray: 5 7;
+  }
+
+  .acredita-ir {
+    margin-top: 0.9rem;
+    padding: 0.6rem;
+    border-radius: 7px;
+    background: #ffc917;
+    color: #141617;
+    font-size: 0.9375rem;
+    font-weight: 750;
+    text-align: center;
   }
 
   @media (hover: hover) {
-    .peldano:hover:not(:has(:checked)) {
-      --sale: 0.06;
+    .acredita[data-libre] .acredita-cara:hover {
+      background: #2a2a20;
     }
   }
 
-  .peldano > :not(input) {
-    position: absolute;
-    display: flex;
-    /* Tapa la rendija entre caras: por ella asomaba el color del peldaño de detrás. */
-    outline: 1px solid var(--cara);
-    transition: background 0.3s;
+  @media (max-width: 899.9px) {
+    .acredita:nth-child(odd)::before {
+      left: 0;
+    }
+    .acredita:nth-child(even)::before {
+      right: 0;
+    }
+    /* La quinta se tumba para no dejar un hueco a su lado. */
+    .acredita[data-libre] {
+      grid-column: 1 / -1;
+    }
+    .acredita[data-libre] .acredita-cara {
+      display: grid;
+      grid-template-columns: 7rem minmax(0, 1fr);
+      align-content: center;
+      column-gap: 1.1rem;
+      padding-top: 1.6rem;
+    }
+    .acredita[data-libre] .acredita-foto {
+      grid-row: 1 / span 4;
+      align-self: center;
+      margin: 0;
+    }
+    .acredita[data-libre] .acredita-cara p {
+      margin: 0.15rem 0 0;
+    }
   }
 
-  .peldano-pisa {
-    inset: 0;
-    align-items: center;
-    padding-inline: calc(var(--l) * 0.055);
-    --cara: var(--tapa);
-    background: var(--cara);
-    font-size: calc(var(--l) * 0.2);
-    font-weight: 800;
-    font-stretch: 118%;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    transform: translateZ(var(--alto));
-  }
-
-  .peldano-cara,
-  .peldano-canto {
-    top: 100%;
-    height: var(--alto);
-    transform-origin: 0 0;
-  }
-
-  .peldano-cara {
-    left: 0;
-    width: 100%;
-    padding: calc(var(--l) * 0.055);
-    --cara: var(--izq);
-    background: var(--cara);
-    font-size: calc(var(--l) * 0.08);
-    font-weight: 750;
-    font-stretch: 108%;
-    letter-spacing: -0.025em;
-    line-height: 1.1;
-    white-space: nowrap;
-    transform: translateZ(var(--alto)) rotateX(-90deg);
-  }
-
-  .peldano-canto {
-    left: 100%;
-    width: calc(var(--l) * var(--fondo));
-    --cara: var(--der);
-    background: var(--cara);
-    transform: translateZ(var(--alto)) rotateZ(-90deg) rotateX(-90deg);
-  }
-
-  /* El que falta: solo el dibujo de dónde iría. */
-  .peldano[data-libre]:not(:has(:checked)) {
-    --letra: #ffc917;
-  }
-
-  .peldano[data-libre]:not(:has(:checked)) > :not(input) {
-    outline: 0;
-    border: 2px dashed #ffc917;
-    background: rgb(255 201 23 / 0.07);
-  }
-
-  .peldano:has(:focus-visible) > :not(input) {
-    box-shadow: inset 0 0 0 3px var(--letra);
-  }
-
-  .escalera h3 {
-    font-size: clamp(1.75rem, 3.3vw, 3rem);
-    line-height: 1.02;
-    font-weight: 800;
-    font-stretch: 118%;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
-  }
-
-  .escalera-que {
-    margin-block: 0.9rem 1rem;
-    color: var(--on-chassis-2);
-  }
-
-  .escalera-que b {
-    display: block;
-    color: var(--on-chassis);
-    font-size: 1.1875rem;
-    font-weight: 700;
-  }
-
-  .escalera .btn {
-    margin-top: 1.5rem;
-    border-color: #ffc917;
-    background: #ffc917;
-    color: #141617;
-  }
-
-  .escalera .btn:hover {
-    background: transparent;
-    color: #ffc917;
+  @media (min-width: 600px) and (max-width: 899.9px) {
+    .acreditaciones {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .acredita:nth-child(3)::before,
+    .acredita:nth-child(2)::before {
+      inset-inline: calc(var(--hueco) * -2) calc(var(--hueco) / -2);
+    }
   }
 
   @media (min-width: 900px) {
-    .escalera {
-      --l: min(25cqi, 20rem);
-      grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
-      gap: clamp(2rem, 4vw, 4rem);
-      align-items: center;
+    .acreditaciones {
+      --hueco: clamp(1rem, 1.8vw, 1.6rem);
+      --cinta: 6.5rem;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
     }
-    /* La esquina de la izquierda, a plomo con el titular. */
-    .escalera-base {
-      left: calc(var(--l) * ((1 + var(--largo)) * 0.3536 - 0.5));
+    .acredita-cara {
+      padding: 2.1rem 1.05rem 1.2rem;
+      font-size: 0.9375rem;
+    }
+    .acredita h3 {
+      font-size: clamp(1.05rem, 1.5vw, 1.3125rem);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .acredita-mece[data-mece] {
+      animation: mece 1.5s ease-in-out;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .acredita-tarjeta {
+      transition: none;
+    }
+  }
+
+  @keyframes mece {
+    15% {
+      rotate: calc(var(--hacia) * 5deg);
+    }
+    38% {
+      rotate: calc(var(--hacia) * -3.4deg);
+    }
+    60% {
+      rotate: calc(var(--hacia) * 2deg);
+    }
+    80% {
+      rotate: calc(var(--hacia) * -0.8deg);
     }
   }
 
@@ -2229,166 +2359,197 @@
     }
   }
 
-  /* --- El stack, un muro de letras ---------------------------------
-     La anchura, el peso y el cuerpo de cada palabra salen de `--n`, en cuántos
-     proyectos está. No hay más leyenda que esa. */
-  .muro-marco {
+  /* --- El stack, un teclado -----------------------------------------
+     Una columna por proyecto: lo ancha que es cada tecla es un dato. */
+  .teclado {
+    padding: clamp(0.6rem, 1.4vw, 1.15rem);
+    border-radius: clamp(14px, 1.8vw, 22px);
+    background: #363c3d;
+    box-shadow:
+      inset 0 2px 0 #4b5253,
+      0 clamp(8px, 1vw, 14px) 0 #23282a;
+  }
+
+  .teclado-pantalla {
     display: grid;
-    gap: 2.25rem;
+    gap: 1.25rem;
+    padding: clamp(1.1rem, 2.2vw, 1.9rem);
+    border-radius: clamp(8px, 1vw, 12px);
+    background: #0f1112;
+    color: var(--on-chassis);
   }
 
-  .muro {
-    container-type: inline-size;
-    isolation: isolate;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0.35rem 1.1rem;
-    min-width: 0;
-    border: 0;
-    padding: 0;
+  .teclado-cuenta {
+    margin-block: 0.2rem 0.6rem;
+    color: var(--on-chassis-2);
   }
 
-  .muro-letra {
-    /* De 0, en uno solo, a 1, en tantos como la que más uso. */
-    --peso: calc((var(--n) - 1) / (var(--tope) - 1));
-    position: relative;
-    display: inline-grid;
-    justify-items: start;
-    /* La más ancha llena el muro de lado a lado, mida lo que mida. */
-    --cuerpo: clamp(1.4rem, 4.1cqi, 1.95rem);
-    font-size: calc(var(--cuerpo) + var(--peso) * (8.3cqi - var(--cuerpo)));
-    line-height: 1.12;
-    font-weight: calc(560 + var(--peso) * 290);
-    font-stretch: calc(62% + var(--peso) * 63%);
-    letter-spacing: -0.02em;
-    white-space: nowrap;
-    cursor: pointer;
-    /* El color, de golpe: al irse el fondo del proyecto, la tinta oscura no se leía sobre el negro. */
-    transition: opacity 0.2s;
-  }
-
-  /* Guarda el sitio de la palabra ya abierta: al entrar se ensancha sin mover a las demás. */
-  .muro-letra::before {
-    content: attr(data-t);
-    visibility: hidden;
-  }
-
-  .muro-letra::before,
-  .muro-letra > span:not(.sr-only) {
-    grid-area: 1 / 1;
-  }
-
-  /* Debajo de la elegida, una barra. Y del color del proyecto, detrás de las suyas. */
-  .muro-letra::after {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: auto 0 -0.12em;
-    height: 0.13em;
-    border-radius: 2px;
-    background: currentColor;
-    transform: scaleX(0);
-    transform-origin: 0;
-    transition: transform 0.35s var(--ease);
-  }
-
-  .muro:not([data-proyecto]) .muro-letra:has(:checked)::after {
-    transform: none;
-  }
-
-  .muro-letra:has(:focus-visible) {
-    outline: 3px solid currentColor;
-    outline-offset: 4px;
-    border-radius: 3px;
-  }
-
-  .muro[data-proyecto] .muro-letra {
-    opacity: 0.3;
-  }
-
-  .muro[data-proyecto] .muro-letra[data-suya] {
-    color: var(--k);
-    opacity: 1;
-  }
-
-  .muro-letra[data-suya]::after {
-    inset: 0.01em -0.22em -0.03em;
-    height: auto;
-    border-radius: 5px;
-    background: var(--c);
-    transform: none;
-  }
-
-  .muro-panel {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: 1.75rem;
-    padding: clamp(1.4rem, 2.2vw, 2rem);
-    border-radius: 12px;
-    background: var(--paper);
-    color: var(--ink);
-  }
-
-  .muro-textos {
+  /* Textos uno encima de otro: al cambiar, la página no se mueve. */
+  .apilados {
     display: grid;
   }
 
-  .muro-textos > div {
+  .apilados > div {
     grid-area: 1 / 1;
     visibility: hidden;
     text-wrap: pretty;
   }
 
-  .muro-textos > [data-on] {
+  .apilados > [data-on] {
     visibility: visible;
   }
 
-  .muro-cuenta {
-    margin-block: 0.3rem 0.9rem;
-    color: var(--ink-2);
-  }
-
-  .muro-logos {
+  .teclado-logos {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(0.4rem, 0.8vw, 0.75rem);
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: clamp(0.35rem, 0.7vw, 0.65rem);
   }
 
-  .muro-logos a {
+  .teclado-logos a {
     display: block;
     border-radius: 22%;
     outline-offset: 3px;
     filter: grayscale(1);
-    opacity: 0.28;
-    scale: 0.86;
+    opacity: 0.25;
+    scale: 0.84;
     transition:
       filter 0.25s,
       opacity 0.25s,
       scale 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
   }
 
-  .muro-logos a[data-on] {
+  .teclado-logos a[data-on] {
     filter: none;
     opacity: 1;
     scale: 1;
   }
 
-  .muro-logos img {
+  .teclado-logos img {
     width: 100%;
     height: auto;
   }
 
-  @media (min-width: 900px) {
-    .muro-marco {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: clamp(2.5rem, 4vw, 4rem);
-    }
+  .teclas {
+    --hueco: 0.3rem;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--hueco);
+    min-width: 0;
+    margin-top: clamp(0.6rem, 1.4vw, 1.15rem);
+  }
 
-    .muro {
-      align-content: space-between;
-      gap: 0.6rem 1.6rem;
+  /* La falda de la tecla; la tapa va dentro y es lo que baja. */
+  .tecla {
+    --tapa: #f1f2ee;
+    --falda: #a9afac;
+    --letra: #141617;
+    --baja: 0px;
+    order: var(--movil);
+    grid-column: span var(--ancho);
+    display: grid;
+    height: 3.35rem;
+    padding: 2px 3px 8px;
+    border-radius: 9px;
+    background: var(--falda);
+    color: var(--letra);
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background 0.2s;
+  }
+
+  .tecla-tapa {
+    display: grid;
+    place-items: center;
+    border-radius: 7px;
+    background: var(--tapa);
+    box-shadow: 0 1px 0 rgb(255 255 255 / 0.55) inset;
+    min-width: 0;
+    font-size: calc(min(0.78rem, 2.95vw) + var(--ancho) * 0.034rem);
+    font-weight: 700;
+    font-stretch: calc(70% + var(--ancho) * 4%);
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    text-align: center;
+    translate: 0 var(--baja);
+    transition:
+      background 0.2s,
+      translate 0.12s;
+  }
+
+  /* Más estrecho o en escritorio, las teclas pequeñas no tienen sitio que dar. */
+  @media (min-width: 360px) and (max-width: 899.9px) {
+    .tecla-tapa {
+      padding-inline: 0.3rem;
+    }
+  }
+
+  @media (hover: hover) {
+    .tecla:hover {
+      --tapa: #fff;
+      --baja: 1px;
+    }
+  }
+
+  .tecla:active,
+  .tecla:has(:checked) {
+    --baja: 5px;
+  }
+
+  .tecla:has(:checked) {
+    --tapa: #ffc917;
+    --falda: #b98f00;
+  }
+
+  .tecla[data-suya] {
+    --tapa: var(--c);
+    --falda: color-mix(in oklab, var(--c) 62%, #000);
+    --letra: var(--k);
+    --baja: 0px;
+  }
+
+  .tecla[data-otra] {
+    --tapa: #565d5e;
+    --falda: #2b3031;
+    --letra: #fff;
+    --baja: 0px;
+  }
+
+  .tecla:has(:focus-visible) {
+    outline: 3px solid #fff;
+    outline-offset: 1px;
+  }
+
+  @media (min-width: 900px) {
+    .teclado-pantalla {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: clamp(2rem, 4vw, 4rem);
+    }
+    .teclado-logos {
+      grid-template-columns: repeat(4, clamp(3.25rem, 4.6vw, 4.25rem));
+    }
+    .teclas {
+      --hueco: clamp(0.35rem, 0.6vw, 0.5rem);
+      grid-template-columns: repeat(14, minmax(0, 1fr));
+    }
+    .tecla {
+      order: 0;
+      grid-column: span var(--n);
+      height: clamp(4rem, 5.4vw, 5rem);
+      padding: 3px 6px 12px;
+      border-radius: 11px;
+    }
+    .tecla-tapa {
+      border-radius: 8px;
+      font-size: calc(0.8rem + var(--n) * 0.075rem);
+      font-stretch: calc(80% + var(--n) * 5%);
+    }
+    .tecla:active,
+    .tecla:has(:checked) {
+      --baja: 7px;
+    }
+    .tecla:is([data-suya], [data-otra]) {
+      --baja: 0px;
     }
   }
 
@@ -2660,10 +2821,9 @@
       animation: capa-encaja 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 170ms) backwards;
     }
 
-    /* El muro: cada palabra se abre hasta su anchura, de la más usada a la menos. */
-    [data-entra="muro"] .muro-letra > span {
-      animation: letra-abre 0.9s cubic-bezier(0.5, 0, 0.1, 1)
-        calc(var(--i) * 45ms) backwards;
+    /* Las teclas caen en su sitio, de izquierda a derecha y de arriba abajo. */
+    [data-entra="teclas"] .tecla {
+      animation: tecla-cae 0.5s cubic-bezier(0.3, 1.3, 0.5, 1) calc(var(--i) * 55ms) backwards;
     }
 
     /* «todavía» se abre paso y los demás se aprietan: los dos a la vez y con la misma curva,
@@ -2677,9 +2837,9 @@
       animation: aun-cabe 1s cubic-bezier(0.6, 0, 0.15, 1) backwards;
     }
 
-    /* Los peldaños salen del suelo, del primero al último. */
-    [data-entra="escalera"] .peldano {
-      animation: peldano-sube 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 150ms) backwards;
+    /* Las acreditaciones caen de la barra y se quedan balanceándose. */
+    [data-entra="acreditaciones"] .acredita-cuelga {
+      animation: acredita-cae 1.5s calc(var(--i) * 120ms) backwards;
     }
 
     /* El pie: suben las cinco casillas, de izquierda a derecha. */
@@ -2863,9 +3023,34 @@
     }
   }
 
-  @keyframes peldano-sube {
+  @keyframes acredita-cae {
     from {
-      scale: 1 1 0;
+      translate: 0 -105%;
+      rotate: 5deg;
+      animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1);
+    }
+    40% {
+      translate: 0 0;
+      rotate: 4deg;
+      animation-timing-function: ease-in-out;
+    }
+    62% {
+      rotate: -2.5deg;
+      animation-timing-function: ease-in-out;
+    }
+    82% {
+      rotate: 1.2deg;
+      animation-timing-function: ease-in-out;
+    }
+  }
+
+  @keyframes tecla-cae {
+    from {
+      visibility: hidden;
+      translate: 0 -2.5rem;
+    }
+    1% {
+      visibility: visible;
     }
   }
 
@@ -3344,11 +3529,11 @@
     box-shadow: none;
   }
 
-  /* Una sola, a todo lo ancho, pasaba de una pantalla. */
+  /* Una sola, a todo lo ancho, pasaba de una pantalla. Por abajo, que es donde está el teclado. */
   .capturas > .shot {
     aspect-ratio: 2;
     object-fit: cover;
-    object-position: 0 0;
+    object-position: 0 100%;
   }
 
   /* La abierta mide siempre lo que su captura; las demás se reparten lo que queda. */
@@ -3993,7 +4178,7 @@
   /* Una debajo de otra, los textos no mueven lo que tocas: aquí no hace falta guardarles sitio, y
      lo que sobraba era un hueco. */
   @media (max-width: 899.98px) {
-    :is(.capas, .escalera) .muro-textos > :not([data-on]) {
+    .capas .apilados > :not([data-on]) {
       display: none;
     }
   }

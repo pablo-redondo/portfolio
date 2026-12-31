@@ -30,7 +30,7 @@ export const pabloRedondoDev: Project = {
     },
     {
       base: "/proyectos/pablo-redondo-dev-2",
-      alt: "Página Sobre mí: las tecnologías en un muro de letras, más anchas cuantos más proyectos las usan",
+      alt: "Página Sobre mí: las tecnologías en un teclado, con la tecla más ancha cuantos más proyectos la usan",
       widths: [800, 1600],
       width: 1600,
       height: 1000,

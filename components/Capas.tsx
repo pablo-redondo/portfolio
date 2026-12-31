@@ -59,7 +59,7 @@ export function Capas({ stack, image }: { stack: TechChoice[]; image: ProjectIma
         </div>
       </fieldset>
       {/* Todas puestas, una encima de otra: al cambiar de capa la página no se mueve. */}
-      <div className="muro-textos">
+      <div className="apilados">
         {capas.map((c, i) => (
           <div key={c.id} data-on={elegida === i || undefined}>
             <h3>{c.title}</h3>
