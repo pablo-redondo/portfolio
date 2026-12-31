@@ -41,6 +41,13 @@
   initial-value: 0;
 }
 
+/* Lo que cuenta la cifra de «Cómo quedó». Sin registrar no se puede animar. */
+@property --cuenta {
+  syntax: "<integer>";
+  inherits: true;
+  initial-value: 0;
+}
+
 @layer base {
   html {
     background: var(--rack);
@@ -1176,41 +1183,6 @@
     }
   }
 
-  /* --- Antes y después -------------------------------------------- */
-  .bars {
-    display: grid;
-    gap: 0.5rem;
-  }
-
-  .bar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: clamp(0.75rem, 2vw, 2rem);
-    font-size: clamp(1.9rem, 7.4vw, 7rem);
-    line-height: 1;
-    font-weight: 800;
-    font-stretch: 100%;
-    letter-spacing: -0.045em;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .bar i {
-    display: block;
-    height: 0.86em;
-    border-radius: 0.09em;
-    background: var(--c);
-    width: var(--w);
-  }
-
-  .bar[data-old] {
-    color: var(--ink-2);
-  }
-
-  .bar[data-old] i {
-    background: var(--rack-deep);
-  }
-
   /* --- Banda de estado -------------------------------------------- */
   .live {
     background: var(--chassis);
@@ -1730,16 +1702,6 @@
     }
   }
 
-  @keyframes bar-crece {
-    from {
-      transform: scaleX(0);
-      transform-origin: 0;
-    }
-    to {
-      transform-origin: 0;
-    }
-  }
-
   /* --- Sobre mí: los cuatro datos ---------------------------------- */
   .datos {
     display: grid;
@@ -1765,93 +1727,84 @@
     text-wrap: balance;
   }
 
-  /* --- Trabajos, a escala ------------------------------------------ */
-  .trayecto-anos {
-    position: relative;
-    height: 2rem;
-    color: var(--on-chassis-2);
-    font-weight: 650;
-    font-stretch: 84%;
-    font-variant-numeric: tabular-nums;
-  }
-
-  .trayecto-anos span {
-    position: absolute;
-  }
-
-  /* En el móvil los nueve se tocan. */
-  @media (max-width: 599.98px) {
-    .trayecto-anos span:nth-child(even) {
-      display: none;
-    }
-  }
-
-  .puesto {
+  /* --- Trabajos ---------------------------------------------------- */
+  /* El actual llena el renglón: el divisor es lo que mide su nombre, en `em`. Si cambia de
+     empresa, vuelve a medirlo. */
+  .ahora {
     display: grid;
-    gap: 0.5rem clamp(1.5rem, 3.5vw, 3.5rem);
-    padding-bottom: clamp(2rem, 3.4vw, 3.25rem);
+    gap: 1.25rem clamp(1.5rem, 3.5vw, 3.5rem);
+    margin-top: clamp(2rem, 3.5vw, 3.25rem);
   }
 
-  .puesto:last-child {
-    padding-bottom: 0;
-  }
-
-  /* Los años, en la propia vía: una rendija cada enero. */
-  .puesto-via {
+  .ahora h3 {
     grid-column: 1 / -1;
-    position: relative;
-    height: 1.5rem;
-    margin-bottom: 0.6rem;
-    background: repeating-linear-gradient(
-      90deg,
-      var(--chassis) 0 2px,
-      var(--chassis-2) 2px var(--ano)
-    );
-  }
-
-  .puesto-via i {
-    position: absolute;
-    inset-block: 0;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    padding-right: 0.45rem;
-    border-radius: 3px;
-    background: var(--paper);
-  }
-
-  .puesto[data-dev] .puesto-via i {
-    background: #ffc917;
-  }
-
-  .puesto-via .port-led {
-    background: #19b36b;
-    box-shadow: none;
-  }
-
-  .puesto h3 {
-    font-size: clamp(1.75rem, 3.3vw, 3rem);
-    line-height: 1;
+    container-type: inline-size;
+    overflow-x: clip;
     font-weight: 800;
-    font-stretch: 118%;
-    letter-spacing: -0.035em;
-    text-wrap: balance;
+    line-height: 0.8;
+    white-space: nowrap;
   }
 
-  .puesto p {
-    color: var(--on-chassis-2);
-    text-wrap: pretty;
-  }
-
-  .puesto-que b {
+  .ahora h3 > span {
     display: block;
+    font-size: calc(100cqi / 4.437);
+    /* El hueco que trae la «E» a su izquierda: sin quitarlo, no cae a plomo con lo de debajo. */
+    margin-left: -0.083em;
+    font-stretch: 125%;
+    letter-spacing: -0.045em;
+  }
+
+  .ahora-que b,
+  .antes b {
+    display: block;
+  }
+
+  /* Un pelo más pequeño que `.d3`: así el cargo cabe en su columna en un renglón. */
+  .ahora-que b {
+    font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  }
+
+  .ahora-que,
+  .antes p {
+    color: var(--on-chassis-2);
+  }
+
+  .ahora-que b,
+  .antes b {
     color: var(--on-chassis);
+  }
+
+  .antes {
+    display: grid;
+    gap: 2.5rem clamp(1.5rem, 3.5vw, 3.5rem);
+    margin-top: clamp(3rem, 5vw, 4.5rem);
+  }
+
+  .antes li {
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    padding-top: 1.1rem;
+    border-top: 2px solid var(--on-chassis);
+  }
+
+  .antes b {
     font-weight: 700;
   }
 
-  @media (min-width: 900px) {
-    .puesto {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 6fr);
+  .antes p {
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 800px) {
+    .ahora {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .ahora-detalle {
+      grid-column: span 2;
+    }
+    .antes {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
@@ -2592,13 +2545,18 @@
       animation: unidad-entra 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
     }
 
-    /* Lo que se mueve dentro de lo que entra, un poco después que ello. */
-    [data-entra="barras"] .bar i {
-      animation: bar-crece 0.9s var(--ease) backwards;
+    /* La cifra se abre hasta llenar el renglón y, a la vez, cuenta. */
+    [data-entra="cifra"] > [aria-hidden] {
+      animation: letra-abre 1s cubic-bezier(0.5, 0, 0.1, 1) backwards;
     }
 
-    [data-entra="barras"] .bar + .bar i {
-      animation-delay: 0.45s;
+    [data-entra="cifra"] i {
+      animation: cifra-cuenta 1.2s cubic-bezier(0.3, 0, 0.1, 1) backwards;
+    }
+
+    /* Los bloques se encajan como cajones, uno por cada lado y empezando por el de abajo. */
+    [data-entra="capas"] .capa {
+      animation: capa-encaja 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 170ms) backwards;
     }
 
     /* El muro: cada palabra se abre hasta su anchura, de la más usada a la menos. */
@@ -2616,6 +2574,11 @@
     [data-entra="aun"] > .aun-todavia {
       overflow-x: clip;
       animation: aun-cabe 1s cubic-bezier(0.6, 0, 0.15, 1) backwards;
+    }
+
+    /* El nombre de donde trabajo se abre hasta llenar el renglón. */
+    [data-entra="ahora"] > span {
+      animation: letra-abre 1s cubic-bezier(0.6, 0, 0.15, 1) backwards;
     }
 
     /* El pie: suben las cinco casillas, de izquierda a derecha. */
@@ -2784,6 +2747,26 @@
       opacity: 0;
       translate: 0 4rem;
     }
+  }
+
+  @keyframes cifra-cuenta {
+    from {
+      --cuenta: var(--desde);
+    }
+  }
+
+  @keyframes capa-encaja {
+    from {
+      visibility: hidden;
+      translate: calc(var(--l) * var(--lado, 0.9)) calc(var(--l) * (0.9 - var(--lado, 0.9)));
+    }
+    1% {
+      visibility: visible;
+    }
+  }
+
+  .capa:nth-child(even) {
+    --lado: 0;
   }
 
   @keyframes letra-abre {
@@ -3239,7 +3222,9 @@
 
   /* --- Proyecto: tiras que se deslizan ----------------------------- */
   .rollo {
-    --orilla: calc(max(0px, (100vw - var(--max)) / 2) + var(--gutter));
+    /* Con `cqi` y no con `vw`, que cuenta también la barra de scroll y lo corría 7 px. */
+    container-type: inline-size;
+    --orilla: calc(max(0px, (100cqi - var(--max)) / 2) + var(--gutter));
     overflow-x: clip;
   }
 
@@ -3546,8 +3531,60 @@
     font-size: 0.8125rem;
   }
 
-  .medida {
-    margin-bottom: 2.5rem;
+  /* --- Proyecto: cómo quedó ---------------------------------------- */
+  .case-section.field {
+    padding-block: clamp(5rem, 8vw, 8rem);
+  }
+
+  .cifra {
+    container-type: inline-size;
+    overflow-x: clip;
+    font-weight: 800;
+    line-height: 0.86;
+    white-space: nowrap;
+  }
+
+  .cifra > [aria-hidden] {
+    display: block;
+    margin-left: calc(var(--hueco) * -1em);
+    font-size: calc(100cqi / var(--em));
+    font-stretch: 125%;
+    letter-spacing: -0.03em;
+  }
+
+  .cifra i {
+    font-style: normal;
+    counter-reset: cifra var(--cuenta);
+  }
+
+  .cifra i::before {
+    content: counter(cifra);
+  }
+
+  .cifra + .prose {
+    margin-top: clamp(1.25rem, 2.2vw, 2rem);
+  }
+
+  .final-datos {
+    display: grid;
+    gap: 2.25rem clamp(1.5rem, 3.5vw, 3.5rem);
+    margin-top: clamp(2.75rem, 5vw, 4.5rem);
+  }
+
+  .final-datos li {
+    padding-top: 1.1rem;
+    border-top: 2px solid var(--k);
+  }
+
+  .final-datos p {
+    margin-top: 0.6rem;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 800px) {
+    .final-datos {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   /* --- Proyecto: probar la demo ------------------------------------ */
@@ -3587,60 +3624,174 @@
     user-select: all;
   }
 
-  /* --- Proyecto: con qué está hecho -------------------------------- */
-  .piezas {
+  /* --- Proyecto: con qué está hecho --------------------------------
+     Todo sale de --l, el lado de los bloques. La vista es isométrica: en pantalla, una pila de
+     lado l mide l·√2 de ancho, su base l·0,707 de alto y cada altura se ve al 0,866. */
+  .capas {
+    --l: min(62cqi, 25rem);
+    --canto: 0.2;
+    /* Lo justo para que el que sale no tape el canto del de abajo. */
+    --aire: 0.11;
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+    gap: 2.5rem;
   }
 
-  .piezas fieldset {
-    display: flex;
-    flex-wrap: wrap;
-    align-content: start;
-    gap: 0.35rem 0.4rem;
+  #stack .wrap {
+    container-type: inline-size;
+  }
+
+  #stack {
+    overflow-x: clip;
+  }
+
+  .capas fieldset {
+    position: relative;
     min-width: 0;
-    margin-inline: -0.35em;
-    font-size: clamp(1.35rem, 2.7vw, 2.4rem);
+    height: calc(
+      var(--l) *
+        (0.74 + 0.866 * (var(--capas) * var(--canto) + (var(--capas) - 1) * var(--aire)))
+    );
   }
 
-  .pieza-letra {
-    max-width: 100%;
-    overflow-wrap: anywhere;
-    padding: 0.12em 0.35em 0.16em;
-    border-radius: 6px;
-    line-height: 1.08;
-    font-weight: 750;
-    font-stretch: 92%;
-    letter-spacing: -0.03em;
+  .capas-pila {
+    position: absolute;
+    left: calc(50% - var(--l) * 0.55);
+    bottom: calc(var(--l) * -0.1465);
+    width: var(--l);
+    height: var(--l);
+    transform: rotateX(60deg) rotateZ(45deg);
+    transform-style: preserve-3d;
+  }
+
+  .capa {
+    --tapa: #34393a;
+    --izq: #1f2324;
+    --der: #121415;
+    --letra: #fff;
+    --sale: 0;
+    position: absolute;
+    inset: 0;
+    color: var(--letra);
+    transform: translate3d(
+      calc(var(--sale) * var(--l)),
+      0,
+      calc(var(--l) * (var(--canto) + var(--i) * (var(--canto) + var(--aire))))
+    );
+    transform-style: preserve-3d;
+    transition: transform 0.55s var(--ease);
     cursor: pointer;
     touch-action: manipulation;
-    transition: background 0.18s;
   }
 
-  .pieza-letra:hover {
-    background: var(--rack-deep);
+  .capa:has(:checked) {
+    --tapa: color-mix(in oklab, var(--c) 80%, #fff);
+    --izq: var(--c);
+    --der: color-mix(in oklab, var(--c) 94%, #000);
+    --letra: var(--k);
+    --sale: 0.13;
   }
 
-  .pieza-letra:has(:checked) {
-    background: var(--c);
-    color: var(--k);
+  @media (hover: hover) {
+    .capa:hover:not(:has(:checked)) {
+      --sale: 0.06;
+    }
   }
 
-  .pieza-letra:has(:focus-visible) {
-    outline: 3px solid var(--ink);
-    outline-offset: 2px;
+  .capa > .capa-tapa,
+  .capa > .capa-lado {
+    position: absolute;
+    transition: background 0.3s;
+  }
+
+  .capa-tapa {
+    inset: 0;
+    background: var(--tapa);
+  }
+
+  .capa-tapa img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
+  .capa-lado {
+    top: 100%;
+    left: 0;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: calc(var(--l) * var(--canto));
+    padding-inline: calc(var(--l) * 0.055);
+    background: var(--izq);
+    font-size: calc(var(--l) * 0.076);
+    font-weight: 800;
+    font-stretch: 112%;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    transform: rotateX(-90deg);
+    transform-origin: 0 0;
+  }
+
+  .capa-lado[data-der] {
+    left: 100%;
+    background: var(--der);
+    font-size: calc(var(--l) * 0.041);
+    font-weight: 600;
+    font-stretch: 100%;
+    line-height: 1.25;
+    letter-spacing: 0;
+    transform: rotateZ(-90deg) rotateX(-90deg);
+  }
+
+  .capa:has(:focus-visible) > .capa-lado {
+    box-shadow: inset 0 0 0 3px var(--letra);
+  }
+
+  .capas h3 {
+    font-size: clamp(1.75rem, 3.3vw, 3rem);
+    line-height: 1;
+    font-weight: 800;
+    font-stretch: 118%;
+    letter-spacing: -0.035em;
+  }
+
+  /* Una debajo de otra, los textos no mueven lo que tocas: aquí no hace falta guardarles sitio, y
+     lo que sobraba era un hueco. */
+  @media (max-width: 899.98px) {
+    .capas .muro-textos > :not([data-on]) {
+      display: none;
+    }
+  }
+
+  .capas dl > div {
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .capas dt {
+    font-size: 1.1875rem;
+    font-weight: 750;
+    font-stretch: 108%;
+    letter-spacing: -0.015em;
+  }
+
+  .capas dd {
+    margin-top: 0.2rem;
+    text-wrap: pretty;
   }
 
   @media (min-width: 900px) {
-    .piezas {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: clamp(2.5rem, 4vw, 4rem);
-      align-items: start;
+    .capas {
+      --l: min(35cqi, 28rem);
+      grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
     }
-    .piezas .muro-panel {
-      position: sticky;
-      top: 6rem;
+    /* La esquina de la izquierda, a plomo con el titular. */
+    .capas-pila {
+      left: calc(var(--l) * 0.2071);
     }
   }
 
@@ -3706,7 +3857,7 @@
 
   :root:has([data-campo-entero]) .pie-firma a {
     min-height: 3rem;
-    padding: 0.4rem calc(max(0px, (100vw - var(--max)) / 2) + var(--gutter));
+    padding: 0.4rem calc(max(0px, (100% - var(--max)) / 2) + var(--gutter));
   }
 
   :root:has([data-campo-entero]) .pie .pie-firma a > span {

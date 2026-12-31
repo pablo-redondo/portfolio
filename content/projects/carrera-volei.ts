@@ -159,8 +159,23 @@ export const carreraVolei: Project = {
   if (corta()) raiz.classList.add("desborda");
 }`,
     },
-    result:
-      "Se puede jugar una carrera entera y empezar otra. Hay cinco posiciones, 143 clubes en 24 ligas de 12 países, 61 eventos, cuatro torneos de selección y 33 logros. Los partidos que deciden algo, como una final o un ascenso, los juegas tú, al mejor de tres jugadas. No tiene dependencias ni build y está publicado en Cloudflare Workers.",
-    stat: { label: "clubes", value: "143" },
+    result: {
+      cifra: { numero: 143, despues: " clubes", medida: [6.33, 0.063] },
+      pie: "en 24 ligas de 12 países. Se puede jugar una carrera entera y empezar otra.",
+      datos: [
+        {
+          title: "En cada carrera",
+          text: "Cinco posiciones, 61 eventos, cuatro torneos de selección y 33 logros.",
+        },
+        {
+          title: "Lo gordo lo juegas tú",
+          text: "Los partidos que deciden algo, como una final o un ascenso, van al mejor de tres jugadas.",
+        },
+        {
+          title: "Nada que compilar",
+          text: "No tiene dependencias ni build, y está publicado en Cloudflare Workers.",
+        },
+      ],
+    },
   },
 };

@@ -123,7 +123,23 @@ export const pabloRedondoDev: Project = {
     ],
     challenge:
       "Un LED verde no vale nada si nadie comprueba lo que hay detrás. El servidor de la web hace una petición HTTP a cada proyecto y enseña lo que responde, también cuando es un error. Guardo el resultado 5 minutos en memoria para no bombardear esos servicios cada vez que alguien abre la página, y el historial de 30 días en Cloudflare KV.",
-    result:
-      "Está en Cloudflare Workers con dominio propio. En Lighthouse, el rendimiento en móvil pasa de 90 y la accesibilidad es de 100. Lo sigo cambiando a menudo, por fases, para poder revisar cada una antes de empezar la siguiente.",
+    result: {
+      cifra: { numero: 100, despues: " de 100", medida: [6.346, 0.063] },
+      pie: "en accesibilidad, según Lighthouse. En el móvil, el rendimiento pasa de 90.",
+      datos: [
+        {
+          title: "Con dominio propio",
+          text: "Está en Cloudflare Workers, y cada página se sirve ya hecha.",
+        },
+        {
+          title: "El contraste se mide",
+          text: "Si alguna pareja de colores baja de 4,5, el CI falla.",
+        },
+        {
+          title: "Por fases",
+          text: "La sigo cambiando a menudo, y reviso cada fase antes de empezar la siguiente.",
+        },
+      ],
+    },
   },
 };

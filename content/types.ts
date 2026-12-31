@@ -52,9 +52,7 @@ export interface CaseStudy {
   challenge: string;
   /** Fragmento real que ilustra la solución que describe `challenge`. */
   challengeCode?: { file: string; code: string };
-  result: string;
-  /** Una cifra suelta que `result` ya menciona en prosa (p. ej. «15 retos»). */
-  stat?: { label: string; value: string };
+  result: CaseStudyResult;
 }
 
 /**
@@ -85,17 +83,20 @@ export interface ProjectCable {
   ink: string;
 }
 
-/**
- * Un antes/después medido del proyecto, para destacarlo como dato suelto
- * fuera del cuerpo del caso de estudio. No es contenido nuevo: los dos
- * números salen del propio `caseStudy` y solo se sacan aquí para poder
- * pintarlos como dato y no como párrafo.
- */
-export interface ProjectMetric {
-  label: string;
-  before: { value: string; note: string };
-  after: { value: string; note: string };
-  note: string;
+/** Cómo quedó: un dato en grande y tres cosas que contar. */
+export interface CaseStudyResult {
+  /** Con `numero`, cuenta hasta él desde `desde`. */
+  cifra: {
+    antes?: string;
+    numero?: number;
+    desde?: number;
+    despues?: string;
+    /** Lo que ocupa su tinta y el hueco que trae a la izquierda, en `em`. Si cambia el texto, vuelve a medirlo. */
+    medida: [number, number];
+  };
+  /** Sigue la frase de la cifra. */
+  pie: string;
+  datos: { title: string; text: string }[];
 }
 
 export interface ProjectRepo {
@@ -144,6 +145,4 @@ export interface Project {
   caseStudy: CaseStudy;
   /** Solo presente en codequest-rpg. */
   timeline?: TimelinePhase[];
-  /** Antes/después medido, si el proyecto tiene uno que destacar. */
-  metric?: ProjectMetric;
 }

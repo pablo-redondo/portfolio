@@ -194,17 +194,24 @@ const timer = setTimeout(() => {
   finish({ outcome: 'timeout', cases: [], durationMs: Date.now() - startedAt });
 }, timeoutMs);`,
     },
-    result:
-      "El juego tiene 15 retos repartidos en 6 zonas, una por concepto: variables, condicionales, bucles, arrays, funciones y recursión. En el rediseño descubrí que uno no se podía completar: sus argumentos son funciones, y una función no se puede enviar a un Web Worker. Ahora viaja como texto y se reconstruye dentro del worker. Lo último que he añadido son los duelos, enemigos que se burlan de lo que devuelve tu código, un premio por encadenar victorias y pistas que se compran con oro. Cada push pasa typecheck, lint, Vitest y el e2e de Playwright. Todo ocurre en el navegador, sin backend ni cuentas, y el progreso se guarda en localStorage. Eso tiene límites, y el README los cuenta: los testCase.hidden, por ejemplo, no son seguridad, solo quitan las ganas de hacer trampas.",
-    stat: { label: "retos de código", value: "15" },
-  },
-  // Los dos números salen tal cual de decisions[2] ("Code-splitting de
-  // CodeMirror"): aquí solo se extraen para poder pintarlos como dato.
-  metric: {
-    label: "bundle inicial",
-    before: { value: "734 kB", note: "antes" },
-    after: { value: "216 kB", note: "después" },
-    note: "−70 % de JS en la carga inicial · code-splitting de CodeMirror",
+    result: {
+      cifra: { numero: 244, desde: 734, despues: " kB de JS", medida: [7.646, 0.047] },
+      pie: "al entrar. Eran 734: el editor es lo que más pesa y ahora solo se descarga al abrir un reto.",
+      datos: [
+        {
+          title: "15 retos en 6 zonas",
+          text: "Una zona por concepto: variables, condicionales, bucles, arrays, funciones y recursión. Lo último son los duelos, el premio por encadenar victorias y las pistas que se compran con oro.",
+        },
+        {
+          title: "Uno era imposible",
+          text: "Sus argumentos son funciones, y una función no se puede enviar a un Web Worker. Ahora viaja como texto y se reconstruye dentro.",
+        },
+        {
+          title: "Sus límites",
+          text: "No hay backend ni cuentas: el progreso se guarda en localStorage. Y los testCase.hidden no son seguridad, solo quitan las ganas de hacer trampas.",
+        },
+      ],
+    },
   },
   timeline: [
     {

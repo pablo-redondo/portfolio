@@ -191,7 +191,23 @@ elif claimed - real <= 3:
 else:
     kind = "exagerada"`,
     },
-    result:
-      "Está en marcha con doce productos reales de seis tiendas en la cuenta de prueba, y cualquiera puede crear la suya y pegar otros enlaces. Tiene API REST con tokens y exportación a CSV. Los tests cubren el veredicto de cada tipo de rebaja, los controles de las descargas, los reintentos y que nadie pueda tocar los productos de otra persona. Quedan dos cosas pendientes: limitar los intentos al iniciar sesión y poder recuperar la contraseña.",
+    result: {
+      cifra: { numero: 12, despues: " productos", medida: [7.681, 0.063] },
+      pie: "reales, de seis tiendas, en la cuenta de prueba. Cualquiera puede crear la suya y pegar otros enlaces.",
+      datos: [
+        {
+          title: "Los datos salen",
+          text: "Tiene API REST con tokens y exportación a CSV.",
+        },
+        {
+          title: "Con tests",
+          text: "Cubren el veredicto de cada tipo de rebaja, los controles de las descargas, los reintentos y que nadie pueda tocar los productos de otra persona.",
+        },
+        {
+          title: "Le falta",
+          text: "Limitar los intentos al iniciar sesión y poder recuperar la contraseña.",
+        },
+      ],
+    },
   },
 };

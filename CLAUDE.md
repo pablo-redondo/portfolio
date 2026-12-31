@@ -51,8 +51,7 @@ el panel de parcheo, las OG, el sitemap y el endpoint de estado.
 
 - `content/types.ts` — el tipo `Project` (`label` corto para su puerto, `cable` con color y
   tinta, `images` con las capturas, `ficha` y `frase` para `/proyectos`, stack con el *porqué* de cada tecnología,
-  `probar` con lo que hay que saber antes de abrir la demo, `flow` con lo que pasa por dentro, `caseStudy` con `audit`/`decisions`/`challengeCode`, `timeline`, `metric`
-  antes/después). Cambiarlo repercute en todo.
+  `probar` con lo que hay que saber antes de abrir la demo, `flow` con lo que pasa por dentro, `caseStudy` con `audit`/`decisions`/`challengeCode`, `timeline`). Cambiarlo repercute en todo.
 - `content/projects/*.ts` + `index.ts` — un archivo por proyecto; el orden del array de
   `index.ts` es el orden de la rejilla. `featured: true` solo en `codequest-rpg`. Incluye
   `pablo-redondo-dev.ts`: el propio portfolio listado como un proyecto más (con su
@@ -172,7 +171,7 @@ mismo de alto y de ancho: lo que cambia es su anchura (`anchos`, en `content/abo
 En el móvil las teclas van entre la letra y la explicación, que no ocupa sitio hasta que eliges: guardándoselo quedaba media pantalla en negro.
 
 `/sobre-mi` va por tramos: los cuatro datos en una fila (`.datos`; ahí hubo un equipo con ocho cables a las ocho
-aplicaciones, y los proyectos ya están en la portada y en `/proyectos`), `<Trayecto>` (los trabajos a escala sobre los años, con `desde` y `hasta` de `content/experience.ts`; en amarillo los de desarrollo, como su rama del CV), `<AiGate>` (los controles antes de `main`)
+aplicaciones, y los proyectos ya están en la portada y en `/proyectos`), `<Trabajos>` (el actual con el nombre a todo lo ancho, medido en `.ahora`, y los anteriores en tres columnas; fueron equipos de un armario y luego barras a escala, y no convencieron), `<AiGate>` (los controles antes de `main`)
 y `<StackMuro>`, un muro de letras donde la anchura de cada tecnología es en cuántos proyectos está (`--n`): antes era una
 tabla de cables que ocupaba un tercio de la página. Al elegir una, el panel dice por qué y enciende sus proyectos; al
 señalar un proyecto se marcan las suyas con su color. Va en negro (`.placa.live`) y con el panel claro. Las
@@ -184,7 +183,10 @@ La cabecera del proyecto lleva una sola frase y los botones; los avisos de la de
 La página de proyecto se lee como una pull request: `<Decisiones>` son desplegables (`<details>`) con los dos renglones de un diff
 (`swap: { from, to }`), el que se quita y el que se pone, y el porqué dentro; abierto, coge el color del proyecto. Con todo a la vista
 CodeQuest pasaba de los 12.000 px en el móvil. «Lo difícil» va en negro y a sangre. Las capturas y las fases se deslizan de lado con
-`<Rollo>`, `<Piezas>` cuenta por qué está cada tecnología y `<FlowRail>`, qué pasa por dentro. Lo que digan
+`<Rollo>` (su margen va en `cqi`: con `vw` contaba la barra de scroll y se corría 7 px; pruébalo con la barra visible) y `<FlowRail>` cuenta qué pasa por dentro.
+«Cómo quedó» es `<Final>`: a sangre, del color del proyecto, con su dato llenando el renglón (`cifra`, en `caseStudy.result`; su `medida` se
+saca con la fuente y se vuelve a medir si cambia el texto) y tres hechos cortos. «Con qué está hecho» es `<Capas>`: el stack como una pila de
+bloques en isométrica con CSS 3D, la captura de la web encima, y al tocar uno sale y dice qué lleva. Antes eran un párrafo y una lista, y quedaban planos. Lo que digan
 tiene que poder comprobarse en el código del proyecto.
 
 `/contacto` no lleva cables: tenía siete con luces en bucle y se quedaba a 30 imágenes por segundo. Es un
@@ -195,7 +197,7 @@ casillas ya son las filas de la página). Si se le añade algo, comprueba que si
 
 ### Client components
 
-Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Averia`, `Muro`, `Copiar`, `Telefono`, `Escudos`, `Pagina`, `Rollo`, `Piezas`,
+Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Averia`, `Muro`, `Copiar`, `Telefono`, `Escudos`, `Pagina`, `Rollo`, `Capas`,
 `EvalVsWorkerDemo` e `ImageRetry`, que vuelve a pedir las imágenes que fallan. `useDeploymentStatus` comparte la petición a `/api/status` entre los LEDs
 y la tabla.
 

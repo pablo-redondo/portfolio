@@ -3,12 +3,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ViewTransition } from "react";
 import { CodeBlock } from "@/components/Code";
+import { Capas } from "@/components/Capas";
 import { Decisiones } from "@/components/Decisiones";
 import { EvalVsWorkerDemo } from "@/components/EvalVsWorkerDemo";
 import { Flecha } from "@/components/Flecha";
+import { Final } from "@/components/Final";
 import { FlowRail } from "@/components/FlowRail";
-import { MetricBars } from "@/components/MetricBars";
-import { Piezas } from "@/components/Piezas";
 import { Rollo } from "@/components/Rollo";
 import { Shot, esMovil } from "@/components/Shot";
 import { Titular } from "@/components/Titular";
@@ -63,7 +63,7 @@ export default async function ProyectoPage({ params }: Props) {
   if (!project) notFound();
 
   const siguiente = projects[(indice + 1) % projects.length];
-  const { caseStudy, timeline, metric } = project;
+  const { caseStudy, timeline } = project;
   const moviles = project.images.filter(esMovil);
   const [principal, ...resto] = project.images;
 
@@ -151,7 +151,13 @@ export default async function ProyectoPage({ params }: Props) {
           <FlowRail steps={project.flow.steps} />
         </Seccion>
 
-        {moviles.length === 0 && resto.length > 0 && (
+        {moviles.length === 0 && resto.length === 1 && (
+          <div className="wrap capturas monta">
+            <Shot image={resto[0]} sizes="(min-width: 1300px) 1280px, 92vw" />
+          </div>
+        )}
+
+        {moviles.length === 0 && resto.length > 1 && (
           <Rollo etiqueta={`Capturas de ${project.title}`} className="capturas">
             <ul>
               {resto.map((img) => (
@@ -218,13 +224,12 @@ export default async function ProyectoPage({ params }: Props) {
           </section>
         )}
 
-        <Seccion id="resultado" title="Cómo quedó">
-          {metric && <MetricBars metric={metric} />}
-          <p className="lead prose">{caseStudy.result}</p>
+        <Seccion id="resultado" title="Cómo quedó" className="field">
+          <Final result={caseStudy.result} />
         </Seccion>
 
         <Seccion id="stack" title="Con qué está hecho">
-          <Piezas stack={project.stack} />
+          <Capas stack={project.stack} image={principal} />
         </Seccion>
       </div>
 

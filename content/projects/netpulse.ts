@@ -172,7 +172,23 @@ export const netpulse: Project = {
     ],
     challenge:
       "Lo difícil de un monitor es que no acuse a quien funciona. El correo de Gmail salía caído siempre, y era Render, que bloquea ese puerto en el plan gratuito. La API de GitHub caía a ratos, y era su límite de peticiones. Ahora vigila otro puerto y distingue una caída de un «ve más despacio». Por debajo, los cinco tipos de check (HTTP, DNS, TCP, TLS y NTP) comparten una interfaz, CheckStrategy, así que añadir otro no obliga a tocar el scheduler. Este los lanza todos a la vez, y cada uno lleva su propio límite de tiempo para que un servicio colgado no retrase la ronda. El más laborioso fue el de NTP: monta a mano un paquete NTPv3 de 48 bytes sobre node:dgram y calcula el desfase del reloj con las cuatro marcas de tiempo del protocolo (T1 a T4).",
-    result:
-      "Está en marcha: la API en Render, comprobando los 21 servicios, y la web en Cloudflare Workers. Cada caída tiene su informe, con lo que vio la sonda minuto a minuto y qué más falló a la vez. Los tests cubren los checks, la votación entre sondas y el resumen por hora, incluido uno que reproduce un bug que tuve con la media. Quedan dos cosas pendientes. De momento solo mide una sonda, la de Oregón, así que el voto todavía es suyo. Y el plan gratuito de Render duerme la API y deja huecos en el histórico. Para que sea un monitor serio tiene que pasar a uno de pago.",
+    result: {
+      cifra: { numero: 21, despues: " servicios", medida: [6.971, 0.047] },
+      pie: "comprobados por la API, que está en Render. La web está en Cloudflare Workers.",
+      datos: [
+        {
+          title: "Cada caída, con informe",
+          text: "Lo que vio la sonda minuto a minuto y qué más falló a la vez.",
+        },
+        {
+          title: "Con tests",
+          text: "Cubren los checks, la votación entre sondas y el resumen por hora, incluido uno que reproduce un bug que tuve con la media.",
+        },
+        {
+          title: "Le falta",
+          text: "Otra sonda: solo mide la de Oregón, así que el voto todavía es suyo. Y un plan de pago, porque el gratuito de Render duerme la API y deja huecos en el histórico.",
+        },
+      ],
+    },
   },
 };
