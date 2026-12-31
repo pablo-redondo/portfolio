@@ -1510,9 +1510,14 @@
   }
 
   /* El color sale de la tecla que has pulsado y tapa al de antes, que espera debajo. */
+  /* Fuera de la rejilla: dentro contaba como una fila más. */
+  .averia-olas,
   .averia-olas i {
     position: absolute;
     inset: 0;
+  }
+
+  .averia-olas i {
     clip-path: circle(0 at calc((var(--n) + 0.5) * 100% / 3) 100%);
     transition: clip-path 0s 0.6s;
   }
@@ -1545,7 +1550,7 @@
   }
 
   .averia-letras {
-    font-size: calc((100cqi - 1.2rem - 2 * var(--margen)) / 5.12);
+    font-size: calc((100cqi - 2 * var(--margen)) / 5.46);
     line-height: 0.92;
     font-weight: 800;
     letter-spacing: -0.045em;
@@ -1575,6 +1580,7 @@
   .averia-dice > div,
   .averia-dice > div > div {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: start;
     align-content: space-between;
     gap: 1.1rem;
@@ -1650,10 +1656,85 @@
     cursor: default;
   }
 
+  /* En el móvil las teclas van dentro de la pantalla, entre la letra y la explicación, que no
+     ocupa hasta que eliges. Con ellas debajo había que guardarle el sitio, y era media pantalla
+     en negro; sin guardarlo, se movían al pulsarlas. */
+  @media (max-width: 699px) {
+    .averia {
+      --cuerpo: calc((100cqi - 2 * var(--margen)) / 5.46);
+      grid-template-rows: repeat(3, auto);
+      gap: 0;
+    }
+
+    .averia-pantalla {
+      grid-area: 1 / 1 / span 3;
+      grid-template-rows: subgrid;
+      padding-bottom: 0;
+    }
+
+    .averia-olas i {
+      --alto: calc(var(--margen) * 0.9 + 1.84 * var(--cuerpo) + 3.5rem);
+      clip-path: circle(0 at calc((var(--n) + 0.5) * 100% / 3) var(--alto));
+    }
+
+    .averia-olas i[data-on] {
+      clip-path: circle(150% at calc((var(--n) + 0.5) * 100% / 3) var(--alto));
+    }
+
+    .averia-teclas {
+      position: relative;
+      z-index: 3;
+      grid-area: 2 / 1;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 1.5rem var(--margen) var(--margen);
+    }
+
+    .averia-teclas button {
+      min-height: 4rem;
+      padding-inline: 0.15rem;
+      font-size: clamp(0.9rem, 4.6vw, 1.35rem);
+      font-stretch: 88%;
+    }
+
+    /* Aquí la rodea su propio color: hundida y en el contrario. */
+    .averia-teclas [aria-pressed="true"] {
+      background: var(--k);
+      color: var(--c);
+    }
+
+    .averia-dice {
+      grid-row: 3;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.45s cubic-bezier(0.3, 0.9, 0.2, 1);
+    }
+
+    .averia[data-elegida] .averia-dice {
+      grid-template-rows: 1fr;
+    }
+
+    .averia-dice > * {
+      min-height: 0;
+      overflow: clip;
+    }
+
+    .averia-dice > div {
+      align-content: start;
+    }
+
+    .averia-dice .btn {
+      margin-bottom: var(--margen);
+    }
+
+    /* La pregunta ya la hace el texto de encima. */
+    .averia-dice > p {
+      display: none;
+    }
+  }
+
   @media (min-width: 700px) {
     .averia-letras {
       /* En un renglón. */
-      font-size: calc((100cqi - 1.2rem - 2 * var(--margen)) / 7.34);
+      font-size: calc((100cqi - 2 * var(--margen)) / 7.5);
       word-spacing: 0.06em;
     }
 

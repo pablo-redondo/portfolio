@@ -169,6 +169,7 @@ texto de la tabla cita esa cifra. Los dos enlaces de abajo del panel van sin tom
 de la red» es `<Averia>`: una web no responde y tú eliges qué harías con tres teclas; cada una acaba en una costumbre y su proyecto, y pone la
 pantalla de su color. Se probó con tres tarjetas y con tres paneles, y había que leerlo todo para enterarse. La letra grande mide siempre lo
 mismo de alto y de ancho: lo que cambia es su anchura (`anchos`, en `content/about.ts`), medida con la fuente. Si cambia un texto, vuelve a medirla.
+En el móvil las teclas van entre la letra y la explicación, que no ocupa sitio hasta que eliges: guardándoselo quedaba media pantalla en negro.
 
 `/sobre-mi` va por tramos: los cuatro datos en una fila (`.datos`; ahí hubo un equipo con ocho cables a las ocho
 aplicaciones, y los proyectos ya están en la portada y en `/proyectos`), `<JobRack>` (trabajos como equipos), `<AiGate>` (los controles antes de `main`)
