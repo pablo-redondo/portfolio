@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { Logo } from "@/components/Logo";
-import { Plug } from "@/components/Plug";
 import { SITE } from "@/content/site";
 
 const sinProtocolo = (url: string) => url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "");
 
-const TOMAS = [
+const VIAS = [
   { label: "Email", detalle: SITE.email, href: `mailto:${SITE.email}` },
   { label: "GitHub", detalle: sinProtocolo(SITE.github).replace("github.com/", ""), href: SITE.github, fuera: true },
   ...(SITE.linkedin
@@ -17,42 +16,30 @@ const TOMAS = [
 ] as { label: string; detalle: string; href: string; fuera?: boolean; descarga?: boolean }[];
 
 /**
- * Cinco casillas iguales a todo lo ancho. La primera lleva puesta la tapa, con el logotipo: ahí no se conecta
- * nada, es la firma y el enlace a la privacidad. Las otras cuatro son las tomas de contacto.
+ * Una tira con cinco casillas: la firma, que lleva a la privacidad, y las cuatro formas de contacto.
+ * Tuvo una toma y un cable en cada una, y era lo último que se veía en todas las páginas: con el
+ * panel de la portada y su cierre, sobraban.
  */
 export function Footer() {
   return (
     <footer className="live">
-      <ul className="pie-tomas">
+      <ul className="pie">
         <li className="pie-firma">
           <Link href="/privacidad">
-            <span className="pie-boca" aria-hidden>
-              <i className="port-led" />
-              <i className="port-hole" />
-              <span className="pie-tapa">
-                <Logo />
-              </span>
-            </span>
-            <span className="d3">Privacidad</span>
-            <span className="pie-detalle">© {new Date().getFullYear()} Pablo Redondo</span>
+            <Logo />
+            <b>Privacidad</b>
+            <span>© {new Date().getFullYear()} Pablo Redondo</span>
           </Link>
         </li>
-        {TOMAS.map((t) => (
-          <li key={t.label}>
+        {VIAS.map((v) => (
+          <li key={v.label}>
             <a
-              href={t.href}
-              download={t.descarga}
-              {...(t.fuera && { target: "_blank", rel: "noopener noreferrer" })}
+              href={v.href}
+              download={v.descarga}
+              {...(v.fuera && { target: "_blank", rel: "noopener noreferrer" })}
             >
-              <span className="pie-boca" aria-hidden>
-                <i className="port-led" />
-                <i className="port-hole" />
-              </span>
-              <span className="pie-cable" aria-hidden>
-                <Plug color="#8b938e" />
-              </span>
-              <span className="d3">{t.label}</span>
-              <span className="pie-detalle">{t.detalle}</span>
+              <b>{v.label}</b>
+              <span>{v.detalle}</span>
             </a>
           </li>
         ))}

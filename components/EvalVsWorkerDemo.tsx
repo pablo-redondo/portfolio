@@ -43,7 +43,7 @@ export function EvalVsWorkerDemo() {
   ];
 
   return (
-    <div className="live mb-6 rounded-lg p-6 md:p-8">
+    <div className="ensayo monta">
       <div className="grid gap-8 sm:grid-cols-2">
         {lados.map((l) => (
           <div key={l.title}>

@@ -10,15 +10,15 @@ const GUION = [
   ["titular", ".titular"],
   [
     "texto",
-    ".titular:not(h1) ~ .lead, .sigue, .case-section > .prose, .decision > :is(h3, .prose), .phases > li, .gate-from, .gate li, .gate-to, .flow li, .faltas > li",
+    ".titular:not(h1) ~ .lead, .sigue, .case-section .prose, .cambio, .gate-from, .gate li, .gate-to, .flow li, .faltas > li",
   ],
-  ["fila", ".live-row, .rows-soft > li, .taps > div, .privacidad > div"],
+  ["fila", ".live-row, .auditoria li, .puesto, .privacidad > div"],
   ["aun", ".aun"],
   ["muro", ".muro"],
-  ["unidad", ".unit, .final-toma"],
+  ["unidad", ".final-toma"],
   ["barras", ".bars"],
-  ["pieza", ".monta, .case-section > .live, .flow, .swap, .code, .shots .shot"],
-  ["pie", ".pie-tomas"],
+  ["pieza", ".monta, .flow, .case-section .wrap > .code, .rollo"],
+  ["pie", ".pie"],
 ] as const;
 
 const TODO = GUION.map(([, selector]) => selector).join(", ");
@@ -33,7 +33,6 @@ const GESTOS = new Set([
   "monta",
   "unidad-entra",
   "bar-crece",
-  "tap-entra",
   "escudo-sella",
   "tapa-recoge",
   "pie-sube",

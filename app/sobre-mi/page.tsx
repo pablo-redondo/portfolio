@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { AiGate } from "@/components/AiGate";
-import { JobRack } from "@/components/JobRack";
 import { StackMuro } from "@/components/StackMuro";
 import { Titular } from "@/components/Titular";
+import { Trayecto } from "@/components/Trayecto";
 import { GAPS } from "@/content/about";
 import { SITE } from "@/content/site";
 
@@ -55,8 +55,11 @@ export default function SobreMiPage() {
 
       <section id="experiencia" className="placa live overflow-x-clip">
         <div className="wrap py-24 md:py-32">
-          <Titular className="d2 mb-12">Dónde he trabajado</Titular>
-          <JobRack />
+          <div className="cabeza">
+            <Titular className="d2">Dónde he trabajado</Titular>
+            <p className="lead">Cada barra ocupa lo que duró. En amarillo, lo de desarrollo.</p>
+          </div>
+          <Trayecto />
         </div>
       </section>
 

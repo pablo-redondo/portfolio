@@ -125,9 +125,9 @@ proyecto. Reglas:
   solo cambia `--recogida` de 0 a 1 y lo demás son transiciones: siguiendo al dedo, el nombre se quedaba a medias.
   La página actual va en amarillo, o del color del proyecto en la suya. Sin desplegable: ya se probó y se quitó.
   Lo que sea `sticky` o se enlace con un ancla necesita 6rem por arriba para no quedar debajo.
-- **Lo que lleva a otro sitio es una toma**: `<Toma>`, una tira negra pegada a la pieza de la que habla, con
-  un cable que se enchufa al pasar por encima. Donde ya hay cables (los dos enlaces del
-  panel) va `.salto`, banda lisa del color del proyecto con una flecha, y en las fichas de `/proyectos`, solo la flecha. Nada de enlaces subrayados sueltos ni botones flotando a la
+- **Los cables viven en la portada** (el panel del Hero y el cierre) y en ningún sitio más. Estuvieron en el margen de
+  los proyectos, en el pie, en los trabajos y en cada enlace, y cansaban. Los dos enlaces de debajo del panel van con `.salto`,
+  banda lisa del color del proyecto con una flecha. Nada de enlaces subrayados sueltos ni botones flotando a la
   derecha de un título. Los títulos de sección van en `.cabeza`: título y texto apilados, a todo lo ancho.
 - Al entrar en un proyecto, su ficha crece hasta ser la portada: `<ViewTransition name="campo-<slug>">` en
   `<ProjectTile>`, en la cabecera del proyecto y en «Siguiente proyecto», que es una franja de una línea (logotipo,
@@ -159,8 +159,8 @@ proyecto. Reglas:
   `<Escudos>`: los escudos de Carrera de Voleibol, para probarlos escribiendo un nombre. Empieza vacío y en negro y amarillo. Las cuentas están en
   `content/escudo.ts` y son las mismas que las de `js/graficos.js` del juego: un club tiene que llevar el mismo
   escudo en los dos sitios. Es la excepción a la regla del color: ahí los colores son los del club. Sin cables.
-- El pie (`<Footer>`) son cinco casillas iguales a todo lo ancho: la primera, con el logotipo de tapa, es el año
-  y `/privacidad`, y las otras cuatro son las tomas de contacto. No crecen al pasar por encima. Esa página describe lo que hay configurado de verdad en Cloudflare (registros del Worker,
+- El pie (`<Footer>`) es una tira con cinco casillas: la firma, que lleva a `/privacidad`, y las cuatro formas de contacto.
+  El correo entero solo sale desde 1360 px, que es donde cabe. Esa página describe lo que hay configurado de verdad en Cloudflare (registros del Worker,
   medición sin la UE, cookie de bots): si cambia, o si se añade algo que guarde datos, hay que cambiarla.
 
 En la portada, el paquete de cada fila de `<LiveStatus>` y la luz de cada cable de `<PatchPanel>`
@@ -172,7 +172,7 @@ mismo de alto y de ancho: lo que cambia es su anchura (`anchos`, en `content/abo
 En el móvil las teclas van entre la letra y la explicación, que no ocupa sitio hasta que eliges: guardándoselo quedaba media pantalla en negro.
 
 `/sobre-mi` va por tramos: los cuatro datos en una fila (`.datos`; ahí hubo un equipo con ocho cables a las ocho
-aplicaciones, y los proyectos ya están en la portada y en `/proyectos`), `<JobRack>` (trabajos como equipos), `<AiGate>` (los controles antes de `main`)
+aplicaciones, y los proyectos ya están en la portada y en `/proyectos`), `<Trayecto>` (los trabajos a escala sobre los años, con `desde` y `hasta` de `content/experience.ts`; en amarillo los de desarrollo, como su rama del CV), `<AiGate>` (los controles antes de `main`)
 y `<StackMuro>`, un muro de letras donde la anchura de cada tecnología es en cuántos proyectos está (`--n`): antes era una
 tabla de cables que ocupaba un tercio de la página. Al elegir una, el panel dice por qué y enciende sus proyectos; al
 señalar un proyecto se marcan las suyas con su color. Va en negro (`.placa.live`) y con el panel claro. Las
@@ -181,20 +181,21 @@ partes llenan el renglón justo (si cambia la frase, vuelve a medir los divisore
 regla. Todo es CSS y componentes de servidor; lo decorativo lleva `aria-hidden`.
 
 La cabecera del proyecto lleva una sola frase y los botones; los avisos de la demo van en su sección, «Probar la demo».
-En la página de proyecto el cable del margen avanza con la lectura: su punta es `sticky` y arrastra
-hacia arriba un tramo larguísimo, recortado en el borde de abajo de la captura para que el conector salga de debajo de ella. `<FlowRail>` cuenta qué pasa por dentro y
-cada decisión lleva un `<Swap>` (`swap: { from, to }`), con el cable cambiando de toma. Lo que digan
+La página de proyecto se lee como una pull request: `<Decisiones>` son desplegables (`<details>`) con los dos renglones de un diff
+(`swap: { from, to }`), el que se quita y el que se pone, y el porqué dentro; abierto, coge el color del proyecto. Con todo a la vista
+CodeQuest pasaba de los 12.000 px en el móvil. «Lo difícil» va en negro y a sangre. Las capturas y las fases se deslizan de lado con
+`<Rollo>`, `<Piezas>` cuenta por qué está cada tecnología y `<FlowRail>`, qué pasa por dentro. Lo que digan
 tiene que poder comprobarse en el código del proyecto.
 
 `/contacto` no lleva cables: tenía siete con luces en bucle y se quedaba a 30 imágenes por segundo. Es un
 campo amarillo con `<Telefono>`, que marca el número una vez con una animación de CSS y se para; las teclas
 suenan con los tonos de verdad. A su lado va el CV en una pieza gemela, del mismo tamaño (en el móvil es una fila más de la lista). El número sale de `SITE.telefono` y va también en el CV. Cabe entera en una pantalla: las
 medidas de alto van en `svh`, en el móvil el teléfono va sin teclado y el pie se queda en la firma (sus otras cuatro
-tomas ya son las filas de la página). Si se le añade algo, comprueba que sigue cabiendo en 1280×600 y en 390×664.
+casillas ya son las filas de la página). Si se le añade algo, comprueba que sigue cabiendo en 1280×600 y en 390×664.
 
 ### Client components
 
-Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Averia`, `Muro`, `Copiar`, `Telefono`, `Escudos`, `Pagina`,
+Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Averia`, `Muro`, `Copiar`, `Telefono`, `Escudos`, `Pagina`, `Rollo`, `Piezas`,
 `EvalVsWorkerDemo` e `ImageRetry`, que vuelve a pedir las imágenes que fallan. `useDeploymentStatus` comparte la petición a `/api/status` entre los LEDs
 y la tabla.
 

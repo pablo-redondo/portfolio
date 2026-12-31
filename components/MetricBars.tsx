@@ -5,7 +5,7 @@ export function MetricBars({ metric }: { metric: ProjectMetric }) {
   const antes = parseFloat(metric.before.value);
   const despues = parseFloat(metric.after.value);
   return (
-    <div>
+    <div className="medida">
       <div className="bars">
         <p className="bar" data-old style={{ "--w": "100%" } as React.CSSProperties}>
           <i aria-hidden />
@@ -25,7 +25,7 @@ export function MetricBars({ metric }: { metric: ProjectMetric }) {
           </span>
         </p>
       </div>
-      <p className="sigue mt-3">{metric.note}</p>
+      <p className="sigue mt-4">{metric.note}</p>
     </div>
   );
 }
