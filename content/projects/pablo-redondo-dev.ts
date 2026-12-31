@@ -124,7 +124,8 @@ export const pabloRedondoDev: Project = {
     challenge:
       "Un LED verde no vale nada si nadie comprueba lo que hay detrás. El servidor de la web hace una petición HTTP a cada proyecto y enseña lo que responde, también cuando es un error. Guardo el resultado 5 minutos en memoria para no bombardear esos servicios cada vez que alguien abre la página, y el historial de 30 días en Cloudflare KV.",
     result: {
-      cifra: { numero: 100, despues: " de 100", medida: [6.346, 0.063] },
+      cifra: { numero: 100, despues: " de 100" },
+      cubos: { total: 100, columnas: 10 },
       pie: "en accesibilidad, según Lighthouse. En el móvil, el rendimiento pasa de 90.",
       datos: [
         {

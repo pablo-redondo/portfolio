@@ -192,7 +192,8 @@ else:
     kind = "exagerada"`,
     },
     result: {
-      cifra: { numero: 12, despues: " productos", medida: [7.681, 0.063] },
+      cifra: { numero: 12, despues: " productos" },
+      cubos: { total: 12, columnas: 4 },
       pie: "reales, de seis tiendas, en la cuenta de prueba. Cualquiera puede crear la suya y pegar otros enlaces.",
       datos: [
         {

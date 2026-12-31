@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { AiGate } from "@/components/AiGate";
+import { Escalera } from "@/components/Escalera";
 import { StackMuro } from "@/components/StackMuro";
 import { Titular } from "@/components/Titular";
-import { Trabajos } from "@/components/Trabajos";
 import { GAPS } from "@/content/about";
+import { EXPERIENCE } from "@/content/experience";
 import { SITE } from "@/content/site";
 
 const TITLE = "Sobre mí";
@@ -56,7 +57,7 @@ export default function SobreMiPage() {
       <section id="experiencia" className="placa live overflow-x-clip">
         <div className="wrap py-24 md:py-32">
           <Titular className="d2">Dónde he trabajado</Titular>
-          <Trabajos />
+          <Escalera trabajos={EXPERIENCE} />
         </div>
       </section>
 

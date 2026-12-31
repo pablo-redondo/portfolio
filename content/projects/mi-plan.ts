@@ -143,8 +143,9 @@ export const miPlan: Project = {
     challenge:
       "La primera lista de la compra sumaba ingredientes y daba el total en gramos. Era correcto y no servía para nada: «Queso cottage 2400g» no te dice cuántos botes coger. Me di cuenta en el supermercado. Ahora src/lib/shoppingList.ts sabe en qué formato se vende cada cosa (tarrina de 250 g, cartón de 1 L, docena de huevos) y redondea al envase siguiente. El peso exacto sigue ahí, en segundo plano.",
     result: {
-      cifra: { antes: "En mi móvil", medida: [6.548, 0.078] },
-      pie: "La tengo instalada como PWA y la uso desde que la reescribí.",
+      cifra: { numero: 24, despues: " horas" },
+      cubos: { total: 24, columnas: 6 },
+      pie: "en una esfera, con las comidas, el trabajo y el gimnasio de cada turno. La llevo instalada en el móvil y la uso desde que la reescribí.",
       datos: [
         {
           title: "Entrenos de verdad",

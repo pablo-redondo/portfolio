@@ -1727,84 +1727,185 @@
     text-wrap: balance;
   }
 
-  /* --- Trabajos ---------------------------------------------------- */
-  /* El actual llena el renglón: el divisor es lo que mide su nombre, en `em`. Si cambia de
-     empresa, vuelve a medirlo. */
-  .ahora {
-    display: grid;
-    gap: 1.25rem clamp(1.5rem, 3.5vw, 3.5rem);
-    margin-top: clamp(2rem, 3.5vw, 3.25rem);
-  }
-
-  .ahora h3 {
-    grid-column: 1 / -1;
+  /* --- Trabajos: la escalera ----------------------------------------
+     La misma isométrica que las capas del stack. --l es el ancho del peldaño, --fondo lo que se
+     pisa y --sube lo que levanta cada uno, los dos en partes de --l. Los peldaños van hacia el
+     fondo por la derecha: así se sube de izquierda a derecha. */
+  #experiencia .wrap {
     container-type: inline-size;
-    overflow-x: clip;
+  }
+
+  .escalera {
+    --l: min(47cqi, 20rem);
+    --fondo: 0.33;
+    --sube: 0.2;
+    --largo: calc(var(--fondo) * var(--peldanos));
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .escalera fieldset {
+    position: relative;
+    min-width: 0;
+    height: calc(var(--l) * ((1 + var(--largo)) * 0.3536 + 0.866 * var(--sube) * var(--peldanos)));
+  }
+
+  .escalera-base {
+    position: absolute;
+    /* Centrada en su sombra, que en pantalla mide (1 + largo) · 0,707 de ancho y la mitad de alto. */
+    left: calc(50% - var(--l) * 0.55);
+    bottom: calc(var(--l) * ((1 + var(--largo)) * 0.1768 - var(--largo) / 2));
+    width: var(--l);
+    height: calc(var(--l) * var(--largo));
+    transform: rotateX(60deg) rotateZ(45deg);
+    transform-style: preserve-3d;
+  }
+
+  .peldano {
+    --tapa: #474d4e;
+    --izq: #303536;
+    --der: #222627;
+    --letra: #fff;
+    --sale: 0;
+    --alto: calc(var(--l) * var(--sube) * (var(--i) + 1));
+    position: absolute;
+    left: 0;
+    bottom: calc(var(--l) * var(--fondo) * var(--i));
+    width: 100%;
+    height: calc(var(--l) * var(--fondo));
+    color: var(--letra);
+    transform: translateX(calc(var(--sale) * var(--l)));
+    transform-style: preserve-3d;
+    transition: transform 0.55s var(--ease);
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .peldano:has(:checked) {
+    --tapa: #ffd84f;
+    --izq: #ffc917;
+    --der: #dba900;
+    --letra: #141617;
+    --sale: 0.16;
+  }
+
+  @media (hover: hover) {
+    .peldano:hover:not(:has(:checked)) {
+      --sale: 0.06;
+    }
+  }
+
+  .peldano > :not(input) {
+    position: absolute;
+    display: flex;
+    /* Tapa la rendija entre caras: por ella asomaba el color del peldaño de detrás. */
+    outline: 1px solid var(--cara);
+    transition: background 0.3s;
+  }
+
+  .peldano-pisa {
+    inset: 0;
+    align-items: center;
+    padding-inline: calc(var(--l) * 0.055);
+    --cara: var(--tapa);
+    background: var(--cara);
+    font-size: calc(var(--l) * 0.2);
     font-weight: 800;
-    line-height: 0.8;
+    font-stretch: 118%;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    transform: translateZ(var(--alto));
+  }
+
+  .peldano-cara,
+  .peldano-canto {
+    top: 100%;
+    height: var(--alto);
+    transform-origin: 0 0;
+  }
+
+  .peldano-cara {
+    left: 0;
+    width: 100%;
+    padding: calc(var(--l) * 0.055);
+    --cara: var(--izq);
+    background: var(--cara);
+    font-size: calc(var(--l) * 0.08);
+    font-weight: 750;
+    font-stretch: 108%;
+    letter-spacing: -0.025em;
+    line-height: 1.1;
     white-space: nowrap;
+    transform: translateZ(var(--alto)) rotateX(-90deg);
   }
 
-  .ahora h3 > span {
-    display: block;
-    font-size: calc(100cqi / 4.437);
-    /* El hueco que trae la «E» a su izquierda: sin quitarlo, no cae a plomo con lo de debajo. */
-    margin-left: -0.083em;
-    font-stretch: 125%;
-    letter-spacing: -0.045em;
+  .peldano-canto {
+    left: 100%;
+    width: calc(var(--l) * var(--fondo));
+    --cara: var(--der);
+    background: var(--cara);
+    transform: translateZ(var(--alto)) rotateZ(-90deg) rotateX(-90deg);
   }
 
-  .ahora-que b,
-  .antes b {
-    display: block;
+  /* El que falta: solo el dibujo de dónde iría. */
+  .peldano[data-libre]:not(:has(:checked)) {
+    --letra: #ffc917;
   }
 
-  /* Un pelo más pequeño que `.d3`: así el cargo cabe en su columna en un renglón. */
-  .ahora-que b {
-    font-size: clamp(1.25rem, 1.8vw, 1.625rem);
+  .peldano[data-libre]:not(:has(:checked)) > :not(input) {
+    outline: 0;
+    border: 2px dashed #ffc917;
+    background: rgb(255 201 23 / 0.07);
   }
 
-  .ahora-que,
-  .antes p {
+  .peldano:has(:focus-visible) > :not(input) {
+    box-shadow: inset 0 0 0 3px var(--letra);
+  }
+
+  .escalera h3 {
+    font-size: clamp(1.75rem, 3.3vw, 3rem);
+    line-height: 1.02;
+    font-weight: 800;
+    font-stretch: 118%;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .escalera-que {
+    margin-block: 0.9rem 1rem;
     color: var(--on-chassis-2);
   }
 
-  .ahora-que b,
-  .antes b {
+  .escalera-que b {
+    display: block;
     color: var(--on-chassis);
-  }
-
-  .antes {
-    display: grid;
-    gap: 2.5rem clamp(1.5rem, 3.5vw, 3.5rem);
-    margin-top: clamp(3rem, 5vw, 4.5rem);
-  }
-
-  .antes li {
-    display: grid;
-    align-content: start;
-    gap: 0.75rem;
-    padding-top: 1.1rem;
-    border-top: 2px solid var(--on-chassis);
-  }
-
-  .antes b {
+    font-size: 1.1875rem;
     font-weight: 700;
   }
 
-  .antes p {
-    text-wrap: pretty;
+  .escalera .btn {
+    margin-top: 1.5rem;
+    border-color: #ffc917;
+    background: #ffc917;
+    color: #141617;
   }
 
-  @media (min-width: 800px) {
-    .ahora {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+  .escalera .btn:hover {
+    background: transparent;
+    color: #ffc917;
+  }
+
+  @media (min-width: 900px) {
+    .escalera {
+      --l: min(25cqi, 20rem);
+      grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: center;
     }
-    .ahora-detalle {
-      grid-column: span 2;
-    }
-    .antes {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    /* La esquina de la izquierda, a plomo con el titular. */
+    .escalera-base {
+      left: calc(var(--l) * ((1 + var(--largo)) * 0.3536 - 0.5));
     }
   }
 
@@ -2545,13 +2646,13 @@
       animation: unidad-entra 0.85s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
     }
 
-    /* La cifra se abre hasta llenar el renglón y, a la vez, cuenta. */
-    [data-entra="cifra"] > [aria-hidden] {
-      animation: letra-abre 1s cubic-bezier(0.5, 0, 0.1, 1) backwards;
+    /* La cifra cuenta y sus cubos caen, de atrás adelante. */
+    [data-entra] .cifra i {
+      animation: cifra-cuenta 1.2s cubic-bezier(0.3, 0, 0.1, 1) backwards;
     }
 
-    [data-entra="cifra"] i {
-      animation: cifra-cuenta 1.2s cubic-bezier(0.3, 0, 0.1, 1) backwards;
+    [data-entra] .cubos-tanda {
+      animation: cubo-cae 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) calc(0.25s + var(--i) * 0.8s) backwards;
     }
 
     /* Los bloques se encajan como cajones, uno por cada lado y empezando por el de abajo. */
@@ -2576,9 +2677,9 @@
       animation: aun-cabe 1s cubic-bezier(0.6, 0, 0.15, 1) backwards;
     }
 
-    /* El nombre de donde trabajo se abre hasta llenar el renglón. */
-    [data-entra="ahora"] > span {
-      animation: letra-abre 1s cubic-bezier(0.6, 0, 0.15, 1) backwards;
+    /* Los peldaños salen del suelo, del primero al último. */
+    [data-entra="escalera"] .peldano {
+      animation: peldano-sube 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i) * 150ms) backwards;
     }
 
     /* El pie: suben las cinco casillas, de izquierda a derecha. */
@@ -2752,6 +2853,19 @@
   @keyframes cifra-cuenta {
     from {
       --cuenta: var(--desde);
+    }
+  }
+
+  @keyframes cubo-cae {
+    from {
+      opacity: 0;
+      translate: 0 -1.6px;
+    }
+  }
+
+  @keyframes peldano-sube {
+    from {
+      scale: 1 1 0;
     }
   }
 
@@ -3220,85 +3334,112 @@
     }
   }
 
-  /* --- Proyecto: tiras que se deslizan ----------------------------- */
-  .rollo {
-    /* Con `cqi` y no con `vw`, que cuenta también la barra de scroll y lo corría 7 px. */
-    container-type: inline-size;
-    --orilla: calc(max(0px, (100cqi - var(--max)) / 2) + var(--gutter));
-    overflow-x: clip;
-  }
-
-  .rollo-tira {
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--orilla);
-    scrollbar-width: none;
-    outline-offset: -4px;
-  }
-
-  .rollo-tira > * {
-    display: flex;
-    gap: clamp(0.9rem, 2vw, 1.75rem);
-    width: max-content;
-    padding-inline: var(--orilla);
-  }
-
-  .rollo-tira li {
-    flex: none;
-    scroll-snap-align: start;
-  }
-
-  .rollo-mandos {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 1.25rem;
-  }
-
-  .rollo-mandos button {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    border-radius: 6px;
-    background: var(--ink);
-    color: var(--paper);
-    cursor: pointer;
-    touch-action: manipulation;
-    transition:
-      background 0.18s,
-      color 0.18s,
-      opacity 0.18s;
-  }
-
-  .rollo-mandos button:first-child svg {
-    rotate: 180deg;
-  }
-
-  .rollo-mandos svg {
-    width: 1.35rem;
-  }
-
-  .rollo-mandos button:not([aria-disabled="true"]):hover {
-    background: var(--c);
-    color: var(--k);
-  }
-
-  .rollo-mandos [aria-disabled="true"] {
-    opacity: 0.25;
-    cursor: default;
-  }
-
+  /* --- Proyecto: capturas en láminas -------------------------------- */
   .capturas {
+    container-type: inline-size;
     padding-block: clamp(1rem, 2.5vw, 2.5rem) clamp(2.75rem, 5vw, 5rem);
-  }
-
-  .capturas li {
-    width: min(84vw, 60rem);
   }
 
   .capturas .shot {
     box-shadow: none;
+  }
+
+  /* Una sola, a todo lo ancho, pasaba de una pantalla. */
+  .capturas > .shot {
+    aspect-ratio: 2;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
+  /* La abierta mide siempre lo que su captura; las demás se reparten lo que queda. */
+  .laminas {
+    --hueco: 0.6rem;
+    --rendija: 4.25rem;
+    --ancho: 100cqi;
+    display: flex;
+    flex-direction: column;
+    gap: var(--hueco);
+    min-width: 0;
+    height: calc(
+      var(--ancho) / 1.6 + (var(--laminas) - 1) * (var(--rendija) + var(--hueco))
+    );
+  }
+
+  .lamina {
+    position: relative;
+    flex: 1 1 0px;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border-radius: 10px;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition:
+      flex-basis 0.6s var(--ease),
+      flex-grow 0.6s var(--ease);
+  }
+
+  .lamina:has(:checked) {
+    flex: 0 0 calc(var(--ancho) / 1.6);
+    cursor: default;
+  }
+
+  .lamina .shot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--ancho);
+    max-width: none;
+    height: calc(var(--ancho) / 1.6);
+    border-radius: 0;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+
+  /* El «más» de las decisiones: lo que está cerrado se abre. */
+  .lamina i {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 8px;
+    background:
+      linear-gradient(currentColor, currentColor) center / 1.15rem 3px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 3px 1.15rem no-repeat,
+      var(--c);
+    color: var(--k);
+    transition: opacity 0.25s;
+  }
+
+  .lamina:has(:checked) i {
+    opacity: 0;
+  }
+
+  .lamina:has(:focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 4px solid var(--ink);
+    border-radius: inherit;
+  }
+
+  @media (min-width: 700px) {
+    .laminas {
+      --hueco: 0.9rem;
+      /* Con dos, la cerrada enseña más: queda sitio de sobra. */
+      --ancho: min(calc(100cqi - (var(--laminas) - 1) * 8.5rem), 56rem);
+      flex-direction: row;
+      height: calc(var(--ancho) / 1.6);
+    }
+    .lamina:has(:checked) {
+      flex-basis: var(--ancho);
+    }
+    @media (hover: hover) {
+      .lamina:not(:has(:checked)):hover {
+        flex-grow: 1.25;
+      }
+    }
   }
 
   /* --- Proyecto: decisiones ----------------------------------------
@@ -3485,45 +3626,87 @@
     background: #0c0d0e;
   }
 
-  /* --- Proyecto: fases --------------------------------------------- */
-  .historial li {
-    position: relative;
-    display: grid;
-    align-content: start;
-    gap: 0.6rem;
-    width: min(76vw, 21rem);
-    padding-top: 2.6rem;
+  /* --- Proyecto: fases ---------------------------------------------
+     Un `git log`: la rama a la izquierda, un commit por fase y el detalle dentro. */
+  .historial {
+    interpolate-size: allow-keywords;
   }
 
-  /* La rama, y un commit por fase. */
+  .historial li {
+    position: relative;
+    padding-left: 2.75rem;
+  }
+
   .historial li::before {
     content: "";
     position: absolute;
-    top: 0.65rem;
-    left: 0;
-    width: calc(100% + 2rem);
-    height: 6px;
+    top: 1.75rem;
+    bottom: -1.75rem;
+    left: 0.625rem;
+    width: 6px;
     background: var(--c);
   }
 
   .historial li:last-child::before {
-    width: 0;
+    display: none;
   }
 
   .historial li::after {
     content: "";
     position: absolute;
-    top: 0;
+    top: 1.1rem;
     left: 0;
-    width: 1.65rem;
-    height: 1.65rem;
+    width: 1.625rem;
+    height: 1.625rem;
     border: 6px solid var(--ink);
     border-radius: 50%;
+    background: var(--rack);
+    transition: background 0.25s;
+  }
+
+  .historial li:has([open], summary:hover)::after {
     background: var(--c);
   }
 
+  .historial summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.1rem 1.5rem;
+    min-height: 3.75rem;
+    padding-block: 0.8rem;
+    cursor: pointer;
+    list-style: none;
+    touch-action: manipulation;
+  }
+
+  .historial summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .historial summary > span {
+    grid-row: 2;
+    color: var(--ink-2);
+    text-wrap: pretty;
+  }
+
+  .historial summary > i {
+    grid-area: 1 / 2 / span 2;
+  }
+
+  .historial [open] .cambio-mas::after {
+    rotate: 0deg;
+  }
+
+  .historial details > div {
+    max-width: 46rem;
+    padding-bottom: 1.25rem;
+    text-wrap: pretty;
+  }
+
   .historial-commit {
-    justify-self: start;
+    width: fit-content;
+    margin-top: 0.75rem;
     padding: 0.1rem 0.5rem;
     border-radius: 4px;
     background: var(--rack-deep);
@@ -3531,25 +3714,53 @@
     font-size: 0.8125rem;
   }
 
+  @media (min-width: 900px) {
+    .historial summary {
+      grid-template-columns: 13rem minmax(0, 1fr) auto;
+      padding-block: 0.5rem;
+    }
+    .historial summary > span {
+      grid-row: auto;
+    }
+    .historial summary > i {
+      grid-area: auto;
+    }
+    .historial details > div {
+      margin-left: 14.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .historial details::details-content {
+      block-size: 0;
+      overflow: clip;
+      transition:
+        block-size 0.35s var(--ease),
+        content-visibility 0.35s allow-discrete;
+    }
+    .historial [open]::details-content {
+      block-size: auto;
+    }
+  }
+
   /* --- Proyecto: cómo quedó ---------------------------------------- */
-  .case-section.field {
-    padding-block: clamp(5rem, 8vw, 8rem);
+  .final-pieza {
+    display: grid;
+    gap: 1.5rem clamp(2rem, 5vw, 5rem);
+    align-items: center;
+    padding: clamp(1.5rem, 3vw, 2.75rem);
+    border-radius: 14px;
+    background: var(--c);
+    color: var(--k);
   }
 
   .cifra {
-    container-type: inline-size;
-    overflow-x: clip;
+    font-size: clamp(2.35rem, 4.4vw, 4rem);
     font-weight: 800;
-    line-height: 0.86;
-    white-space: nowrap;
-  }
-
-  .cifra > [aria-hidden] {
-    display: block;
-    margin-left: calc(var(--hueco) * -1em);
-    font-size: calc(100cqi / var(--em));
-    font-stretch: 125%;
-    letter-spacing: -0.03em;
+    font-stretch: 118%;
+    letter-spacing: -0.035em;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
 
   .cifra i {
@@ -3561,19 +3772,42 @@
     content: counter(cifra);
   }
 
-  .cifra + .prose {
-    margin-top: clamp(1.25rem, 2.2vw, 2rem);
+  .cifra + .lead {
+    max-width: 32rem;
+    margin-top: 0.75rem;
+    text-wrap: pretty;
+  }
+
+  /* Los cubos, de la tinta del proyecto; los huecos, apenas una marca en el suelo. */
+  .cubos {
+    justify-self: center;
+    width: 100%;
+    max-height: 17rem;
+    fill: var(--k);
+  }
+
+  .cubo-tapa {
+    fill: color-mix(in oklab, var(--k) 64%, var(--c));
+  }
+
+  .cubo-izq {
+    fill: color-mix(in oklab, var(--k) 84%, var(--c));
+  }
+
+  .cubos [data-hueco] {
+    opacity: 0.24;
+  }
+
+  @media (min-width: 800px) {
+    .final-pieza {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
   }
 
   .final-datos {
     display: grid;
     gap: 2.25rem clamp(1.5rem, 3.5vw, 3.5rem);
-    margin-top: clamp(2.75rem, 5vw, 4.5rem);
-  }
-
-  .final-datos li {
-    padding-top: 1.1rem;
-    border-top: 2px solid var(--k);
+    margin-top: 2.25rem;
   }
 
   .final-datos p {
@@ -3759,7 +3993,7 @@
   /* Una debajo de otra, los textos no mueven lo que tocas: aquí no hace falta guardarles sitio, y
      lo que sobraba era un hueco. */
   @media (max-width: 899.98px) {
-    .capas .muro-textos > :not([data-on]) {
+    :is(.capas, .escalera) .muro-textos > :not([data-on]) {
       display: none;
     }
   }

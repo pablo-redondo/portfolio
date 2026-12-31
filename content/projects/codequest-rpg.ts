@@ -195,8 +195,9 @@ const timer = setTimeout(() => {
 }, timeoutMs);`,
     },
     result: {
-      cifra: { numero: 244, desde: 734, despues: " kB de JS", medida: [7.646, 0.047] },
-      pie: "al entrar. Eran 734: el editor es lo que más pesa y ahora solo se descarga al abrir un reto.",
+      cifra: { numero: 244, desde: 734, despues: " kB de JS" },
+      cubos: { total: 73, llenos: 24, columnas: 10 },
+      pie: "al entrar. Eran 734: el editor es lo que más pesa y ahora solo se descarga al abrir un reto. Cada cubo son 10 kB.",
       datos: [
         {
           title: "15 retos en 6 zonas",

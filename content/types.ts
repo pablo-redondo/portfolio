@@ -83,17 +83,12 @@ export interface ProjectCable {
   ink: string;
 }
 
-/** Cómo quedó: un dato en grande y tres cosas que contar. */
+/** Cómo quedó: un dato y tres cosas que contar. */
 export interface CaseStudyResult {
-  /** Con `numero`, cuenta hasta él desde `desde`. */
-  cifra: {
-    antes?: string;
-    numero?: number;
-    desde?: number;
-    despues?: string;
-    /** Lo que ocupa su tinta y el hueco que trae a la izquierda, en `em`. Si cambia el texto, vuelve a medirlo. */
-    medida: [number, number];
-  };
+  /** Cuenta hasta `numero` desde `desde`. */
+  cifra: { antes?: string; numero: number; desde?: number; despues?: string };
+  /** La cifra, dibujada. Sin `llenos`, todos. */
+  cubos: { total: number; llenos?: number; columnas: number };
   /** Sigue la frase de la cifra. */
   pie: string;
   datos: { title: string; text: string }[];

@@ -131,8 +131,9 @@ export const laSala: Project = {
     challenge:
       "Que cupiera en el plan gratuito de Cloudflare. Da 10 ms de CPU por petición, y pintar una página gasta bastante más. La salida fue que casi nunca haya que pintarla: el Worker de delante sirve la copia guardada y solo se trabaja cuando caduca. El otro quebradero de cabeza fueron los títulos, que llenan el ancho como en un cartel de cine. El servidor calcula con las medidas de cada letra cuánto hay que estirar cada línea, así que la página llega compuesta y nada salta al cargar.",
     result: {
-      cifra: { antes: "Dónde verlo", medida: [6.972, 0.078] },
-      pie: "Cada ficha dice en qué plataformas está en España y si va con la suscripción, en alquiler o en venta.",
+      cifra: { numero: 3, despues: " maneras" },
+      cubos: { total: 3, columnas: 3 },
+      pie: "de verlo: con la suscripción, en alquiler o en venta. Cada ficha dice cuáles hay en España y en qué plataformas.",
       datos: [
         {
           title: "Para explorar",

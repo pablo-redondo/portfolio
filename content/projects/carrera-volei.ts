@@ -160,7 +160,8 @@ export const carreraVolei: Project = {
 }`,
     },
     result: {
-      cifra: { numero: 143, despues: " clubes", medida: [6.33, 0.063] },
+      cifra: { numero: 143, despues: " clubes" },
+      cubos: { total: 143, columnas: 13 },
       pie: "en 24 ligas de 12 países. Se puede jugar una carrera entera y empezar otra.",
       datos: [
         {

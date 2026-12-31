@@ -9,7 +9,7 @@ import { EvalVsWorkerDemo } from "@/components/EvalVsWorkerDemo";
 import { Flecha } from "@/components/Flecha";
 import { Final } from "@/components/Final";
 import { FlowRail } from "@/components/FlowRail";
-import { Rollo } from "@/components/Rollo";
+import { Laminas } from "@/components/Laminas";
 import { Shot, esMovil } from "@/components/Shot";
 import { Titular } from "@/components/Titular";
 import { marca } from "@/content/marcas";
@@ -158,15 +158,9 @@ export default async function ProyectoPage({ params }: Props) {
         )}
 
         {moviles.length === 0 && resto.length > 1 && (
-          <Rollo etiqueta={`Capturas de ${project.title}`} className="capturas">
-            <ul>
-              {resto.map((img) => (
-                <li key={img.base}>
-                  <Shot image={img} sizes="(min-width: 1000px) 62vw, 84vw" />
-                </li>
-              ))}
-            </ul>
-          </Rollo>
+          <div className="wrap capturas">
+            <Laminas images={resto} />
+          </div>
         )}
 
         {project.probar && (
@@ -205,26 +199,28 @@ export default async function ProyectoPage({ params }: Props) {
         </Seccion>
 
         {timeline && (
-          <section id="fases" className="case-section">
-            <div className="wrap">
-              <Titular className="d2">Por fases</Titular>
-            </div>
-            <Rollo etiqueta="Las fases, en orden" className="historial">
-              <ol>
-                {timeline.map((f) => (
-                  <li key={f.order}>
-                    <h3 className="d3">{f.label}</h3>
-                    {f.commitRange && <p className="historial-commit">{f.commitRange}</p>}
-                    <p className="font-semibold">{f.summary}</p>
-                    <p className="soft">{f.detail}</p>
-                  </li>
-                ))}
-              </ol>
-            </Rollo>
-          </section>
+          <Seccion id="fases" title="Por fases">
+            <ol className="historial">
+              {timeline.map((f) => (
+                <li key={f.order}>
+                  <details>
+                    <summary>
+                      <h3 className="d3">{f.label}</h3>
+                      <span>{f.summary}</span>
+                      <i className="cambio-mas" aria-hidden />
+                    </summary>
+                    <div>
+                      <p>{f.detail}</p>
+                      {f.commitRange && <p className="historial-commit">{f.commitRange}</p>}
+                    </div>
+                  </details>
+                </li>
+              ))}
+            </ol>
+          </Seccion>
         )}
 
-        <Seccion id="resultado" title="Cómo quedó" className="field">
+        <Seccion id="resultado" title="Cómo quedó">
           <Final result={caseStudy.result} />
         </Seccion>
 

@@ -173,7 +173,8 @@ export const netpulse: Project = {
     challenge:
       "Lo difícil de un monitor es que no acuse a quien funciona. El correo de Gmail salía caído siempre, y era Render, que bloquea ese puerto en el plan gratuito. La API de GitHub caía a ratos, y era su límite de peticiones. Ahora vigila otro puerto y distingue una caída de un «ve más despacio». Por debajo, los cinco tipos de check (HTTP, DNS, TCP, TLS y NTP) comparten una interfaz, CheckStrategy, así que añadir otro no obliga a tocar el scheduler. Este los lanza todos a la vez, y cada uno lleva su propio límite de tiempo para que un servicio colgado no retrase la ronda. El más laborioso fue el de NTP: monta a mano un paquete NTPv3 de 48 bytes sobre node:dgram y calcula el desfase del reloj con las cuatro marcas de tiempo del protocolo (T1 a T4).",
     result: {
-      cifra: { numero: 21, despues: " servicios", medida: [6.971, 0.047] },
+      cifra: { numero: 21, despues: " servicios" },
+      cubos: { total: 21, columnas: 7 },
       pie: "comprobados por la API, que está en Render. La web está en Cloudflare Workers.",
       datos: [
         {

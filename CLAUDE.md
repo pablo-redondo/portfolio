@@ -109,7 +109,7 @@ proyecto. Reglas:
 
 - **El color significa proyecto.** Sale de `cable` en `content/projects` y se pasa por las
   variables `--c` (color) y `--k` (tinta) en `style`. Fuera de eso, gris y negro; el amarillo
-  de esta web se usa además en el cierre de la portada, en `#workflow-ia` y en `/contacto`. Nada de colores
+  de esta web se usa además en el cierre de la portada, en `#workflow-ia`, en el peldaño elegido de `#experiencia` y en `/contacto`. Nada de colores
   sueltos en los componentes.
 - **Una sola familia, Archivo variable**, y el contraste sale de su eje de anchura: `.d1`,
   `.d2` y `.d3` ensanchadas, `.tape` estrecha. JetBrains Mono solo en bloques de código.
@@ -171,7 +171,7 @@ mismo de alto y de ancho: lo que cambia es su anchura (`anchos`, en `content/abo
 En el móvil las teclas van entre la letra y la explicación, que no ocupa sitio hasta que eliges: guardándoselo quedaba media pantalla en negro.
 
 `/sobre-mi` va por tramos: los cuatro datos en una fila (`.datos`; ahí hubo un equipo con ocho cables a las ocho
-aplicaciones, y los proyectos ya están en la portada y en `/proyectos`), `<Trabajos>` (el actual con el nombre a todo lo ancho, medido en `.ahora`, y los anteriores en tres columnas; fueron equipos de un armario y luego barras a escala, y no convencieron), `<AiGate>` (los controles antes de `main`)
+aplicaciones, y los proyectos ya están en la portada y en `/proyectos`), `<Escalera>` (los trabajos como peldaños en la isométrica de `<Capas>`, del primero al actual, y el último vacío: «Tu equipo», que lleva a contacto; fueron equipos de un armario, barras a escala y un nombre a todo lo ancho, y no convencieron), `<AiGate>` (los controles antes de `main`)
 y `<StackMuro>`, un muro de letras donde la anchura de cada tecnología es en cuántos proyectos está (`--n`): antes era una
 tabla de cables que ocupaba un tercio de la página. Al elegir una, el panel dice por qué y enciende sus proyectos; al
 señalar un proyecto se marcan las suyas con su color. Va en negro (`.placa.live`) y con el panel claro. Las
@@ -182,10 +182,11 @@ regla. Todo es CSS y componentes de servidor; lo decorativo lleva `aria-hidden`.
 La cabecera del proyecto lleva una sola frase y los botones; los avisos de la demo van en su sección, «Probar la demo».
 La página de proyecto se lee como una pull request: `<Decisiones>` son desplegables (`<details>`) con los dos renglones de un diff
 (`swap: { from, to }`), el que se quita y el que se pone, y el porqué dentro; abierto, coge el color del proyecto. Con todo a la vista
-CodeQuest pasaba de los 12.000 px en el móvil. «Lo difícil» va en negro y a sangre. Las capturas y las fases se deslizan de lado con
-`<Rollo>` (su margen va en `cqi`: con `vw` contaba la barra de scroll y se corría 7 px; pruébalo con la barra visible) y `<FlowRail>` cuenta qué pasa por dentro.
-«Cómo quedó» es `<Final>`: a sangre, del color del proyecto, con su dato llenando el renglón (`cifra`, en `caseStudy.result`; su `medida` se
-saca con la fuente y se vuelve a medir si cambia el texto) y tres hechos cortos. «Con qué está hecho» es `<Capas>`: el stack como una pila de
+CodeQuest pasaba de los 12.000 px en el móvil. «Lo difícil» va en negro y a sangre. Las capturas van en `<Laminas>`, todas a la vista: una abierta y las demás
+en una rendija que se abre al tocarla; «Por fases» es un `git log` con el detalle dentro. Las dos fueron tiras que se deslizaban de lado: nada de sliders. Los anchos
+se miden en `cqi`, no en `vw`, que cuenta la barra de scroll y descuadra 7 px. `<FlowRail>` cuenta qué pasa por dentro.
+«Cómo quedó» es `<Final>`: una pieza del color del proyecto con su dato (`cifra`) dibujado en cubos (`<Cubos>`, uno por cosa contada) y tres hechos cortos.
+A sangre y con la cifra a todo lo ancho era exagerado: no la agrandes. «Con qué está hecho» es `<Capas>`: el stack como una pila de
 bloques en isométrica con CSS 3D, la captura de la web encima, y al tocar uno sale y dice qué lleva. Antes eran un párrafo y una lista, y quedaban planos. Lo que digan
 tiene que poder comprobarse en el código del proyecto.
 
@@ -197,7 +198,7 @@ casillas ya son las filas de la página). Si se le añade algo, comprueba que si
 
 ### Client components
 
-Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Averia`, `Muro`, `Copiar`, `Telefono`, `Escudos`, `Pagina`, `Rollo`, `Capas`,
+Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Averia`, `Muro`, `Copiar`, `Telefono`, `Escudos`, `Pagina`, `Laminas`, `Escalera`, `Capas`,
 `EvalVsWorkerDemo` e `ImageRetry`, que vuelve a pedir las imágenes que fallan. `useDeploymentStatus` comparte la petición a `/api/status` entre los LEDs
 y la tabla.
 

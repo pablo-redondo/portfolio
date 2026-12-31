@@ -174,7 +174,8 @@ export const restaurant: Project = {
     challenge:
       "Lo que más se nota desde fuera es que la API se duerme. Fly.io apaga la máquina cuando no hay tráfico y la primera petición después puede tardar varios segundos. Probé a mantenerla despierta con un workflow programado cada cinco minutos, pero GitHub lo ejecutaba unas cinco veces al día y acabó desactivándolo. Ahora la despierta la propia web en cuanto entras, para que esté lista cuando vayas a reservar. Si vas muy rápido, la espera sigue ahí. Por dentro, los errores pasan por un único middleware (errorHandler) que convierte los de negocio (AppError) y los códigos de Postgres (23505 si hay duplicado, 23503 si falla una clave foránea) en respuestas HTTP coherentes. Así ningún controlador repite su try/catch.",
     result: {
-      cifra: { antes: "Entra ", numero: 1, desde: 8, despues: " de 8", medida: [6.889, 0.078] },
+      cifra: { antes: "Entra ", numero: 1, desde: 8, despues: " de 8" },
+      cubos: { total: 8, llenos: 1, columnas: 4 },
       pie: "Un test lanza ocho reservas a la vez contra un PostgreSQL de verdad y solo una se queda con la mesa.",
       datos: [
         {
