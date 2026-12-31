@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Costumbres } from "@/components/Costumbres";
+import { Averia, type Opcion } from "@/components/Averia";
 import { Escudos } from "@/components/Escudos";
 import { HeroStage } from "@/components/HeroStage";
 import { LiveStatus } from "@/components/LiveStatus";
@@ -7,7 +7,7 @@ import type { PatchPort } from "@/components/PatchPanel";
 import { Plug } from "@/components/Plug";
 import { esMovil } from "@/components/Shot";
 import { Titular } from "@/components/Titular";
-import { HABITS } from "@/content/about";
+import { AVERIA } from "@/content/about";
 import { marca } from "@/content/marcas";
 import { HOME_HERO } from "@/content/home";
 import { projects } from "@/content/projects";
@@ -26,9 +26,9 @@ const PORTS: PatchPort[] = projects.map((p) => ({
   images: esMovil(p.images[0]) ? p.images : p.images.slice(0, 1),
 }));
 
-const COSTUMBRES = HABITS.map(({ slug, ...h }) => {
+const OPCIONES: Opcion[] = AVERIA.opciones.map(({ slug, ...o }) => {
   const cable = projects.find((p) => p.slug === slug)?.cable;
-  return { ...h, color: cable?.color, ink: cable?.ink };
+  return { ...o, color: cable?.color, ink: cable?.ink };
 });
 
 const DESPLIEGUES = projects.flatMap((p) =>
@@ -60,10 +60,10 @@ export default function HomePage() {
           <div className="cabeza">
             <Titular className="d2">Lo que me traigo de la red</Titular>
             <p className="lead soft">
-              Trabajo dando soporte a una red corporativa. Eso se nota en cómo programo.
+              Una web deja de responder. Elige qué harías tú y te cuento qué haría yo.
             </p>
           </div>
-          <Costumbres items={COSTUMBRES} />
+          <Averia antes={AVERIA.antes} opciones={OPCIONES} />
         </div>
       </section>
 

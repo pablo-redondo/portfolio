@@ -3,7 +3,6 @@ import { AiGate } from "@/components/AiGate";
 import { JobRack } from "@/components/JobRack";
 import { StackMuro } from "@/components/StackMuro";
 import { Titular } from "@/components/Titular";
-import { Uplink } from "@/components/Uplink";
 import { GAPS } from "@/content/about";
 import { SITE } from "@/content/site";
 
@@ -29,7 +28,7 @@ export default function SobreMiPage() {
     <>
       <section className="wrap pt-32 pb-24 md:pt-44 md:pb-32">
         <Titular as="h1" className="d1">De mantener redes a construir aplicaciones</Titular>
-        <div className="mt-8 mb-12 md:mt-10 md:mb-16">
+        <div className="mt-8 md:mt-10">
           <p className="lead max-w-2xl">
             Trabajo en soporte de redes y me formé como desarrollador web. Hago proyectos
             completos, de la base de datos al despliegue, y me quedo con ellos después para
@@ -41,7 +40,17 @@ export default function SobreMiPage() {
             </a>
           )}
         </div>
-        <Uplink facts={FICHA} />
+        <dl className="datos">
+          {FICHA.map((f) => (
+            <div key={f.label}>
+              <dt>
+                {f.wait && <span className="port-led" data-led="loading" aria-hidden />}
+                {f.label}
+              </dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section id="experiencia" className="placa live overflow-x-clip">
@@ -79,22 +88,24 @@ export default function SobreMiPage() {
       </section>
 
       <section className="wrap py-24 md:py-32">
-        <div className="cabeza">
-          <Titular className="d2">Lo que todavía no sé hacer</Titular>
-          <p className="lead soft">
-            Lo relleno ya lo hago; lo hueco, todavía no. Prefiero decirlo yo antes de la entrevista.
-          </p>
-        </div>
+        <h2 className="aun">
+          <span>Lo que</span> <span className="aun-todavia">todavía</span> <span>no sé hacer</span>
+        </h2>
+        <p className="lead soft sigue mt-5">Prefiero decirlo yo antes de la entrevista.</p>
         <ul className="faltas">
           {GAPS.map((g) => (
-            <li key={g.falta}>
-              <h3>
-                {g.tengo && `${g.tengo} `}
-                <span className="hueca" data-t={g.falta}>
-                  <span>{g.falta}</span>
-                </span>
-              </h3>
-              <p className="soft">{g.body}</p>
+            <li key={g.title}>
+              <h3 className="d3">{g.title}</h3>
+              <dl>
+                <div>
+                  <dt>Tengo</dt>
+                  <dd>{g.tengo}</dd>
+                </div>
+                <div data-falta>
+                  <dt>Me falta</dt>
+                  <dd>{g.falta}</dd>
+                </div>
+              </dl>
             </li>
           ))}
         </ul>
