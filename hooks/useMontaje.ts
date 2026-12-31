@@ -10,10 +10,10 @@ const GUION = [
   ["titular", ".titular"],
   [
     "texto",
-    ".titular:not(h1) ~ .lead, .sigue, .case-section > .prose, .decision > :is(h3, .prose), .phases > li, .gate-from, .gate li, .gate-to, .flow li",
+    ".titular:not(h1) ~ .lead, .sigue, .case-section > .prose, .decision > :is(h3, .prose), .phases > li, .gate-from, .gate li, .gate-to, .flow li, .faltas > li",
   ],
   ["fila", ".live-row, .rows-soft > li, .taps > div, .privacidad > div"],
-  ["hueco", ".faltas li"],
+  ["aun", ".aun"],
   ["muro", ".muro"],
   ["unidad", ".unit, .final-toma"],
   ["barras", ".bars"],
@@ -37,7 +37,8 @@ const GESTOS = new Set([
   "escudo-sella",
   "tapa-recoge",
   "pie-sube",
-  "se-vacia",
+  "aun-aprieta",
+  "aun-cabe",
 ]);
 
 /** Se monta entero en lo que tarda en subir del borde de abajo a esta altura de la pantalla. */

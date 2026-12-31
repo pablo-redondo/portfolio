@@ -58,7 +58,7 @@ el panel de parcheo, las OG, el sitemap y el endpoint de estado.
   `pablo-redondo-dev.ts`: el propio portfolio listado como un proyecto más (con su
   `demoUrl` apuntando a producción, así que también entra en `/api/status`).
 - `content/site.ts`, `home.ts`, `about.ts`, `experience.ts`, `stack.ts` — datos del sitio,
-  hero, costumbres/carencias/reglas de IA, experiencia y stack de `/sobre-mi`.
+  hero, avería/carencias/reglas de IA, experiencia y stack de `/sobre-mi`.
 - `content/marcas.ts` — el logotipo de cada proyecto en SVG, el mismo que lleva su web en la pestaña. Lo pintan la
   cabecera del proyecto y su OG. El de esta web (`app/icon.svg`) es «PR» dibujado como una pull request; sin su cuadrado y con la tinta de donde se
   ponga es `<Logo>`: la cabecera, junto al nombre, y la tapa del pie. Cada uno es
@@ -166,18 +166,17 @@ proyecto. Reglas:
 En la portada, el paquete de cada fila de `<LiveStatus>` y la luz de cada cable de `<PatchPanel>`
 van y vuelven en `latencyMs` × 20 (`content/camara-lenta.ts`): es un dato, no un adorno, y el
 texto de la tabla cita esa cifra. Los dos enlaces de abajo del panel van sin toma: con ocho cables encima sobraban. «Lo que me traigo
-de la red» es `<Costumbres>`: tres paneles negros y solo uno abierto, del color de su proyecto (el de Indra, en claro). Eran tres
-tarjetas con el mismo peso y no se leía ninguna. Se abre al señalarlo o pulsarlo, con el nombre pasando de estrecho a ancho, y su
-escena corre una vez, no en bucle. Las escenas se escriben con el último fotograma como estado base, para que sin animación se
-entiendan igual.
+de la red» es `<Averia>`: una web no responde y tú eliges qué harías con tres teclas; cada una acaba en una costumbre y su proyecto, y pone la
+pantalla de su color. Se probó con tres tarjetas y con tres paneles, y había que leerlo todo para enterarse. La letra grande mide siempre lo
+mismo de alto y de ancho: lo que cambia es su anchura (`anchos`, en `content/about.ts`), medida con la fuente. Si cambia un texto, vuelve a medirla.
 
-`/sobre-mi` es una sola instalación contada por tramos: `<Uplink>` (del equipo a las ocho
-aplicaciones), `<JobRack>` (trabajos como equipos), `<AiGate>` (los controles antes de `main`)
+`/sobre-mi` va por tramos: los cuatro datos en una fila (`.datos`; ahí hubo un equipo con ocho cables a las ocho
+aplicaciones, y los proyectos ya están en la portada y en `/proyectos`), `<JobRack>` (trabajos como equipos), `<AiGate>` (los controles antes de `main`)
 y `<StackMuro>`, un muro de letras donde la anchura de cada tecnología es en cuántos proyectos está (`--n`): antes era una
 tabla de cables que ocupaba un tercio de la página. Al elegir una, el panel dice por qué y enciende sus proyectos; al
-señalar un proyecto se marcan las suyas con su color. Va en negro (`.placa.live`) y con el panel claro; las
-carencias, en gris y sin nada que tocar: con el mismo fondo parecían una sola sección. En `GAPS`, lo que ya hace va en letra rellena
-(`tengo`) y lo que no, hueca (`falta`), que se vacía al bajar: tiene que ser verdad palabra por palabra. Los cables que no son de un proyecto van en gris, por la primera
+señalar un proyecto se marcan las suyas con su color. Va en negro (`.placa.live`) y con el panel claro. Las
+carencias van en gris y sin nada que tocar: en el titular (`.aun`), «todavía» se abre paso y las demás palabras se aprietan, y sus tres
+partes llenan el renglón justo (si cambia la frase, vuelve a medir los divisores). Debajo, en `GAPS`, lo que tengo y lo que me falta: tiene que ser verdad palabra por palabra. Los cables que no son de un proyecto van en gris, por la primera
 regla. Todo es CSS y componentes de servidor; lo decorativo lleva `aria-hidden`.
 
 La cabecera del proyecto lleva una sola frase y los botones; los avisos de la demo van en su sección, «Probar la demo».
@@ -194,7 +193,7 @@ tomas ya son las filas de la página). Si se le añade algo, comprueba que sigue
 
 ### Client components
 
-Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Costumbres`, `Muro`, `Copiar`, `Telefono`, `Escudos`, `Pagina`,
+Casi todo es server component. Cliente: `Header`, `HeroStage`, `PatchPanel`, `LiveStatus`, `Averia`, `Muro`, `Copiar`, `Telefono`, `Escudos`, `Pagina`,
 `EvalVsWorkerDemo` e `ImageRetry`, que vuelve a pedir las imágenes que fallan. `useDeploymentStatus` comparte la petición a `/api/status` entre los LEDs
 y la tabla.
 

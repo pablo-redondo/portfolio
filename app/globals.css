@@ -1478,405 +1478,204 @@
     }
   }
 
-  /* --- Costumbres ---------------------------------------------------
-     Tres paneles de chasis y uno abierto, del color de su proyecto. Cerrado, el nombre va
-     de canto y estrecho; al abrirse, la letra se ensancha con él. */
-  .costumbres {
+  /* --- La avería ------------------------------------------------------
+     Un aparato con una pantalla y tres teclas. Lo que pasa al pulsar sale en letra del mismo
+     alto y del mismo ancho siempre: si el texto es más largo, la letra se aprieta. */
+  .averia {
+    --margen: clamp(1.15rem, 2.8vw, 2.5rem);
     container-type: inline-size;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.6rem;
-  }
-
-  .costumbre {
-    --c: var(--paper);
-    --k: var(--ink);
-    position: relative;
-    overflow: clip;
-    border-radius: 12px;
+    padding: 0.6rem;
+    border-radius: 16px;
     background: var(--chassis);
     color: var(--on-chassis);
-    transition:
-      background 0.35s,
-      color 0.2s;
   }
 
-  .costumbre[data-on] {
-    background: var(--c);
+  .averia-pantalla {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 3.4vw, 3rem);
+    overflow: clip;
+    padding: calc(var(--margen) * 0.9) var(--margen) var(--margen);
+    border-radius: 10px;
+    background: #0c0d0e;
+    transition: color 0.2s 0.05s;
+  }
+
+  .averia[data-elegida] .averia-pantalla {
     color: var(--k);
   }
 
-  .costumbre button {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    padding: 1.15rem 1.25rem;
-    text-align: left;
-    cursor: pointer;
-    outline-offset: -6px;
+  /* El color sale de la tecla que has pulsado y tapa al de antes, que espera debajo. */
+  .averia-olas i {
+    position: absolute;
+    inset: 0;
+    clip-path: circle(0 at calc((var(--n) + 0.5) * 100% / 3) 100%);
+    transition: clip-path 0s 0.6s;
   }
 
-  .costumbre[data-on] button {
-    cursor: default;
+  .averia-olas i[data-on] {
+    z-index: 1;
+    clip-path: circle(150% at calc((var(--n) + 0.5) * 100% / 3) 100%);
+    transition: clip-path 0.6s cubic-bezier(0.3, 0.6, 0.2, 1);
   }
 
-  .costumbre-titulo {
-    font-size: 1.5rem;
-    line-height: 1.08;
+  .averia-letras,
+  .averia-dice {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .averia-letras > *,
+  .averia-dice > * {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .averia-letras > [data-on],
+  .averia-dice > [data-on] {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .averia-letras {
+    font-size: calc((100cqi - 1.2rem - 2 * var(--margen)) / 5.12);
+    line-height: 0.92;
     font-weight: 800;
-    letter-spacing: -0.03em;
-    word-spacing: 0.06em;
-    font-stretch: 75%;
-    transition: font-stretch 0.5s var(--ease);
+    letter-spacing: -0.045em;
+    white-space: nowrap;
   }
 
-  .costumbre[data-on] .costumbre-titulo {
-    font-stretch: 112%;
+  .averia-letras span {
+    display: block;
+    font-stretch: 62%;
+    transition: font-stretch 0.15s;
   }
 
-  .costumbre-lomo {
-    display: none;
+  .averia-letras [data-on] span {
+    font-stretch: var(--dos);
+    transition: font-stretch 0.65s cubic-bezier(0.3, 0.9, 0.2, 1);
   }
 
-  .costumbre-cuerpo {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.5s var(--ease);
-  }
-
-  .costumbre[data-on] .costumbre-cuerpo {
-    grid-template-rows: 1fr;
-  }
-
-  .costumbre-cuerpo > div {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1.75rem;
-    min-height: 0;
-    overflow: hidden;
-    padding-inline: 1.25rem;
-  }
-
-  .costumbre-texto {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    justify-items: start;
-    align-content: space-between;
-    gap: 1.25rem;
+  .averia-dice {
+    align-items: end;
     text-wrap: pretty;
   }
 
-  .costumbre .btn {
+  .averia-dice > [data-on] {
+    transition: opacity 0.3s 0.2s;
+  }
+
+  .averia-dice > div,
+  .averia-dice > div > div {
+    display: grid;
+    justify-items: start;
+    align-content: space-between;
+    gap: 1.1rem;
+    height: 100%;
+  }
+
+  .averia-dice h3,
+  .averia-dice > p {
+    font-size: clamp(1.45rem, 2.5vw, 2.25rem);
+    line-height: 1.08;
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .averia-dice .btn {
     gap: 0.7rem;
-    max-width: 100%;
-    padding-inline: clamp(0.8rem, 4vw, 1.5rem);
-    white-space: normal;
     border-color: var(--k);
     background: var(--k);
     color: var(--c);
   }
 
-  .costumbre .btn svg {
+  .averia-dice .btn svg {
     width: 1.15em;
     transition: translate 0.25s var(--ease);
   }
 
-  .costumbre .btn:is(:hover, :focus-visible) svg {
+  .averia-dice .btn:is(:hover, :focus-visible) svg {
     translate: 0.25rem;
   }
 
-  .escena {
-    min-height: 9rem;
-    margin-bottom: 1.25rem;
-    font-weight: 800;
-  }
-
-  @media (min-width: 900px) {
-    .costumbres {
-      --alto: clamp(30rem, 48rem - 22vw, 36rem);
-      --canto: clamp(5.25rem, 8.5vw, 7.5rem);
-      --abierto: calc(100cqi - 2 * var(--canto) - 1.2rem);
-      --margen: clamp(1.75rem, 2.6vw, 2.5rem);
-      display: flex;
-      height: var(--alto);
-    }
-
-    .costumbre {
-      flex: 0 0 var(--canto);
-      transition:
-        flex-basis 0.6s cubic-bezier(0.6, 0, 0.1, 1),
-        background 0.35s,
-        color 0.2s;
-    }
-
-    .costumbre[data-on] {
-      flex-basis: var(--abierto);
-    }
-
-    /* Cerrado, se pulsa el panel entero. Abierto mide lo mismo, con el cuerpo por encima: si
-       encogía, el nombre de canto, que cuelga de él, daba un salto al irse. */
-    .costumbre button {
-      position: absolute;
-      inset: 0;
-      align-items: start;
-      padding: 0;
-    }
-
-    .costumbre-lomo {
-      position: absolute;
-      bottom: 1.5rem;
-      left: calc(var(--canto) / 2);
-      display: block;
-      translate: -50% 0;
-      rotate: 180deg;
-      writing-mode: vertical-rl;
-      font-size: clamp(2.5rem, 4vw, 3.4rem);
-      line-height: 1;
-      font-weight: 800;
-      font-stretch: 62%;
-      letter-spacing: -0.01em;
-      /* A esta anchura el espacio de la fuente casi no se ve: se leía «Porfases». */
-      word-spacing: 0.14em;
-      white-space: nowrap;
-      transition:
-        opacity 0.2s 0.25s,
-        font-stretch 0.35s var(--ease);
-    }
-
-    .costumbre:not([data-on]):hover .costumbre-lomo {
-      font-stretch: 78%;
-    }
-
-    .costumbre[data-on] .costumbre-lomo {
-      opacity: 0;
-      transition-delay: 0s;
-    }
-
-    .costumbre-titulo {
-      position: absolute;
-      top: calc(var(--margen) - 0.2rem);
-      left: var(--margen);
-      font-size: min(calc((var(--abierto) - 2 * var(--margen)) / 15.6), 3.9rem);
-      line-height: 1;
-      letter-spacing: -0.04em;
-      font-stretch: 62%;
-      white-space: nowrap;
-      opacity: 0;
-      transition:
-        font-stretch 0.2s,
-        opacity 0.12s;
-    }
-
-    .costumbre-titulo > span {
-      display: block;
-    }
-
-    .costumbre[data-on] .costumbre-titulo {
-      font-stretch: 125%;
-      opacity: 1;
-      transition:
-        font-stretch 0.8s cubic-bezier(0.5, 0, 0.1, 1) 0.1s,
-        opacity 0.2s 0.15s;
-    }
-
-    .costumbre-cuerpo {
-      position: absolute;
-      z-index: 1;
-      inset: auto auto 0 0;
-      display: block;
-      width: var(--abierto);
-      height: calc(var(--alto) - 12rem);
-      opacity: 0;
-      transition: opacity 0.12s;
-    }
-
-    .costumbre[data-on] .costumbre-cuerpo {
-      opacity: 1;
-      transition: opacity 0.3s 0.3s;
-    }
-
-    .costumbre-cuerpo > div {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-      gap: clamp(2rem, 4vw, 4rem);
-      height: 100%;
-      padding: 0 var(--margen) var(--margen);
-    }
-
-    .escena {
-      height: 100%;
-      margin: 0;
-    }
-  }
-
-  .escena[data-escena="causa"] {
+  .averia-teclas {
     display: grid;
-    align-content: end;
-    justify-items: start;
     gap: 0.5rem;
-    font-size: clamp(2rem, 3.75vw, 3.4rem);
-    line-height: 1;
-    letter-spacing: -0.03em;
   }
 
-  .escena[data-escena="causa"] span {
-    position: relative;
-    padding: 0.18em 0.32em;
-    margin-left: -0.32em;
-    font-stretch: 62%;
-    opacity: 0.55;
+  .averia-teclas button {
+    --canto: 6px;
+    min-height: 3.6rem;
+    padding: 0.5rem 0.75rem calc(0.5rem + var(--canto));
+    border-radius: 10px;
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: inset 0 calc(-1 * var(--canto)) var(--rule);
+    font-size: clamp(1.2rem, 2vw, 1.75rem);
+    line-height: 1.1;
+    font-weight: 800;
+    font-stretch: 112%;
+    letter-spacing: -0.025em;
+    cursor: pointer;
+    touch-action: manipulation;
+    outline-offset: -8px;
+    transition:
+      translate 0.12s,
+      box-shadow 0.12s,
+      background 0.2s;
   }
 
-  .escena[data-escena="causa"] span::after {
-    content: "";
-    position: absolute;
-    inset: calc(50% - 0.02em) 0.2em auto;
-    height: 0.1em;
-    background: currentColor;
-    transform-origin: 0;
+  .averia-teclas button:not([aria-pressed="true"]):hover {
+    background: #fff;
   }
 
-  .escena[data-escena="causa"] b {
-    padding: 0.28em 0.4em 0.32em;
-    border-radius: 6px;
-    background: var(--k);
-    color: var(--c);
-    font-stretch: 125%;
+  .averia-teclas button:is(:active, [aria-pressed="true"]) {
+    --canto: 1px;
+    translate: 0 3px;
   }
 
-  .escena[data-escena="fases"] {
-    display: grid;
-    grid-template-rows: 1fr auto;
-    gap: 0.9rem;
+  .averia-teclas [aria-pressed="true"] {
+    background: var(--c);
+    color: var(--k);
+    box-shadow: none;
+    cursor: default;
   }
 
-  .fases-red {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: minmax(3.1rem, 1fr);
-    gap: 0.45rem;
-  }
-
-  .fases-red > span,
-  .fases-red i {
-    display: grid;
-    place-items: center;
-    border-radius: 6px;
-    font-style: normal;
-    font-stretch: 90%;
-  }
-
-  .fases-red > span {
-    position: relative;
-    background: color-mix(in oklab, var(--c), black 22%);
-  }
-
-  .fases-red i {
-    position: absolute;
-    inset: 0;
-    background: var(--k);
-    color: color-mix(in oklab, var(--c), black 15%);
-  }
-
-  .escena[data-escena="fases"] b {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
-    font-size: 1.15rem;
-    font-stretch: 115%;
-  }
-
-  .escena[data-escena="fases"] b::before {
-    content: "";
-    width: 0.85rem;
-    height: 0.85rem;
-    border-radius: 3px;
-    background: var(--led-on);
-  }
-
-  .escena[data-escena="leer"] {
-    display: grid;
-    min-height: 12rem;
-    align-content: space-between;
-  }
-
-  .escena[data-escena="leer"] span {
-    height: 0.95rem;
-    border-radius: 3px;
-    background: color-mix(in oklab, var(--k), var(--c) 62%);
-  }
-
-  .escena[data-escena="leer"] span[data-cambia] {
-    background: var(--k);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .costumbre[data-on] {
-      .escena[data-escena="causa"] span {
-        animation: causa-descarta 0.5s var(--ease) 0.95s backwards;
-      }
-      .escena[data-escena="causa"] span::after {
-        animation: causa-tacha 0.4s var(--ease) 0.75s backwards;
-      }
-      .escena[data-escena="causa"] span + span {
-        animation-delay: 1.55s;
-      }
-      .escena[data-escena="causa"] span + span::after {
-        animation-delay: 1.35s;
-      }
-      .escena[data-escena="causa"] b {
-        animation: causa-queda 0.7s cubic-bezier(0.5, 0, 0.1, 1) 1.95s backwards;
-      }
-      .fases-red i {
-        animation: fases-pasa 0.4s var(--ease) calc(0.7s + var(--n) * 0.16s) backwards;
-      }
-      .escena[data-escena="leer"] span {
-        animation: leer-pasa 0.4s calc(0.7s + var(--n) * 0.2s) backwards;
-      }
-      .escena[data-escena="leer"] span[data-cambia] {
-        animation:
-          leer-pasa 0.4s 1.5s backwards,
-          leer-cambia 0.6s cubic-bezier(0.5, 0, 0.1, 1) 2.7s backwards;
-        transform-origin: 0;
-      }
+  @media (min-width: 700px) {
+    .averia-letras {
+      /* En un renglón. */
+      font-size: calc((100cqi - 1.2rem - 2 * var(--margen)) / 7.34);
+      word-spacing: 0.06em;
     }
-  }
 
-  @keyframes causa-descarta {
-    from {
-      font-stretch: 100%;
-      opacity: 1;
+    .averia-letras span {
+      display: inline;
     }
-  }
 
-  @keyframes causa-tacha {
-    from {
-      transform: scaleX(0);
+    .averia-letras [data-on] span {
+      font-stretch: var(--uno);
     }
-  }
 
-  @keyframes causa-queda {
-    from {
-      font-stretch: 100%;
-      background: transparent;
-      color: var(--k);
+    .averia-dice > div {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(1.5rem, 4vw, 4rem);
     }
-  }
 
-  @keyframes fases-pasa {
-    from {
-      clip-path: inset(0 100% 0 0 round 6px);
+    .averia-teclas {
+      grid-template-columns: repeat(3, 1fr);
     }
-  }
 
-  @keyframes leer-pasa {
-    from {
-      opacity: 0.35;
-    }
-  }
-
-  @keyframes leer-cambia {
-    from {
-      background: color-mix(in oklab, var(--k), var(--c) 62%);
-      transform: scaleX(0.55);
+    .averia-teclas button {
+      min-height: clamp(4rem, 6.4vw, 5.5rem);
     }
   }
 
@@ -2013,236 +1812,29 @@
     border-top-color: var(--rule);
   }
 
-  /* --- Sobre mí: del equipo a las aplicaciones --------------------- */
-  .uplink {
-    container-type: inline-size;
-  }
-
-  .uplink-box {
-    position: relative;
-    z-index: 1;
-    padding: clamp(1.25rem, 2.4vw, 2rem);
-    border-radius: 12px;
-    background: var(--chassis);
-    color: var(--on-chassis);
-  }
-
-  .uplink-box dl {
+  /* --- Sobre mí: los cuatro datos ---------------------------------- */
+  .datos {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
     gap: 1.1rem 2rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: 1.35rem;
+    border-top: 2px solid var(--ink);
   }
 
-  .uplink-box dt {
+  .datos dt {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    color: var(--on-chassis-2);
+    color: var(--ink-2);
   }
 
-  .uplink-box dd {
+  .datos dd {
     font-size: 1.1875rem;
     line-height: 1.3;
     font-weight: 700;
     font-stretch: 108%;
-  }
-
-  .uplink-ports,
-  .uplink-fan {
-    display: none;
-  }
-
-  /* En el móvil el abanico no cabe: los cables bajan en fila por la izquierda
-     y cada uno gira al llegar a su aplicación. El primero en girar va por
-     dentro, para que ninguno se cruce. */
-  .uplink-apps {
-    --carril: 0.85rem;
-    --fila: 4.75rem;
-    padding-left: 1.1rem;
-  }
-
-  .uplink-apps li {
-    position: relative;
-    height: var(--fila);
-    padding: 1rem 0 0 calc(var(--n) * var(--carril) + 0.9rem);
-  }
-
-  /* Aquí el cable es un codo hecho con dos bordes: el filo, el color y el brillo. */
-  .cabo {
-    --g: 10px;
-    --r: 1.4rem;
-    left: calc((var(--n) - 1 - var(--i)) * var(--carril));
-    right: calc(100% - var(--n) * var(--carril) - 1rem);
-    bottom: calc((var(--fila) - 1rem) / 2 - var(--g) / 2);
-    height: calc(var(--i) * var(--fila) + (var(--fila) + 1rem) / 2 + var(--g) / 2);
-    border-color: color-mix(in oklab, var(--c), black 26%);
-    border-width: 0 0 var(--g) var(--g);
-    border-bottom-left-radius: var(--r);
-    pointer-events: none;
-  }
-
-  .cabo,
-  .cabo::before,
-  .cabo::after {
-    position: absolute;
-    border-style: solid;
-  }
-
-  .cabo::before {
-    content: "";
-    inset: 0 0 calc(1.5px - var(--g)) calc(1.5px - var(--g));
-    border-color: var(--c);
-    border-width: 0 0 calc(var(--g) - 3px) calc(var(--g) - 3px);
-    border-bottom-left-radius: calc(var(--r) - 1.5px);
-  }
-
-  .cabo::after {
-    content: "";
-    inset: 0 0 calc(5.5px - var(--g)) calc(3px - var(--g));
-    border-color: rgb(255 255 255 / 0.45);
-    border-width: 0 0 1.5px 1.5px;
-    border-bottom-left-radius: calc(var(--r) - 3px) calc(var(--r) - 5.5px);
-  }
-
-  .app {
-    display: grid;
-    grid-template: minmax(0, 1fr) / 5rem minmax(0, 1fr);
-    align-items: center;
-    height: 100%;
-    overflow: hidden;
-    border-radius: 7px;
-    background: var(--c);
-    color: var(--k);
-    font-weight: 700;
-    font-stretch: 105%;
-  }
-
-  .app-bar {
-    order: 2;
-    padding-inline: 0.8rem;
-    white-space: nowrap;
-  }
-
-  .app .shot {
-    width: calc(100% - 4px);
-    height: calc(100% - 8px);
-    margin: 4px 0 4px 4px;
-    border-radius: 4px;
-    object-fit: cover;
-    box-shadow: none;
-  }
-
-  @media (max-width: 359px) {
-    .uplink-apps {
-      --carril: 0.8rem;
-      padding-left: 0.8rem;
-    }
-    .app {
-      grid-template-columns: 4rem minmax(0, 1fr);
-      font-size: 0.9375rem;
-      font-stretch: 88%;
-    }
-    .app-bar {
-      padding-inline: 0.6rem 0;
-    }
-  }
-
-  @media (min-width: 900px) {
-    .uplink-box {
-      padding-bottom: 5.5rem;
-    }
-
-    .uplink-ports {
-      display: block;
-    }
-
-    .uplink-ports > span {
-      position: absolute;
-      left: var(--x);
-      bottom: 0;
-      width: 2.3rem;
-      translate: -50%;
-    }
-
-    .uplink-ports .port-hole {
-      display: block;
-      width: 100%;
-    }
-
-    /* A la medida del cable, que crece con el ancho. */
-    .uplink-ports .rj45 {
-      position: relative;
-      width: 2.06cqw;
-      margin: -1.1rem auto -0.5rem;
-    }
-
-    .uplink-fan {
-      display: block;
-      width: 100%;
-      overflow: visible;
-    }
-
-    .uplink-apps {
-      display: grid;
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(0, 1fr);
-      padding: 0;
-    }
-
-    .uplink-apps li {
-      height: auto;
-      padding: var(--baja) 0.4rem 0;
-    }
-
-    .cabo {
-      display: none;
-    }
-
-    .app {
-      position: relative;
-      display: block;
-      overflow: visible;
-      height: auto;
-      padding: 0 5px 5px;
-      border-radius: 9px;
-      box-shadow: 0 14px 28px -14px rgb(0 0 0 / 0.45);
-      transition: transform 0.35s var(--ease);
-    }
-
-    /* El pasacables por el que entra en la ventana. */
-    .app::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: calc(100% - 1px);
-      width: 2.2cqw;
-      height: 0.55rem;
-      translate: -50%;
-      border: 1.5px solid color-mix(in oklab, var(--c), black 26%);
-      border-bottom: 0;
-      border-radius: 4px 4px 0 0;
-      background: var(--c);
-    }
-
-    .app-bar {
-      display: block;
-      padding: 0.35rem 0.3rem;
-      font-size: 0.9375rem;
-    }
-
-    .app .shot {
-      width: 100%;
-      height: auto;
-      margin: 0;
-      aspect-ratio: 4 / 3;
-      border-radius: 5px;
-    }
-
-    .app:hover,
-    .app:focus-visible {
-      transform: translateY(6px) scale(1.06);
-      z-index: 2;
-    }
+    text-wrap: balance;
   }
 
   /* --- Trabajos: equipos en el armario ----------------------------- */
@@ -2624,68 +2216,97 @@
   }
 
   /* --- Lo que falta ------------------------------------------------ */
-  /* Sin cables a propósito: debajo está el pie, que ya son cuatro, y juntos cansaban. */
-  .faltas {
+  /* «Lo que no sé hacer» llena el renglón él solo; al entrar «todavía», ancho del todo, los demás
+     se aprietan para hacerle sitio. Los divisores son lo que mide cada renglón, en `em`. */
+  .aun {
     container-type: inline-size;
+    line-height: 0.95;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+
+  .aun > span {
+    display: block;
+    letter-spacing: -0.045em;
+    font-size: calc(100cqi / 4.42);
+    font-stretch: 79%;
+    word-spacing: 0.06em;
+  }
+
+  .aun > .aun-todavia {
+    font-stretch: 125%;
+  }
+
+  .faltas {
     display: grid;
     gap: 2.5rem;
+    margin-top: clamp(2.5rem, 4.5vw, 4rem);
   }
 
-  .faltas li {
-    display: grid;
-    gap: 0.9rem;
+  .faltas dl > div {
+    margin-top: 1.1rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--ink);
   }
 
-  .faltas h3 {
-    font-size: clamp(1.5rem, 7.4cqi, 2.9rem);
-    line-height: 1.05;
-    font-weight: 800;
-    font-stretch: 125%;
-    letter-spacing: -0.03em;
+  .faltas dl > [data-falta] {
+    border-top-style: dashed;
   }
 
-  @media (min-width: 1000px) {
+  .faltas dt {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-weight: 750;
+  }
+
+  /* Lleno lo que hay; vacío lo que falta. */
+  .faltas dt::before {
+    content: "";
+    width: 0.8em;
+    height: 0.8em;
+    border: 2px solid var(--ink);
+    border-radius: 3px;
+    background: var(--ink);
+  }
+
+  .faltas [data-falta] dt::before {
+    background: none;
+  }
+
+  .faltas dd {
+    margin-top: 0.3rem;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 700px) {
+    .aun > span {
+      display: inline-block;
+      font-size: calc(100cqi / 11.08);
+      font-stretch: 73.5%;
+    }
+
+    .aun > .aun-todavia {
+      margin-inline: 0.17em;
+    }
+
     .faltas {
-      gap: clamp(2.25rem, 3.6vw, 3.5rem);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      /* Título, lo que tengo y lo que falta, cada uno a la misma altura en las tres. */
+      grid-template-rows: repeat(3, auto);
+      gap: 0 clamp(1.5rem, 3.5vw, 3.5rem);
     }
-    .faltas li {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
-      gap: 3rem;
-      align-items: center;
+
+    .faltas > li,
+    .faltas dl {
+      display: grid;
+      grid-row: span 3;
+      grid-template-rows: subgrid;
     }
-    .faltas h3 {
-      /* Lo que deja libre el texto, entre lo que mide «Contenedores a escala». */
-      font-size: min(calc((100cqi - 27rem) / 14.4), 4.25rem);
-      white-space: nowrap;
+
+    .faltas dl {
+      grid-row: span 2;
     }
-  }
-
-  /* La palabra hueca es el contorno del ::before. Encima va la de verdad, rellena, que se
-     vacía al entrar: recortada del todo, el lector de pantalla la sigue leyendo. */
-  .hueca {
-    display: inline-grid;
-    /* Más sueltas que las rellenas: el trazo engorda la letra y se tocaban. */
-    letter-spacing: 0.005em;
-  }
-
-  .hueca::before,
-  .hueca > span {
-    grid-area: 1 / 1;
-  }
-
-  .hueca::before {
-    content: attr(data-t) / "";
-    /* El relleno, del color del fondo y por encima del trazo: Archivo es variable y sus
-       letras se montan por dentro, y sin esto se veían los cruces. */
-    color: var(--rack);
-    -webkit-text-stroke: 0.075em var(--ink);
-    paint-order: stroke fill;
-  }
-
-  .hueca > span {
-    /* El mismo trazo: sin él se veía la costura entre el relleno y el contorno. */
-    -webkit-text-stroke: 0.075em currentColor;
-    clip-path: inset(110% -0.1em -0.3em);
   }
 
   /* --- El stack, un muro de letras ---------------------------------
@@ -3134,13 +2755,15 @@
         calc(var(--i) * 45ms) backwards;
     }
 
-    /* Lo que falta: entra relleno y se vacía de arriba abajo hasta quedar en el contorno. */
-    [data-entra="hueco"] :is(h3, p) {
-      animation: texto-sale 0.7s var(--ease) backwards;
+    /* «todavía» se abre paso y los demás se aprietan: los dos a la vez y con la misma curva,
+       para que el renglón mida siempre lo mismo. */
+    [data-entra="aun"] > span {
+      animation: aun-aprieta 1s cubic-bezier(0.6, 0, 0.15, 1) backwards;
     }
 
-    [data-entra="hueco"] .hueca > span {
-      animation: se-vacia 0.9s cubic-bezier(0.5, 0, 0.3, 1) 0.45s backwards;
+    [data-entra="aun"] > .aun-todavia {
+      overflow-x: clip;
+      animation: aun-cabe 1s cubic-bezier(0.6, 0, 0.15, 1) backwards;
     }
 
     /* El pie: suben las cinco casillas, de izquierda a derecha. */
@@ -3248,6 +2871,13 @@
       }
     }
 
+    /* Ahí va cada parte en su renglón: ensanchadas se saldrían, así que se abren. */
+    @media (max-width: 699px) {
+      [data-entra="aun"] > span:not(.aun-todavia) {
+        animation-name: letra-abre;
+      }
+    }
+
     /* Dibujar la letra en cada anchura le cuesta a un móvil modesto: menos rato. */
     @media (max-width: 699px) {
       .pal > span {
@@ -3271,18 +2901,6 @@
       }
     }
 
-    /* Las tres de una fila cierran como un tríptico. */
-    @media (min-width: 900px) {
-      .costumbre[data-entra]:nth-child(1) {
-        --desde: rotateY(42deg);
-        transform-origin: 100% 50%;
-      }
-      .costumbre[data-entra]:nth-child(3) {
-        --desde: rotateY(-42deg);
-        transform-origin: 0 50%;
-      }
-    }
-
     @supports (animation-timeline: view()) and (animation-range: entry) {
       .placa {
         animation: placa cubic-bezier(0.3, 0.5, 0.4, 1) backwards;
@@ -3292,9 +2910,20 @@
     }
   }
 
-  @keyframes se-vacia {
-    from {
-      clip-path: inset(-0.1em -0.1em -0.3em);
+  @keyframes aun-aprieta {
+    from,
+    25% {
+      font-stretch: 125%;
+    }
+  }
+
+  @keyframes aun-cabe {
+    from,
+    25% {
+      max-width: 0;
+    }
+    to {
+      max-width: 4.4em;
     }
   }
 
@@ -4829,8 +4458,7 @@
     .salto svg,
     .hoja img,
     .pie-cable,
-    .costumbre,
-    .costumbre :is(.costumbre-lomo, .costumbre-titulo, .costumbre-cuerpo) {
+    .averia :is(i, p, span, div, button, svg) {
       transition: none !important;
     }
     .ping-via i {
